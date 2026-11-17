@@ -12,17 +12,6 @@ Built as an ultra-fast, static website with zero-backend overhead, direct WhatsA
 - Python 3.8+ (for page bundling)
 - Modern web browser
 
-### 2. Configure Environment
-Copy the example environment configuration:
-```bash
-cp .env.example .env
-```
-Open `.env` and fill in your details:
-```env
-WHATSAPP_NUMBER=919205898007
-GOOGLE_MAPS_API_KEY=your_google_maps_api_key_here
-GOOGLE_MAPS_MAP_ID=
-```
 
 ### 3. Build the Site
 Generate `site/site-config.js` and compile all pages:
