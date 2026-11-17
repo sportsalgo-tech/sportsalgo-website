@@ -1,0 +1,45 @@
+{
+  "buildCommand": "python3 tools/build.py",
+  "outputDirectory": "site",
+  "rewrites": [
+    {
+      "source": "/home",
+      "destination": "/Main.dc.html"
+    },
+    {
+      "source": "/services",
+      "destination": "/Services.dc.html"
+    },
+    {
+      "source": "/process",
+      "destination": "/Process.dc.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/About.dc.html"
+    },
+    {
+      "source": "/faq",
+      "destination": "/FAQ.dc.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/Contact.dc.html"
+    },
+    {
+      "source": "/book",
+      "destination": "/Book.dc.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/_blob/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
+}

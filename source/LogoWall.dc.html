@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SportsAlgo client logo section</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+:root{--tile:#000000;--bg:#0A0A0D;--bg-rgb:10,10,13;--bg2:#0D0D11;--bg3:#08080B;--field:#111116;--card:#0F0F14;--fg:#FFFFFF;--ink:255,255,255;--muted:#B4B4BC;--subtle:#9A9AA3;--soft:#D6D6DC;--faint:#6F6F78;--faint2:#55555E;color-scheme:dark}
+[data-theme="light"]{--tile:#FFFFFF;--bg:#FFFFFF;--bg-rgb:255,255,255;--bg2:#F6F6F7;--bg3:#F1F1F3;--field:#F6F6F8;--card:#FAFAFB;--fg:#111111;--ink:17,17,17;--muted:#4A4A52;--subtle:#5C5C64;--soft:#2B2B31;--faint:#74747C;--faint2:#9A9AA2;color-scheme:light}
+[data-theme="light"] .sa-logo{filter:invert(1)}
+.sa-ld{display:none}
+[data-theme="light"] .sa-dk{display:none}
+[data-theme="light"] .sa-ld{display:block}
+html,body{background:var(--bg)}
+body{margin:0}
+.sa-fade{-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.sa-track{animation:sa-marquee 42s linear infinite}
+.sa-track-rev{animation:sa-marquee 48s linear infinite reverse}
+.sa-fade:hover .sa-track,.sa-fade:hover .sa-track-rev{animation-play-state:paused}
+.sa-tile{transition:transform .25s,box-shadow .25s}
+.sa-tile:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+@keyframes sa-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){.sa-track,.sa-track-rev{animation:none}}
+</style>
+</helmet>
+<section style="background-color: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif; padding: 88px 0 96px; border-top: 1px solid rgba(var(--ink),0.06)">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px">
+<div style="display: inline-flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.24em; color: var(--subtle)">
+<span style="width: 7px; height: 7px; border-radius: 999px; background-color: #C41E1E"></span>
+WHO WE'VE COVERED
+</div>
+<h2 style="margin: 0; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 800; font-size: clamp(36px, 4.6vw, 60px); line-height: 1; text-transform: uppercase; letter-spacing: 0.01em">Clubs, leagues &amp; venues<br>across Delhi NCR</h2>
+<p style="margin: 0; max-width: 560px; font-size: 16px; line-height: 1.6; color: var(--muted)">From weekend 7-a-side leagues to invitationals and university tournaments, these are some of the organisers who have trusted us with their matches.</p>
+</div>
+<div class="sa-fade" style="margin-top: 52px; display: flex; flex-direction: column; gap: 14px; overflow: hidden">
+<div class="sa-track" style="display: flex; gap: 14px; width: max-content">
+<sc-for list="{{rowA}}" as="c" hint-placeholder-count="10">
+<div class="sa-tile" style="{{c.tileStyle}}">
+<img class="sa-dk" src="{{c.d}}" alt="{{c.alt}}" style="{{c.imgStyle}}"><img class="sa-ld" src="{{c.l}}" alt="{{c.alt}}" style="{{c.imgStyle}}">
+</div>
+</sc-for>
+</div>
+<div class="sa-track-rev" style="display: flex; gap: 14px; width: max-content">
+<sc-for list="{{rowB}}" as="c" hint-placeholder-count="10">
+<div class="sa-tile" style="{{c.tileStyle}}">
+<img class="sa-dk" src="{{c.d}}" alt="{{c.alt}}" style="{{c.imgStyle}}"><img class="sa-ld" src="{{c.l}}" alt="{{c.alt}}" style="{{c.imgStyle}}">
+</div>
+</sc-for>
+</div>
+</div>
+<div style="max-width: 1240px; margin: 40px auto 0; padding: 0 24px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 22px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: var(--subtle); text-transform: uppercase">
+<span style="color: var(--faint)">Also covered</span>
+<span>Ashoka Basketball Association</span>
+<span>KICA × The Net Gala Women's League</span>
+<span>IIT Delhi Volleyball</span>
+<span>The Den Arena</span>
+<span>PlayerZone</span>
+</div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":640}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var B = '/_blob/';
+    var a = [
+      { name: 'PlayHaus', d: 'add39e736133879aeb4a48ffd9f91b5c', l: 'b49748578a50109a9fe468fae23ce7ec', h: 30 },
+      { name: 'Gurugram Pro League', d: 'f4df14f48d575726db2e443cc63e564d', l: 'ba30ca4bd8c773a9fd7d65b43242ddbc', h: 46 },
+      { name: 'One World Invitational', d: 'd124743ce601908c6bbefd6df5e01d4a', l: 'bc3f1b87aa1c6d398f4350630a03b64b', h: 62 },
+      { name: 'Claygrounds', d: '09444f0479808b1d51cb8cd40ce9be0b', l: 'bf44787f6b7cba8058c1587a97f3d06a', h: 24 },
+      { name: 'Fitball by TWL', d: '484a8b183de5f3557f6c2313401daecf', l: '498400587dbb7391971079c20a37894c', h: 56 }
+    ];
+    var b = [
+      { name: 'WeFootballin', d: 'a793f0ed804e091bb16a80fba36e9780', l: '6ad804398fd063776f4dc82a0f07c61f', h: 60 },
+      { name: 'LupLu', d: '0f1646753346fd8089b6a2a76689ce49', l: '7f4d0c30dc30fa51721808913f6a0938', h: 28 },
+      { name: 'The First Touch Football Academy', d: '4502a5ed9d543f8c89fb0836483fbd14', l: '4502a5ed9d543f8c89fb0836483fbd14', h: 60 },
+      { name: 'Athletic Fever', d: '1a6e4f7f76f6164424e8635b4c49c14b', l: 'dd15ad6547c00601dc935fd485f1cd1c', h: 22 },
+      { name: 'TWL', d: 'e9c8ac56cc84e5ffd1f5018aed723188', l: 'e09cbb619e79f137b162db8169b6273f', h: 26 }
+    ];
+    var build = function (list) {
+      var out = [];
+      for (var k = 0; k < 4; k++) {
+        list.forEach(function (c) {
+          out.push({
+            d: B + c.d,
+            l: B + c.l,
+            alt: k < 1 ? c.name : '',
+            imgStyle: 'height: ' + c.h + 'px; width: auto; max-width: 140px; object-fit: contain',
+            tileStyle: 'width: 176px; height: 92px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(var(--ink),0.12); border-radius: 16px; background-color: var(--tile)'
+          });
+        });
+      }
+      return out;
+    };
+    return { rowA: build(a), rowB: build(b) };
+  }
+}
+</script>
+</body>
+</html>

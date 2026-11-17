@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Book a SportsAlgo match</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+:root{--tile:#000000;--bg:#0A0A0D;--bg-rgb:10,10,13;--bg2:#0D0D11;--bg3:#08080B;--field:#111116;--card:#0F0F14;--fg:#FFFFFF;--ink:255,255,255;--muted:#B4B4BC;--subtle:#9A9AA3;--soft:#D6D6DC;--faint:#6F6F78;--faint2:#55555E;color-scheme:dark}
+[data-theme="light"]{--tile:#FFFFFF;--bg:#FFFFFF;--bg-rgb:255,255,255;--bg2:#F6F6F7;--bg3:#F1F1F3;--field:#F6F6F8;--card:#FAFAFB;--fg:#111111;--ink:17,17,17;--muted:#4A4A52;--subtle:#5C5C64;--soft:#2B2B31;--faint:#74747C;--faint2:#9A9AA2;color-scheme:light}
+[data-theme="light"] .sa-logo{filter:invert(1)}
+.sa-ld{display:none}
+[data-theme="light"] .sa-dk{display:none}
+[data-theme="light"] .sa-ld{display:block}
+html,body{background:var(--bg)}
+body{margin:0}
+a{color:var(--fg)}a:hover{color:var(--fg)}
+.sa-grid{background-image:linear-gradient(rgba(var(--ink),.035) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--ink),.035) 1px,transparent 1px);background-size:64px 64px}
+.sa-field{transition:border-color .2s}
+.sa-field:focus{outline:none;border-color:#C41E1E}
+.sa-field::placeholder{color:var(--faint)}
+.sa-opt{transition:border-color .2s,background-color .2s}
+.sa-opt:hover{border-color:rgba(var(--ink),.35)}
+.sa-btn{transition:background-color .2s,border-color .2s}
+.sa-btn-red:hover{background-color:#A81919}
+.sa-step:hover{border-color:rgba(var(--ink),.4)}
+</style>
+</helmet>
+<div style="background-color: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif">
+<dc-import name="Nav" active="book" hint-size="100%,76px"></dc-import>
+<sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+<section class="sa-grid" style="min-height: 760px; display: flex; align-items: center">
+<div style="max-width: 720px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px">
+<span style="width: 64px; height: 64px; border-radius: 999px; background-color: rgba(196,30,30,0.15); display: inline-flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C41E1E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.24em; color: var(--subtle)">ONE LAST STEP · REF {{refId}}</div>
+<h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(44px, 6vw, 76px); line-height: 0.95; text-transform: uppercase">Send it on<br><span style="color: #C41E1E">WhatsApp</span></h1>
+<p style="margin: 0; max-width: 520px; font-size: 16px; line-height: 1.65; color: var(--muted)">We've opened WhatsApp with your booking details filled in — just tap send. If it didn't open, use the button below. Once we confirm the slot, we'll send the UPI, QR and bank details for the {{advanceLabel}} advance. Nothing has been charged.</p>
+<div style="width: 100%; max-width: 520px; border: 1px solid rgba(var(--ink),0.08); border-radius: 18px; overflow: hidden; text-align: left">
+<div style="padding: 16px 20px; display: flex; justify-content: space-between; gap: 12px; font-size: 14px"><span style="color: var(--subtle)">Service</span><span>{{serviceName}}</span></div>
+<div style="padding: 16px 20px; border-top: 1px solid rgba(var(--ink),0.06); display: flex; justify-content: space-between; gap: 12px; font-size: 14px"><span style="color: var(--subtle)">Sport</span><span>{{sportName}}</span></div>
+<div style="padding: 16px 20px; border-top: 1px solid rgba(var(--ink),0.06); display: flex; justify-content: space-between; gap: 12px; font-size: 14px"><span style="color: var(--subtle)">Ground</span><span>{{groundName}}</span></div>
+<div style="padding: 16px 20px; border-top: 1px solid rgba(var(--ink),0.06); display: flex; justify-content: space-between; gap: 12px; font-size: 14px"><span style="color: var(--subtle)">Estimated total</span><span>{{totalLabel}}</span></div>
+</div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center">
+<a href="{{waBooking}}" target="_blank" rel="noopener" style="min-height: 52px; padding: 0 24px; display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; background-color: #25D366; color: #FFFFFF; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.6a8.2 8.2 0 0 1-12.2 7.2L4 20l1.3-3.7A8.2 8.2 0 1 1 20 11.6z"></path></svg>SEND BOOKING ON WHATSAPP</a>
+<button type="button" onClick="{{again}}" style="min-height: 52px; padding: 0 24px; border: 1px solid rgba(var(--ink),0.22); border-radius: 999px; background: none; color: var(--fg); font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; cursor: pointer">BOOK ANOTHER MATCH</button>
+</div>
+</div>
+</section>
+</sc-if>
+<sc-if value="{{orgDone}}" hint-placeholder-val="{{ false }}">
+<section class="sa-grid" style="min-height: 760px; display: flex; align-items: center">
+<div style="max-width: 720px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px">
+<span style="width: 64px; height: 64px; border-radius: 999px; background-color: rgba(196,30,30,0.15); display: inline-flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C41E1E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.24em; color: var(--subtle)">ONE LAST STEP · REF {{refId}}</div>
+<h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(44px, 6vw, 76px); line-height: 0.95; text-transform: uppercase">Send your request<br><span style="color: #C41E1E">on WhatsApp</span></h1>
+<p style="margin: 0; max-width: 540px; font-size: 16px; line-height: 1.65; color: var(--muted)">We've opened WhatsApp with your {{orgDatesLabel}} ({{orgHoursLabel}} of coverage) filled in — just tap send. We'll reply with a priced quote the same working day; covering several dates usually works out cheaper per match. Nothing has been charged.</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center">
+<a href="{{waOrg}}" target="_blank" rel="noopener" style="min-height: 52px; padding: 0 24px; display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; background-color: #25D366; color: #FFFFFF; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.6a8.2 8.2 0 0 1-12.2 7.2L4 20l1.3-3.7A8.2 8.2 0 1 1 20 11.6z"></path></svg>SEND REQUEST ON WHATSAPP</a>
+<button type="button" onClick="{{again}}" style="min-height: 52px; padding: 0 24px; border: 1px solid rgba(var(--ink),0.22); border-radius: 999px; background: none; color: var(--fg); font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; cursor: pointer">BACK TO BOOKING</button>
+</div>
+</div>
+</section>
+</sc-if>
+<sc-if value="{{showForm}}" hint-placeholder-val="{{ true }}">
+<header class="sa-grid" style="border-bottom: 1px solid rgba(var(--ink),0.06)">
+<div style="max-width: 1240px; margin: 0 auto; padding: 80px 24px 56px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<div style="display: inline-flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.24em; color: var(--subtle)"><span style="width: 18px; height: 2px; background-color: #C41E1E"></span>BOOKING</div>
+<sc-if value="{{isTeam}}" hint-placeholder-val="{{ true }}">
+<h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(44px, 6vw, 84px); line-height: 0.95; text-transform: uppercase">Book your <span style="color: #C41E1E">match</span></h1>
+<p style="margin: 0; max-width: 560px; font-size: 16px; line-height: 1.6; color: var(--muted)">Takes about a minute. No account needed — we confirm the slot, then email you the payment details.</p>
+</sc-if>
+<sc-if value="{{isOrg}}" hint-placeholder-val="{{ false }}">
+<h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(44px, 6vw, 84px); line-height: 0.95; text-transform: uppercase">Book event <span style="color: #C41E1E">coverage</span></h1>
+<p style="margin: 0; max-width: 560px; font-size: 16px; line-height: 1.6; color: var(--muted)">For schools, venues, academies and tournament organisers. Tell us your dates and how many hours each day — we'll send a priced quote the same working day.</p>
+</sc-if>
+</div>
+<div role="group" aria-label="Who is booking?" style="align-self: flex-start; display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 1px solid rgba(var(--ink),0.12); border-radius: 999px; background-color: rgba(var(--ink),0.03)">
+<sc-for list="{{whoTabs}}" as="w" hint-placeholder-count="2">
+<button type="button" onClick="{{w.pick}}" aria-pressed="{{w.pressed}}" style="{{w.style}}">{{w.label}}</button>
+</sc-for>
+</div>
+</div>
+</header>
+<sc-if value="{{isTeam}}" hint-placeholder-val="{{ true }}">
+<section style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 112px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<form onSubmit="{{submit}}" style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 36px">
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 14px">
+<legend style="padding: 0; margin-bottom: 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: var(--subtle)">01 · SERVICE</legend>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px">
+<sc-for list="{{services}}" as="s" hint-placeholder-count="3">
+<button class="sa-opt" type="button" onClick="{{s.pick}}" aria-pressed="{{s.pressed}}" disabled="{{s.disabled}}" style="{{s.style}}">
+<span style="font-size: 15px; font-weight: 600; color: var(--fg)">{{s.name}}</span>
+<span style="font-size: 13px; color: var(--muted)">{{s.price}}</span>
+<span style="{{s.tagStyle}}">{{s.tag}}</span>
+</button>
+</sc-for>
+</div>
+</fieldset>
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 14px">
+<legend style="padding: 0; margin-bottom: 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: var(--subtle)">02 · SPORT</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{sports}}" as="sp" hint-placeholder-count="11">
+<button class="sa-opt" type="button" onClick="{{sp.pick}}" aria-pressed="{{sp.pressed}}" style="{{sp.style}}">{{sp.label}}<span style="{{sp.tagStyle}}">−25%</span></button>
+</sc-for>
+</div>
+</fieldset>
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 16px">
+<legend style="padding: 0; margin-bottom: 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: var(--subtle)">03 · FIXTURE</legend>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px">
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted)">Match date *
+<input class="sa-field" type="date" required value="{{date}}" onChange="{{setDate}}" style="min-height: 50px; padding: 0 14px; border: 1px solid rgba(var(--ink),0.12); border-radius: 12px; background-color: var(--field); color: var(--fg); font-family: Inter, sans-serif; font-size: 15px">
+</label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted)">Kick-off time *
+<input class="sa-field" type="time" required value="{{time}}" onChange="{{setTime}}" style="min-height: 50px; padding: 0 14px; border: 1px solid rgba(var(--ink),0.12); border-radius: 12px; background-color: var(--field); color: var(--fg); font-family: Inter, sans-serif; font-size: 15px">
+</label>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted)">
+<span id="hours-label">Hours of play *</span>
+<div role="group" aria-labelledby="hours-label" style="min-height: 50px; display: flex; align-items: center; justify-content: space-between; border: 1px solid rgba(var(--ink),0.12); border-radius: 12px; background-color: var(--field); padding: 0 4px">
+<button class="sa-step" type="button" onClick="{{less}}" aria-label="One hour less" style="width: 44px; height: 42px; border: 1px solid transparent; border-radius: 10px; background: none; color: var(--fg); font-size: 20px; cursor: pointer">−</button>
+<span style="font-size: 15px; color: var(--fg)" aria-live="polite">{{hoursLabel}}</span>
+<button class="sa-step" type="button" onClick="{{more}}" aria-label="One hour more" style="width: 44px; height: 42px; border: 1px solid transparent; border-radius: 10px; background: none; color: var(--fg); font-size: 20px; cursor: pointer">+</button>
+</div>
+</div>
+</div>
+<div style="{{rateNoteStyle}}" aria-live="polite">
+<span style="{{rateDotStyle}}"></span>
+<span>{{rateNote}}</span>
+</div>
+</fieldset>
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 14px">
+<legend style="padding: 0; margin-bottom: 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: var(--subtle)">04 · GROUND</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{grounds}}" as="g" hint-placeholder-count="5">
+<button class="sa-opt" type="button" onClick="{{g.pick}}" aria-pressed="{{g.pressed}}" style="{{g.style}}">{{g.label}}</button>
+</sc-for>
+</div>
+<sc-if value="{{otherGround}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<label style="position: relative; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted)">Ground name or address *
+<input id="sa-ground-input" name="ground_other" class="sa-field" type="text" required autocomplete="off" placeholder="Start typing — e.g. Rohini Sports Complex" style="min-height: 50px; padding: 0 14px; border: 1px solid rgba(var(--ink),0.12); border-radius: 12px; background-color: var(--field); color: var(--fg); font-family: Inter, sans-serif; font-size: 15px">
+<span id="sa-ground-suggest" style="display: none"></span>
+</label>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<button id="sa-use-location" class="sa-step" type="button" style="min-height: 44px; padding: 0 16px; border: 1px solid rgba(var(--ink),0.16); border-radius: 999px; background: none; color: var(--soft); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; cursor: pointer">USE MY LOCATION</button>
+<a id="sa-open-maps" class="sa-step" href="https://www.google.com/maps" target="_blank" rel="noopener" style="min-height: 44px; padding: 0 16px; display: inline-flex; align-items: center; border: 1px solid rgba(var(--ink),0.16); border-radius: 999px; color: var(--soft); text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em">OPEN GOOGLE MAPS</a>
+</div>
+<div id="sa-map-picker" style="height: 300px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(var(--ink),0.12); background-color: var(--field); display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 24px; font-size: 13px; line-height: 1.6; color: var(--subtle)">The map appears here on the live site — pick a suggestion, or drag the pin onto the exact pitch.</div>
+<p id="sa-place-status" style="margin: 0; font-size: 13px; color: var(--subtle)">No pin yet. Typing the ground name is enough — the pin just helps your coordinator find it.</p>
+</div>
+</sc-if>
+</fieldset>
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 16px">
+<legend style="padding: 0; margin-bottom: 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: var(--subtle)">05 · YOUR DETAILS</legend>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted)">Your name *
+<input name="name" class="sa-field" type="text" required placeholder="Full name" style="min-height: 50px; padding: 0 14px; border: 1px solid rgba(var(--ink),0.12); border-radius: 12px; background-color: var(--field); color: var(--fg); font-family: Inter, sans-serif; font-size: 15px">
+</label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted)">Team or club
+<input name="team" class="sa-field" type="text" placeholder="Optional" style="min-height: 50px; padding: 0 14px; border: 1px solid rgba(var(--ink),0.12); border-radius: 12px; background-color: var(--field); color: var(--fg); font-family: Inter, sans-serif; font-size: 15px">
+</label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted)">Phone *
+<span style="display: flex; border: 1px solid rgba(var(--ink),0.12); border-radius: 12px; background-color: var(--field); overflow: hidden">
+<span style="display: inline-flex; align-items: center; padding: 0 14px; border-right: 1px solid rgba(var(--ink),0.12); color: var(--muted); font-size: 15px">+91</span>
+<input name="phone" class="sa-field" type="tel" required placeholder="98765 43210" style="flex-grow: 1; min-width: 0; min-height: 50px; padding: 0 14px; border: 0; background-color: transparent; color: var(--fg); font-family: Inter, sans-serif; font-size: 15px">
+</span>
+</label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted)">Email *
+<input name="email" class="sa-field" type="email" required placeholder="you@club.com" style="min-height: 50px; padding: 0 14px; border: 1px solid rgba(var(--ink),0.12); border-radius: 12px; background-color: var(--field); color: var(--fg); font-family: Inter, sans-serif; font-size: 15px">
+</label>
+</div>
+<label style="display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--soft); min-height: 44px; cursor: pointer">
+<input name="whatsapp_ok" type="checkbox" checked style="width: 20px; height: 20px; accent-color: #C41E1E">
+This number is on WhatsApp — send updates there too
+</label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted)">Anything we should know?
+<textarea name="notes" class="sa-field" rows="3" placeholder="Pitch or court number, gate to use, kit colours…" style="padding: 14px; border: 1px solid rgba(var(--ink),0.12); border-radius: 12px; background-color: var(--field); color: var(--fg); font-family: Inter, sans-serif; font-size: 15px; line-height: 1.5; resize: vertical"></textarea>
+</label>
+</fieldset>
+<div style="display: flex; flex-direction: column; gap: 18px; padding-top: 8px; border-top: 1px solid rgba(var(--ink),0.08)">
+<label style="display: flex; align-items: flex-start; gap: 12px; font-size: 13px; line-height: 1.6; color: var(--muted); padding-top: 18px; cursor: pointer">
+<input type="checkbox" required style="width: 20px; height: 20px; margin-top: 1px; flex-shrink: 0; accent-color: #C41E1E">
+<span>I accept the <a href="#terms" style="color: var(--fg)">terms</a>, <a href="#service" style="color: var(--fg)">service policy</a> and <a href="#refund" style="color: var(--fg)">refund policy</a>, agree to my details being processed as set out in the <a href="#privacy" style="color: var(--fg)">privacy policy</a>, and confirm I have the right to have this match filmed. *</span>
+</label>
+<button class="sa-btn sa-btn-red" type="submit" style="align-self: flex-start; min-height: 56px; padding: 0 32px; border: 0; border-radius: 999px; background-color: #C41E1E; color: #FFFFFF; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.14em; cursor: pointer">SEND BOOKING REQUEST →</button>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: var(--subtle)">Sending a request doesn't charge you anything. We check coordinator availability, then email the UPI ID, QR and bank details for the 50% advance. The slot is held for 24 hours after that.</p>
+</div>
+</form>
+<aside style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="padding: 28px; border: 1px solid rgba(var(--ink),0.1); border-radius: 22px; background-color: var(--card); display: flex; flex-direction: column; gap: 18px">
+<div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 26px; text-transform: uppercase">Your booking</div>
+<div style="display: flex; flex-direction: column; gap: 12px; font-size: 14px">
+<div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: var(--subtle)">Service</span><span style="text-align: right">{{serviceName}}</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: var(--subtle)">Sport</span><span style="text-align: right">{{sportName}}</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: var(--subtle)">Duration</span><span>{{hoursLabel}}</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: var(--subtle)">Rate</span><span style="text-align: right">{{rateLabel}}</span></div>
+<sc-if value="{{racquet}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: var(--subtle)">Racquet sports</span><span style="color: #C41E1E; font-weight: 600">−25%</span></div>
+</sc-if>
+<div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: var(--subtle)">Ground</span><span style="text-align: right">{{groundName}}</span></div>
+</div>
+<div style="padding-top: 18px; border-top: 1px solid rgba(var(--ink),0.08); display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; color: var(--subtle)">{{totalCaption}}</span>
+<span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 52px; line-height: 1">{{totalLabel}}</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div style="padding: 14px; border-radius: 12px; background-color: rgba(196,30,30,0.1); border: 1px solid rgba(196,30,30,0.35); display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: var(--soft)">Advance after we confirm</span><span style="font-size: 18px; font-weight: 600">{{advanceLabel}}</span></div>
+<div style="padding: 14px; border-radius: 12px; background-color: rgba(var(--ink),0.03); border: 1px solid rgba(var(--ink),0.08); display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: var(--subtle)">Balance on delivery</span><span style="font-size: 18px; font-weight: 600">{{balanceLabel}}</span></div>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: var(--subtle)">Nothing is charged now. Off-peak is weekdays before 5pm; evenings and weekends are peak. Travel beyond Delhi NCR may add a small charge — we'll tell you first.</p>
+</div>
+<div style="padding: 22px 24px; border: 1px solid rgba(var(--ink),0.08); border-radius: 18px; display: flex; flex-direction: column; gap: 12px; font-size: 14px; color: var(--soft)">
+<div style="display: flex; gap: 10px"><span style="color: #C41E1E">—</span>Nothing upfront · 50% advance on confirmation</div>
+<div style="display: flex; gap: 10px"><span style="color: #C41E1E">—</span>Footage within 24–48 hours</div>
+<div style="display: flex; gap: 10px"><span style="color: #C41E1E">—</span>A field coordinator at your ground</div>
+</div>
+<p style="margin: 0; font-size: 13px; color: var(--subtle)">Need it sorted faster? <a href="{{waGeneral}}" target="_blank" rel="noopener" style="color: var(--fg)">WhatsApp us</a> or call <a href="tel:01179646609" style="color: var(--fg)">011-79646609</a>.</p>
+</aside>
+</section>
+</sc-if>
+<sc-if value="{{isOrg}}" hint-placeholder-val="{{ false }}">
+<section style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 112px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<form onSubmit="{{submitOrg}}" style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 36px">
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 16px">
+<legend style="padding: 0; margin-bottom: 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: var(--subtle)">01 · YOUR ORGANISATION</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{orgTypes}}" as="o" hint-placeholder-count="4">
+<button class="sa-opt" type="button" onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" style="{{o.style}}">{{o.label}}</button>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted)">{{orgNameLabel}} *
+<input name="org_name" class="sa-field" type="text" required placeholder="{{orgNamePlaceholder}}" style="min-height: 50px; padding: 0 14px; border: 1px solid rgba(var(--ink),0.12); border-radius: 12px; background-color: var(--field); color: var(--fg); font-family: Inter, sans-serif; font-size: 15px">
+</label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted)">Address / venue *
+<input name="venue" class="sa-field" type="text" required placeholder="Where the matches will be played" style="min-height: 50px; padding: 0 14px; border: 1px solid rgba(var(--ink),0.12); border-radius: 12px; background-color: var(--field); color: var(--fg); font-family: Inter, sans-serif; font-size: 15px">
+</label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted)">Contact person *
+<input name="contact_name" class="sa-field" type="text" required placeholder="Full name" style="min-height: 50px; padding: 0 14px; border: 1px solid rgba(var(--ink),0.12); border-radius: 12px; background-color: var(--field); color: var(--fg); font-family: Inter, sans-serif; font-size: 15px">
+</label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted)">Role
+<input name="role" class="sa-field" type="text" placeholder="e.g. Sports coordinator, venue manager" style="min-height: 50px; padding: 0 14px; border: 1px solid rgba(var(--ink),0.12); border-radius: 12px; background-color: var(--field); color: var(--fg); font-family: Inter, sans-serif; font-size: 15px">
+</label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted)">Phone *
+<span style="display: flex; border: 1px solid rgba(var(--ink),0.12); border-radius: 12px; background-color: var(--field); overflow: hidden">
+<span style="display: inline-flex; align-items: center; padding: 0 14px; border-right: 1px solid rgba(var(--ink),0.12); color: var(--muted); font-size: 15px">+91</span>
+<input name="phone" class="sa-field" type="tel" required placeholder="98765 43210" style="flex-grow: 1; min-width: 0; min-height: 50px; padding: 0 14px; border: 0; background-color: transparent; color: var(--fg); font-family: Inter, sans-serif; font-size: 15px">
+</span>
+</label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted)">Email *
+<input name="email" class="sa-field" type="email" required placeholder="sports@yourschool.edu.in" style="min-height: 50px; padding: 0 14px; border: 1px solid rgba(var(--ink),0.12); border-radius: 12px; background-color: var(--field); color: var(--fg); font-family: Inter, sans-serif; font-size: 15px">
+</label>
+</div>
+</fieldset>
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 16px">
+<legend style="padding: 0; margin-bottom: 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: var(--subtle)">02 · WHAT YOU NEED</legend>
+<span style="font-size: 13px; color: var(--muted)">Service</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{orgServices}}" as="os" hint-placeholder-count="4">
+<button class="sa-opt" type="button" onClick="{{os.pick}}" aria-pressed="{{os.pressed}}" style="{{os.style}}">{{os.label}}</button>
+</sc-for>
+</div>
+<span style="font-size: 13px; color: var(--muted)">Sports (pick all that apply)</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{orgSports}}" as="sp" hint-placeholder-count="11">
+<button class="sa-opt" type="button" onClick="{{sp.pick}}" aria-pressed="{{sp.pressed}}" style="{{sp.style}}">{{sp.label}}<span style="{{sp.tagStyle}}">−25%</span></button>
+</sc-for>
+</div>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted)">Event name
+<input name="event_name" class="sa-field" type="text" placeholder="e.g. Annual Sports Meet, Inter-school U-14 Cup" style="min-height: 50px; padding: 0 14px; border: 1px solid rgba(var(--ink),0.12); border-radius: 12px; background-color: var(--field); color: var(--fg); font-family: Inter, sans-serif; font-size: 15px">
+</label>
+</fieldset>
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 14px">
+<legend style="padding: 0; margin-bottom: 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: var(--subtle)">03 · DATES &amp; HOURS</legend>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted)">Add each day you'd like us there, and roughly how many hours of coverage you need that day.</p>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="2">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; padding: 14px; border: 1px solid rgba(var(--ink),0.1); border-radius: 14px; background-color: rgba(var(--ink),0.02)">
+<span style="align-self: center; width: 30px; height: 30px; border-radius: 999px; border: 1px solid rgba(196,30,30,0.6); display: inline-flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #C41E1E">{{r.n}}</span>
+<label style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--muted)">Date
+<input class="sa-field" type="date" required value="{{r.date}}" onChange="{{r.setDate}}" style="min-height: 46px; padding: 0 12px; border: 1px solid rgba(var(--ink),0.12); border-radius: 10px; background-color: var(--field); color: var(--fg); font-family: Inter, sans-serif; font-size: 15px">
+</label>
+<div style="flex: 1 1 170px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--muted)">
+<span>Hours that day</span>
+<div style="min-height: 46px; display: flex; align-items: center; justify-content: space-between; border: 1px solid rgba(var(--ink),0.12); border-radius: 10px; background-color: var(--field); padding: 0 2px">
+<button class="sa-step" type="button" onClick="{{r.less}}" aria-label="{{r.lessLabel}}" style="width: 44px; height: 42px; border: 1px solid transparent; border-radius: 8px; background: none; color: var(--fg); font-size: 20px; cursor: pointer">−</button>
+<span style="font-size: 15px; color: var(--fg)">{{r.hoursLabel}}</span>
+<button class="sa-step" type="button" onClick="{{r.more}}" aria-label="{{r.moreLabel}}" style="width: 44px; height: 42px; border: 1px solid transparent; border-radius: 8px; background: none; color: var(--fg); font-size: 20px; cursor: pointer">+</button>
+</div>
+</div>
+<button class="sa-step" type="button" onClick="{{r.remove}}" disabled="{{r.only}}" aria-label="{{r.removeLabel}}" style="width: 44px; height: 46px; border: 1px solid rgba(var(--ink),0.12); border-radius: 10px; background: none; color: var(--muted); font-size: 18px; cursor: pointer">×</button>
+</div>
+</sc-for>
+</div>
+<button class="sa-step" type="button" onClick="{{addRow}}" style="align-self: flex-start; min-height: 44px; padding: 0 18px; border: 1px dashed rgba(var(--ink),0.3); border-radius: 999px; background: none; color: var(--fg); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; cursor: pointer">+ ADD ANOTHER DATE</button>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted)">Anything else? Fixture list, number of courts or pitches, live-streaming needs…
+<textarea name="notes" class="sa-field" rows="4" placeholder="Paste the fixture list or tell us how the event runs" style="padding: 14px; border: 1px solid rgba(var(--ink),0.12); border-radius: 12px; background-color: var(--field); color: var(--fg); font-family: Inter, sans-serif; font-size: 15px; line-height: 1.5; resize: vertical"></textarea>
+</label>
+</fieldset>
+<div style="display: flex; flex-direction: column; gap: 18px; padding-top: 8px; border-top: 1px solid rgba(var(--ink),0.08)">
+<label style="display: flex; align-items: flex-start; gap: 12px; font-size: 13px; line-height: 1.6; color: var(--muted); padding-top: 18px; cursor: pointer">
+<input type="checkbox" required style="width: 20px; height: 20px; margin-top: 1px; flex-shrink: 0; accent-color: #C41E1E">
+<span>I accept the <a href="#terms" style="color: var(--fg)">terms</a> and <a href="#privacy" style="color: var(--fg)">privacy policy</a>, and confirm we have permission to film at this event (including consent for any students filmed). *</span>
+</label>
+<button class="sa-btn sa-btn-red" type="submit" style="align-self: flex-start; min-height: 56px; padding: 0 32px; border: 0; border-radius: 999px; background-color: #C41E1E; color: #FFFFFF; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.14em; cursor: pointer">REQUEST A QUOTE →</button>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: var(--subtle)">No payment now. We'll reply with a priced quote by email the same working day.</p>
+</div>
+</form>
+<aside style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="padding: 28px; border: 1px solid rgba(var(--ink),0.1); border-radius: 22px; background-color: var(--card); display: flex; flex-direction: column; gap: 18px">
+<div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 26px; text-transform: uppercase">Your request</div>
+<div style="display: flex; flex-direction: column; gap: 12px; font-size: 14px">
+<div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: var(--subtle)">Organisation</span><span style="text-align: right">{{orgTypeName}}</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: var(--subtle)">Service</span><span style="text-align: right">{{orgServiceName}}</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: var(--subtle)">Sports</span><span style="text-align: right">{{orgSportsLabel}}</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: var(--subtle)">Dates</span><span>{{orgDatesLabel}}</span></div>
+</div>
+<div style="padding-top: 18px; border-top: 1px solid rgba(var(--ink),0.08); display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; color: var(--subtle)">TOTAL COVERAGE</span>
+<span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 52px; line-height: 1">{{orgHoursLabel}}</span>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: var(--subtle)">Coverage starts from ₹1,200 an hour off-peak, and racquet sports get 25% off. Multi-day events usually work out cheaper per match — your quote will show the exact price.</p>
+</div>
+<div style="padding: 22px 24px; border: 1px solid rgba(var(--ink),0.08); border-radius: 18px; display: flex; flex-direction: column; gap: 12px; font-size: 14px; color: var(--soft)">
+<div style="display: flex; gap: 10px"><span style="color: #C41E1E">—</span>A quote the same working day</div>
+<div style="display: flex; gap: 10px"><span style="color: #C41E1E">—</span>A coordinator for every day of your event</div>
+<div style="display: flex; gap: 10px"><span style="color: #C41E1E">—</span>Footage and highlights after each day</div>
+</div>
+<div style="padding: 18px 20px; border: 1px solid rgba(var(--ink),0.08); border-radius: 18px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; color: var(--subtle)">TRUSTED BY</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<span style="width: 64px; height: 40px; border-radius: 10px; border: 1px solid rgba(var(--ink),0.12); display: inline-flex; align-items: center; justify-content: center; overflow: hidden; background-color: var(--tile)"><img class="sa-dk" src="/_blob/add39e736133879aeb4a48ffd9f91b5c" alt="PlayHaus" style="height: 13px; width: auto; max-width: 54px; object-fit: contain"><img class="sa-ld" src="/_blob/b49748578a50109a9fe468fae23ce7ec" alt="PlayHaus" style="height: 13px; width: auto; max-width: 54px; object-fit: contain"></span>
+<span style="width: 64px; height: 40px; border-radius: 10px; border: 1px solid rgba(var(--ink),0.12); display: inline-flex; align-items: center; justify-content: center; overflow: hidden; background-color: var(--tile)"><img class="sa-dk" src="/_blob/f4df14f48d575726db2e443cc63e564d" alt="Gurugram Pro League" style="height: 20px; width: auto; max-width: 54px; object-fit: contain"><img class="sa-ld" src="/_blob/ba30ca4bd8c773a9fd7d65b43242ddbc" alt="Gurugram Pro League" style="height: 20px; width: auto; max-width: 54px; object-fit: contain"></span>
+<span style="width: 64px; height: 40px; border-radius: 10px; border: 1px solid rgba(var(--ink),0.12); display: inline-flex; align-items: center; justify-content: center; overflow: hidden; background-color: var(--tile)"><img class="sa-dk" src="/_blob/09444f0479808b1d51cb8cd40ce9be0b" alt="Claygrounds" style="height: 10px; width: auto; max-width: 54px; object-fit: contain"><img class="sa-ld" src="/_blob/bf44787f6b7cba8058c1587a97f3d06a" alt="Claygrounds" style="height: 10px; width: auto; max-width: 54px; object-fit: contain"></span>
+<span style="width: 64px; height: 40px; border-radius: 10px; border: 1px solid rgba(var(--ink),0.12); display: inline-flex; align-items: center; justify-content: center; overflow: hidden; background-color: var(--tile)"><img class="sa-dk" src="/_blob/d124743ce601908c6bbefd6df5e01d4a" alt="One World Invitational" style="height: 28px; width: auto; max-width: 54px; object-fit: contain"><img class="sa-ld" src="/_blob/bc3f1b87aa1c6d398f4350630a03b64b" alt="One World Invitational" style="height: 28px; width: auto; max-width: 54px; object-fit: contain"></span>
+</div>
+</div>
+</aside>
+</section>
+</sc-if>
+</sc-if>
+<dc-import name="Footer" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2450}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      who: 'team', service: 1, hours: 1, ground: -1, sport: 0, date: '', time: '', done: false, orgDone: false,
+      orgType: 0, orgService: 1, orgSports: { 0: true }, rows: [{ id: 1, date: '', hours: 3 }], nextId: 2
+    };
+  }
+  renderVals() {
+    var self = this, st = this.state;
+    var cfg = (typeof window !== 'undefined' && window.SA_CONFIG) || {};
+    var wa = function (text) { return 'https://wa.me/' + String(cfg.WHATSAPP_NUMBER || '').replace(/[^0-9]/g, '') + '?text=' + encodeURIComponent(text); };
+    var openWa = function (text) { try { window.open(wa(text), '_blank', 'noopener'); } catch (e) {} };
+    var newRef = function () { var d = new Date(); var p = function (n) { return (n < 10 ? '0' : '') + n; }; return 'SA-' + p(d.getDate()) + p(d.getMonth() + 1) + '-' + Math.floor(1000 + Math.random() * 9000); };
+    var fd = function (e) { var f = e && e.target; var o = {}; if (f && f.elements) { for (var k = 0; k < f.elements.length; k++) { var el = f.elements[k]; if (el.name) { o[el.name] = el.type === 'checkbox' ? el.checked : el.value; } } } return o; };
+    var niceDate = function (s) { if (!s) { return ''; } var d = new Date(s + 'T00:00:00'); return d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }); };
+    var fmt = function (n) { return '₹' + Math.round(n).toLocaleString('en-IN'); };
+    var chip = function (on) {
+      return 'cursor: pointer; font-family: Inter, sans-serif; min-height: 44px; padding: 0 16px; border-radius: 999px; font-size: 14px; color: var(--fg); display: inline-flex; align-items: center; gap: 8px; border: 1px solid ' + (on ? '#C41E1E' : 'rgba(var(--ink),0.14)') + '; background-color: ' + (on ? 'rgba(196,30,30,0.14)' : 'transparent');
+    };
+    var tag = function (show) {
+      return show ? "font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #FFFFFF; background-color: #C41E1E; padding: 2px 6px; border-radius: 999px" : 'display: none';
+    };
+    var SP = [
+      ['Football', false], ['Cricket', false], ['Hockey', false], ['Basketball', false], ['Rugby', false], ['Volleyball', false],
+      ['Badminton', true], ['Pickleball', true], ['Padel', true], ['Tennis', true], ['Other', false]
+    ];
+    var S = [
+      { name: 'Match Coverage', off: 1200, peak: 1600, price: 'from ₹1,200 / hour', tag: '' },
+      { name: 'Coverage + Highlights', off: 1500, peak: 2000, price: 'from ₹1,500 / hour', tag: 'MOST BOOKED' },
+      { name: 'Performance Pro', off: 0, peak: 0, price: '₹4,200 / match', tag: 'COMING SOON', disabled: true }
+    ];
+    var G = ['Claygrounds, Faridabad', 'The Den, Ghitorni', 'Adidas Base, Chhatarpur', 'Gallant Play Arena', 'Another ground'];
+    var isTeam = st.who !== 'org';
+
+    // team pricing
+    var s = S[st.service], h = st.hours, racquet = SP[st.sport][1];
+    var known = !!(st.date && st.time);
+    var offPeak = true;
+    if (known) {
+      var d = new Date(st.date + 'T00:00:00');
+      var day = d.getDay();
+      var hr = parseInt(st.time.split(':')[0], 10);
+      offPeak = day >= 1 && day <= 5 && hr < 17;
+    }
+    var rate = offPeak ? s.off : s.peak;
+    var eff = racquet ? rate * 0.75 : rate;
+    var total = eff * h;
+    var rateNote = known
+      ? (offPeak ? 'Off-peak rate applies — weekdays before 5pm.' : 'Peak rate applies — weekday evenings from 5pm and weekends.')
+      : 'Off-peak (weekdays before 5pm) from ₹1,200 / hour · Peak (evenings and weekends) ₹1,600 / hour.';
+    var g = st.ground;
+
+    // org
+    var OT = [['School', 'School name', 'e.g. Delhi Public School, Rohini'], ['Venue / turf', 'Venue name', 'e.g. Claygrounds Arena'], ['Academy or club', 'Academy or club name', 'e.g. First Touch Football Academy'], ['Tournament organiser', 'Organisation name', 'e.g. Gurugram Pro League']];
+    var OS = ['Match coverage', 'Coverage + highlights', 'Performance Pro (waitlist)', 'Not sure — advise me'];
+    var totalHours = st.rows.reduce(function (a, r) { return a + r.hours; }, 0);
+    var picked = SP.filter(function (x, i) { return st.orgSports[i]; }).map(function (x) { return x[0]; });
+    var updateRow = function (id, patch) {
+      self.setState({ rows: st.rows.map(function (r) { return r.id === id ? Object.assign({}, r, patch) : r; }) });
+    };
+
+    return {
+      done: st.done,
+      orgDone: st.orgDone,
+      showForm: !st.done && !st.orgDone,
+      isTeam: isTeam,
+      isOrg: !isTeam,
+      whoTabs: [['team', 'Team or player'], ['org', 'School, venue or academy']].map(function (w) {
+        var on = st.who === w[0];
+        return {
+          label: w[1], pressed: on ? 'true' : 'false',
+          style: 'min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; cursor: pointer; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600; color: ' + (on ? '#FFFFFF' : 'var(--muted)') + '; background-color: ' + (on ? '#C41E1E' : 'transparent'),
+          pick: function () { self.setState({ who: w[0] }); }
+        };
+      }),
+      services: S.map(function (it, i) {
+        var on = st.service === i;
+        return {
+          name: it.name, price: it.price, tag: it.tag,
+          pressed: on ? 'true' : 'false',
+          disabled: it.disabled ? true : false,
+          tagStyle: it.tag ? "font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: " + (it.disabled ? 'var(--subtle)' : '#FFFFFF') + '; align-self: flex-start; padding: 4px 8px; border-radius: 999px; background-color: ' + (it.disabled ? 'rgba(var(--ink),0.06)' : '#C41E1E') : 'display: none',
+          style: 'cursor: pointer; text-align: left; font-family: Inter, sans-serif; min-height: 104px; padding: 18px; display: flex; flex-direction: column; gap: 6px; border-radius: 14px; border: 1px solid ' + (on ? '#C41E1E' : 'rgba(var(--ink),0.12)') + '; background-color: ' + (on ? 'rgba(196,30,30,0.1)' : 'var(--field)') + (it.disabled ? '; opacity: 0.55; cursor: not-allowed' : ''),
+          pick: function () { if (!it.disabled) { self.setState({ service: i }); } }
+        };
+      }),
+      sports: SP.map(function (x, i) {
+        var on = st.sport === i;
+        return { label: x[0], pressed: on ? 'true' : 'false', style: chip(on), tagStyle: tag(x[1]), pick: function () { self.setState({ sport: i }); } };
+      }),
+      date: st.date,
+      time: st.time,
+      setDate: function (e) { self.setState({ date: e.target.value }); },
+      setTime: function (e) { self.setState({ time: e.target.value }); },
+      rateNote: rateNote,
+      rateNoteStyle: 'display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 12px; font-size: 13px; line-height: 1.5; color: var(--soft); border: 1px solid ' + (known && !offPeak ? 'rgba(196,30,30,0.4)' : 'rgba(var(--ink),0.1)') + '; background-color: ' + (known && !offPeak ? 'rgba(196,30,30,0.06)' : 'rgba(var(--ink),0.03)'),
+      rateDotStyle: 'flex-shrink: 0; width: 8px; height: 8px; border-radius: 999px; background-color: ' + (known && !offPeak ? '#C41E1E' : 'var(--subtle)'),
+      grounds: G.map(function (label, i) {
+        var on = g === i;
+        return { label: label, pressed: on ? 'true' : 'false', style: chip(on), pick: function () { self.setState({ ground: i }); } };
+      }),
+      otherGround: g === G.length - 1,
+      groundName: g < 0 ? 'Not chosen yet' : (g === G.length - 1 ? 'Your ground' : G[g]),
+      serviceName: s.name,
+      sportName: SP[st.sport][0],
+      racquet: racquet,
+      hoursLabel: h + (h === 1 ? ' hour' : ' hours'),
+      rateLabel: fmt(rate) + ' / hour · ' + (known ? (offPeak ? 'off-peak' : 'peak') : 'off-peak'),
+      totalCaption: known ? 'ESTIMATED TOTAL' : 'ESTIMATED TOTAL · FROM',
+      totalLabel: fmt(total),
+      advanceLabel: fmt(Math.round(total / 2)),
+      balanceLabel: fmt(total - Math.round(total / 2)),
+      less: function () { self.setState({ hours: Math.max(1, h - 1) }); },
+      more: function () { self.setState({ hours: Math.min(8, h + 1) }); },
+      submit: function (e) {
+        if (e && e.preventDefault) { e.preventDefault(); }
+        var f = fd(e), ref = newRef();
+        var pin = (typeof window !== 'undefined' && window.SA_SELECTED_PLACE) || null;
+        var ground = g === G.length - 1 ? (f.ground_other || (pin && pin.name) || 'Not given') : (g < 0 ? 'Not chosen' : G[g]);
+        var lines = [
+          'New booking request — ' + ref,
+          '',
+          'Service: ' + s.name,
+          'Sport: ' + SP[st.sport][0] + (racquet ? ' (racquet sports −25%)' : ''),
+          'Date: ' + niceDate(st.date) + ', kick-off ' + st.time + (known ? (offPeak ? ' (off-peak)' : ' (peak)') : ''),
+          'Hours: ' + h,
+          'Ground: ' + ground
+        ];
+        if (g === G.length - 1 && pin && pin.lat) { lines.push('Map pin: https://www.google.com/maps?q=' + pin.lat.toFixed(6) + ',' + pin.lng.toFixed(6)); }
+        lines = lines.concat([
+          'Estimated total: ' + fmt(total) + ' (advance ' + fmt(Math.round(total / 2)) + ')',
+          '',
+          'Name: ' + (f.name || ''),
+          'Team: ' + (f.team || '—'),
+          'Phone: +91 ' + (f.phone || ''),
+          'Email: ' + (f.email || ''),
+          'Updates on WhatsApp: ' + (f.whatsapp_ok ? 'Yes' : 'No')
+        ]);
+        if (f.notes) { lines.push('Notes: ' + f.notes); }
+        var msg = lines.join('\n');
+        openWa(msg);
+        self.setState({ done: true, ref: ref, msg: msg });
+      },
+      again: function () { self.setState({ done: false, orgDone: false, msg: null, ref: null }); },
+
+      orgTypes: OT.map(function (o, i) {
+        var on = st.orgType === i;
+        return { label: o[0], pressed: on ? 'true' : 'false', style: chip(on), pick: function () { self.setState({ orgType: i }); } };
+      }),
+      orgNameLabel: OT[st.orgType][1],
+      orgNamePlaceholder: OT[st.orgType][2],
+      orgTypeName: OT[st.orgType][0],
+      orgServices: OS.map(function (label, i) {
+        var on = st.orgService === i;
+        return { label: label, pressed: on ? 'true' : 'false', style: chip(on), pick: function () { self.setState({ orgService: i }); } };
+      }),
+      orgServiceName: OS[st.orgService],
+      orgSports: SP.map(function (x, i) {
+        var on = !!st.orgSports[i];
+        return {
+          label: x[0], pressed: on ? 'true' : 'false', style: chip(on), tagStyle: tag(x[1]),
+          pick: function () { var n = Object.assign({}, st.orgSports); n[i] = !on; self.setState({ orgSports: n }); }
+        };
+      }),
+      orgSportsLabel: picked.length ? picked.join(', ') : 'Not chosen yet',
+      rows: st.rows.map(function (r, i) {
+        return {
+          n: i + 1,
+          date: r.date,
+          hoursLabel: r.hours + (r.hours === 1 ? ' hour' : ' hours'),
+          only: st.rows.length === 1,
+          lessLabel: 'Fewer hours on day ' + (i + 1),
+          moreLabel: 'More hours on day ' + (i + 1),
+          removeLabel: 'Remove day ' + (i + 1),
+          setDate: function (e) { updateRow(r.id, { date: e.target.value }); },
+          less: function () { updateRow(r.id, { hours: Math.max(1, r.hours - 1) }); },
+          more: function () { updateRow(r.id, { hours: Math.min(12, r.hours + 1) }); },
+          remove: function () { if (st.rows.length > 1) { self.setState({ rows: st.rows.filter(function (x) { return x.id !== r.id; }) }); } }
+        };
+      }),
+      addRow: function () { self.setState({ rows: st.rows.concat([{ id: st.nextId, date: '', hours: 3 }]), nextId: st.nextId + 1 }); },
+      orgDatesLabel: st.rows.length + (st.rows.length === 1 ? ' date' : ' dates'),
+      orgHoursLabel: totalHours + (totalHours === 1 ? ' hour' : ' hours'),
+      submitOrg: function (e) {
+        if (e && e.preventDefault) { e.preventDefault(); }
+        var f = fd(e), ref = newRef();
+        var lines = [
+          'New event coverage request — ' + ref,
+          '',
+          OT[st.orgType][0] + ': ' + (f.org_name || ''),
+          'Venue: ' + (f.venue || ''),
+          'Contact: ' + (f.contact_name || '') + (f.role ? ' (' + f.role + ')' : ''),
+          'Phone: +91 ' + (f.phone || ''),
+          'Email: ' + (f.email || ''),
+          '',
+          'Service: ' + OS[st.orgService],
+          'Sports: ' + (picked.length ? picked.join(', ') : 'Not chosen'),
+          'Event: ' + (f.event_name || '—'),
+          'Dates:'
+        ];
+        st.rows.forEach(function (r, i) { lines.push('  ' + (i + 1) + '. ' + (niceDate(r.date) || 'date not set') + ' — ' + r.hours + (r.hours === 1 ? ' hour' : ' hours')); });
+        lines.push('Total: ' + totalHours + ' hours over ' + st.rows.length + (st.rows.length === 1 ? ' day' : ' days'));
+        if (f.notes) { lines.push('', 'Notes: ' + f.notes); }
+        var msg = lines.join('\n');
+        openWa(msg);
+        self.setState({ orgDone: true, ref: ref, msg: msg });
+      },
+      refId: st.ref || 'SA-—',
+      waBooking: wa(st.msg || 'Hi SportsAlgo, I would like to book match coverage.'),
+      waOrg: wa(st.msg || 'Hi SportsAlgo, we would like a quote for event coverage.'),
+      waGeneral: wa('Hi SportsAlgo, I have a question about booking.')
+    };
+  }
+}
+</script>
+</body>
+</html>

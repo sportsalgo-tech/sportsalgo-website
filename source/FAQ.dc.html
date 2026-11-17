@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SportsAlgo FAQ</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0D;--bg-rgb:10,10,13;--bg2:#0D0D11;--bg3:#08080B;--field:#111116;--card:#0F0F14;--fg:#FFFFFF;--ink:255,255,255;--muted:#B4B4BC;--subtle:#9A9AA3;--soft:#D6D6DC;--faint:#6F6F78;--faint2:#55555E;color-scheme:dark}
+[data-theme="light"]{--bg:#FFFFFF;--bg-rgb:255,255,255;--bg2:#F6F6F7;--bg3:#F1F1F3;--field:#F6F6F8;--card:#FAFAFB;--fg:#111111;--ink:17,17,17;--muted:#4A4A52;--subtle:#5C5C64;--soft:#2B2B31;--faint:#74747C;--faint2:#9A9AA2;color-scheme:light}
+[data-theme="light"] .sa-logo{filter:invert(1)}
+html,body{background:var(--bg)}
+body{margin:0}
+a{color:var(--fg)}a:hover{color:var(--fg)}
+.sa-grid{background-image:linear-gradient(rgba(var(--ink),.035) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--ink),.035) 1px,transparent 1px);background-size:64px 64px}
+.sa-q{transition:color .2s}
+.sa-q:hover{color:var(--fg)}
+.sa-btn{transition:background-color .2s,border-color .2s}
+.sa-btn-red:hover{background-color:#A81919}
+</style>
+</helmet>
+<div style="background-color: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif">
+<dc-import name="Nav" active="faq" hint-size="100%,76px"></dc-import>
+<header class="sa-grid" style="border-bottom: 1px solid rgba(var(--ink),0.06)">
+<div style="max-width: 1240px; margin: 0 auto; padding: 96px 24px 80px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px">
+<div style="display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border: 1px solid rgba(var(--ink),0.12); border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.24em; color: var(--muted)"><span style="width: 7px; height: 7px; border-radius: 999px; background-color: #C41E1E"></span>FREQUENTLY ASKED</div>
+<h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(44px, 6.4vw, 88px); line-height: 0.95; text-transform: uppercase">Questions,<br><span style="color: #C41E1E">answered</span></h1>
+<p style="margin: 0; max-width: 560px; font-size: 17px; line-height: 1.6; color: var(--muted)">Anything not covered here? Call 011-79646609 on weekdays, 10am–6pm, or WhatsApp us any time.</p>
+</div>
+</header>
+<section style="max-width: 1240px; margin: 0 auto; padding: 88px 24px 112px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
+<aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div style="padding: 32px; border: 1px solid rgba(var(--ink),0.08); border-radius: 20px; background-color: rgba(var(--ink),0.025); display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 30px; text-transform: uppercase; line-height: 1">Still unsure?</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted)">Tell us about your match or tournament and we'll reply the same working day.</p>
+<a class="sa-btn sa-btn-red" href="Contact.dc.html" style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-decoration: none; color: #FFFFFF; background-color: #C41E1E; padding: 15px 22px; border-radius: 999px">TALK TO US →</a>
+</div>
+</aside>
+<div style="flex: 999 1 560px; min-width: 0; border-top: 1px solid rgba(var(--ink),0.1)">
+<sc-for list="{{faqs}}" as="f" hint-placeholder-count="9">
+<div style="border-bottom: 1px solid rgba(var(--ink),0.1)">
+<h3 style="margin: 0">
+<button class="sa-q" type="button" onClick="{{f.toggle}}" aria-expanded="{{f.expanded}}" style="width: 100%; min-height: 64px; padding: 22px 0; display: flex; justify-content: space-between; align-items: center; gap: 20px; background: none; border: 0; color: {{f.color}}; font-family: Inter, system-ui, sans-serif; font-size: 18px; font-weight: 600; text-align: left; cursor: pointer">
+<span>{{f.q}}</span>
+<span style="{{f.iconStyle}}" aria-hidden="true">+</span>
+</button>
+</h3>
+<sc-if value="{{f.open}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; padding: 0 48px 26px 0; font-size: 16px; line-height: 1.7; color: var(--muted)">{{f.a}}</p>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</section>
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 24px 112px">
+<div style="padding: 44px; border: 1px solid rgba(196,30,30,0.5); border-radius: 24px; background-color: rgba(196,30,30,0.07); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 44px; text-transform: uppercase; line-height: 1">Ready to record your match?</h2>
+<p style="margin: 0; font-size: 15px; color: var(--muted)">Takes two minutes. Nothing is charged until we confirm.</p>
+</div>
+<a class="sa-btn sa-btn-red" href="Book.dc.html" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-decoration: none; color: #FFFFFF; background-color: #C41E1E; padding: 18px 28px; border-radius: 999px">BOOK A MATCH →</a>
+</div>
+</section>
+<dc-import name="Footer" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2410}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { open: 0 };
+  }
+  renderVals() {
+    var self = this;
+    var list = [
+      ['How does payment work?', "By UPI or bank transfer. Once we confirm your slot we email our UPI ID, a QR code and bank details. You pay a 50% advance to lock the booking and the balance after the footage is delivered. There's no card payment — nothing is charged automatically."],
+      ['What are peak and off-peak hours?', 'Off-peak is weekdays before 5pm, when coverage starts at ₹1,200 an hour. Weekday evenings from 5pm and weekends are peak, when coverage is ₹1,600 an hour. The booking form shows which rate applies as soon as you pick a date and time.'],
+      ['Do racquet sports cost less?', 'Yes — badminton, pickleball, padel, tennis and other racquet sports get 25% off, at both peak and off-peak times.'],
+      ['Do I need an account to book?', 'No. Fill the booking form and we handle the rest over email and WhatsApp. Your confirmation and footage links come straight to the email you give us.'],
+      ['How fast do we get our footage?', "Usually within 48 hours of the final whistle. Highlights and reports come in the same delivery. Tournament weekends with lots of matches can take a little longer — we'll tell you upfront."],
+      ['Which sports do you cover?', 'Football, cricket, hockey, basketball, rugby and volleyball are what our tracking is tuned for. We cover other team sports too — get in touch first so we can check the camera setup works for your game.'],
+      ['Do you travel outside Delhi NCR?', 'Yes, for matches and tournaments worth the trip. Venues beyond NCR carry a travel charge, which we quote and agree before you pay anything.'],
+      ['What if our match is rained out or cancelled?', "Tell us as early as you can and we'll move the booking to another date at no extra cost. If our coordinator has already reached the ground, part of the advance covers the call-out — the refund policy has the details."],
+      ['Who owns the footage?', "You do. We upload it as Unlisted on YouTube so only your squad can watch it, keep a copy for 90 days so you can re-download it, and only use clips for our own promotion with your permission."],
+      ['Can we book you for a whole league or tournament?', "Yes, and it works out cheaper per match. Send us the fixture list through the contact form and we'll price the package the same day."],
+      ['What does our team need to provide on match day?', "Ground access 30–45 minutes before kick-off, a clear sideline spot for the camera, and someone to point our coordinator to the right pitch. That's all."]
+    ];
+    return {
+      faqs: list.map(function (it, i) {
+        var open = self.state.open === i;
+        return {
+          q: it[0],
+          a: it[1],
+          open: open,
+          expanded: open ? 'true' : 'false',
+          color: open ? 'var(--fg)' : 'var(--soft)',
+          iconStyle: 'flex-shrink: 0; width: 32px; height: 32px; border-radius: 999px; border: 1px solid ' + (open ? '#C41E1E' : 'rgba(var(--ink),0.18)') + '; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 400; color: ' + (open ? '#C41E1E' : 'var(--muted)') + '; transition: transform .25s; transform: rotate(' + (open ? '45deg' : '0deg') + ')',
+          toggle: function () { self.setState({ open: open ? -1 : i }); }
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

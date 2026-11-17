@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Contact SportsAlgo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0D;--bg-rgb:10,10,13;--bg2:#0D0D11;--bg3:#08080B;--field:#111116;--card:#0F0F14;--fg:#FFFFFF;--ink:255,255,255;--muted:#B4B4BC;--subtle:#9A9AA3;--soft:#D6D6DC;--faint:#6F6F78;--faint2:#55555E;color-scheme:dark}
+[data-theme="light"]{--bg:#FFFFFF;--bg-rgb:255,255,255;--bg2:#F6F6F7;--bg3:#F1F1F3;--field:#F6F6F8;--card:#FAFAFB;--fg:#111111;--ink:17,17,17;--muted:#4A4A52;--subtle:#5C5C64;--soft:#2B2B31;--faint:#74747C;--faint2:#9A9AA2;color-scheme:light}
+[data-theme="light"] .sa-logo{filter:invert(1)}
+html,body{background:var(--bg)}
+body{margin:0}
+a{color:var(--fg)}a:hover{color:var(--fg)}
+.sa-grid{background-image:linear-gradient(rgba(var(--ink),.035) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--ink),.035) 1px,transparent 1px);background-size:64px 64px}
+.sa-field{transition:border-color .2s}
+.sa-field:focus{outline:none;border-color:#C41E1E}
+.sa-field::placeholder{color:var(--faint)}
+.sa-btn{transition:background-color .2s,border-color .2s}
+.sa-btn-red:hover{background-color:#A81919}
+.sa-chip{transition:border-color .2s,background-color .2s}
+.sa-chip:hover{border-color:rgba(var(--ink),.35)}
+</style>
+</helmet>
+<div style="background-color: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif">
+<dc-import name="Nav" active="contact" hint-size="100%,76px"></dc-import>
+<header class="sa-grid" style="border-bottom: 1px solid rgba(var(--ink),0.06)">
+<div style="max-width: 1240px; margin: 0 auto; padding: 96px 24px 80px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px">
+<div style="display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border: 1px solid rgba(var(--ink),0.12); border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.24em; color: var(--muted)"><span style="width: 7px; height: 7px; border-radius: 999px; background-color: #C41E1E"></span>CONTACT</div>
+<h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(44px, 6.4vw, 88px); line-height: 0.95; text-transform: uppercase">Talk to <span style="color: #C41E1E">us</span></h1>
+<p style="margin: 0; max-width: 560px; font-size: 17px; line-height: 1.6; color: var(--muted)">Tournament quotes, questions about coverage, or anything the FAQ didn't answer. We reply on weekdays, 10am–6pm.</p>
+</div>
+</header>
+<section style="max-width: 1240px; margin: 0 auto; padding: 88px 24px 112px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<div style="flex: 999 1 560px; min-width: 0; padding: 40px; border: 1px solid rgba(var(--ink),0.08); border-radius: 24px; background-color: rgba(var(--ink),0.025)">
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+<div style="min-height: 420px; display: flex; flex-direction: column; justify-content: center; gap: 16px">
+<span style="width: 52px; height: 52px; border-radius: 999px; background-color: rgba(196,30,30,0.15); display: inline-flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C41E1E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 40px; text-transform: uppercase; line-height: 1">Almost there</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: var(--muted); max-width: 440px">We've opened WhatsApp with your message filled in — just tap send. We reply on weekdays, 10am–6pm.</p>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<a href="{{waSent}}" target="_blank" rel="noopener" style="min-height: 44px; padding: 0 18px; display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; background-color: #25D366; color: #FFFFFF; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em">OPEN WHATSAPP AGAIN</a>
+<button type="button" onClick="{{reset}}" style="align-self: flex-start; min-height: 44px; padding: 0 18px; background: none; border: 1px solid rgba(var(--ink),0.22); border-radius: 999px; color: var(--fg); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; cursor: pointer">SEND ANOTHER</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
+<form onSubmit="{{submit}}" style="display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: var(--subtle)">WHAT'S IT ABOUT?</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{topics}}" as="t" hint-placeholder-count="4">
+<button class="sa-chip" type="button" onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" style="{{t.style}}">{{t.label}}</button>
+</sc-for>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<label style="display: flex; flex-direction: column; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: var(--subtle)">YOUR NAME *
+<input name="name" class="sa-field" type="text" required placeholder="Full name" style="min-height: 50px; padding: 0 16px; border: 1px solid rgba(var(--ink),0.12); border-radius: 12px; background-color: var(--bg); color: var(--fg); font-family: Inter, sans-serif; font-size: 15px; letter-spacing: 0">
+</label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: var(--subtle)">EMAIL *
+<input name="email" class="sa-field" type="email" required placeholder="you@club.com" style="min-height: 50px; padding: 0 16px; border: 1px solid rgba(var(--ink),0.12); border-radius: 12px; background-color: var(--bg); color: var(--fg); font-family: Inter, sans-serif; font-size: 15px; letter-spacing: 0">
+</label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: var(--subtle)">PHONE / WHATSAPP
+<span style="display: flex; align-items: stretch; border: 1px solid rgba(var(--ink),0.12); border-radius: 12px; background-color: var(--bg); overflow: hidden">
+<span style="display: inline-flex; align-items: center; padding: 0 14px; border-right: 1px solid rgba(var(--ink),0.12); color: var(--muted); font-family: Inter, sans-serif; font-size: 15px; letter-spacing: 0">+91</span>
+<input name="phone" class="sa-field" type="tel" placeholder="98765 43210" style="flex-grow: 1; min-height: 50px; padding: 0 16px; border: 0; background-color: transparent; color: var(--fg); font-family: Inter, sans-serif; font-size: 15px; letter-spacing: 0">
+</span>
+</label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: var(--subtle)">MESSAGE *
+<textarea name="message" class="sa-field" required rows="5" placeholder="{{messageHint}}" style="padding: 14px 16px; border: 1px solid rgba(var(--ink),0.12); border-radius: 12px; background-color: var(--bg); color: var(--fg); font-family: Inter, sans-serif; font-size: 15px; line-height: 1.5; letter-spacing: 0; resize: vertical"></textarea>
+</label>
+<button class="sa-btn sa-btn-red" type="submit" style="align-self: flex-start; min-height: 52px; padding: 0 28px; border: 0; border-radius: 999px; background-color: #C41E1E; color: #FFFFFF; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; cursor: pointer">SEND MESSAGE →</button>
+</form>
+</sc-if>
+</div>
+<aside style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<a href="{{waGeneral}}" target="_blank" rel="noopener" style="padding: 24px; border: 1px solid rgba(37,211,102,0.4); border-radius: 20px; background-color: rgba(37,211,102,0.06); display: flex; align-items: center; gap: 16px; text-decoration: none; color: var(--fg)">
+<span style="width: 48px; height: 48px; border-radius: 999px; background-color: #25D366; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.6a8.2 8.2 0 0 1-12.2 7.2L4 20l1.3-3.7A8.2 8.2 0 1 1 20 11.6z"></path></svg></span>
+<span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 16px; font-weight: 600">Fastest: WhatsApp us</span><span style="font-size: 13px; color: var(--muted)">Replies any day, usually within the hour</span></span>
+</a>
+<div style="border: 1px solid rgba(var(--ink),0.08); border-radius: 20px; overflow: hidden">
+<div style="padding: 20px 24px; display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: var(--subtle)">PHONE · MON–FRI, 10AM–6PM</span><a href="tel:01179646609" style="font-size: 17px; color: var(--fg); text-decoration: none">011-79646609</a></div>
+<div style="padding: 20px 24px; border-top: 1px solid rgba(var(--ink),0.06); display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: var(--subtle)">EMAIL</span><a href="mailto:sportsalgo.in@gmail.com" style="font-size: 17px; color: var(--fg); text-decoration: none">sportsalgo.in@gmail.com</a></div>
+<div style="padding: 20px 24px; border-top: 1px solid rgba(var(--ink),0.06); display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: var(--subtle)">OFFICE</span><span style="font-size: 15px; line-height: 1.5">Tattva Technologies<br>Sector 9, Rohini, Delhi 110085</span></div>
+<div style="padding: 20px 24px; border-top: 1px solid rgba(var(--ink),0.06); display: flex; gap: 10px">
+<a href="https://www.instagram.com/sportsalgo.in" style="min-height: 44px; padding: 0 16px; display: inline-flex; align-items: center; border: 1px solid rgba(var(--ink),0.12); border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: var(--soft); text-decoration: none">INSTAGRAM</a>
+<a href="https://www.youtube.com/@SportsAlgo" style="min-height: 44px; padding: 0 16px; display: inline-flex; align-items: center; border: 1px solid rgba(var(--ink),0.12); border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: var(--soft); text-decoration: none">YOUTUBE</a>
+</div>
+</div>
+</aside>
+</section>
+<dc-import name="Footer" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1730}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { topic: 0, sent: false };
+  }
+  renderVals() {
+    var self = this;
+    var cfg = (typeof window !== 'undefined' && window.SA_CONFIG) || {};
+    var wa = function (text) { return 'https://wa.me/' + String(cfg.WHATSAPP_NUMBER || '').replace(/[^0-9]/g, '') + '?text=' + encodeURIComponent(text); };
+    var topics = ['General question', 'Tournament or league quote', 'Badminton analysis', 'Performance Pro waitlist', 'Something else'];
+    var hints = [
+      'How can we help?',
+      'Which tournament, how many matches, dates and venue? Attach or paste the fixture list.',
+      'Your academy, club or event, how many courts, and when you play.',
+      'Your team, age group and how often you play.',
+      'How can we help?'
+    ];
+    return {
+      sent: this.state.sent,
+      notSent: !this.state.sent,
+      messageHint: hints[this.state.topic],
+      topics: topics.map(function (label, i) {
+        var on = self.state.topic === i;
+        return {
+          label: label,
+          pressed: on ? 'true' : 'false',
+          style: 'min-height: 44px; padding: 0 16px; border-radius: 999px; cursor: pointer; font-family: Inter, sans-serif; font-size: 14px; color: var(--fg); border: 1px solid ' + (on ? '#C41E1E' : 'rgba(var(--ink),0.14)') + '; background-color: ' + (on ? 'rgba(196,30,30,0.14)' : 'transparent'),
+          pick: function () { self.setState({ topic: i }); }
+        };
+      }),
+      submit: function (e) {
+        if (e && e.preventDefault) { e.preventDefault(); }
+        var f = e && e.target, o = {};
+        if (f && f.elements) { for (var k = 0; k < f.elements.length; k++) { var el = f.elements[k]; if (el.name) { o[el.name] = el.value; } } }
+        var msg = ['Website enquiry — ' + topics[self.state.topic], '', 'Name: ' + (o.name || ''), 'Email: ' + (o.email || ''), 'Phone: ' + (o.phone ? '+91 ' + o.phone : '—'), '', o.message || ''].join('\n');
+        try { window.open(wa(msg), '_blank', 'noopener'); } catch (err) {}
+        self.setState({ sent: true, msg: msg });
+      },
+      waGeneral: wa('Hi SportsAlgo, I have a question.'),
+      waSent: wa(this.state.msg || 'Hi SportsAlgo, I have a question.'),
+      reset: function () { self.setState({ sent: false, msg: null }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

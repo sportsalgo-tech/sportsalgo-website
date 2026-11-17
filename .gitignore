@@ -1,0 +1,24 @@
+# Environment configuration & secrets
+.env
+.env.*
+!.env.example
+
+# Generated site config with live secrets
+site/site-config.js
+
+# Python cache & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Operating System files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+
+# Editor & IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
