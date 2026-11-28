@@ -14,8 +14,9 @@
 :root{--bg:#0A0A0D;--bg-rgb:10,10,13;--bg2:#0D0D11;--bg3:#08080B;--field:#111116;--card:#0F0F14;--fg:#FFFFFF;--ink:255,255,255;--muted:#B4B4BC;--subtle:#9A9AA3;--soft:#D6D6DC;--faint:#6F6F78;--faint2:#55555E;color-scheme:dark}
 [data-theme="light"]{--bg:#FFFFFF;--bg-rgb:255,255,255;--bg2:#F6F6F7;--bg3:#F1F1F3;--field:#F6F6F8;--card:#FAFAFB;--fg:#111111;--ink:17,17,17;--muted:#4A4A52;--subtle:#5C5C64;--soft:#2B2B31;--faint:#74747C;--faint2:#9A9AA2;color-scheme:light}
 [data-theme="light"] .sa-logo{filter:invert(1)}
-html,body{background:var(--bg)}
-body{margin:0}
+html,body{background:var(--bg);box-sizing:border-box}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;min-height:100dvh}
 a{color:var(--fg)}a:hover{color:var(--fg)}
 .sa-grid{background-image:linear-gradient(rgba(var(--ink),.035) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--ink),.035) 1px,transparent 1px);background-size:64px 64px}
 .sa-btn{transition:background-color .2s,border-color .2s}
@@ -29,17 +30,17 @@ a{color:var(--fg)}a:hover{color:var(--fg)}
 <div style="background-color: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif">
 <dc-import name="Nav" active="services" hint-size="100%,76px"></dc-import>
 <header class="sa-grid" style="border-bottom: 1px solid rgba(var(--ink),0.06)">
-<div style="max-width: 1240px; margin: 0 auto; padding: 96px 24px 80px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px">
+<div style="max-width: 1240px; margin: 0 auto; padding: clamp(56px, 8vw, 96px) clamp(16px, 4vw, 24px) clamp(48px, 6vw, 80px); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px">
 <div style="display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border: 1px solid rgba(var(--ink),0.12); border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.24em; color: var(--muted)"><span style="width: 7px; height: 7px; border-radius: 999px; background-color: #C41E1E"></span>SERVICES &amp; PRICING</div>
-<h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(44px, 6.4vw, 88px); line-height: 0.95; text-transform: uppercase; max-width: 960px">Match coverage &amp;<br><span style="color: #C41E1E">AI analytics</span></h1>
-<p style="margin: 0; max-width: 640px; font-size: 17px; line-height: 1.6; color: var(--muted)">Recording and video analysis for football academies, club coaches and tournament organisers in Delhi NCR. Pay per match — no equipment to buy.</p>
+<h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(34px, 6.4vw, 88px); line-height: 0.95; text-transform: uppercase; max-width: 960px; word-break: break-word">Match coverage &amp;<br><span style="color: #C41E1E">AI analytics</span></h1>
+<p style="margin: 0; max-width: 640px; font-size: clamp(15px, 2.4vw, 17px); line-height: 1.6; color: var(--muted)">Recording and video analysis for football academies, club coaches and tournament organisers in Delhi NCR. Pay per match — no equipment to buy.</p>
 </div>
 </header>
-<section style="max-width: 1240px; margin: 0 auto; padding: 88px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
-<article class="sa-card" style="padding: 32px; border: 1px solid rgba(var(--ink),0.08); border-radius: 20px; background-color: rgba(var(--ink),0.025); display: flex; flex-direction: column; gap: 22px">
+<section style="max-width: 1240px; margin: 0 auto; padding: clamp(48px, 8vw, 88px) clamp(16px, 4vw, 24px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px">
+<article class="sa-card" style="padding: clamp(24px, 4vw, 32px); border: 1px solid rgba(var(--ink),0.08); border-radius: 20px; background-color: rgba(var(--ink),0.025); display: flex; flex-direction: column; gap: 22px">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: var(--subtle)">TACTICAL VIDEO</div>
 <h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 32px; text-transform: uppercase; line-height: 1">Match Coverage</h2>
-<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; align-items: baseline; gap: 8px"><span style="font-size: 14px; color: var(--subtle)">from</span><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 56px; line-height: 1">₹1,200</span><span style="color: var(--subtle); font-size: 14px">/ hour</span></div><span style="font-size: 13px; color: var(--subtle)">Off-peak rate · ₹1,600 / hour at peak times</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; align-items: baseline; gap: 8px"><span style="font-size: 14px; color: var(--subtle)">from</span><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(42px, 5vw, 56px); line-height: 1">₹1,200</span><span style="color: var(--subtle); font-size: 14px">/ hour</span></div><span style="font-size: 13px; color: var(--subtle)">Off-peak rate · ₹1,600 / hour at peak times</span></div>
 <p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted)">Full-pitch recording from a raised position, so you can see every player's positioning and movement.</p>
 <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 14px; color: var(--soft); flex-grow: 1">
 <li style="display: flex; gap: 10px"><span style="color: #C41E1E">—</span>Uninterrupted full-match recording</li>
@@ -49,10 +50,10 @@ a{color:var(--fg)}a:hover{color:var(--fg)}
 </ul>
 <a class="sa-btn sa-btn-ghost" href="Book.dc.html" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-decoration: none; color: var(--fg); border: 1px solid rgba(var(--ink),0.22); min-height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 999px">BOOK THIS</a>
 </article>
-<article class="sa-card" style="padding: 32px; border: 1px solid rgba(196,30,30,0.6); border-radius: 20px; background-color: rgba(196,30,30,0.06); display: flex; flex-direction: column; gap: 22px">
+<article class="sa-card" style="padding: clamp(24px, 4vw, 32px); border: 1px solid rgba(196,30,30,0.6); border-radius: 20px; background-color: rgba(196,30,30,0.06); display: flex; flex-direction: column; gap: 22px">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: var(--subtle)">VIDEO + HIGHLIGHTS</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: #FFFFFF; background-color: #C41E1E; padding: 5px 10px; border-radius: 999px">MOST BOOKED</span></div>
 <h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 32px; text-transform: uppercase; line-height: 1">Coverage + Highlights</h2>
-<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; align-items: baseline; gap: 8px"><span style="font-size: 14px; color: var(--subtle)">from</span><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 56px; line-height: 1">₹1,500</span><span style="color: var(--subtle); font-size: 14px">/ hour</span></div><span style="font-size: 13px; color: var(--subtle)">Off-peak rate · ₹2,000 / hour at peak times</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; align-items: baseline; gap: 8px"><span style="font-size: 14px; color: var(--subtle)">from</span><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(42px, 5vw, 56px); line-height: 1">₹1,500</span><span style="color: var(--subtle); font-size: 14px">/ hour</span></div><span style="font-size: 13px; color: var(--subtle)">Off-peak rate · ₹2,000 / hour at peak times</span></div>
 <p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted)">Everything in Match Coverage plus an edited reel of goals, saves and key moments, with player spotlights.</p>
 <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 14px; color: var(--soft); flex-grow: 1">
 <li style="display: flex; gap: 10px"><span style="color: #C41E1E">—</span>Full-match recording</li>
@@ -62,10 +63,10 @@ a{color:var(--fg)}a:hover{color:var(--fg)}
 </ul>
 <a class="sa-btn sa-btn-red" href="Book.dc.html" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-decoration: none; color: #FFFFFF; background-color: #C41E1E; min-height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 999px">BOOK THIS</a>
 </article>
-<article class="sa-card" style="padding: 32px; border: 1px solid rgba(var(--ink),0.08); border-radius: 20px; background-color: rgba(var(--ink),0.025); display: flex; flex-direction: column; gap: 22px">
+<article class="sa-card" style="padding: clamp(24px, 4vw, 32px); border: 1px solid rgba(var(--ink),0.08); border-radius: 20px; background-color: rgba(var(--ink),0.025); display: flex; flex-direction: column; gap: 22px">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: var(--subtle)">ANALYTICS</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: var(--soft); border: 1px solid rgba(var(--ink),0.2); padding: 4px 10px; border-radius: 999px">COMING SOON</span></div>
 <h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 32px; text-transform: uppercase; line-height: 1">Performance Pro</h2>
-<div style="display: flex; align-items: baseline; gap: 8px"><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 56px; line-height: 1">₹4,200</span><span style="color: var(--subtle); font-size: 14px">/ match</span></div>
+<div style="display: flex; align-items: baseline; gap: 8px"><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(42px, 5vw, 56px); line-height: 1">₹4,200</span><span style="color: var(--subtle); font-size: 14px">/ match</span></div>
 <p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted)">Match analytics from our AI: heat maps, passing and a written report your coach can act on.</p>
 <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 14px; color: var(--soft); flex-grow: 1">
 <li style="display: flex; gap: 10px"><span style="color: #C41E1E">—</span>Team and player performance breakdown</li>
@@ -77,13 +78,13 @@ a{color:var(--fg)}a:hover{color:var(--fg)}
 </article>
 <div style="grid-column: 1 / -1"><div style="display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; padding: 18px 22px; border: 1px solid rgba(var(--ink),0.08); border-radius: 16px; font-size: 14px; color: var(--muted)"><span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 999px; background-color: var(--subtle)"></span><strong style="color: var(--fg); font-weight: 600">Off-peak</strong> weekdays before 5pm</span><span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 999px; background-color: #C41E1E"></span><strong style="color: var(--fg); font-weight: 600">Peak</strong> weekday evenings from 5pm, and weekends</span><span style="display: inline-flex; align-items: center; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: #FFFFFF; background-color: #C41E1E; padding: 4px 8px; border-radius: 999px">25% OFF</span>Badminton, pickleball, padel and other racquet sports</span></div></div>
 </section>
-<section style="max-width: 1240px; margin: 0 auto; padding: 0 24px 96px; display: flex; flex-direction: column; gap: 28px">
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 24px) clamp(48px, 8vw, 96px); display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; flex-direction: column; gap: 12px">
-<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(32px, 4vw, 48px); text-transform: uppercase; line-height: 1">Which package fits your squad?</h2>
+<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(30px, 4vw, 48px); text-transform: uppercase; line-height: 1">Which package fits your squad?</h2>
 <p style="margin: 0; font-size: 15px; color: var(--subtle)">What's included, how fast it arrives and what it costs.</p>
 </div>
-<div style="overflow-x: auto; border: 1px solid rgba(var(--ink),0.08); border-radius: 18px">
-<table style="width: 100%; min-width: 720px; border-collapse: collapse; font-size: 14px">
+<div style="max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid rgba(var(--ink),0.08); border-radius: 18px">
+<table style="width: 100%; min-width: 640px; border-collapse: collapse; font-size: 14px">
 <thead>
 <tr style="background-color: rgba(var(--ink),0.04)">
 <th scope="col" style="text-align: left; padding: 18px 24px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: var(--subtle); font-weight: 500">WHAT YOU GET</th>
@@ -105,16 +106,16 @@ a{color:var(--fg)}a:hover{color:var(--fg)}
 </table>
 </div>
 </section>
-<section style="max-width: 1240px; margin: 0 auto; padding: 0 24px 112px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px">
-<div style="padding: 40px; border: 1px solid rgba(var(--ink),0.08); border-radius: 20px; background-color: var(--bg2); display: flex; flex-direction: column; gap: 16px">
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 24px) clamp(56px, 8vw, 112px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px">
+<div style="padding: clamp(24px, 5vw, 40px); border: 1px solid rgba(var(--ink),0.08); border-radius: 20px; background-color: var(--bg2); display: flex; flex-direction: column; gap: 16px">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: var(--subtle)">LEAGUES &amp; TOURNAMENTS</div>
-<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 36px; text-transform: uppercase; line-height: 1">Covering a whole season?</h2>
+<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(28px, 4vw, 36px); text-transform: uppercase; line-height: 1">Covering a whole season?</h2>
 <p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted)">It works out cheaper per match. Send us the fixture list and we'll price the package the same day.</p>
 <a class="sa-btn sa-btn-ghost" href="Contact.dc.html" style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-decoration: none; color: var(--fg); border: 1px solid rgba(var(--ink),0.22); padding: 15px 22px; border-radius: 999px">REQUEST A QUOTE →</a>
 </div>
-<div style="padding: 40px; border: 1px solid rgba(196,30,30,0.5); border-radius: 20px; background-color: rgba(196,30,30,0.07); display: flex; flex-direction: column; gap: 16px">
+<div style="padding: clamp(24px, 5vw, 40px); border: 1px solid rgba(196,30,30,0.5); border-radius: 20px; background-color: rgba(196,30,30,0.07); display: flex; flex-direction: column; gap: 16px">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: var(--subtle)">ONE MATCH</div>
-<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 36px; text-transform: uppercase; line-height: 1">Ready to record your next fixture?</h2>
+<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(28px, 4vw, 36px); text-transform: uppercase; line-height: 1">Ready to record your next fixture?</h2>
 <p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted)">Pick a slot and ground. Nothing is charged until we confirm.</p>
 <a class="sa-btn sa-btn-red" href="Book.dc.html" style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-decoration: none; color: #FFFFFF; background-color: #C41E1E; padding: 16px 22px; border-radius: 999px">BOOK A MATCH →</a>
 </div>

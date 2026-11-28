@@ -17,11 +17,12 @@
 .sa-ld{display:none}
 [data-theme="light"] .sa-dk{display:none}
 [data-theme="light"] .sa-ld{display:block}
-html,body{background:var(--bg)}
-body{margin:0}
+html,body{background:var(--bg);box-sizing:border-box}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;min-height:100dvh}
 a{color:var(--fg)}a:hover{color:var(--fg)}
 .sa-grid{background-image:linear-gradient(rgba(var(--ink),.035) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--ink),.035) 1px,transparent 1px);background-size:64px 64px}
-.sa-field{transition:border-color .2s}
+.sa-field{transition:border-color .2s;box-sizing:border-box;max-width:100%}
 .sa-field:focus{outline:none;border-color:#C41E1E}
 .sa-field::placeholder{color:var(--faint)}
 .sa-opt{transition:border-color .2s,background-color .2s}
@@ -29,6 +30,9 @@ a{color:var(--fg)}a:hover{color:var(--fg)}
 .sa-btn{transition:background-color .2s,border-color .2s}
 .sa-btn-red:hover{background-color:#A81919}
 .sa-step:hover{border-color:rgba(var(--ink),.4)}
+@media (max-width: 640px) {
+  .sa-form-submit { width: 100% !important; justify-content: center !important; text-align: center !important; }
+}
 </style>
 </helmet>
 <div style="background-color: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif">
@@ -69,15 +73,15 @@ a{color:var(--fg)}a:hover{color:var(--fg)}
 </sc-if>
 <sc-if value="{{showForm}}" hint-placeholder-val="{{ true }}">
 <header class="sa-grid" style="border-bottom: 1px solid rgba(var(--ink),0.06)">
-<div style="max-width: 1240px; margin: 0 auto; padding: 80px 24px 56px; display: flex; flex-direction: column; gap: 28px">
+<div style="max-width: 1240px; margin: 0 auto; padding: clamp(48px, 6vw, 80px) clamp(16px, 4vw, 24px) clamp(36px, 5vw, 56px); display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; flex-direction: column; gap: 18px">
 <div style="display: inline-flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.24em; color: var(--subtle)"><span style="width: 18px; height: 2px; background-color: #C41E1E"></span>BOOKING</div>
 <sc-if value="{{isTeam}}" hint-placeholder-val="{{ true }}">
-<h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(44px, 6vw, 84px); line-height: 0.95; text-transform: uppercase">Book your <span style="color: #C41E1E">match</span></h1>
+<h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(34px, 6vw, 84px); line-height: 0.95; text-transform: uppercase; word-break: break-word">Book your <span style="color: #C41E1E">match</span></h1>
 <p style="margin: 0; max-width: 560px; font-size: 16px; line-height: 1.6; color: var(--muted)">Takes about a minute. No account needed — we confirm the slot, then email you the payment details.</p>
 </sc-if>
 <sc-if value="{{isOrg}}" hint-placeholder-val="{{ false }}">
-<h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(44px, 6vw, 84px); line-height: 0.95; text-transform: uppercase">Book event <span style="color: #C41E1E">coverage</span></h1>
+<h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(34px, 6vw, 84px); line-height: 0.95; text-transform: uppercase; word-break: break-word">Book event <span style="color: #C41E1E">coverage</span></h1>
 <p style="margin: 0; max-width: 560px; font-size: 16px; line-height: 1.6; color: var(--muted)">For schools, venues, academies and tournament organisers. Tell us your dates and how many hours each day — we'll send a priced quote the same working day.</p>
 </sc-if>
 </div>
@@ -89,7 +93,7 @@ a{color:var(--fg)}a:hover{color:var(--fg)}
 </div>
 </header>
 <sc-if value="{{isTeam}}" hint-placeholder-val="{{ true }}">
-<section style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 112px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<section style="max-width: 1240px; margin: 0 auto; padding: clamp(36px, 5vw, 56px) clamp(16px, 4vw, 24px) clamp(64px, 8vw, 112px); display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
 <form onSubmit="{{submit}}" style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 36px">
 <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 14px">
 <legend style="padding: 0; margin-bottom: 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: var(--subtle)">01 · SERVICE</legend>
@@ -188,12 +192,12 @@ This number is on WhatsApp — send updates there too
 <input type="checkbox" required style="width: 20px; height: 20px; margin-top: 1px; flex-shrink: 0; accent-color: #C41E1E">
 <span>I accept the <a href="#terms" style="color: var(--fg)">terms</a>, <a href="#service" style="color: var(--fg)">service policy</a> and <a href="#refund" style="color: var(--fg)">refund policy</a>, agree to my details being processed as set out in the <a href="#privacy" style="color: var(--fg)">privacy policy</a>, and confirm I have the right to have this match filmed. *</span>
 </label>
-<button class="sa-btn sa-btn-red" type="submit" style="align-self: flex-start; min-height: 56px; padding: 0 32px; border: 0; border-radius: 999px; background-color: #C41E1E; color: #FFFFFF; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.14em; cursor: pointer">SEND BOOKING REQUEST →</button>
+<button class="sa-btn sa-btn-red sa-form-submit" type="submit" style="align-self: flex-start; min-height: 56px; padding: 0 32px; border: 0; border-radius: 999px; background-color: #C41E1E; color: #FFFFFF; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.14em; cursor: pointer">SEND BOOKING REQUEST →</button>
 <p style="margin: 0; font-size: 13px; line-height: 1.6; color: var(--subtle)">Sending a request doesn't charge you anything. We check coordinator availability, then email the UPI ID, QR and bank details for the 50% advance. The slot is held for 24 hours after that.</p>
 </div>
 </form>
 <aside style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<div style="padding: 28px; border: 1px solid rgba(var(--ink),0.1); border-radius: 22px; background-color: var(--card); display: flex; flex-direction: column; gap: 18px">
+<div style="padding: clamp(20px, 4vw, 28px); border: 1px solid rgba(var(--ink),0.1); border-radius: 22px; background-color: var(--card); display: flex; flex-direction: column; gap: 18px">
 <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 26px; text-transform: uppercase">Your booking</div>
 <div style="display: flex; flex-direction: column; gap: 12px; font-size: 14px">
 <div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: var(--subtle)">Service</span><span style="text-align: right">{{serviceName}}</span></div>
@@ -207,9 +211,9 @@ This number is on WhatsApp — send updates there too
 </div>
 <div style="padding-top: 18px; border-top: 1px solid rgba(var(--ink),0.08); display: flex; flex-direction: column; gap: 6px">
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; color: var(--subtle)">{{totalCaption}}</span>
-<span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 52px; line-height: 1">{{totalLabel}}</span>
+<span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(42px, 5vw, 52px); line-height: 1">{{totalLabel}}</span>
 </div>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px">
 <div style="padding: 14px; border-radius: 12px; background-color: rgba(196,30,30,0.1); border: 1px solid rgba(196,30,30,0.35); display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: var(--soft)">Advance after we confirm</span><span style="font-size: 18px; font-weight: 600">{{advanceLabel}}</span></div>
 <div style="padding: 14px; border-radius: 12px; background-color: rgba(var(--ink),0.03); border: 1px solid rgba(var(--ink),0.08); display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: var(--subtle)">Balance on delivery</span><span style="font-size: 18px; font-weight: 600">{{balanceLabel}}</span></div>
 </div>
@@ -225,7 +229,7 @@ This number is on WhatsApp — send updates there too
 </section>
 </sc-if>
 <sc-if value="{{isOrg}}" hint-placeholder-val="{{ false }}">
-<section style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 112px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<section style="max-width: 1240px; margin: 0 auto; padding: clamp(36px, 5vw, 56px) clamp(16px, 4vw, 24px) clamp(64px, 8vw, 112px); display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
 <form onSubmit="{{submitOrg}}" style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 36px">
 <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 16px">
 <legend style="padding: 0; margin-bottom: 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: var(--subtle)">01 · YOUR ORGANISATION</legend>

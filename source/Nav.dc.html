@@ -14,8 +14,9 @@
 :root{--bg:#0A0A0D;--bg-rgb:10,10,13;--bg2:#0D0D11;--bg3:#08080B;--field:#111116;--card:#0F0F14;--fg:#FFFFFF;--ink:255,255,255;--muted:#B4B4BC;--subtle:#9A9AA3;--soft:#D6D6DC;--faint:#6F6F78;--faint2:#55555E;color-scheme:dark}
 [data-theme="light"]{--bg:#FFFFFF;--bg-rgb:255,255,255;--bg2:#F6F6F7;--bg3:#F1F1F3;--field:#F6F6F8;--card:#FAFAFB;--fg:#111111;--ink:17,17,17;--muted:#4A4A52;--subtle:#5C5C64;--soft:#2B2B31;--faint:#74747C;--faint2:#9A9AA2;color-scheme:light}
 [data-theme="light"] .sa-logo{filter:invert(1)}
-html,body{background:var(--bg)}
-body{margin:0}
+html,body{background:var(--bg);box-sizing:border-box}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;min-height:100dvh}
 .sa-navlink{transition:color .2s,background-color .2s}
 .sa-navlink:hover{color:var(--fg)}
 .sa-navcta{transition:background-color .2s}
@@ -25,28 +26,115 @@ body{margin:0}
 .sa-moon{display:none}
 [data-theme="light"] .sa-sun{display:none}
 [data-theme="light"] .sa-moon{display:block}
+
+/* Responsive Navigation Breakpoints */
+.sa-mobile-toggle, .sa-mobile-book-pill, .sa-mobile-drawer { display: none; }
+.sa-header-inner { max-width: 1240px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+
+@media (max-width: 1023px) {
+  .sa-nav-desktop { display: none !important; }
+  .sa-navcta-desktop { display: none !important; }
+  .sa-mobile-toggle { display: inline-flex !important; }
+  .sa-mobile-book-pill { display: inline-flex !important; }
+  .sa-header-inner { padding: 12px 16px !important; }
+  .sa-mobile-drawer {
+    display: flex;
+    position: fixed;
+    top: 69px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1000;
+    background-color: rgba(var(--bg-rgb), 0.98);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    flex-direction: column;
+    padding: 24px 20px 32px;
+    overflow-y: auto;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-8px);
+    transition: opacity .2s ease, transform .2s ease;
+    border-top: 1px solid rgba(var(--ink), 0.08);
+  }
+  .sa-mobile-drawer.sa-drawer-open {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transform: translateY(0) !important;
+  }
+}
+@media (max-width: 480px) {
+  .sa-mobile-book-pill { display: none !important; }
+  .sa-header-inner { padding: 10px 14px !important; gap: 8px !important; }
+  .sa-brand-text { font-size: 16px !important; }
+  .sa-brand-sub { font-size: 8px !important; letter-spacing: 0.14em !important; }
+}
+@media (min-width: 1024px) {
+  .sa-mobile-toggle { display: none !important; }
+  .sa-mobile-book-pill { display: none !important; }
+  .sa-mobile-drawer { display: none !important; }
+  .sa-nav-desktop { display: flex !important; }
+  .sa-navcta-desktop { display: inline-flex !important; }
+}
+
+.sa-bar { transition: transform .2s ease, opacity .2s ease; }
+.sa-toggle-open .sa-bar-1 { transform: translateY(6px) rotate(45deg); }
+.sa-toggle-open .sa-bar-2 { opacity: 0; }
+.sa-toggle-open .sa-bar-3 { transform: translateY(-6px) rotate(-45deg); }
 </style>
 </helmet>
-<header style="width: 100%; background-color: rgba(var(--bg-rgb),0.92); border-bottom: 1px solid rgba(var(--ink),0.06); font-family: Inter, system-ui, sans-serif; color: var(--fg)">
-<div style="max-width: 1240px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
-<a href="Main.dc.html" aria-label="SportsAlgo home" style="display: flex; align-items: center; gap: 12px; text-decoration: none; min-height: 44px">
+<header style="width: 100%; position: sticky; top: 0; z-index: 100; background-color: rgba(var(--bg-rgb),0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(var(--ink),0.06); font-family: Inter, system-ui, sans-serif; color: var(--fg)">
+<div class="sa-header-inner">
+<a href="Main.dc.html" aria-label="SportsAlgo home" style="display: flex; align-items: center; gap: 12px; text-decoration: none; min-height: 44px; flex-shrink: 0">
 <svg viewBox="-640 -640 1280 1280" width="34" height="34" aria-hidden="true"><g fill="none" stroke="#C41E1E" stroke-width="81"><path d="M -292.3 -124.1 A 317.5 317.5 0 1 0 -218.6 -230.3"></path><path d="M 391.0 -225.7 A 451.5 451.5 0 1 0 441.6 -93.9"></path><path d="M -209.8 546.6 A 585.5 585.5 0 1 0 -331.6 482.5"></path></g></svg>
 <span style="display: flex; flex-direction: column; gap: 3px">
-<span style="font-size: 17px; font-weight: 700; color: var(--fg); line-height: 1">Sports<span style="color: #C41E1E">Algo</span></span>
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.2em; color: var(--subtle)">TATTVA TECHNOLOGIES</span>
+<span class="sa-brand-text" style="font-size: 17px; font-weight: 700; color: var(--fg); line-height: 1">Sports<span style="color: #C41E1E">Algo</span></span>
+<span class="sa-brand-sub" style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.2em; color: var(--subtle)">TATTVA TECHNOLOGIES</span>
 </span>
 </a>
-<nav aria-label="Main" style="display: flex; gap: 2px; flex-wrap: wrap; padding: 4px; border: 1px solid rgba(var(--ink),0.08); border-radius: 999px; background-color: rgba(var(--ink),0.025)">
+
+<nav class="sa-nav-desktop" aria-label="Main" style="gap: 2px; padding: 4px; border: 1px solid rgba(var(--ink),0.08); border-radius: 999px; background-color: rgba(var(--ink),0.025)">
 <sc-for list="{{links}}" as="l" hint-placeholder-count="6">
 <a class="sa-navlink" href="{{l.href}}" aria-current="{{l.current}}" style="{{l.style}}">{{l.label}}</a>
 </sc-for>
 </nav>
-<div style="display: flex; align-items: center; gap: 10px">
-<button class="sa-theme" type="button" onClick="{{toggleTheme}}" aria-label="Switch between light and dark mode" title="Light / dark mode" style="width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(var(--ink),0.14); border-radius: 999px; background-color: transparent; color: var(--fg); cursor: pointer">
+
+<div style="display: flex; align-items: center; gap: 8px">
+<button class="sa-theme" type="button" onClick="{{toggleTheme}}" aria-label="Switch between light and dark mode" title="Light / dark mode" style="width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(var(--ink),0.14); border-radius: 999px; background-color: transparent; color: var(--fg); cursor: pointer; flex-shrink: 0">
 <svg class="sa-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
 <svg class="sa-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg>
 </button>
-<a class="sa-navcta" href="Book.dc.html" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-decoration: none; color: #FFFFFF; background-color: #C41E1E; padding: 0 20px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 999px">BOOK A MATCH →</a>
+
+<a class="sa-navcta sa-mobile-book-pill" href="Book.dc.html" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-decoration: none; color: #FFFFFF; background-color: #C41E1E; padding: 0 14px; min-height: 40px; align-items: center; border-radius: 999px; flex-shrink: 0">BOOK</a>
+
+<a class="sa-navcta sa-navcta-desktop" href="Book.dc.html" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-decoration: none; color: #FFFFFF; background-color: #C41E1E; padding: 0 20px; min-height: 44px; align-items: center; border-radius: 999px">BOOK A MATCH →</a>
+
+<button id="sa-drawer-btn" class="sa-mobile-toggle" type="button" onClick="{{toggleDrawer}}" aria-label="Toggle navigation menu" aria-expanded="false" style="width: 44px; height: 44px; align-items: center; justify-content: center; border: 1px solid rgba(var(--ink),0.14); border-radius: 999px; background-color: transparent; color: var(--fg); cursor: pointer; flex-shrink: 0">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<line class="sa-bar sa-bar-1" x1="4" y1="6" x2="20" y2="6"></line>
+<line class="sa-bar sa-bar-2" x1="4" y1="12" x2="20" y2="12"></line>
+<line class="sa-bar sa-bar-3" x1="4" y1="18" x2="20" y2="18"></line>
+</svg>
+</button>
+</div>
+</div>
+
+<div id="sa-mobile-drawer" class="sa-mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+<div style="display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 480px; margin: 0 auto">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.22em; color: var(--faint); padding: 0 12px 6px">NAVIGATION</div>
+<sc-for list="{{mobileLinks}}" as="ml" hint-placeholder-count="6">
+<a href="{{ml.href}}" onClick="{{ml.onClick}}" aria-current="{{ml.current}}" style="{{ml.style}}">
+<span>{{ml.label}}</span>
+<span style="color: var(--faint); font-size: 13px">→</span>
+</a>
+</sc-for>
+<div style="margin-top: 18px; padding-top: 18px; border-top: 1px solid rgba(var(--ink), 0.08); display: flex; flex-direction: column; gap: 12px">
+<a class="sa-navcta" href="Book.dc.html" onClick="{{closeDrawer}}" style="width: 100%; min-height: 52px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-decoration: none; color: #FFFFFF; background-color: #C41E1E; border-radius: 999px">BOOK A MATCH →</a>
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--subtle)">
+<span>DELHI NCR</span>
+<a href="tel:01179646609" style="color: var(--fg); text-decoration: none">011-79646609</a>
+</div>
+</div>
 </div>
 </div>
 </header>
@@ -57,6 +145,22 @@ class Component extends DCLogic {
     var saved = null;
     try { saved = window.localStorage.getItem('sa-theme'); } catch (e) {}
     if (saved === 'light') { document.documentElement.setAttribute('data-theme', 'light'); }
+
+    // Close mobile drawer on Escape key
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        var d = document.getElementById('sa-mobile-drawer');
+        var b = document.getElementById('sa-drawer-btn');
+        if (d && d.classList.contains('sa-drawer-open')) {
+          d.classList.remove('sa-drawer-open');
+          document.body.style.overflow = '';
+          if (b) {
+            b.classList.remove('sa-toggle-open');
+            b.setAttribute('aria-expanded', 'false');
+          }
+        }
+      }
+    });
   }
   renderVals() {
     var active = this.props.active ?? 'home';
@@ -69,6 +173,20 @@ class Component extends DCLogic {
       ['contact', 'CONTACT', 'Contact.dc.html']
     ];
     var base = "font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-decoration: none; padding: 0 14px; min-height: 36px; display: inline-flex; align-items: center; border-radius: 999px; ";
+
+    var closeDrawer = function () {
+      var d = document.getElementById('sa-mobile-drawer');
+      var b = document.getElementById('sa-drawer-btn');
+      if (d) {
+        d.classList.remove('sa-drawer-open');
+        document.body.style.overflow = '';
+      }
+      if (b) {
+        b.classList.remove('sa-toggle-open');
+        b.setAttribute('aria-expanded', 'false');
+      }
+    };
+
     return {
       toggleTheme: function () {
         var root = document.documentElement;
@@ -76,6 +194,18 @@ class Component extends DCLogic {
         if (next === 'light') { root.setAttribute('data-theme', 'light'); } else { root.removeAttribute('data-theme'); }
         try { window.localStorage.setItem('sa-theme', next); } catch (e) {}
       },
+      toggleDrawer: function () {
+        var d = document.getElementById('sa-mobile-drawer');
+        var b = document.getElementById('sa-drawer-btn');
+        if (!d) return;
+        var open = d.classList.toggle('sa-drawer-open');
+        if (b) {
+          b.classList.toggle('sa-toggle-open', open);
+          b.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        document.body.style.overflow = open ? 'hidden' : '';
+      },
+      closeDrawer: closeDrawer,
       links: items.map(function (it) {
         var on = it[0] === active;
         return {
@@ -83,6 +213,18 @@ class Component extends DCLogic {
           href: it[2],
           current: on ? 'page' : 'false',
           style: base + (on ? 'color: var(--fg); background-color: rgba(var(--ink),0.08)' : 'color: var(--muted)')
+        };
+      }),
+      mobileLinks: items.map(function (it) {
+        var on = it[0] === active;
+        var mStyle = "display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-radius: 12px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; text-decoration: none; min-height: 50px; " +
+          (on ? 'background-color: rgba(var(--ink), 0.08); color: var(--fg); border: 1px solid rgba(var(--ink), 0.12);' : 'color: var(--soft); border: 1px solid rgba(var(--ink), 0.04); background-color: rgba(var(--ink), 0.015);');
+        return {
+          label: it[1],
+          href: it[2],
+          current: on ? 'page' : 'false',
+          style: mStyle,
+          onClick: closeDrawer
         };
       })
     };

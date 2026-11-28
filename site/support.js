@@ -210,6 +210,20 @@
       inst.__root = root;
       root.rerender();
       if (inst.componentDidMount) inst.componentDidMount();
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          var d = document.getElementById('sa-mobile-drawer');
+          var b = document.getElementById('sa-drawer-btn');
+          if (d && d.classList.contains('sa-drawer-open')) {
+            d.classList.remove('sa-drawer-open');
+            document.body.style.overflow = '';
+            if (b) {
+              b.classList.remove('sa-toggle-open');
+              b.setAttribute('aria-expanded', 'false');
+            }
+          }
+        }
+      });
     }).catch(function (e) { console.error(e); document.body.textContent = 'Preview failed: ' + e; });
   }
   document.addEventListener('DOMContentLoaded', function () {
