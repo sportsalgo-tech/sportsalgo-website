@@ -17,9 +17,8 @@
 .sa-ld{display:none}
 [data-theme="light"] .sa-dk{display:none}
 [data-theme="light"] .sa-ld{display:block}
-html,body{background:var(--bg);box-sizing:border-box}
-*,*:before,*:after{box-sizing:inherit}
-body{margin:0;min-height:100dvh}
+html,body{background:var(--bg)}
+body{margin:0}
 a{color:var(--fg)}a:hover{color:var(--fg)}
 .sa-grid{background-image:linear-gradient(rgba(var(--ink),.035) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--ink),.035) 1px,transparent 1px);background-size:64px 64px}
 .sa-overlay{animation:sa-fadeout .6s ease 2.55s forwards}
@@ -43,26 +42,11 @@ a{color:var(--fg)}a:hover{color:var(--fg)}
 .sa-btn-ghost:hover{border-color:rgba(var(--ink),.5)}
 .sa-card{transition:border-color .25s,transform .25s}
 .sa-card:hover{border-color:rgba(var(--ink),.2);transform:translateY(-3px)}
-.sa-replay{transition:border-color .2s,color .2s;position:absolute;right:24px;bottom:24px;z-index:30}
 .sa-replay:hover{border-color:rgba(var(--ink),.4);color:#fff}
-.sa-wa{position:fixed!important;right:clamp(16px,4vw,24px)!important;bottom:clamp(16px,4vw,24px)!important;top:auto!important;z-index:900!important;transition:transform .2s}
-.sa-wa:hover{transform:scale(1.08)}
+.sa-wa:hover{transform:scale(1.06)}
 .sa-chap{transition:border-color .2s,transform .2s}
 .sa-chap:hover{border-color:rgba(196,30,30,.6);transform:translateY(-2px)}
 .sa-live{animation:sa-pulse-dot 1.6s ease-in-out infinite}
-
-/* Responsive Layout */
-@media (max-width: 640px) {
-  .sa-hero-ctas { flex-direction: column !important; width: 100% !important; max-width: 320px !important; }
-  .sa-hero-ctas .sa-btn { width: 100% !important; text-align: center !important; justify-content: center !important; box-sizing: border-box !important; }
-}
-@media (max-width: 1023px) {
-  .sa-replay { position: static !important; margin: 16px auto 0 !important; display: inline-flex !important; }
-}
-@media (max-width: 767px) {
-  .sa-glance-item { border-right: none !important; border-bottom: 1px solid rgba(var(--ink),0.06) !important; padding: 24px 16px !important; }
-  .sa-glance-item:last-child { border-bottom: none !important; }
-}
 @keyframes sa-pulse-dot{0%,100%{opacity:1}50%{opacity:.35}}
 @keyframes sa-draw{to{stroke-dashoffset:0}}
 @keyframes sa-spin1{from{transform:rotate(140deg)}to{transform:rotate(0deg)}}
@@ -77,15 +61,68 @@ a{color:var(--fg)}a:hover{color:var(--fg)}
 @keyframes sa-blink{0%{opacity:1}50%{opacity:0}}
 @keyframes sa-exit{to{opacity:0;transform:scale(.9)}}
 @keyframes sa-fadeout{to{opacity:0;visibility:hidden}}
+@media (max-width: 640px){
+.sa-replay{display:none!important}
+.sa-wa{position:fixed!important;top:auto!important;right:16px!important;bottom:calc(16px + env(safe-area-inset-bottom))!important;z-index:90!important}
+.sa-hero{padding:40px 20px 56px!important;gap:22px!important}
+.sa-hero p{font-size:16px!important}
+.sa-herogrid{min-height:0!important}
+.sa-overlay{height:100svh!important}
+.sa-stats{grid-template-columns:1fr 1fr!important;padding:0 12px!important}
+.sa-stats>div{padding:24px 12px!important;border-right:0!important}
+.sa-stats>div:nth-child(odd){border-right:1px solid rgba(var(--ink),.06)!important}
+.sa-stats>div:nth-child(n+3){border-top:1px solid rgba(var(--ink),.06)}
+.sa-stats>div>div:first-child{font-size:40px!important}
+.sa-stats>div>div:last-child{font-size:10px!important;letter-spacing:.14em!important}
+.sa-tile{transform-origin:center}
+}
+@media (max-width: 400px){
+.sa-clients .sa-tile{width:calc(50% - 6px)!important;box-sizing:border-box}
+.sa-clients .sa-tile img{max-width:100%!important}
+}
 @media (prefers-reduced-motion: reduce){
 .sa-overlay{display:none}
 .sa-nav,.sa-in,.sa-ch,.sa-tile{animation:none;opacity:1}
 .sa-cursor{animation:none;opacity:1}
 }
 </style>
+<style>
+/* ---- phones ---- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+img,video{max-width:100%}
+fieldset{min-width:0}
+.sa-only-sm{display:none!important}
+@media (max-width: 640px){
+[style*="padding: 112px 24px;"],[style$="padding: 112px 24px"]{padding:64px 24px!important}
+[style*="padding: 112px 24px 120px;"],[style$="padding: 112px 24px 120px"]{padding:64px 24px 72px!important}
+[style*="padding: 112px 24px 0;"],[style$="padding: 112px 24px 0"]{padding:64px 24px 0!important}
+[style*="padding: 96px 24px 80px;"],[style$="padding: 96px 24px 80px"]{padding:48px 24px 48px!important}
+[style*="padding: 96px 24px;"],[style$="padding: 96px 24px"]{padding:56px 24px!important}
+[style*="padding: 88px 24px 112px;"],[style$="padding: 88px 24px 112px"]{padding:40px 24px 64px!important}
+[style*="padding: 88px 24px;"],[style$="padding: 88px 24px"]{padding:48px 24px!important}
+[style*="padding: 56px 24px 112px;"],[style$="padding: 56px 24px 112px"]{padding:32px 24px 64px!important}
+[style*="padding: 80px 24px 56px;"],[style$="padding: 80px 24px 56px"]{padding:48px 24px 40px!important}
+[style*="padding: 72px 24px 32px;"],[style$="padding: 72px 24px 32px"]{padding:48px 24px 28px!important}
+[style*="padding: 40px 24px 40px;"],[style$="padding: 40px 24px 40px"]{padding:16px 24px 24px!important}
+[style*="padding: 48px 56px;"],[style$="padding: 48px 56px"]{padding:28px 22px!important}
+[style*="padding: 44px;"],[style$="padding: 44px"]{padding:24px!important}
+[style*="padding: 40px;"],[style$="padding: 40px"]{padding:22px!important}
+[style*="padding: 32px;"],[style$="padding: 32px"]{padding:22px!important}
+[style*="padding: 28px;"],[style$="padding: 28px"]{padding:22px!important}
+[style*="gap: 56px"]{gap:36px!important}
+[style*="gap: 48px"]{gap:28px!important}
+input,select,textarea{font-size:16px!important}
+input[type="date"],input[type="time"]{-webkit-appearance:none;appearance:none;min-height:48px;min-width:0;text-align:left}
+input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date-and-time-value{text-align:left}
+.sa-hide-sm{display:none!important}
+.sa-only-sm{display:flex!important}
+.sa-btns-sm{width:100%}
+.sa-btns-sm>a{flex:1 1 100%;text-align:center;justify-content:center;box-sizing:border-box;letter-spacing:.1em!important}
+}
+</style>
 </helmet>
 <div style="position: relative; background-color: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif; overflow: hidden">
-<div class="sa-grid" style="position: relative; min-height: clamp(620px, 85vh, 900px)">
+<div class="sa-grid sa-herogrid" style="position: relative; min-height: 900px">
 <sc-if value="{{mounted}}" hint-placeholder-val="{{ true }}">
 <div class="sa-overlay" style="position: absolute; top: 0; left: 0; right: 0; height: 100vh; max-height: 1000px; z-index: 50; background-color: var(--bg); display: flex; align-items: center; justify-content: center">
 <div class="sa-loadgroup" style="display: flex; flex-direction: column; align-items: center; gap: 22px">
@@ -102,26 +139,26 @@ a{color:var(--fg)}a:hover{color:var(--fg)}
 <div class="sa-nav" style="position: relative; z-index: 10">
 <dc-import name="Nav" active="home" hint-size="100%,76px"></dc-import>
 </div>
-<main style="position: relative; z-index: 5; max-width: 1240px; margin: 0 auto; padding: clamp(48px, 8vw, 96px) clamp(16px, 4vw, 24px) clamp(40px, 6vw, 88px); display: flex; flex-direction: column; align-items: center; text-align: center; gap: clamp(20px, 4vw, 28px)">
+<main class="sa-hero" style="position: relative; z-index: 5; max-width: 1240px; margin: 0 auto; padding: 96px 24px 88px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 28px">
 <div class="sa-in" style="animation-delay: 2.8s; display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border: 1px solid rgba(var(--ink),0.12); border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.24em; color: var(--muted)">
 <span style="width: 7px; height: 7px; border-radius: 999px; background-color: #C41E1E"></span>
 DELHI NCR · ALL TEAM SPORTS
 </div>
-<h1 style="margin: 0; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 800; font-size: clamp(34px, 7.8vw, 108px); line-height: 0.95; letter-spacing: 0.005em; text-transform: uppercase; word-break: break-word; overflow-wrap: break-word; max-width: 100%">
+<h1 style="margin: 0; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 800; font-size: clamp(48px, 7.6vw, 108px); line-height: 0.95; letter-spacing: 0.005em; text-transform: uppercase">
 <span style="display: block; white-space: pre-wrap"><sc-for list="{{line1}}" as="c" hint-placeholder-count="19"><span class="sa-ch" style="{{c.style}}">{{c.ch}}</span></sc-for></span>
 <span style="display: block; white-space: pre-wrap; color: #C41E1E"><sc-for list="{{line2}}" as="c" hint-placeholder-count="20"><span class="sa-ch" style="{{c.style}}">{{c.ch}}</span></sc-for><span class="sa-cursor" style="{{cursorStyle}}"></span></span>
 </h1>
-<p class="sa-in" style="animation-delay: 3.75s; margin: 0; max-width: 620px; font-size: clamp(15px, 2.4vw, 17px); line-height: 1.6; color: var(--muted)">Dual 4K cameras with automated tracking cover your game from a tactical angle. You get the full match, crisp highlights and analytics your coach can actually use — from ₹1,200 an hour.</p>
-<div class="sa-in sa-hero-ctas" style="animation-delay: 3.9s; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center">
+<p class="sa-in" style="animation-delay: 3.75s; margin: 0; max-width: 620px; font-size: 17px; line-height: 1.6; color: var(--muted)">Dual 4K cameras with automated tracking cover your game from a tactical angle. You get the full match, crisp highlights and analytics your coach can actually use — from ₹1,200 an hour.</p>
+<div class="sa-in" style="animation-delay: 3.9s; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center">
 <a class="sa-btn sa-btn-red" href="Book.dc.html" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-decoration: none; color: #FFFFFF; background-color: #C41E1E; padding: 16px 26px; border-radius: 999px">BOOK A MATCH →</a>
 <a class="sa-btn sa-btn-ghost" href="Services.dc.html" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-decoration: none; color: var(--fg); border: 1px solid rgba(var(--ink),0.22); padding: 15px 26px; border-radius: 999px">SERVICES &amp; PRICING</a>
 </div>
-<div style="margin-top: 28px; display: flex; flex-direction: column; align-items: center; gap: 16px">
+<div style="margin-top: 36px; display: flex; flex-direction: column; align-items: center; gap: 18px">
 <div class="sa-in" style="animation-delay: 4.1s; display: inline-flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.24em; color: var(--subtle)">
 <span style="width: 6px; height: 6px; border-radius: 999px; background-color: var(--subtle)"></span>
 TRUSTED BY CLUBS, LEAGUES &amp; VENUES
 </div>
-<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 1100px">
+<div class="sa-clients" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 1100px">
 <sc-for list="{{clients}}" as="c" hint-placeholder-count="7">
 <div class="sa-tile" style="{{c.tileStyle}}">
 <img class="sa-dk" src="{{c.d}}" alt="{{c.name}}" style="{{c.imgStyle}}"><img class="sa-ld" src="{{c.l}}" alt="{{c.name}}" style="{{c.imgStyle}}">
@@ -131,26 +168,26 @@ TRUSTED BY CLUBS, LEAGUES &amp; VENUES
 </div>
 </main>
 </sc-if>
-<button class="sa-replay" type="button" onClick="{{replay}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid rgba(var(--ink),0.16); border-radius: 999px; background-color: rgba(var(--bg-rgb),0.85); color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; cursor: pointer">
+<button class="sa-replay" type="button" onClick="{{replay}}" style="position: absolute; right: 24px; top: 820px; z-index: 60; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid rgba(var(--ink),0.16); border-radius: 999px; background-color: rgba(var(--bg-rgb),0.85); color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; cursor: pointer">
 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path></svg>
 REPLAY INTRO
 </button>
 </div>
 <section aria-label="At a glance" style="border-top: 1px solid rgba(var(--ink),0.06); border-bottom: 1px solid rgba(var(--ink),0.06)">
-<div style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 24px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr))">
-<div class="sa-glance-item" style="padding: 36px 24px; display: flex; flex-direction: column; gap: 6px; border-right: 1px solid rgba(var(--ink),0.06)">
+<div class="sa-stats" style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr))">
+<div style="padding: 36px 24px; display: flex; flex-direction: column; gap: 6px; border-right: 1px solid rgba(var(--ink),0.06)">
 <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 52px; line-height: 1">4K</div>
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: var(--subtle)">DUAL-LENS CAPTURE</div>
 </div>
-<div class="sa-glance-item" style="padding: 36px 24px; display: flex; flex-direction: column; gap: 6px; border-right: 1px solid rgba(var(--ink),0.06)">
+<div style="padding: 36px 24px; display: flex; flex-direction: column; gap: 6px; border-right: 1px solid rgba(var(--ink),0.06)">
 <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 52px; line-height: 1">₹1,200</div>
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: var(--subtle)">STARTING PER HOUR</div>
 </div>
-<div class="sa-glance-item" style="padding: 36px 24px; display: flex; flex-direction: column; gap: 6px; border-right: 1px solid rgba(var(--ink),0.06)">
+<div style="padding: 36px 24px; display: flex; flex-direction: column; gap: 6px; border-right: 1px solid rgba(var(--ink),0.06)">
 <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 52px; line-height: 1">48<span style="font-size: 30px; color: #C41E1E">H</span></div>
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: var(--subtle)">TYPICAL DELIVERY</div>
 </div>
-<div class="sa-glance-item" style="padding: 36px 24px; display: flex; flex-direction: column; gap: 6px">
+<div style="padding: 36px 24px; display: flex; flex-direction: column; gap: 6px">
 <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 52px; line-height: 1">25<span style="font-size: 30px; color: #C41E1E">%</span></div>
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: var(--subtle)">OFF RACQUET SPORTS</div>
 </div>
@@ -164,7 +201,7 @@ REPLAY INTRO
 </div>
 <a href="Services.dc.html" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: var(--muted); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">COMPARE ALL PACKAGES →</a>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px">
 <article class="sa-card" style="padding: 32px; border: 1px solid rgba(var(--ink),0.08); border-radius: 20px; background-color: rgba(var(--ink),0.025); display: flex; flex-direction: column; gap: 22px">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: var(--subtle)">MATCH COVERAGE</div>
 <div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; align-items: baseline; gap: 8px"><span style="font-size: 14px; color: var(--subtle)">from</span><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 56px; line-height: 1">₹1,200</span><span style="color: var(--subtle); font-size: 14px">/ hour</span></div><span style="font-size: 13px; color: var(--subtle)">Off-peak rate · ₹1,600 / hour at peak times</span></div>
@@ -259,7 +296,7 @@ REPLAY INTRO
 <h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(36px, 4.6vw, 60px); line-height: 1; text-transform: uppercase">Badminton analysis <span style="color: #C41E1E">is ready</span></h2>
 <p style="margin: 0; max-width: 640px; font-size: 16px; line-height: 1.65; color: var(--muted)">Every rally, broken down: live movement stats during play, a 3D replay of each shot, and a side-by-side comparison with the target technique — with a clear fix for what to change.</p>
 </div>
-<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<div class="sa-btns-sm" style="display: flex; gap: 12px; flex-wrap: wrap">
 <a class="sa-btn sa-btn-red" href="Contact.dc.html" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-decoration: none; color: #FFFFFF; background-color: #C41E1E; padding: 16px 24px; border-radius: 999px">ENQUIRE ABOUT BADMINTON →</a>
 <a class="sa-btn sa-btn-ghost" href="Book.dc.html" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-decoration: none; color: var(--fg); border: 1px solid rgba(var(--ink),0.22); padding: 15px 24px; border-radius: 999px">BOOK A COURT</a>
 </div>
@@ -267,12 +304,12 @@ REPLAY INTRO
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 0; border-radius: 20px; overflow: hidden; border: 1px solid rgba(var(--ink),0.12); background-color: #050507">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 18px; border-bottom: 1px solid rgba(255,255,255,0.08); font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; color: #B4B4BC">
 <span style="display: inline-flex; align-items: center; gap: 8px"><span class="sa-live" style="width: 7px; height: 7px; border-radius: 999px; background-color: #C41E1E"></span>SPORTSALGO · BADMINTON ANALYSIS</span>
-<span>SNEAK PEEK · 1:54</span>
+<span class="sa-hide-sm">SNEAK PEEK · 1:54</span>
 </div>
 <video id="sa-bdm-video" src="/_blob/45f2a04ef4112f8cbf512ff4c3d7fa3f" poster="/_blob/e68b2956826a8488fa4ee9d11aef07eb" autoplay muted loop playsinline controls preload="metadata" aria-label="SportsAlgo badminton analysis sneak peek" style="display: block; width: 100%; aspect-ratio: 1168 / 480; background-color: #000000; object-fit: cover"></video>
 <figcaption style="padding: 12px 18px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 12px; color: #9A9AA3">Plays muted — use the controls for sound. Jump to a part below.</figcaption>
 </figure>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 12px">
 <button class="sa-chap" type="button" onClick="{{seek0}}" style="text-align: left; padding: 20px; border: 1px solid rgba(var(--ink),0.1); border-radius: 16px; background-color: var(--bg); color: var(--fg); font-family: Inter, sans-serif; cursor: pointer; display: flex; flex-direction: column; gap: 8px">
 <span style="display: flex; align-items: center; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #FFFFFF; background-color: #C41E1E; padding: 3px 8px; border-radius: 6px">0:00</span><span style="font-size: 15px; font-weight: 600">Live match stats</span></span>
 <span style="font-size: 13px; line-height: 1.55; color: var(--subtle)">Footwork and wrist speed, trunk rotation, stability, recovery time and lunge depth — tracked through every rally.</span>
@@ -300,7 +337,7 @@ REPLAY INTRO
 </div>
 <a href="Process.dc.html" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: var(--muted); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">SEE THE FULL PROCESS →</a>
 </div>
-<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0; border-top: 1px solid rgba(var(--ink),0.1)">
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 0; border-top: 1px solid rgba(var(--ink),0.1)">
 <li style="padding: 28px 24px 0 0; display: flex; flex-direction: column; gap: 12px">
 <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 44px; color: #C41E1E; line-height: 1">01</span>
 <span style="font-size: 18px; font-weight: 600">Pick a service</span>
@@ -346,7 +383,7 @@ REPLAY INTRO
 </div>
 </section>
 <dc-import name="Footer" hint-size="100%,420px"></dc-import>
-<a class="sa-wa" href="{{waGeneral}}" target="_blank" rel="noopener" aria-label="Message SportsAlgo on WhatsApp" style="width: 52px; height: 52px; border-radius: 999px; background-color: #25D366; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(0,0,0,0.4)">
+<a class="sa-wa" href="{{waGeneral}}" target="_blank" rel="noopener" aria-label="Message SportsAlgo on WhatsApp" style="position: absolute; right: 24px; top: 760px; z-index: 40; width: 52px; height: 52px; border-radius: 999px; background-color: #25D366; display: flex; align-items: center; justify-content: center; transition: transform .2s; box-shadow: 0 8px 24px rgba(0,0,0,0.4)">
 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.6a8.2 8.2 0 0 1-12.2 7.2L4 20l1.3-3.7A8.2 8.2 0 1 1 20 11.6z"></path><path d="M9 8.8c.2 2.6 2.3 4.9 5 5.4l.9-1.2-1.6-.8-.7.7c-.9-.4-1.6-1.1-2-2l.7-.7-.8-1.6z"></path></svg>
 </a>
 </div>

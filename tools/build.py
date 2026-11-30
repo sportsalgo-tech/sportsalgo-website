@@ -71,7 +71,6 @@ window.SA_CONFIG = {{
     cfg_file.write_text(content, encoding='utf-8')
     print('Updated config in', cfg_file)
 
-
 enc = {n: base64.b64encode((SRC / f'{n}.dc.html').read_bytes()).decode() for n in PAGES + PARTS}
 
 

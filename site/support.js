@@ -210,22 +210,30 @@
       inst.__root = root;
       root.rerender();
       if (inst.componentDidMount) inst.componentDidMount();
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') {
-          var d = document.getElementById('sa-mobile-drawer');
-          var b = document.getElementById('sa-drawer-btn');
-          if (d && d.classList.contains('sa-drawer-open')) {
-            d.classList.remove('sa-drawer-open');
-            document.body.style.overflow = '';
-            if (b) {
-              b.classList.remove('sa-toggle-open');
-              b.setAttribute('aria-expanded', 'false');
-            }
-          }
-        }
-      });
     }).catch(function (e) { console.error(e); document.body.textContent = 'Preview failed: ' + e; });
   }
+  // Phone booking bar: hide once the send button is on screen
+  function saBar() {
+    var bar = document.querySelector('.sa-mbar'); if (!bar) return;
+    var stop = document.querySelector('.sa-mbar-stop');
+    var off = stop && stop.getBoundingClientRect().top < window.innerHeight - 40;
+    if (off) bar.classList.add('sa-mbar-off'); else bar.classList.remove('sa-mbar-off');
+  }
+  window.addEventListener('scroll', saBar, { passive: true });
+  window.addEventListener('resize', saBar);
+  document.addEventListener('DOMContentLoaded', function () {
+    try { new MutationObserver(saBar).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+  });
+  // Phone menu: close when tapping outside it or pressing Escape
+  document.addEventListener('click', function (e) {
+    var open = document.querySelectorAll('details.sa-menu[open]');
+    for (var i = 0; i < open.length; i++) { if (!open[i].contains(e.target)) open[i].removeAttribute('open'); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var open = document.querySelectorAll('details.sa-menu[open]');
+    for (var i = 0; i < open.length; i++) open[i].removeAttribute('open');
+  });
   document.addEventListener('DOMContentLoaded', function () {
     var s = document.querySelector('script[type="text/x-dc"]'); if (s) s.remove();
     var x = document.querySelector('x-dc'); if (x) x.innerHTML = '';

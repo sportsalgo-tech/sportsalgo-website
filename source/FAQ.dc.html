@@ -14,9 +14,8 @@
 :root{--bg:#0A0A0D;--bg-rgb:10,10,13;--bg2:#0D0D11;--bg3:#08080B;--field:#111116;--card:#0F0F14;--fg:#FFFFFF;--ink:255,255,255;--muted:#B4B4BC;--subtle:#9A9AA3;--soft:#D6D6DC;--faint:#6F6F78;--faint2:#55555E;color-scheme:dark}
 [data-theme="light"]{--bg:#FFFFFF;--bg-rgb:255,255,255;--bg2:#F6F6F7;--bg3:#F1F1F3;--field:#F6F6F8;--card:#FAFAFB;--fg:#111111;--ink:17,17,17;--muted:#4A4A52;--subtle:#5C5C64;--soft:#2B2B31;--faint:#74747C;--faint2:#9A9AA2;color-scheme:light}
 [data-theme="light"] .sa-logo{filter:invert(1)}
-html,body{background:var(--bg);box-sizing:border-box}
-*,*:before,*:after{box-sizing:inherit}
-body{margin:0;min-height:100dvh}
+html,body{background:var(--bg)}
+body{margin:0}
 a{color:var(--fg)}a:hover{color:var(--fg)}
 .sa-grid{background-image:linear-gradient(rgba(var(--ink),.035) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--ink),.035) 1px,transparent 1px);background-size:64px 64px}
 .sa-q{transition:color .2s}
@@ -24,17 +23,51 @@ a{color:var(--fg)}a:hover{color:var(--fg)}
 .sa-btn{transition:background-color .2s,border-color .2s}
 .sa-btn-red:hover{background-color:#A81919}
 </style>
+<style>
+/* ---- phones ---- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+img,video{max-width:100%}
+fieldset{min-width:0}
+.sa-only-sm{display:none!important}
+@media (max-width: 640px){
+[style*="padding: 112px 24px;"],[style$="padding: 112px 24px"]{padding:64px 24px!important}
+[style*="padding: 112px 24px 120px;"],[style$="padding: 112px 24px 120px"]{padding:64px 24px 72px!important}
+[style*="padding: 112px 24px 0;"],[style$="padding: 112px 24px 0"]{padding:64px 24px 0!important}
+[style*="padding: 96px 24px 80px;"],[style$="padding: 96px 24px 80px"]{padding:48px 24px 48px!important}
+[style*="padding: 96px 24px;"],[style$="padding: 96px 24px"]{padding:56px 24px!important}
+[style*="padding: 88px 24px 112px;"],[style$="padding: 88px 24px 112px"]{padding:40px 24px 64px!important}
+[style*="padding: 88px 24px;"],[style$="padding: 88px 24px"]{padding:48px 24px!important}
+[style*="padding: 56px 24px 112px;"],[style$="padding: 56px 24px 112px"]{padding:32px 24px 64px!important}
+[style*="padding: 80px 24px 56px;"],[style$="padding: 80px 24px 56px"]{padding:48px 24px 40px!important}
+[style*="padding: 72px 24px 32px;"],[style$="padding: 72px 24px 32px"]{padding:48px 24px 28px!important}
+[style*="padding: 40px 24px 40px;"],[style$="padding: 40px 24px 40px"]{padding:16px 24px 24px!important}
+[style*="padding: 48px 56px;"],[style$="padding: 48px 56px"]{padding:28px 22px!important}
+[style*="padding: 44px;"],[style$="padding: 44px"]{padding:24px!important}
+[style*="padding: 40px;"],[style$="padding: 40px"]{padding:22px!important}
+[style*="padding: 32px;"],[style$="padding: 32px"]{padding:22px!important}
+[style*="padding: 28px;"],[style$="padding: 28px"]{padding:22px!important}
+[style*="gap: 56px"]{gap:36px!important}
+[style*="gap: 48px"]{gap:28px!important}
+input,select,textarea{font-size:16px!important}
+input[type="date"],input[type="time"]{-webkit-appearance:none;appearance:none;min-height:48px;min-width:0;text-align:left}
+input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date-and-time-value{text-align:left}
+.sa-hide-sm{display:none!important}
+.sa-only-sm{display:flex!important}
+.sa-btns-sm{width:100%}
+.sa-btns-sm>a{flex:1 1 100%;text-align:center;justify-content:center;box-sizing:border-box;letter-spacing:.1em!important}
+}
+</style>
 </helmet>
 <div style="background-color: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif">
 <dc-import name="Nav" active="faq" hint-size="100%,76px"></dc-import>
 <header class="sa-grid" style="border-bottom: 1px solid rgba(var(--ink),0.06)">
-<div style="max-width: 1240px; margin: 0 auto; padding: clamp(56px, 8vw, 96px) clamp(16px, 4vw, 24px) clamp(48px, 6vw, 80px); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px">
+<div style="max-width: 1240px; margin: 0 auto; padding: 96px 24px 80px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px">
 <div style="display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border: 1px solid rgba(var(--ink),0.12); border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.24em; color: var(--muted)"><span style="width: 7px; height: 7px; border-radius: 999px; background-color: #C41E1E"></span>FREQUENTLY ASKED</div>
-<h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(34px, 6.4vw, 88px); line-height: 0.95; text-transform: uppercase; word-break: break-word">Questions,<br><span style="color: #C41E1E">answered</span></h1>
-<p style="margin: 0; max-width: 560px; font-size: clamp(15px, 2.4vw, 17px); line-height: 1.6; color: var(--muted)">Anything not covered here? Call 011-79646609 on weekdays, 10am–6pm, or WhatsApp us any time.</p>
+<h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(44px, 6.4vw, 88px); line-height: 0.95; text-transform: uppercase">Questions,<br><span style="color: #C41E1E">answered</span></h1>
+<p style="margin: 0; max-width: 560px; font-size: 17px; line-height: 1.6; color: var(--muted)">Anything not covered here? Call 011-79646609 on weekdays, 10am–6pm, or WhatsApp us any time.</p>
 </div>
 </header>
-<section style="max-width: 1240px; margin: 0 auto; padding: clamp(48px, 8vw, 88px) clamp(16px, 4vw, 24px) clamp(64px, 8vw, 112px); display: flex; flex-wrap: wrap; gap: clamp(32px, 6vw, 56px); align-items: flex-start">
+<section style="max-width: 1240px; margin: 0 auto; padding: 88px 24px 112px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
 <aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
 <div style="padding: 32px; border: 1px solid rgba(var(--ink),0.08); border-radius: 20px; background-color: rgba(var(--ink),0.025); display: flex; flex-direction: column; gap: 14px">
 <h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 30px; text-transform: uppercase; line-height: 1">Still unsure?</h2>
@@ -58,10 +91,10 @@ a{color:var(--fg)}a:hover{color:var(--fg)}
 </sc-for>
 </div>
 </section>
-<section style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 24px) clamp(56px, 8vw, 112px)">
-<div style="padding: clamp(24px, 5vw, 44px); border: 1px solid rgba(196,30,30,0.5); border-radius: 24px; background-color: rgba(196,30,30,0.07); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px">
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 24px 112px">
+<div style="padding: 44px; border: 1px solid rgba(196,30,30,0.5); border-radius: 24px; background-color: rgba(196,30,30,0.07); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 8px">
-<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(30px, 4vw, 44px); text-transform: uppercase; line-height: 1">Ready to record your match?</h2>
+<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 44px; text-transform: uppercase; line-height: 1">Ready to record your match?</h2>
 <p style="margin: 0; font-size: 15px; color: var(--muted)">Takes two minutes. Nothing is charged until we confirm.</p>
 </div>
 <a class="sa-btn sa-btn-red" href="Book.dc.html" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-decoration: none; color: #FFFFFF; background-color: #C41E1E; padding: 18px 28px; border-radius: 999px">BOOK A MATCH →</a>
