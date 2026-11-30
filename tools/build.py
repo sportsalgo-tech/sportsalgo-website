@@ -21,9 +21,8 @@ DESCRIPTION = 'SportsAlgo — 4K match coverage, highlights and AI performance a
 
 def load_env():
     config = {
-        'WHATSAPP_NUMBER': '',
-        'GOOGLE_MAPS_API_KEY': '',
-        'GOOGLE_MAPS_MAP_ID': ''
+        'WHATSAPP_NUMBER': '919205898007',
+        'BOOKINGS_SHEET_URL': ''
     }
     env_file = ROOT / '.env'
     if env_file.exists():
@@ -59,17 +58,19 @@ def sync_config():
  */
 window.SA_CONFIG = {{
   // WhatsApp Business number that receives bookings, quotes and enquiries.
+  // Country code + number, digits only, no "+" or spaces.
   WHATSAPP_NUMBER: '{cfg["WHATSAPP_NUMBER"]}',
 
-  // Google Maps key for the ground picker on the booking page.
-  GOOGLE_MAPS_API_KEY: '{cfg["GOOGLE_MAPS_API_KEY"]}',
-
-  // Optional: Map ID from Google Cloud
-  GOOGLE_MAPS_MAP_ID: '{cfg["GOOGLE_MAPS_MAP_ID"]}'
+  // Booking log (Google Sheet). Paste the Apps Script web app URL here — it ends in /exec.
+  // Every booking, school/venue quote and contact message is saved as a row in the sheet.
+  // Leave blank and the site still works; requests then only go to WhatsApp.
+  // Setup: admin/SETUP.md
+  BOOKINGS_SHEET_URL: '{cfg["BOOKINGS_SHEET_URL"]}'
 }};
 '''
     cfg_file.write_text(content, encoding='utf-8')
     print('Updated config in', cfg_file)
+
 
 enc = {n: base64.b64encode((SRC / f'{n}.dc.html').read_bytes()).decode() for n in PAGES + PARTS}
 
@@ -88,6 +89,7 @@ def page(name):
 <title>{title}</title>
 <meta name="description" content="{DESCRIPTION}">
 <script src="site-config.js"></script>
+<script src="booking-log.js"></script>
 <script>window.__DC_PAGE="{name}";window.__DC_SRC={bundle};</script>
 {maps}<script src="support.js"></script>
 </head>
