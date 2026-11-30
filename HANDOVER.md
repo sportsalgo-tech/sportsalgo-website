@@ -119,7 +119,9 @@ When the existing backend should receive bookings directly (database, email, adm
 - [ ] School/venue form: add/remove dates, submit opens WhatsApp with every date
 - [ ] Contact form opens WhatsApp with the topic and message
 - [ ] /services, /book, /faq etc. open directly (no 404) — handled by `vercel.json`
-- [ ] Check on a phone: menu wraps, forms usable, WhatsApp app opens
+- [ ] Check on a phone (iPhone and Android): the ☰ menu opens and closes, the green WhatsApp button stays bottom-right on Home, the booking total bar shows at the bottom of Book and hides when you reach "Send booking request", date/time pickers open, nothing scrolls sideways
+
+**Phone layout notes.** Under 900px wide the pill nav is replaced by a ☰ menu (`<details class="sa-menu">` in `Nav.dc.html`; `support.js` closes it on an outside tap). Under 640px each page's second `<style>` block (marked `---- phones ----`) tightens section padding by matching the inline `padding:` values. If you change a section's padding in the markup, update the matching line there too. Inputs are forced to 16px on phones so iOS doesn't zoom when a field is tapped.
 
 ## 7. Editing and rebuilding
 

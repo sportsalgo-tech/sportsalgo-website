@@ -24,6 +24,45 @@ a{color:var(--fg)}a:hover{color:var(--fg)}
 .sa-card{transition:border-color .25s,transform .25s}
 .sa-card:hover{border-color:rgba(var(--ink),.2);transform:translateY(-3px)}
 .sa-row:nth-child(even){background-color:rgba(var(--ink),.02)}
+@media (max-width: 640px){
+.sa-cmp table{min-width:560px!important;font-size:13px!important}
+.sa-cmp th[scope="row"],.sa-cmp thead th:first-child{position:sticky;left:0;z-index:1;background-color:var(--bg);box-shadow:1px 0 0 rgba(var(--ink),.08);padding-left:16px!important;padding-right:12px!important;width:130px}
+.sa-cmp td,.sa-cmp thead th{padding-left:10px!important;padding-right:10px!important}
+}
+</style>
+<style>
+/* ---- phones ---- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+img,video{max-width:100%}
+fieldset{min-width:0}
+.sa-only-sm{display:none!important}
+@media (max-width: 640px){
+[style*="padding: 112px 24px;"],[style$="padding: 112px 24px"]{padding:64px 24px!important}
+[style*="padding: 112px 24px 120px;"],[style$="padding: 112px 24px 120px"]{padding:64px 24px 72px!important}
+[style*="padding: 112px 24px 0;"],[style$="padding: 112px 24px 0"]{padding:64px 24px 0!important}
+[style*="padding: 96px 24px 80px;"],[style$="padding: 96px 24px 80px"]{padding:48px 24px 48px!important}
+[style*="padding: 96px 24px;"],[style$="padding: 96px 24px"]{padding:56px 24px!important}
+[style*="padding: 88px 24px 112px;"],[style$="padding: 88px 24px 112px"]{padding:40px 24px 64px!important}
+[style*="padding: 88px 24px;"],[style$="padding: 88px 24px"]{padding:48px 24px!important}
+[style*="padding: 56px 24px 112px;"],[style$="padding: 56px 24px 112px"]{padding:32px 24px 64px!important}
+[style*="padding: 80px 24px 56px;"],[style$="padding: 80px 24px 56px"]{padding:48px 24px 40px!important}
+[style*="padding: 72px 24px 32px;"],[style$="padding: 72px 24px 32px"]{padding:48px 24px 28px!important}
+[style*="padding: 40px 24px 40px;"],[style$="padding: 40px 24px 40px"]{padding:16px 24px 24px!important}
+[style*="padding: 48px 56px;"],[style$="padding: 48px 56px"]{padding:28px 22px!important}
+[style*="padding: 44px;"],[style$="padding: 44px"]{padding:24px!important}
+[style*="padding: 40px;"],[style$="padding: 40px"]{padding:22px!important}
+[style*="padding: 32px;"],[style$="padding: 32px"]{padding:22px!important}
+[style*="padding: 28px;"],[style$="padding: 28px"]{padding:22px!important}
+[style*="gap: 56px"]{gap:36px!important}
+[style*="gap: 48px"]{gap:28px!important}
+input,select,textarea{font-size:16px!important}
+input[type="date"],input[type="time"]{-webkit-appearance:none;appearance:none;min-height:48px;min-width:0;text-align:left}
+input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date-and-time-value{text-align:left}
+.sa-hide-sm{display:none!important}
+.sa-only-sm{display:flex!important}
+.sa-btns-sm{width:100%}
+.sa-btns-sm>a{flex:1 1 100%;text-align:center;justify-content:center;box-sizing:border-box;letter-spacing:.1em!important}
+}
 </style>
 </helmet>
 <div style="background-color: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif">
@@ -35,7 +74,7 @@ a{color:var(--fg)}a:hover{color:var(--fg)}
 <p style="margin: 0; max-width: 640px; font-size: 17px; line-height: 1.6; color: var(--muted)">Recording and video analysis for football academies, club coaches and tournament organisers in Delhi NCR. Pay per match — no equipment to buy.</p>
 </div>
 </header>
-<section style="max-width: 1240px; margin: 0 auto; padding: 88px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
+<section style="max-width: 1240px; margin: 0 auto; padding: 88px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px">
 <article class="sa-card" style="padding: 32px; border: 1px solid rgba(var(--ink),0.08); border-radius: 20px; background-color: rgba(var(--ink),0.025); display: flex; flex-direction: column; gap: 22px">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: var(--subtle)">TACTICAL VIDEO</div>
 <h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 32px; text-transform: uppercase; line-height: 1">Match Coverage</h2>
@@ -82,7 +121,8 @@ a{color:var(--fg)}a:hover{color:var(--fg)}
 <h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(32px, 4vw, 48px); text-transform: uppercase; line-height: 1">Which package fits your squad?</h2>
 <p style="margin: 0; font-size: 15px; color: var(--subtle)">What's included, how fast it arrives and what it costs.</p>
 </div>
-<div style="overflow-x: auto; border: 1px solid rgba(var(--ink),0.08); border-radius: 18px">
+<div class="sa-only-sm" style="align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: var(--subtle)">SWIPE TO COMPARE →</div>
+<div class="sa-cmp" style="overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid rgba(var(--ink),0.08); border-radius: 18px">
 <table style="width: 100%; min-width: 720px; border-collapse: collapse; font-size: 14px">
 <thead>
 <tr style="background-color: rgba(var(--ink),0.04)">
@@ -105,7 +145,7 @@ a{color:var(--fg)}a:hover{color:var(--fg)}
 </table>
 </div>
 </section>
-<section style="max-width: 1240px; margin: 0 auto; padding: 0 24px 112px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px">
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 24px 112px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 20px">
 <div style="padding: 40px; border: 1px solid rgba(var(--ink),0.08); border-radius: 20px; background-color: var(--bg2); display: flex; flex-direction: column; gap: 16px">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: var(--subtle)">LEAGUES &amp; TOURNAMENTS</div>
 <h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 36px; text-transform: uppercase; line-height: 1">Covering a whole season?</h2>
