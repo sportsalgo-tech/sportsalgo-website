@@ -1,33 +1,48 @@
 /*
- * SportsAlgo — Google Maps ground picker for the booking page.
+ * SportsAlgo — ground picker for the booking page (OpenStreetMap, no key, no billing).
  *
  * Mounts automatically into <div id="sa-map-picker"> when a visitor chooses "Another ground".
- * With SA_CONFIG.GOOGLE_MAPS_API_KEY set: search suggestions (Places API New), a map with a
- * draggable red pin, tap-to-pin, and "Use my location" with address lookup (Geocoding API).
- * Without a key it still works: the typed ground name and "Use my location" coordinates are
- * sent in the WhatsApp booking message as a Google Maps link.
+ *   - Map: Leaflet 1.9.4 (bundled in vendor/leaflet) + OpenStreetMap tiles (free, attribution shown on the map).
+ *   - Search suggestions and address lookup: Photon (photon.komoot.io), free OpenStreetMap geocoder.
+ *   - Draggable red pin, tap-to-pin, "Use my location".
+ * If the map or search is ever unavailable, the form still works: the typed ground name and
+ * any "Use my location" coordinates go into the booking as a Google Maps link.
  *
  * The chosen spot is kept in window.SA_SELECTED_PLACE = { name, address, lat, lng }.
  */
 (function () {
   'use strict';
-  var cfg = window.SA_CONFIG || {};
-  var KEY = cfg.GOOGLE_MAPS_API_KEY || '';
   var DELHI = { lat: 28.6139, lng: 77.209 };
+  var LEAFLET_JS = 'vendor/leaflet/leaflet.js';
+  var LEAFLET_CSS = 'vendor/leaflet/leaflet.css';
+  var PHOTON = 'https://photon.komoot.io';
   var loading = null;
   window.SA_SELECTED_PLACE = window.SA_SELECTED_PLACE || null;
 
-  function loadMaps() {
-    if (!KEY) { return Promise.reject(new Error('No Google Maps key')); }
-    if (window.google && window.google.maps && window.google.maps.importLibrary) { return Promise.resolve(); }
+  function loadLeaflet() {
+    if (window.L && window.L.map) { return Promise.resolve(); }
     if (loading) { return loading; }
     loading = new Promise(function (resolve, reject) {
-      window.__saMapsReady = function () { resolve(); };
+      if (!document.querySelector('link[data-sa-leaflet]')) {
+        var css = document.createElement('link');
+        css.rel = 'stylesheet';
+        css.href = LEAFLET_CSS;
+        css.setAttribute('data-sa-leaflet', '1');
+        document.head.appendChild(css);
+        var fix = document.createElement('style');
+        fix.textContent =
+          '#sa-map-picker{position:relative;z-index:0;isolation:isolate}' +
+          '#sa-map-picker .leaflet-container{font-family:Inter,sans-serif;background:var(--field)}' +
+          'html:not([data-theme="light"]) #sa-map-picker .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9)}' +
+          '#sa-map-picker .leaflet-control-attribution{font-size:10px}' +
+          '.sa-pin{background:none;border:0}';
+        document.head.appendChild(fix);
+      }
       var s = document.createElement('script');
-      s.src = 'https://maps.googleapis.com/maps/api/js?key=' + encodeURIComponent(KEY) +
-        '&v=weekly&loading=async&region=IN&language=en&callback=__saMapsReady';
+      s.src = LEAFLET_JS;
       s.async = true;
-      s.onerror = function () { loading = null; reject(new Error('Google Maps failed to load')); };
+      s.onload = function () { resolve(); };
+      s.onerror = function () { loading = null; reject(new Error('Map failed to load')); };
       document.head.appendChild(s);
     });
     return loading;
@@ -57,16 +72,35 @@
     status('Pinned: ' + where);
   }
 
-  function isDark() { return document.documentElement.getAttribute('data-theme') !== 'light'; }
-  function num(v) { return typeof v === 'function' ? v() : v; }
+  // Photon result -> { name, address, lat, lng }
+  function fromFeature(f) {
+    var pr = f.properties || {}, c = (f.geometry && f.geometry.coordinates) || [];
+    var name = pr.name || [pr.housenumber, pr.street].filter(Boolean).join(' ') || pr.district || pr.city || 'Pinned spot';
+    var bits = [pr.street && pr.name ? pr.street : '', pr.district, pr.locality, pr.city, pr.state, pr.postcode]
+      .filter(function (x, i, a) { return x && x !== name && a.indexOf(x) === i; });
+    return { name: name, address: bits.join(', '), lat: c[1], lng: c[0] };
+  }
 
-  function attachSuggestions(input, places, api) {
-    var list = el('div', 'display: none; position: absolute; left: 0; right: 0; top: 100%; margin-top: 6px; z-index: 30; border-radius: 12px; overflow: hidden; border: 1px solid rgba(var(--ink),0.14); background-color: var(--card); box-shadow: 0 16px 40px rgba(0,0,0,0.35)');
+  function search(q) {
+    var url = PHOTON + '/api/?q=' + encodeURIComponent(q) + '&limit=6&lang=en&lat=' + DELHI.lat + '&lon=' + DELHI.lng +
+      '&bbox=68.1,6.5,97.4,35.7';
+    return fetch(url).then(function (r) { if (!r.ok) { throw new Error('search'); } return r.json(); })
+      .then(function (j) { return (j.features || []).map(fromFeature).filter(function (p) { return typeof p.lat === 'number'; }).slice(0, 5); });
+  }
+
+  function reverse(ll) {
+    var url = PHOTON + '/reverse?lat=' + ll.lat + '&lon=' + ll.lng + '&lang=en';
+    return fetch(url).then(function (r) { if (!r.ok) { throw new Error('reverse'); } return r.json(); })
+      .then(function (j) { return j.features && j.features[0] ? fromFeature(j.features[0]) : null; });
+  }
+
+  function attachSuggestions(input, api) {
+    if (input.getAttribute('data-sa-suggest')) { return; }
+    input.setAttribute('data-sa-suggest', '1');
+    var list = el('div', 'display: none; position: absolute; left: 0; right: 0; top: 100%; margin-top: 6px; z-index: 1000; border-radius: 12px; overflow: hidden; border: 1px solid rgba(var(--ink),0.14); background-color: var(--card); box-shadow: 0 16px 40px rgba(0,0,0,0.35)');
     list.setAttribute('role', 'listbox');
     input.parentNode.appendChild(list);
-    var token = new places.AutocompleteSessionToken();
-    var timer = null;
-    var seq = 0;
+    var timer = null, seq = 0;
 
     function hide() { list.style.display = 'none'; }
 
@@ -76,41 +110,27 @@
       if (q.length < 3) { hide(); return; }
       timer = setTimeout(function () {
         var mine = ++seq;
-        places.AutocompleteSuggestion.fetchAutocompleteSuggestions({
-          input: q,
-          sessionToken: token,
-          includedRegionCodes: ['in'],
-          locationBias: { center: DELHI, radius: 50000 }
-        }).then(function (res) {
+        search(q).then(function (items) {
           if (mine !== seq) { return; }
-          var items = (res.suggestions || []).filter(function (s) { return s.placePrediction; }).slice(0, 5);
           list.textContent = '';
-          items.forEach(function (s) {
-            var pp = s.placePrediction;
-            var main = pp.mainText ? pp.mainText.toString() : pp.text.toString();
-            var sub = pp.secondaryText ? pp.secondaryText.toString() : '';
+          items.forEach(function (p) {
             var b = el('button', 'display: block; width: 100%; text-align: left; padding: 12px 14px; border: 0; border-bottom: 1px solid rgba(var(--ink),0.08); background: none; color: var(--fg); font-family: Inter, sans-serif; cursor: pointer');
             b.type = 'button';
             b.setAttribute('role', 'option');
-            b.appendChild(el('span', 'display: block; font-size: 14px; font-weight: 600', main));
-            if (sub) { b.appendChild(el('span', 'display: block; font-size: 12px; color: var(--subtle); margin-top: 2px', sub)); }
+            b.appendChild(el('span', 'display: block; font-size: 14px; font-weight: 600', p.name));
+            if (p.address) { b.appendChild(el('span', 'display: block; font-size: 12px; color: var(--subtle); margin-top: 2px', p.address)); }
             b.addEventListener('mousedown', function (ev) { ev.preventDefault(); });
             b.addEventListener('click', function () {
               hide();
-              var place = pp.toPlace();
-              place.fetchFields({ fields: ['displayName', 'formattedAddress', 'location'] }).then(function () {
-                token = new places.AutocompleteSessionToken();
-                var ll = { lat: num(place.location.lat), lng: num(place.location.lng) };
-                input.value = place.displayName || main;
-                api.moveTo(ll);
-                setPlace({ name: input.value, address: place.formattedAddress || sub, lat: ll.lat, lng: ll.lng });
-              }).catch(function () { status('Could not load that place — try another suggestion.'); });
+              input.value = p.name;
+              api.moveTo(p);
+              setPlace(p);
             });
             list.appendChild(b);
           });
           list.style.display = items.length ? 'block' : 'none';
         }).catch(hide);
-      }, 250);
+      }, 400);
     });
     input.addEventListener('blur', function () { setTimeout(hide, 150); });
     input.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') { hide(); } });
@@ -123,7 +143,8 @@
     var api = null;
     if (window.SA_SELECTED_PLACE) { setPlace(window.SA_SELECTED_PLACE); }
 
-    if (locBtn) {
+    if (locBtn && !locBtn.getAttribute('data-sa-loc')) {
+      locBtn.setAttribute('data-sa-loc', '1');
       locBtn.addEventListener('click', function () {
         if (!navigator.geolocation) { status('This browser cannot share location — type the ground name instead.'); return; }
         status('Finding your location…');
@@ -137,66 +158,60 @@
       });
     }
 
-    if (!KEY) {
-      box.textContent = 'The live map switches on once the Google Maps key is added. You can still type the ground name or use your location.';
-      return;
-    }
     box.textContent = 'Loading map…';
-    loadMaps().then(function () {
-      return Promise.all([
-        google.maps.importLibrary('maps'),
-        google.maps.importLibrary('marker'),
-        google.maps.importLibrary('places'),
-        google.maps.importLibrary('geocoding')
-      ]);
-    }).then(function (libs) {
+    loadLeaflet().then(function () {
       if (!document.body.contains(box)) { return; }
-      var mapsLib = libs[0], markerLib = libs[1], placesLib = libs[2], geoLib = libs[3];
+      var L = window.L;
       var saved = window.SA_SELECTED_PLACE;
-      var start = saved && typeof saved.lat === 'number' ? { lat: saved.lat, lng: saved.lng } : DELHI;
+      var has = saved && typeof saved.lat === 'number';
+      var start = has ? [saved.lat, saved.lng] : [DELHI.lat, DELHI.lng];
       box.textContent = '';
       box.style.padding = '0';
-      var opts = {
-        center: start,
-        zoom: saved && typeof saved.lat === 'number' ? 16 : 11,
-        mapId: cfg.GOOGLE_MAPS_MAP_ID || 'DEMO_MAP_ID',
-        disableDefaultUI: true,
-        zoomControl: true,
-        clickableIcons: false,
-        gestureHandling: 'cooperative'
-      };
-      if (google.maps.ColorScheme) { opts.colorScheme = isDark() ? google.maps.ColorScheme.DARK : google.maps.ColorScheme.LIGHT; }
-      var map = new mapsLib.Map(box, opts);
-      var pin = new markerLib.PinElement({ background: '#C41E1E', borderColor: '#8E1414', glyphColor: '#FFFFFF' });
-      var marker = new markerLib.AdvancedMarkerElement({ position: start, content: pin.element, gmpDraggable: true, title: 'Drag onto the exact pitch' });
-      if (saved && typeof saved.lat === 'number') { marker.map = map; }
-      var geocoder = new geoLib.Geocoder();
+      box.style.display = 'block';
+      var map = L.map(box, { zoomControl: true, scrollWheelZoom: false, tap: true }).setView(start, has ? 16 : 11);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+      }).addTo(map);
+      var icon = L.divIcon({
+        className: 'sa-pin',
+        html: '<svg width="30" height="40" viewBox="0 0 30 40" aria-hidden="true"><path d="M15 39s13-13.6 13-23.5A13 13 0 0 0 2 15.5C2 25.4 15 39 15 39z" fill="#C41E1E" stroke="#8E1414" stroke-width="1.5"/><circle cx="15" cy="15.5" r="5" fill="#FFFFFF"/></svg>',
+        iconSize: [30, 40],
+        iconAnchor: [15, 39]
+      });
+      var marker = L.marker(start, { draggable: true, icon: icon, title: 'Drag onto the exact pitch', autoPan: true });
+      if (has) { marker.addTo(map); }
 
       api = {
-        moveTo: function (ll) { marker.position = ll; marker.map = map; map.panTo(ll); map.setZoom(16); },
+        moveTo: function (ll) {
+          var p = [ll.lat, ll.lng];
+          marker.setLatLng(p);
+          if (!map.hasLayer(marker)) { marker.addTo(map); }
+          map.setView(p, 16);
+        },
         lookup: function (ll) {
           var keepName = input && input.value ? input.value : '';
-          geocoder.geocode({ location: ll }).then(function (r) {
-            var addr = r.results && r.results[0] ? r.results[0].formatted_address : '';
-            var name = keepName || addr.split(',')[0] || 'Pinned spot';
+          reverse(ll).then(function (r) {
+            var name = keepName || (r && r.name) || 'Pinned spot';
             if (input && !input.value) { input.value = name; }
-            setPlace({ name: name, address: addr, lat: ll.lat, lng: ll.lng });
+            setPlace({ name: name, address: r ? r.address : '', lat: ll.lat, lng: ll.lng });
           }).catch(function () {
             setPlace({ name: keepName || 'Pinned spot', address: '', lat: ll.lat, lng: ll.lng });
           });
         }
       };
 
-      marker.addListener('dragend', function () {
-        var p = marker.position;
-        api.lookup({ lat: num(p.lat), lng: num(p.lng) });
+      marker.on('dragend', function () {
+        var p = marker.getLatLng();
+        api.lookup({ lat: p.lat, lng: p.lng });
       });
-      map.addListener('click', function (ev) {
-        var ll = { lat: ev.latLng.lat(), lng: ev.latLng.lng() };
+      map.on('click', function (ev) {
+        var ll = { lat: ev.latlng.lat, lng: ev.latlng.lng };
         api.moveTo(ll);
         api.lookup(ll);
       });
-      if (input) { attachSuggestions(input, placesLib, api); }
+      setTimeout(function () { map.invalidateSize(); }, 50);
+      if (input) { attachSuggestions(input, api); }
     }).catch(function () {
       box.textContent = 'The map could not load right now — type the ground name instead.';
     });

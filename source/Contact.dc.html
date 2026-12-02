@@ -169,6 +169,9 @@ class Component extends DCLogic {
         var f = e && e.target, o = {};
         if (f && f.elements) { for (var k = 0; k < f.elements.length; k++) { var el = f.elements[k]; if (el.name) { o[el.name] = el.value; } } }
         var msg = ['Website enquiry — ' + topics[self.state.topic], '', 'Name: ' + (o.name || ''), 'Email: ' + (o.email || ''), 'Phone: ' + (o.phone ? '+91 ' + o.phone : '—'), '', o.message || ''].join('\n');
+        if (window.SA_LOG) {
+          window.SA_LOG('enquiry', { topic: topics[self.state.topic], name: o.name || '', email: o.email || '', phone: o.phone ? '+91 ' + o.phone : '', message: o.message || '' });
+        }
         try { window.open(wa(msg), '_blank', 'noopener'); } catch (err) {}
         self.setState({ sent: true, msg: msg });
       },

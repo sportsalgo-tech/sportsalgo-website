@@ -4,14 +4,12 @@
  */
 window.SA_CONFIG = {
   // WhatsApp Business number that receives bookings, quotes and enquiries.
-  // Country code + number, digits only, no "+" or spaces. Example: '919876543210'
-  WHATSAPP_NUMBER: '',
+  // Country code + number, digits only, no "+" or spaces. Example: '919205898007'
+  WHATSAPP_NUMBER: '919205898007',
 
-  // Google Maps key for the ground picker on the booking page.
-  // Needs: Maps JavaScript API, Places API (New), Geocoding API.
-  // Restrict the key to your website addresses (see HANDOVER.md).
-  GOOGLE_MAPS_API_KEY: '',
-
-  // Optional: a Map ID from Google Cloud (Map Management). Leave blank to use Google's demo ID while testing.
-  GOOGLE_MAPS_MAP_ID: ''
+  // Booking log (Google Sheet). Paste the Apps Script web app URL here — it ends in /exec.
+  // Every booking, school/venue quote and contact message is saved as a row in the sheet.
+  // Leave blank and the site still works; requests then only go to WhatsApp.
+  // Setup: admin/SETUP.md
+  BOOKINGS_SHEET_URL: 'https://script.google.com/macros/s/AKfycbyn1oeuwiccIqc4sGe09LaAWUCIC2CgGYCWqmeMRJRunIq2FwjbYZAkcI3Ngz2vn7gF/exec'
 };

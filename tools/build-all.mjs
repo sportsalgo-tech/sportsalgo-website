@@ -1,0 +1,108 @@
+#!/usr/bin/env node
+/**
+ * SportsAlgo Unified Production Build Orchestrator
+ *
+ * Build order:
+ *   1. Compile public website pages (source/*.dc.html -> site/*.dc.html, site/index.html, site/site-config.js)
+ *   2. Typecheck & compile Admin PWA (src/ -> site/admin/, with emptyOutDir limited strictly to site/admin/)
+ *   3. Verify both public website and Admin PWA output artifacts + check zero secret exposure
+ */
+import { execFileSync, spawnSync } from 'child_process';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..');
+
+function findPython() {
+  for (const cmd of ['python3', 'python']) {
+    const res = spawnSync(cmd, ['-c', 'import sys; print(sys.version_info[0])'], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
+    if (res.status === 0 && String(res.stdout).trim() === '3') {
+      return cmd;
+    }
+  }
+  throw new Error('Python 3 is required to run tools/build.py but was not found on PATH.');
+}
+
+function runStep(label, command, args) {
+  console.log(`\n▶ ${label}...`);
+  execFileSync(command, args, {
+    cwd: ROOT,
+    stdio: 'inherit',
+    shell: process.platform === 'win32' && command.endsWith('.cmd'),
+  });
+}
+
+function verifyOutputs() {
+  const requiredFiles = [
+    'site/index.html',
+    'site/Main.dc.html',
+    'site/Services.dc.html',
+    'site/Process.dc.html',
+    'site/About.dc.html',
+    'site/FAQ.dc.html',
+    'site/Contact.dc.html',
+    'site/Book.dc.html',
+    'site/site-config.js',
+    'site/support.js',
+    'site/maps.js',
+    'site/booking-log.js',
+    'site/admin/index.html',
+    'site/admin/manifest.webmanifest',
+    'site/admin/sw.js',
+    'site/admin/icons/icon-192.png',
+    'site/admin/icons/icon-512.png',
+  ];
+
+  for (const rel of requiredFiles) {
+    const full = path.join(ROOT, rel);
+    if (!fs.existsSync(full)) {
+      throw new Error(`Build verification failed: missing output file ${rel}`);
+    }
+  }
+
+  // Secret isolation check on generated public config and compiled admin JS bundles
+  const forbidden = [
+    'FIREBASE_PRIVATE_KEY',
+    'FIREBASE_CLIENT_EMAIL',
+    'APPS_SCRIPT_ADMIN_SECRET',
+    'ADMIN_ALLOWED_EMAIL',
+    'ADMIN_ALLOWED_UID',
+    'BEGIN PRIVATE KEY',
+  ];
+
+  const siteConfigText = fs.readFileSync(path.join(ROOT, 'site/site-config.js'), 'utf8');
+  for (const token of forbidden) {
+    if (siteConfigText.includes(token)) {
+      throw new Error(`Security check failed: ${token} appeared in site/site-config.js`);
+    }
+  }
+
+  const adminAssetsDir = path.join(ROOT, 'site/admin/assets');
+  if (fs.existsSync(adminAssetsDir)) {
+    for (const file of fs.readdirSync(adminAssetsDir)) {
+      if (!file.endsWith('.js')) continue;
+      const content = fs.readFileSync(path.join(adminAssetsDir, file), 'utf8');
+      for (const token of forbidden) {
+        if (content.includes(token)) {
+          throw new Error(`Security check failed: ${token} leaked in site/admin/assets/${file}`);
+        }
+      }
+    }
+  }
+
+  console.log('\n✓ Verified public site/, Admin PWA site/admin/, and zero client secret leaks.');
+}
+
+const py = findPython();
+runStep('Step 1/3: Building public SportsAlgo website (tools/build.py)', py, ['tools/build.py']);
+
+const npxCmd = process.platform === 'win32' ? 'npx.cmd' : 'npx';
+runStep('Step 2/3: Typechecking TypeScript sources', npxCmd, ['tsc', '--noEmit']);
+runStep('Step 3/3: Building SportsAlgo Admin PWA into site/admin/', npxCmd, ['vite', 'build']);
+
+verifyOutputs();

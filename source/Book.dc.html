@@ -539,6 +539,17 @@ class Component extends DCLogic {
         ]);
         if (f.notes) { lines.push('Notes: ' + f.notes); }
         var msg = lines.join('\n');
+        if (typeof window !== 'undefined' && window.SA_LOG) {
+          window.SA_LOG('booking', {
+            ref: ref, service: s.name, sport: SP[st.sport][0] + (racquet ? ' (−25%)' : ''),
+            date: st.date || '', kickoff: st.time || '', rate: known ? (offPeak ? 'Off-peak' : 'Peak') : '',
+            hours: h, ground: ground,
+            mapPin: (g === G.length - 1 && pin && pin.lat) ? 'https://www.google.com/maps?q=' + pin.lat.toFixed(6) + ',' + pin.lng.toFixed(6) : '',
+            total: Math.round(total), advance: Math.round(total / 2),
+            name: f.name || '', team: f.team || '', phone: f.phone ? '+91 ' + f.phone : '', email: f.email || '',
+            whatsappUpdates: f.whatsapp_ok ? 'Yes' : 'No', notes: f.notes || ''
+          });
+        }
         openWa(msg);
         self.setState({ done: true, ref: ref, msg: msg });
       },
@@ -603,6 +614,16 @@ class Component extends DCLogic {
         lines.push('Total: ' + totalHours + ' hours over ' + st.rows.length + (st.rows.length === 1 ? ' day' : ' days'));
         if (f.notes) { lines.push('', 'Notes: ' + f.notes); }
         var msg = lines.join('\n');
+        if (typeof window !== 'undefined' && window.SA_LOG) {
+          window.SA_LOG('event', {
+            ref: ref, orgType: OT[st.orgType][0], orgName: f.org_name || '', venue: f.venue || '',
+            contact: f.contact_name || '', role: f.role || '', phone: f.phone ? '+91 ' + f.phone : '', email: f.email || '',
+            service: OS[st.orgService], sports: picked.length ? picked.join(', ') : '', event: f.event_name || '',
+            dates: st.rows.map(function (r) { return (niceDate(r.date) || 'date not set') + ' (' + r.hours + 'h)'; }).join('; '),
+            firstDate: st.rows.map(function (r) { return r.date; }).filter(Boolean).sort()[0] || '',
+            totalHours: totalHours, days: st.rows.length, notes: f.notes || ''
+          });
+        }
         openWa(msg);
         self.setState({ orgDone: true, ref: ref, msg: msg });
       },
