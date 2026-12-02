@@ -1,36 +1,35 @@
-# Booking log: Google Sheet setup (about 5 minutes, done once)
+# Setting up the booking log & Admin PWA backend
 
-Every booking, school/venue quote request and contact-form message from the website is saved as a row in a Google Sheet. The sheet is the admin panel:
+All booking enquiries, school/venue requests, and general enquiries land in one Google Sheet with four tabs (`Bookings`, `School & venue requests`, `Enquiries`, `Overview`).
 
-- **Bookings**, **School & venue requests** and **Enquiries** tabs, newest first.
-- A **Status** dropdown on every row: New → Contacted → Confirmed → Advance paid → Completed (or Cancelled). Each status has its own colour.
-- A **Dashboard** tab: how many requests are waiting for a reply, this week's numbers, and a list of upcoming matches.
-- An email alert for every new request.
-- Free. No server, no card, no extra accounts. It runs on the Google account of whoever does the deploy below.
+The same Apps Script Web App (`admin/Code.gs`) powers both:
+- Public submissions from `/book` and `/contact`
+- Signed, HMAC-authenticated Admin PWA reads and updates from `/api/admin/*`
 
-The sheet already exists in Sanidhya's Drive: **SportsAlgo — Website Bookings**, shared with Ruturaj as an editor.
+**Security guard:** `admin/Code.v1.backup.gs` retains the original script prior to Admin PWA extensions. Do not expose `APPS_SCRIPT_ADMIN_SECRET` (`ADMIN_HMAC_SECRET`) to client-side code.
 
-## Steps (anyone with edit access to the sheet, on a laptop)
+## Initial Spreadsheet Setup (If Starting Fresh)
 
-1. Open **SportsAlgo — Website Bookings** in Google Sheets.
-2. **Extensions → Apps Script**. A new tab opens with an empty `Code.gs`.
-3. Delete what's there, paste in the whole of `admin/Code.gs` from this folder, and click **Save** (the disk icon).
-4. At the top of the file, `NOTIFY_EMAIL` is already set to `sanidhya494@gmail.com`. Add more addresses separated by commas if needed.
-5. Pick **setup** in the function menu next to **Run**, then click **Run**.
-   - Google asks for permission: **Review permissions** → choose your account → **Advanced** → **Go to (project name) (unsafe)** → **Allow**. ("Unsafe" only means Google hasn't reviewed your own script.)
-   - Back in the sheet, you should now see the Dashboard, Bookings, School & venue requests and Enquiries tabs.
-6. **Deploy → New deployment** → click the gear icon → **Web app**.
-   - Execute as: **Me**
-   - Who has access: **Anyone**
-   - Click **Deploy** and copy the **Web app URL**. It ends in `/exec`.
-7. Paste that URL into `site/site-config.js` → `BOOKINGS_SHEET_URL`, then redeploy the website.
+1. Open [sheets.google.com](https://sheets.google.com) and create a blank spreadsheet named `SportsAlgo bookings`.
+2. Open **Extensions -> Apps Script**, replace the default script with the contents of `admin/Code.gs`, and run `setupSheets()` once (you will grant Google Sheets + MailApp permissions once).
+3. In Apps Script **Project Settings -> Script Properties**, set:
+   - `ADMIN_HMAC_SECRET`: a cryptographically strong random 32+ byte hex secret matching `APPS_SCRIPT_ADMIN_SECRET` in `.env.local` / Vercel.
+   - `SPREADSHEET_ID`: your Google Sheet ID from the browser URL (`/d/<SPREADSHEET_ID>/edit`).
+4. Deploy as a **Web app** (`Deploy -> Manage deployments` or `New deployment`):
+   - **Execute as:** `Me`
+   - **Who has access:** `Anyone` (anonymous HTTP requests can reach `doPost`, where public payloads append `New` rows and admin payloads require a valid HMAC-SHA256 signature + nonce).
+5. Copy the `/exec` URL into:
+   - `.env` -> `BOOKINGS_SHEET_URL`
+   - `.env.local` & Vercel -> `APPS_SCRIPT_ADMIN_URL`
 
-To check it's working: in the Apps Script editor, pick **testBooking** and click **Run**. A test row appears in Bookings and the alert email arrives. Delete the row afterwards. Then make a real test booking on the live site.
+## Updating an Existing Production Deployment
 
-## Good to know
+See [docs/APPS_SCRIPT_DEPLOYMENT.md](../docs/APPS_SCRIPT_DEPLOYMENT.md) for the step-by-step live deployment and verification checklist before toggling `ENABLE_SHEETS_WRITES="true"`.
 
-- **"Anyone" access** only lets someone *add* a row by sending data to the URL. Nobody can read the sheet unless it's shared with them.
-- **If you edit Code.gs later**, use **Deploy → Manage deployments → Edit (pencil) → Version: New version → Deploy**. This keeps the same URL. "New deployment" would make a new URL.
-- **Sharing with the team:** share the sheet like any Google Sheet (Editor for people who update statuses). The Google Sheets phone app works well for checking it on the go.
-- **WhatsApp still runs alongside it.** The visitor's message still opens in WhatsApp, so you can reply there. The sheet means a request isn't lost if they never tap Send.
-- **Limits:** Gmail accounts can send about 100 alert emails a day from Apps Script, which is plenty here.
+---
+
+**Tabs created by `setupSheets()`:**
+- `Overview` — status counts and upcoming matches
+- `Bookings` — one row per booking (`Status` starts as `New`, newest on row 2)
+- `School & venue requests` — multi-day / school / turf venue requests
+- `Enquiries` — contact form messages

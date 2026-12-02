@@ -1,70 +1,74 @@
-# SportsAlgo Website
+# SportsAlgo — Unified Public Website & Admin PWA
 
-Official website for **SportsAlgo** — 4K match coverage, automated highlights, and AI performance analytics for grassroots and competitive sport in Delhi NCR.
+SportsAlgo is a unified full-stack project combining:
 
-Built as an ultra-fast, static website with zero-backend overhead, direct WhatsApp booking/enquiry flows, and an interactive Google Maps ground picker.
+1. **Public Customer Website** (`/`, `/home`, `/services`, `/process`, `/about`, `/faq`, `/contact`, `/book`):
+   - Static HTML/CSS/JS built from `source/*.dc.html` into `site/` by `tools/build.py`.
+   - Sports match coverage & highlights booking calculator, interactive Leaflet + OpenStreetMap ground pin picker, WhatsApp booking handover, and Google Apps Script spreadsheet + email notifications.
+2. **Private Admin PWA** (`/admin/`, `/admin/login`, `/admin/bookings`, `/admin/calendar`, `/admin/events`, `/admin/enquiries`, `/admin/payments`, `/admin/settings`):
+   - React + TypeScript + Tailwind CSS Progressive Web App built into `site/admin/` by Vite (`base: '/admin/'`).
+   - Protected by Firebase Google Sign-In + server-side `firebase-admin` token revocation check + single administrator allowlist (`ADMIN_ALLOWED_EMAIL`, `ADMIN_ALLOWED_UID`).
+   - Installable on desktop and mobile devices with `/admin/manifest.webmanifest` and `/admin/sw.js` strictly scoped to `/admin/`.
+3. **Vercel Serverless API & Extended Google Apps Script Backend** (`/api/admin/*` -> `admin/Code.gs`):
+   - Zero service-account Google Sheets API credentials required.
+   - All admin reads and writes use HMAC-SHA256 signed POST envelopes sent from Vercel serverless functions to the extended Google Apps Script Web App (`admin/Code.gs`), serialized through `LockService.getScriptLock()`.
 
 ---
 
-## 🚀 Quick Start
+## Quick Start (Local Development)
 
 ### 1. Prerequisites
-- Python 3.8+ (for page bundling)
-- Modern web browser
+- **Node.js** >= 20 (tested on Node v22)
+- **Python 3** (used by `tools/build.py` to compile `source/*.dc.html` -> `site/`)
 
-
-### 3. Build the Site
-Generate `site/site-config.js` and compile all pages:
+### 2. Install Dependencies
 ```bash
-python tools/build.py
+npm install
 ```
 
-### 4. Run Locally
-Open `site/index.html` directly in your browser, or serve it with Python:
+### 3. Configure Environment Variables
+Ensure root `.env` (public build vars) and `.env.local` (server + Firebase + Apps Script admin secrets) are populated based on `.env.example`.
+
+Key variables in `.env`:
+- `WHATSAPP_NUMBER`
+- `BOOKINGS_SHEET_URL`
+
+Key variables in `.env.local`:
+- `VITE_FIREBASE_*` (Firebase web app configuration for `sportsalgo-pwa`)
+- `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY` (or `FIREBASE_SERVICE_ACCOUNT_PATH` / `FIREBASE_SERVICE_ACCOUNT_JSON`)
+- `ADMIN_ALLOWED_EMAIL`, `ADMIN_ALLOWED_UID`
+- `APPS_SCRIPT_ADMIN_URL`
+- `APPS_SCRIPT_ADMIN_SECRET` (must match `ADMIN_HMAC_SECRET` in Apps Script Script Properties)
+- `ENABLE_SHEETS_WRITES="false"` (set to `"true"` only after deploying and verifying `admin/Code.gs`)
+
+### 4. Run Unified Local Dev Server
 ```bash
-python -m http.server 3000 --directory site
+npm run dev
 ```
-Visit `http://localhost:3000`.
+This builds the public site into `site/` and starts Vite + integrated middleware on `http://localhost:3000`:
+- Public website: `http://localhost:3000/` and `http://localhost:3000/book`
+- Admin PWA: `http://localhost:3000/admin/`
+- API endpoints: `http://localhost:3000/api/admin/health`
 
 ---
 
-## 📁 Project Structure
+## Build, Verification & Scripts
 
-```text
-├── .env                # Local secrets (never committed — ignored by git)
-├── .env.example        # Environment variable template
-├── .gitignore          # Git ignore rules
-├── HANDOVER.md         # Detailed handover and launch checklist
-├── vercel.json         # Vercel deployment configuration
-├── source/             # Editable source pages (.dc.html)
-│   ├── About.dc.html
-│   ├── Book.dc.html    # Booking flow with ground picker & WhatsApp submit
-│   ├── Contact.dc.html
-│   ├── FAQ.dc.html
-│   ├── Footer.dc.html
-│   ├── LogoWall.dc.html
-│   ├── Main.dc.html    # Home page
-│   ├── Nav.dc.html
-│   ├── Process.dc.html
-│   └── Services.dc.html
-├── site/               # Production build output (served to visitors)
-│   ├── index.html
-│   ├── site-config.js  # Generated config (loaded by browser)
-│   ├── maps.js         # Google Maps Places & reverse geocoding runtime
-│   ├── support.js      # Minimal component runtime
-│   └── _blob/          # Static assets (logos, video previews)
-└── tools/
-    └── build.py        # Compiles source/ and .env into site/
-```
+| Command | Purpose |
+| :--- | :--- |
+| `npm run dev` | Build `site/*.html` + serve public site, `/admin/`, and `/api/admin/*` locally on port 3000 |
+| `npm run build:public` | Run `python tools/build.py` to rebuild public pages into `site/` |
+| `npm run build` | Build public pages, run `tsc --noEmit`, and build Admin PWA into `site/admin/` |
+| `npm test` | Run Vitest unit & Apps Script contract tests |
+| `npm run lint` | Run ESLint with `--max-warnings 0` across `src/`, `server/`, `api/` |
+| `npm run preview` | Preview built output via Vite |
 
 ---
 
-## 🌐 Deploy to Vercel
+## Documentation
 
-1. Push this repository to GitHub.
-2. In Vercel, click **Add New → Project** and import your repository.
-3. In **Settings → Environment Variables**, add:
-   - `WHATSAPP_NUMBER`
-   - `GOOGLE_MAPS_API_KEY`
-   - `GOOGLE_MAPS_MAP_ID` (optional)
-4. Deploy! The configured `vercel.json` will automatically run `python3 tools/build.py` and publish the `site` directory with clean routes.
+- [Integration Architecture & Vercel Setup](docs/INTEGRATION_GUIDE.md)
+- [Google Apps Script Setup & Deployment Runbook](docs/APPS_SCRIPT_DEPLOYMENT.md)
+- [Spreadsheet Schema & Apps Script Setup](admin/SETUP.md)
+- [Future Automated Customer Confirmation Design](docs/CUSTOMER_CONFIRMATION_DESIGN.md)
+- [Original Website Handover Notes](HANDOVER.md)

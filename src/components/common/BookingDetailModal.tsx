@@ -1,0 +1,383 @@
+import React, { useState, useEffect } from 'react';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import {
+  BOOKING_STATUSES,
+  BookingRecord,
+  BookingStatus,
+} from '@/types';
+import { useAuth } from '@/context/AuthContext';
+import { apiClient, ApiError, createOperationId } from '@/services/apiClient';
+import { useNetworkStatus } from '@/hooks/useNetworkStatus';
+import { ADMIN_SNAPSHOT_QUERY_KEY } from '@/hooks/useAdminSnapshot';
+import { StatusBadge } from '@/components/common/StatusBadge';
+import { ConfirmDialog } from '@/components/common/ConfirmDialog';
+import {
+  X,
+  Phone,
+  Mail,
+  MapPin,
+  MessageSquare,
+  Save,
+  AlertCircle,
+  CheckCircle2,
+  ExternalLink,
+  WifiOff,
+} from 'lucide-react';
+import clsx from 'clsx';
+
+interface BookingDetailModalProps {
+  booking: BookingRecord | null;
+  onClose: () => void;
+  onUpdated?: (updated: BookingRecord) => void;
+}
+
+export const BookingDetailModal: React.FC<BookingDetailModalProps> = ({
+  booking,
+  onClose,
+  onUpdated,
+}) => {
+  const { getIdToken } = useAuth();
+  const isOnline = useNetworkStatus();
+  const queryClient = useQueryClient();
+
+  const [draftStatus, setDraftStatus] = useState<BookingStatus>('New');
+  const [draftNotes, setDraftNotes] = useState('');
+  const [confirmCancelOpen, setConfirmCancelOpen] = useState(false);
+  const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(
+    null
+  );
+
+  useEffect(() => {
+    if (booking) {
+      setDraftStatus(booking.status);
+      setDraftNotes(booking.internalNotes || '');
+      setFeedback(null);
+      setConfirmCancelOpen(false);
+    }
+  }, [booking]);
+
+  const updateMutation = useMutation({
+    mutationFn: async (payload: {
+      ref: string;
+      status: BookingStatus;
+      expectedStatus: BookingStatus;
+      internalNotes: string;
+      operationId: string;
+    }) => {
+      const token = await getIdToken();
+      return apiClient.updateBooking(token, payload);
+    },
+    onSuccess: (updated) => {
+      setFeedback({
+        type: 'success',
+        message: `Verified in Google Sheets: ${updated.ref} updated to "${updated.status}".`,
+      });
+      setConfirmCancelOpen(false);
+      queryClient.invalidateQueries({ queryKey: ADMIN_SNAPSHOT_QUERY_KEY });
+      onUpdated?.(updated);
+    },
+    onError: (err: unknown) => {
+      setConfirmCancelOpen(false);
+      const msg =
+        err instanceof ApiError || err instanceof Error
+          ? err.message
+          : 'Failed to update booking in Google Sheets.';
+      setFeedback({ type: 'error', message: msg });
+    },
+  });
+
+  if (!booking) return null;
+
+  const hasChanges =
+    draftStatus !== booking.status || draftNotes !== (booking.internalNotes || '');
+
+  const handleSave = () => {
+    if (!isOnline || booking.duplicateRef) return;
+    if (draftStatus === 'Cancelled' && booking.status !== 'Cancelled') {
+      setConfirmCancelOpen(true);
+      return;
+    }
+    updateMutation.mutate({
+      ref: booking.ref,
+      status: draftStatus,
+      expectedStatus: booking.status,
+      internalNotes: draftNotes,
+      operationId: createOperationId(),
+    });
+  };
+
+  const cleanPhone = booking.phone.replace(/[^0-9]/g, '');
+  const mapsUrl =
+    booking.mapPin ||
+    (booking.ground
+      ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(booking.ground)}`
+      : '');
+
+  return (
+    <>
+      <div
+        className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 sm:p-4 backdrop-blur-md"
+        role="dialog"
+        aria-modal="true"
+      >
+        <div className="relative w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-3xl border border-white/15 bg-dark-card p-5 sm:p-6 shadow-2xl">
+          <div className="flex items-start justify-between border-b border-white/10 pb-4">
+            <div>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <h3 className="font-mono text-xl font-bold text-white">{booking.ref || 'NO-REF'}</h3>
+                <StatusBadge status={booking.status} />
+              </div>
+              <p className="mt-1 font-mono text-[11px] text-typography-faint">
+                Received: {booking.receivedDisplay || booking.received || 'Unknown'}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close modal"
+              className="rounded-full p-1.5 text-typography-faint hover:bg-white/5 hover:text-white transition-colors"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          </div>
+
+          {booking.duplicateRef && (
+            <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-red-500/30 bg-red-500/10 p-3.5 text-xs text-red-300">
+              <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
+              <p>
+                <strong>Duplicate Reference Detected:</strong> Multiple rows in the sheet share{' '}
+                <span className="font-mono">{booking.ref}</span>. Updates are blocked to prevent
+                modifying the wrong record. Resolve duplicates in Google Sheets first.
+              </p>
+            </div>
+          )}
+
+          {feedback && (
+            <div
+              className={clsx(
+                'mt-4 flex items-start gap-2.5 rounded-2xl border p-3.5 text-xs',
+                feedback.type === 'success'
+                  ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
+                  : 'border-red-500/30 bg-red-500/10 text-red-300'
+              )}
+            >
+              {feedback.type === 'success' ? (
+                <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" />
+              ) : (
+                <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
+              )}
+              <p className="leading-relaxed">{feedback.message}</p>
+            </div>
+          )}
+
+          <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 text-xs">
+            <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-4 space-y-2">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-typography-subtle">
+                Customer &amp; Contact
+              </span>
+              <p className="text-sm font-bold text-white">{booking.name || 'Unnamed Customer'}</p>
+              <p className="text-typography-muted">{booking.team || 'Individual / No team'}</p>
+              <div className="pt-2 space-y-1.5 text-typography-muted">
+                <div className="flex items-center gap-2">
+                  <Phone className="h-3.5 w-3.5 text-typography-faint" />
+                  <span>{booking.phone || 'Not provided'}</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Mail className="h-3.5 w-3.5 text-typography-faint" />
+                  <span className="truncate">{booking.email || 'Not provided'}</span>
+                </div>
+                <div className="text-[11px] text-typography-faint">
+                  WhatsApp Updates:{' '}
+                  <strong className="text-white">{booking.whatsappUpdates || '—'}</strong>
+                </div>
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-4 space-y-2">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-typography-subtle">
+                Match &amp; Pricing
+              </span>
+              <p className="text-sm font-bold text-white">
+                {booking.sport || 'Sport N/A'} · {booking.service || 'Service N/A'}
+              </p>
+              <p className="text-typography-muted">
+                {booking.matchDateDisplay || booking.matchDate || 'Date TBD'} ·{' '}
+                <span className="font-mono text-white">{booking.kickoff || 'Time TBD'}</span> (
+                {booking.hours}h · {booking.rate || 'Standard'})
+              </p>
+              <div className="pt-2 flex items-center justify-between border-t border-white/5">
+                <div>
+                  <span className="block text-[10px] text-typography-faint font-mono">
+                    EST. TOTAL
+                  </span>
+                  <span className="font-mono text-sm font-bold text-white">
+                    ₹{booking.estTotal.toLocaleString('en-IN')}
+                  </span>
+                </div>
+                <div className="text-right">
+                  <span className="block text-[10px] text-typography-faint font-mono">
+                    50% ADVANCE
+                  </span>
+                  <span className="font-mono text-sm font-bold text-emerald-400">
+                    ₹{booking.advance.toLocaleString('en-IN')}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-4 rounded-2xl border border-white/10 bg-white/[0.02] p-4 space-y-3 text-xs">
+            <div className="flex items-start justify-between gap-2">
+              <div>
+                <span className="font-mono text-[10px] uppercase tracking-wider text-typography-subtle">
+                  Ground / Venue
+                </span>
+                <p className="mt-1 text-sm font-medium text-white">
+                  {booking.ground || 'No ground specified'}
+                </p>
+              </div>
+              {mapsUrl && (
+                <a
+                  href={mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3 py-2 font-mono text-[11px] text-white hover:border-brand-red hover:text-brand-red transition-colors"
+                >
+                  <MapPin className="h-3.5 w-3.5 text-brand-red" />
+                  <span>Open Maps</span>
+                  <ExternalLink className="h-3 w-3" />
+                </a>
+              )}
+            </div>
+
+            {booking.notes && (
+              <div className="border-t border-white/5 pt-2.5">
+                <span className="font-mono text-[10px] uppercase tracking-wider text-typography-subtle">
+                  Customer Notes
+                </span>
+                <p className="mt-1 text-typography-soft leading-relaxed">{booking.notes}</p>
+              </div>
+            )}
+
+            {cleanPhone && (
+              <div className="flex flex-wrap gap-2 pt-2 border-t border-white/5">
+                <a
+                  href={`tel:${booking.phone}`}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 font-mono text-xs text-white hover:bg-white/10 transition-colors"
+                >
+                  <Phone className="h-3.5 w-3.5" />
+                  Call Customer
+                </a>
+                <a
+                  href={`https://wa.me/${cleanPhone}?text=${encodeURIComponent(
+                    `Hi ${booking.name || ''}, this is SportsAlgo regarding your booking ${booking.ref} (${booking.sport} on ${booking.matchDateDisplay || booking.matchDate} at ${booking.kickoff}).`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2 font-mono text-xs font-semibold text-white hover:bg-emerald-500 transition-colors"
+                >
+                  <MessageSquare className="h-3.5 w-3.5" />
+                  WhatsApp Customer
+                </a>
+              </div>
+            )}
+          </div>
+
+          <div className="mt-5 rounded-2xl border border-white/10 bg-white/[0.02] p-4 space-y-4">
+            <div>
+              <label className="block font-mono text-[10px] uppercase tracking-wider text-typography-subtle mb-2">
+                Update Booking Status
+              </label>
+              <div className="flex flex-wrap gap-2">
+                {BOOKING_STATUSES.map((s) => (
+                  <button
+                    key={s}
+                    type="button"
+                    disabled={!isOnline || updateMutation.isPending}
+                    onClick={() => setDraftStatus(s)}
+                    className={clsx(
+                      'rounded-full px-3 py-1.5 font-mono text-xs transition-all',
+                      draftStatus === s
+                        ? 'bg-brand-red text-white font-bold shadow-sm'
+                        : 'border border-white/10 text-typography-muted hover:border-white/25 hover:text-white',
+                      (!isOnline || updateMutation.isPending) && 'opacity-50 cursor-not-allowed'
+                    )}
+                  >
+                    {s}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <label
+                htmlFor="booking-internal-notes"
+                className="block font-mono text-[10px] uppercase tracking-wider text-typography-subtle mb-1.5"
+              >
+                Internal Notes (Synced to Sheet Column T)
+              </label>
+              <textarea
+                id="booking-internal-notes"
+                rows={3}
+                disabled={!isOnline || updateMutation.isPending}
+                value={draftNotes}
+                onChange={(e) => setDraftNotes(e.target.value)}
+                placeholder="Add coordinator assignment, advance UPI ref, camera crew notes..."
+                className="w-full rounded-xl border border-white/10 bg-dark-field px-3.5 py-2.5 text-xs text-white placeholder-typography-faint focus:border-brand-red focus:outline-none disabled:opacity-50"
+              />
+            </div>
+
+            {!isOnline && (
+              <div className="flex items-center gap-2 text-xs text-red-300 font-mono">
+                <WifiOff className="h-3.5 w-3.5" />
+                <span>You are offline. Administrative updates are disabled until reconnected.</span>
+              </div>
+            )}
+
+            <div className="flex items-center justify-end gap-3 pt-1">
+              <button
+                type="button"
+                onClick={onClose}
+                className="rounded-xl border border-white/10 px-4 py-2 font-mono text-xs text-typography-muted hover:text-white transition-colors"
+              >
+                Close
+              </button>
+              <button
+                type="button"
+                disabled={
+                  !isOnline ||
+                  !hasChanges ||
+                  Boolean(booking.duplicateRef) ||
+                  updateMutation.isPending
+                }
+                onClick={handleSave}
+                className="inline-flex items-center gap-2 rounded-xl bg-brand-red px-5 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-white hover:bg-brand-redHover transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                <Save className="h-3.5 w-3.5" />
+                {updateMutation.isPending ? 'Saving...' : 'Save to Sheet'}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ConfirmDialog
+        open={confirmCancelOpen}
+        title="Confirm Booking Cancellation"
+        description={`Are you sure you want to mark booking ${booking.ref} (${booking.name}) as Cancelled? The record will remain preserved in Google Sheets.`}
+        confirmLabel="Yes, Mark Cancelled"
+        isBusy={updateMutation.isPending}
+        onCancel={() => setConfirmCancelOpen(false)}
+        onConfirm={() =>
+          updateMutation.mutate({
+            ref: booking.ref,
+            status: 'Cancelled',
+            expectedStatus: booking.status,
+            internalNotes: draftNotes,
+            operationId: createOperationId(),
+          })
+        }
+      />
+    </>
+  );
+};

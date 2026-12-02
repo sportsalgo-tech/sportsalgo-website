@@ -1,0 +1,152 @@
+/// <reference types="vitest" />
+import fs from 'fs';
+import path from 'path';
+import { defineConfig, loadEnv, Plugin } from 'vite';
+import react from '@vitejs/plugin-react';
+
+const PUBLIC_REWRITES: Record<string, string> = {
+  '/': 'index.html',
+  '/home': 'Main.dc.html',
+  '/services': 'Services.dc.html',
+  '/process': 'Process.dc.html',
+  '/about': 'About.dc.html',
+  '/faq': 'FAQ.dc.html',
+  '/contact': 'Contact.dc.html',
+  '/book': 'Book.dc.html',
+};
+
+const MIME_TYPES: Record<string, string> = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.svg': 'image/svg+xml',
+  '.ico': 'image/x-icon',
+  '.mp4': 'video/mp4',
+};
+
+function serveStaticFile(filePath: string, res: import('http').ServerResponse): boolean {
+  if (!fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) {
+    return false;
+  }
+  const ext = path.extname(filePath).toLowerCase();
+  res.setHeader('Content-Type', MIME_TYPES[ext] || 'application/octet-stream');
+  fs.createReadStream(filePath).pipe(res);
+  return true;
+}
+
+function integratedDevPlugin(): Plugin {
+  const siteRoot = path.resolve(__dirname, './site');
+
+  return {
+    name: 'sportsalgo-integrated-dev',
+    configureServer(server) {
+      server.middlewares.use(async (req, res, next) => {
+        if (!req.url) return next();
+        const pathname = req.url.split('?')[0];
+
+        // 1. Handle Protected Admin API routes
+        if (pathname.startsWith('/api/')) {
+          const routeMap: Record<string, string> = {
+            '/api/admin/health': '/api/admin/health.ts',
+            '/api/admin/auth/verify': '/api/admin/auth/verify.ts',
+            '/api/admin/snapshot': '/api/admin/snapshot.ts',
+            '/api/admin/dashboard': '/api/admin/dashboard.ts',
+            '/api/admin/bookings': '/api/admin/bookings.ts',
+            '/api/admin/events': '/api/admin/events.ts',
+            '/api/admin/enquiries': '/api/admin/enquiries.ts',
+          };
+
+          const target = routeMap[pathname];
+          if (!target) {
+            res.statusCode = 404;
+            res.setHeader('Content-Type', 'application/json');
+            res.end(JSON.stringify({ success: false, error: 'API route not found' }));
+            return;
+          }
+
+          try {
+            const mod = await server.ssrLoadModule(target);
+            await mod.default(req, res);
+          } catch (err) {
+            console.error('[Dev API Error]', err);
+            res.statusCode = 500;
+            res.setHeader('Content-Type', 'application/json');
+            res.end(
+              JSON.stringify({
+                success: false,
+                error: err instanceof Error ? err.message : 'Local API execution error',
+              })
+            );
+          }
+          return;
+        }
+
+        // 2. Redirect bare /admin to /admin/ so Vite base matching is consistent
+        if (pathname === '/admin') {
+          res.statusCode = 302;
+          res.setHeader('Location', '/admin/');
+          res.end();
+          return;
+        }
+
+        // 3. Let Vite handle everything under /admin/ (SPA, HMR, admin-public)
+        if (pathname.startsWith('/admin/')) {
+          return next();
+        }
+
+        // 4. Serve Public Website routes and static assets from site/
+        const mappedPublic = PUBLIC_REWRITES[pathname];
+        if (mappedPublic && serveStaticFile(path.join(siteRoot, mappedPublic), res)) {
+          return;
+        }
+
+        const safeRel = path.normalize(pathname).replace(/^(\.\.(\/|\\|$))+/, '');
+        const candidate = path.join(siteRoot, safeRel);
+        if (candidate.startsWith(siteRoot) && serveStaticFile(candidate, res)) {
+          return;
+        }
+
+        return next();
+      });
+    },
+  };
+}
+
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), '');
+  for (const [key, value] of Object.entries(env)) {
+    if (process.env[key] === undefined) {
+      process.env[key] = value;
+    }
+  }
+
+  return {
+    base: '/admin/',
+    publicDir: 'admin-public',
+    plugins: [react(), integratedDevPlugin()],
+    resolve: {
+      alias: {
+        '@': path.resolve(__dirname, './src'),
+        '@server': path.resolve(__dirname, './server'),
+      },
+    },
+    build: {
+      outDir: 'site/admin',
+      emptyOutDir: true,
+    },
+    server: {
+      port: 3000,
+    },
+    test: {
+      globals: true,
+      environment: 'jsdom',
+      setupFiles: ['./tests/setup.ts'],
+      include: ['tests/**/*.{test,spec}.{ts,tsx}'],
+    },
+  };
+});
