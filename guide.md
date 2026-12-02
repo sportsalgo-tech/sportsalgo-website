@@ -32,6 +32,8 @@ Add these variables in **Vercel Dashboard -> Project Settings -> Environment Var
 | :--- | :--- | :--- | :--- |
 | `WHATSAPP_NUMBER` | `919205898007` | Production, Preview | Digits only (country code + number, no `+`, no spaces). |
 | `BOOKINGS_SHEET_URL` | `https://script.google.com/macros/s/<ID>/exec` | Production, Preview | Paste **only the `https://.../exec` URL** — do **not** include `BOOKINGS_SHEET_URL:` or surrounding quotes. |
+| `VITE_GOOGLE_MAPS_API_KEY` | Website-restricted Google Maps browser key (`AIza...`) | Production, Preview | Enables the searchable Google Map & Places API (New) ground picker on `/book`. Restrict HTTP referrers and APIs in Google Cloud Console (Section 4B). |
+| `VITE_GOOGLE_MAP_ID` | Production Google Maps Map ID *(recommended)* | Production, Preview | Map ID for `AdvancedMarkerElement` created under Google Cloud **Map Management** (falls back to `DEMO_MAP_ID` until set). |
 
 ### B. Admin PWA Frontend Variables (Public Firebase Web Config)
 
@@ -82,16 +84,30 @@ Your Vercel Serverless API communicates exclusively with `admin/Code.gs` via HMA
 
 ---
 
-## 4. Firebase Console Configuration (Authorized Domains)
+## 4. Firebase Console & Google Cloud Maps Configuration
 
+### A. Firebase Console Authorized Domains
 1. Go to **Firebase Console -> `sportsalgo-pwa` -> Authentication -> Settings -> Authorized domains**.
 2. Ensure **all** of these domains are listed:
    - `sportsalgo.in`
    - `www.sportsalgo.in`
-   - Your production Vercel domain (`<your-project>.vercel.app`)
+   - Your production Vercel domain (`<your-project>.vercel.app`, e.g., `sportsalgo-website-site.vercel.app`)
    - `localhost` (for local development)
 3. Ensure **Google** is enabled under **Authentication -> Sign-in method**.
 4. Do **not** manually pre-create UIDs or set `ADMIN_ALLOWED_UID`. Each authorized admin (`Sehgal.piyush.91@gmail.com`, `sanidhya494@gmail.com`, and `bhomeruturaj@gmail.com`) will automatically receive a Firebase UID on first Google Sign-In.
+
+### B. Google Cloud Console Restrictions (`VITE_GOOGLE_MAPS_API_KEY` & `VITE_GOOGLE_MAP_ID`)
+1. Go to **Google Cloud Console -> APIs & Services -> Library** and ensure **ONLY** these two APIs are enabled for this key:
+   - **Maps JavaScript API**
+   - **Places API (New)**
+2. Open **Credentials -> Browser API Key (`VITE_GOOGLE_MAPS_API_KEY`)**:
+   - **Application restrictions:** Select **Websites (HTTP referrers)** and allow:
+     - `https://sportsalgo-website-site.vercel.app/*`
+     - `https://sportsalgo.in/*`
+     - `https://www.sportsalgo.in/*`
+     - `http://localhost:3000/*` *(for local testing)*
+   - **API restrictions:** Restrict key -> allow strictly **Maps JavaScript API** and **Places API (New)**.
+3. *(Recommended for full vector styling & telemetry)* Go to **Google Maps Platform -> Map Management -> Create Map ID**, choose **JavaScript / Vector**, and set its ID in Vercel as `VITE_GOOGLE_MAP_ID` (then redeploy).
 
 ---
 

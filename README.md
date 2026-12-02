@@ -4,7 +4,7 @@ SportsAlgo is a unified full-stack project combining:
 
 1. **Public Customer Website** (`/`, `/home`, `/services`, `/process`, `/about`, `/faq`, `/contact`, `/book`):
    - Static HTML/CSS/JS built from `source/*.dc.html` into `site/` by `tools/build.py`.
-   - Sports match coverage & highlights booking calculator, interactive Leaflet + OpenStreetMap ground pin picker, WhatsApp booking handover, and Google Apps Script spreadsheet + email notifications.
+   - Sports match coverage & highlights booking calculator, interactive Google Maps & Places API (New) ground picker, WhatsApp booking handover, and Google Apps Script spreadsheet + email notifications.
 2. **Private Admin PWA** (`/admin/`, `/admin/login`, `/admin/bookings`, `/admin/calendar`, `/admin/events`, `/admin/enquiries`, `/admin/payments`, `/admin/settings`):
    - React + TypeScript + Tailwind CSS Progressive Web App built into `site/admin/` by Vite (`base: '/admin/'`).
    - Protected by Firebase Google Sign-In + server-side `firebase-admin` token revocation check + verified administrator email allowlist (`ADMIN_ALLOWED_EMAILS`).
@@ -32,6 +32,7 @@ Ensure root `.env` (public build vars) and `.env.local` (server + Firebase + App
 Key variables in `.env`:
 - `WHATSAPP_NUMBER`
 - `BOOKINGS_SHEET_URL`
+- `VITE_GOOGLE_MAPS_API_KEY`, `VITE_GOOGLE_MAP_ID` *(also supported in `.env.local`)*
 
 Key variables in `.env.local`:
 - `VITE_FIREBASE_*` (Firebase web app configuration for `sportsalgo-pwa`)

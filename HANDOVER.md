@@ -8,10 +8,9 @@ It runs as a plain static site with no backend server. Bookings, school/venue qu
 site/               ← deploy this folder (it is the live website)
   index.html        home page
   Main / Services / Process / About / FAQ / Contact / Book .dc.html
-  site-config.js    ← THE ONLY FILE TO EDIT: WhatsApp number (set) + booking sheet URL
-  maps.js           map ground picker (booking page): OpenStreetMap, no key
+  site-config.js    ← THE ONLY FILE TO EDIT: WhatsApp number, booking sheet URL, & Google Maps key
+  maps.js           map ground picker (booking page): Google Maps JS API + Places API (New)
   booking-log.js    sends each request to the booking sheet
-  vendor/leaflet/   map library (Leaflet 1.9.4, bundled so there's nothing extra to load)
   support.js        small runtime that renders the pages
   _blob/            logos, badminton video, cover image
   vercel.json       pretty URLs (/services, /book …) and caching
@@ -57,17 +56,12 @@ Tip for the team: use the **WhatsApp Business app** on this number. Set up a "Ne
 
 ---
 
-## 3. Map ground picker (no key, no billing)
+## 3. Google Maps & Places Ground Picker
 
-Shown on the booking page when a visitor picks **"Another ground"**: search suggestions as they type, a map with a red pin they can drag, tap-to-pin, and "Use my location". The pin goes into the WhatsApp message and the booking sheet as a Google Maps link, so the team opens it in Google Maps as usual.
+Shown on the booking page (`/book`) when a visitor picks **"Another ground"**: searchable Places API (New) `PlaceAutocompleteElement` biased toward Delhi NCR / India, interactive Google Map with draggable `AdvancedMarkerElement`, tap-to-pin, "Use my location", and free `api=1` Get Directions / Open in Google Maps links.
 
-Nothing to set up. It uses free OpenStreetMap services instead of Google Maps, so there is no API key and no card:
-
-- Map: Leaflet 1.9.4 (bundled in `site/vendor/leaflet/`) with OpenStreetMap tiles. The © OpenStreetMap credit in the corner of the map is required. Leave it in.
-- Search suggestions and address lookup: Photon (`photon.komoot.io`), a free OpenStreetMap search service. It is fair-use and has no uptime guarantee. If it's ever slow or down, the visitor just types the ground name and the booking still goes through.
-- In dark mode the map tiles are colour-inverted to match the site.
-
-Search is less complete than Google's for small private turfs. If that becomes a problem, Google Maps can be added later. It needs a Google Cloud billing account (the older version of `maps.js` in the v2 handover has that code).
+- Uses strictly **Maps JavaScript API** + **Places API (New)** (`VITE_GOOGLE_MAPS_API_KEY`, `VITE_GOOGLE_MAP_ID`), lazy-loaded only when `"Another ground"` is selected.
+- If the Maps API key or network is unavailable, visitors can still type the ground name manually or use device GPS location without interrupting booking submission.
 
 ---
 

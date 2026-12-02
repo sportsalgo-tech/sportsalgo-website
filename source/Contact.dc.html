@@ -120,7 +120,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 <span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 16px; font-weight: 600">Fastest: WhatsApp us</span><span style="font-size: 13px; color: var(--muted)">Replies any day, usually within the hour</span></span>
 </a>
 <div style="border: 1px solid rgba(var(--ink),0.08); border-radius: 20px; overflow: hidden">
-<div style="padding: 20px 24px; display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: var(--subtle)">PHONE · MON–FRI, 10AM–6PM</span><a href="tel:01179646609" style="font-size: 17px; color: var(--fg); text-decoration: none">011-79646609</a></div>
+<div style="padding: 20px 24px; display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: var(--subtle)">PHONE · MON–FRI, 10AM–6PM</span><a href="{{phoneHref}}" style="font-size: 17px; color: var(--fg); text-decoration: none">{{phoneDisplay}}</a></div>
 <div style="padding: 20px 24px; border-top: 1px solid rgba(var(--ink),0.06); display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: var(--subtle)">EMAIL</span><a href="mailto:sportsalgo.in@gmail.com" style="font-size: 17px; color: var(--fg); text-decoration: none">sportsalgo.in@gmail.com</a></div>
 <div style="padding: 20px 24px; border-top: 1px solid rgba(var(--ink),0.06); display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: var(--subtle)">OFFICE</span><span style="font-size: 15px; line-height: 1.5">Tattva Technologies<br>Sector 9, Rohini, Delhi 110085</span></div>
 <div style="padding: 20px 24px; border-top: 1px solid rgba(var(--ink),0.06); display: flex; gap: 10px">
@@ -142,7 +142,12 @@ class Component extends DCLogic {
   renderVals() {
     var self = this;
     var cfg = (typeof window !== 'undefined' && window.SA_CONFIG) || {};
-    var wa = function (text) { return 'https://wa.me/' + String(cfg.WHATSAPP_NUMBER || '').replace(/[^0-9]/g, '') + '?text=' + encodeURIComponent(text); };
+    var waDigits = String(cfg.WHATSAPP_NUMBER || '919205898007').replace(/[^0-9]/g, '');
+    var phoneHref = 'tel:+' + waDigits;
+    var phoneDisplay = waDigits.length === 12 && waDigits.indexOf('91') === 0
+      ? '+91 ' + waDigits.slice(2, 7) + ' ' + waDigits.slice(7)
+      : '+' + waDigits;
+    var wa = function (text) { return 'https://wa.me/' + waDigits + '?text=' + encodeURIComponent(text); };
     var topics = ['General question', 'Tournament or league quote', 'Badminton analysis', 'Performance Pro waitlist', 'Something else'];
     var hints = [
       'How can we help?',
@@ -175,6 +180,8 @@ class Component extends DCLogic {
         try { window.open(wa(msg), '_blank', 'noopener'); } catch (err) {}
         self.setState({ sent: true, msg: msg });
       },
+      phoneHref: phoneHref,
+      phoneDisplay: phoneDisplay,
       waGeneral: wa('Hi SportsAlgo, I have a question.'),
       waSent: wa(this.state.msg || 'Hi SportsAlgo, I have a question.'),
       reset: function () { self.setState({ sent: false, msg: null }); }

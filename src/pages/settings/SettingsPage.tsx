@@ -166,11 +166,7 @@ export const SettingsPage: React.FC = () => {
           </div>
           <div className="space-y-3 text-xs">
             <div className="flex items-center justify-between border-b border-white/5 py-2">
-              <span className="text-typography-muted">Support Landline:</span>
-              <span className="font-mono text-white">011-79646609</span>
-            </div>
-            <div className="flex items-center justify-between border-b border-white/5 py-2">
-              <span className="text-typography-muted">WhatsApp Business:</span>
+              <span className="text-typography-muted">WhatsApp &amp; Support Phone:</span>
               <span className="font-mono text-white">+91 92058 98007</span>
             </div>
             <div className="flex items-center justify-between py-2">

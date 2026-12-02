@@ -184,26 +184,36 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 </div>
 </fieldset>
 <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 14px">
-<legend style="padding: 0; margin-bottom: 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: var(--subtle)">04 · GROUND</legend>
-<div style="display: flex; flex-wrap: wrap; gap: 8px">
-<sc-for list="{{grounds}}" as="g" hint-placeholder-count="5">
-<button class="sa-opt" type="button" onClick="{{g.pick}}" aria-pressed="{{g.pressed}}" style="{{g.style}}">{{g.label}}</button>
-</sc-for>
+<legend style="padding: 0; margin-bottom: 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: var(--subtle)">04 · GROUND (GOOGLE MAPS)</legend>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div id="sa-places-search-wrap" style="display: none; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; color: var(--muted)">Search Google Maps for a sports ground, turf or stadium</span>
+<div id="sa-places-search-box" style="width: 100%; max-width: 100%"></div>
 </div>
-<sc-if value="{{otherGround}}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; flex-direction: column; gap: 10px">
 <label style="position: relative; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted)">Ground name or address *
-<input id="sa-ground-input" name="ground_other" class="sa-field" type="text" required autocomplete="off" placeholder="Start typing — e.g. Rohini Sports Complex" style="min-height: 50px; padding: 0 14px; border: 1px solid rgba(var(--ink),0.12); border-radius: 12px; background-color: var(--field); color: var(--fg); font-family: Inter, sans-serif; font-size: 15px">
-<span id="sa-ground-suggest" style="display: none"></span>
+<input id="sa-ground-input" name="ground_other" class="sa-field" type="text" required autocomplete="off" placeholder="e.g. Rohini Sports Complex (filled automatically from search or type manually)" style="min-height: 50px; padding: 0 14px; border: 1px solid rgba(var(--ink),0.12); border-radius: 12px; background-color: var(--field); color: var(--fg); font-family: Inter, sans-serif; font-size: 15px">
 </label>
 <div style="display: flex; gap: 10px; flex-wrap: wrap">
 <button id="sa-use-location" class="sa-step" type="button" style="min-height: 44px; padding: 0 16px; border: 1px solid rgba(var(--ink),0.16); border-radius: 999px; background: none; color: var(--soft); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; cursor: pointer">USE MY LOCATION</button>
 <a id="sa-open-maps" class="sa-step" href="https://www.google.com/maps" target="_blank" rel="noopener" style="min-height: 44px; padding: 0 16px; display: inline-flex; align-items: center; border: 1px solid rgba(var(--ink),0.16); border-radius: 999px; color: var(--soft); text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em">OPEN GOOGLE MAPS</a>
 </div>
-<div id="sa-map-picker" style="height: 300px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(var(--ink),0.12); background-color: var(--field); display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 24px; font-size: 13px; line-height: 1.6; color: var(--subtle)">The map appears here on the live site — pick a suggestion, or drag the pin onto the exact pitch.</div>
+<div id="sa-map-picker" style="height: 320px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(var(--ink),0.12); background-color: var(--field); display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 24px; font-size: 13px; line-height: 1.6; color: var(--subtle)">Loading interactive Google Map… Search above, click anywhere on the map, or drag the red pin onto the exact pitch.</div>
+<div id="sa-selected-place-card">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
+<span id="sa-selected-badge" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.12em; color: #E05252">GOOGLE MAPS LOCATION · COORDINATOR CONFIRMS AVAILABILITY</span>
+<button id="sa-clear-pin" type="button" style="border: 0; background: none; padding: 4px 0; color: var(--subtle); font-family: 'JetBrains Mono', monospace; font-size: 11px; cursor: pointer; text-decoration: underline">CLEAR PIN</button>
+</div>
+<div>
+<div id="sa-selected-name" style="font-size: 15px; font-weight: 600; color: var(--fg)"></div>
+<div id="sa-selected-address" style="font-size: 13px; color: var(--muted); margin-top: 2px; line-height: 1.45"></div>
+</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<a id="sa-get-directions" href="https://www.google.com/maps" target="_blank" rel="noopener" style="min-height: 38px; padding: 0 14px; display: inline-flex; align-items: center; border-radius: 999px; background-color: #C41E1E; color: #FFFFFF; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em">GET DIRECTIONS</a>
+<a id="sa-card-open-maps" href="https://www.google.com/maps" target="_blank" rel="noopener" style="min-height: 38px; padding: 0 14px; display: inline-flex; align-items: center; border: 1px solid rgba(var(--ink),0.16); border-radius: 999px; color: var(--soft); text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em">OPEN IN GOOGLE MAPS</a>
+</div>
+</div>
 <p id="sa-place-status" style="margin: 0; font-size: 13px; color: var(--subtle)">No pin yet. Typing the ground name is enough — the pin just helps your coordinator find it.</p>
 </div>
-</sc-if>
 </fieldset>
 <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 16px">
 <legend style="padding: 0; margin-bottom: 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: var(--subtle)">05 · YOUR DETAILS</legend>
@@ -269,7 +279,7 @@ This number is on WhatsApp — send updates there too
 <div style="display: flex; gap: 10px"><span style="color: #C41E1E">—</span>Footage within 24–48 hours</div>
 <div style="display: flex; gap: 10px"><span style="color: #C41E1E">—</span>A field coordinator at your ground</div>
 </div>
-<p style="margin: 0; font-size: 13px; color: var(--subtle)">Need it sorted faster? <a href="{{waGeneral}}" target="_blank" rel="noopener" style="color: var(--fg)">WhatsApp us</a> or call <a href="tel:01179646609" style="color: var(--fg)">011-79646609</a>.</p>
+<p style="margin: 0; font-size: 13px; color: var(--subtle)">Need it sorted faster? <a href="{{waGeneral}}" target="_blank" rel="noopener" style="color: var(--fg)">WhatsApp us</a> or call <a href="{{phoneHref}}" style="color: var(--fg)">{{phoneDisplay}}</a>.</p>
 </aside>
 </section>
 </sc-if>
@@ -402,14 +412,19 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     this.state = {
-      who: 'team', service: 1, hours: 1, ground: -1, sport: 0, date: '', time: '', done: false, orgDone: false,
+      who: 'team', service: 1, hours: 1, sport: 0, date: '', time: '', done: false, orgDone: false,
       orgType: 0, orgService: 1, orgSports: { 0: true }, rows: [{ id: 1, date: '', hours: 3 }], nextId: 2
     };
   }
   renderVals() {
     var self = this, st = this.state;
     var cfg = (typeof window !== 'undefined' && window.SA_CONFIG) || {};
-    var wa = function (text) { return 'https://wa.me/' + String(cfg.WHATSAPP_NUMBER || '').replace(/[^0-9]/g, '') + '?text=' + encodeURIComponent(text); };
+    var waDigits = String(cfg.WHATSAPP_NUMBER || '919205898007').replace(/[^0-9]/g, '');
+    var phoneHref = 'tel:+' + waDigits;
+    var phoneDisplay = waDigits.length === 12 && waDigits.indexOf('91') === 0
+      ? '+91 ' + waDigits.slice(2, 7) + ' ' + waDigits.slice(7)
+      : '+' + waDigits;
+    var wa = function (text) { return 'https://wa.me/' + waDigits + '?text=' + encodeURIComponent(text); };
     var openWa = function (text) { try { window.open(wa(text), '_blank', 'noopener'); } catch (e) {} };
     var newRef = function () { var d = new Date(); var p = function (n) { return (n < 10 ? '0' : '') + n; }; return 'SA-' + p(d.getDate()) + p(d.getMonth() + 1) + '-' + Math.floor(1000 + Math.random() * 9000); };
     var fd = function (e) { var f = e && e.target; var o = {}; if (f && f.elements) { for (var k = 0; k < f.elements.length; k++) { var el = f.elements[k]; if (el.name) { o[el.name] = el.type === 'checkbox' ? el.checked : el.value; } } } return o; };
@@ -430,7 +445,6 @@ class Component extends DCLogic {
       { name: 'Coverage + Highlights', off: 1500, peak: 2000, price: 'from ₹1,500 / hour', tag: 'MOST BOOKED' },
       { name: 'Performance Pro', off: 0, peak: 0, price: '₹4,200 / match', tag: 'COMING SOON', disabled: true }
     ];
-    var G = ['Claygrounds, Faridabad', 'The Den, Ghitorni', 'Adidas Base, Chhatarpur', 'Gallant Play Arena', 'Another ground'];
     var isTeam = st.who !== 'org';
 
     // team pricing
@@ -449,7 +463,6 @@ class Component extends DCLogic {
     var rateNote = known
       ? (offPeak ? 'Off-peak rate applies — weekdays before 5pm.' : 'Peak rate applies — weekday evenings from 5pm and weekends.')
       : 'Off-peak (weekdays before 5pm) from ₹1,200 / hour · Peak (evenings and weekends) ₹1,600 / hour.';
-    var g = st.ground;
 
     // org
     var OT = [['School', 'School name', 'e.g. Delhi Public School, Rohini'], ['Venue / turf', 'Venue name', 'e.g. Claygrounds Arena'], ['Academy or club', 'Academy or club name', 'e.g. First Touch Football Academy'], ['Tournament organiser', 'Organisation name', 'e.g. Gurugram Pro League']];
@@ -496,12 +509,7 @@ class Component extends DCLogic {
       rateNote: rateNote,
       rateNoteStyle: 'display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 12px; font-size: 13px; line-height: 1.5; color: var(--soft); border: 1px solid ' + (known && !offPeak ? 'rgba(196,30,30,0.4)' : 'rgba(var(--ink),0.1)') + '; background-color: ' + (known && !offPeak ? 'rgba(196,30,30,0.06)' : 'rgba(var(--ink),0.03)'),
       rateDotStyle: 'flex-shrink: 0; width: 8px; height: 8px; border-radius: 999px; background-color: ' + (known && !offPeak ? '#C41E1E' : 'var(--subtle)'),
-      grounds: G.map(function (label, i) {
-        var on = g === i;
-        return { label: label, pressed: on ? 'true' : 'false', style: chip(on), pick: function () { self.setState({ ground: i }); } };
-      }),
-      otherGround: g === G.length - 1,
-      groundName: g < 0 ? 'Not chosen yet' : (g === G.length - 1 ? 'Your ground' : G[g]),
+      groundName: ((typeof window !== 'undefined' && window.SA_SELECTED_PLACE && window.SA_SELECTED_PLACE.name) || 'Pick on Google Maps'),
       serviceName: s.name,
       sportName: SP[st.sport][0],
       racquet: racquet,
@@ -517,7 +525,7 @@ class Component extends DCLogic {
         if (e && e.preventDefault) { e.preventDefault(); }
         var f = fd(e), ref = newRef();
         var pin = (typeof window !== 'undefined' && window.SA_SELECTED_PLACE) || null;
-        var ground = g === G.length - 1 ? (f.ground_other || (pin && pin.name) || 'Not given') : (g < 0 ? 'Not chosen' : G[g]);
+        var ground = f.ground_other || (pin && pin.name) || 'Not given';
         var lines = [
           'New booking request — ' + ref,
           '',
@@ -527,7 +535,7 @@ class Component extends DCLogic {
           'Hours: ' + h,
           'Ground: ' + ground
         ];
-        if (g === G.length - 1 && pin && pin.lat) { lines.push('Map pin: https://www.google.com/maps?q=' + pin.lat.toFixed(6) + ',' + pin.lng.toFixed(6)); }
+        if (pin && pin.lat) { lines.push('Map pin: https://www.google.com/maps/search/?api=1&query=' + pin.lat.toFixed(6) + ',' + pin.lng.toFixed(6) + (pin.placeId ? '&query_place_id=' + encodeURIComponent(pin.placeId) : '')); }
         lines = lines.concat([
           'Estimated total: ' + fmt(total) + ' (advance ' + fmt(Math.round(total / 2)) + ')',
           '',
@@ -544,7 +552,7 @@ class Component extends DCLogic {
             ref: ref, service: s.name, sport: SP[st.sport][0] + (racquet ? ' (−25%)' : ''),
             date: st.date || '', kickoff: st.time || '', rate: known ? (offPeak ? 'Off-peak' : 'Peak') : '',
             hours: h, ground: ground,
-            mapPin: (g === G.length - 1 && pin && pin.lat) ? 'https://www.google.com/maps?q=' + pin.lat.toFixed(6) + ',' + pin.lng.toFixed(6) : '',
+            mapPin: (pin && pin.lat) ? 'https://www.google.com/maps/search/?api=1&query=' + pin.lat.toFixed(6) + ',' + pin.lng.toFixed(6) + (pin.placeId ? '&query_place_id=' + encodeURIComponent(pin.placeId) : '') : '',
             total: Math.round(total), advance: Math.round(total / 2),
             name: f.name || '', team: f.team || '', phone: f.phone ? '+91 ' + f.phone : '', email: f.email || '',
             whatsappUpdates: f.whatsapp_ok ? 'Yes' : 'No', notes: f.notes || ''
@@ -628,6 +636,8 @@ class Component extends DCLogic {
         self.setState({ orgDone: true, ref: ref, msg: msg });
       },
       refId: st.ref || 'SA-—',
+      phoneHref: phoneHref,
+      phoneDisplay: phoneDisplay,
       waBooking: wa(st.msg || 'Hi SportsAlgo, I would like to book match coverage.'),
       waOrg: wa(st.msg || 'Hi SportsAlgo, we would like a quote for event coverage.'),
       waGeneral: wa('Hi SportsAlgo, I have a question about booking.')

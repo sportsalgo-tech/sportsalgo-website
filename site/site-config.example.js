@@ -11,5 +11,11 @@ window.SA_CONFIG = {
   // Every booking, school/venue quote and contact message is saved as a row in the sheet.
   // Leave blank and the site still works; requests then only go to WhatsApp.
   // Setup: admin/SETUP.md
-  BOOKINGS_SHEET_URL: 'https://script.google.com/macros/s/AKfycbyn1oeuwiccIqc4sGe09LaAWUCIC2CgGYCWqmeMRJRunIq2FwjbYZAkcI3Ngz2vn7gF/exec'
+  BOOKINGS_SHEET_URL: 'https://script.google.com/macros/s/AKfycbyn1oeuwiccIqc4sGe09LaAWUCIC2CgGYCWqmeMRJRunIq2FwjbYZAkcI3Ngz2vn7gF/exec',
+
+  // Google Maps JavaScript API & Places API (New) browser key (HTTP-referrer restricted)
+  GOOGLE_MAPS_API_KEY: '',
+
+  // Google Cloud Map ID for AdvancedMarkerElement
+  GOOGLE_MAP_ID: ''
 };

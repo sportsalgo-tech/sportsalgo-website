@@ -57,7 +57,7 @@ body{margin:0}
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: var(--faint)">CONTACT</div>
 <span>Rohini, Sector 9, Delhi 110085</span>
 <a class="sa-flink" href="mailto:sportsalgo.in@gmail.com">sportsalgo.in@gmail.com</a>
-<a class="sa-flink" href="tel:01179646609">011-79646609</a>
+<a class="sa-flink" href="{{phoneHref}}">{{phoneDisplay}}</a>
 <span>Mon–Fri · 10:00–18:00</span>
 </div>
 </div>
@@ -76,7 +76,16 @@ body{margin:0}
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":420}}'>
 class Component extends DCLogic {
   renderVals() {
-    return {};
+    var cfg = (typeof window !== 'undefined' && window.SA_CONFIG) || {};
+    var waDigits = String(cfg.WHATSAPP_NUMBER || '919205898007').replace(/[^0-9]/g, '');
+    var phoneHref = 'tel:+' + waDigits;
+    var phoneDisplay = waDigits.length === 12 && waDigits.indexOf('91') === 0
+      ? '+91 ' + waDigits.slice(2, 7) + ' ' + waDigits.slice(7)
+      : '+' + waDigits;
+    return {
+      phoneHref: phoneHref,
+      phoneDisplay: phoneDisplay
+    };
   }
 }
 </script>
