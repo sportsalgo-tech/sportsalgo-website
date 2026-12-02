@@ -2,9 +2,16 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const DEFAULT_ROOT_DIR = path.resolve(__dirname, '../..');
+const DEFAULT_ROOT_DIR = (() => {
+  try {
+    if (typeof import.meta !== 'undefined' && import.meta.url) {
+      return path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+    }
+  } catch {
+    // Fallback for CJS-bundled environments
+  }
+  return process.cwd();
+})();
 
 // Store key tracking on globalThis so Vite server.restart() re-evaluations preserve ownership across hot restarts
 const MANAGED_KEYS_SYM = Symbol.for('sportsalgo.managedEnvKeys');
