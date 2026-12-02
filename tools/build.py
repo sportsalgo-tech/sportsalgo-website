@@ -102,6 +102,7 @@ def page(name):
 <title>{title}</title>
 <meta name="description" content="{DESCRIPTION}">
 <script src="site-config.js"></script>
+<script src="social-config.js"></script>
 <script src="booking-log.js"></script>
 <script>window.__DC_PAGE="{name}";window.__DC_SRC={bundle};</script>
 {maps}<script src="support.js"></script>

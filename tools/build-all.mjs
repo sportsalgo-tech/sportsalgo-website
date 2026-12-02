@@ -48,6 +48,7 @@ function verifyOutputs() {
     'site/Contact.dc.html',
     'site/Book.dc.html',
     'site/site-config.js',
+    'site/social-config.js',
     'site/support.js',
     'site/maps.js',
     'site/booking-log.js',

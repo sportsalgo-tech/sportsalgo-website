@@ -18,8 +18,71 @@ html,body{background:var(--bg)}
 body{margin:0}
 .sa-flink{color:var(--muted);text-decoration:none;transition:color .2s}
 .sa-flink:hover{color:var(--fg)}
+.sa-comm{width:100%;background-color:var(--bg2);border-top:1px solid rgba(var(--ink),0.08);font-family:Inter,system-ui,sans-serif;color:var(--fg)}
+.sa-comm-inner{max-width:1240px;margin:0 auto;padding:88px 24px;display:flex;flex-direction:column;gap:36px;box-sizing:border-box}
+.sa-comm-grid{display:grid;grid-template-columns:repeat(var(--sa-comm-cols,3),minmax(0,1fr));gap:18px;width:100%;box-sizing:border-box}
+.sa-comm-card{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:22px;padding:26px;min-height:176px;min-width:0;border-radius:20px;border:1px solid rgba(var(--ink),0.1);background-color:var(--card);color:var(--fg);text-decoration:none;box-sizing:border-box;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background-color .22s ease}
+.sa-comm-card:hover{transform:translateY(-3px);border-color:var(--acc-border,rgba(196,30,30,0.45));box-shadow:0 18px 38px rgba(0,0,0,0.22)}
+.sa-comm-card:focus-visible,.sa-flink:focus-visible{outline:2px solid #C41E1E;outline-offset:3px}
+.sa-comm-arrow{transition:transform .2s ease}
+.sa-comm-card:hover .sa-comm-arrow{transform:translate(2px,-2px)}
+@media (max-width:960px){
+.sa-comm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+.sa-comm-inner{padding:56px 20px;gap:28px}
+.sa-comm-grid{grid-template-columns:1fr;gap:14px}
+.sa-comm-card{padding:22px;min-height:148px}
+}
+@media (prefers-reduced-motion:reduce){
+.sa-comm-card,.sa-comm-arrow,.sa-flink{transition:none!important;transform:none!important}
+}
 </style>
 </helmet>
+<sc-if value="{{hasCommunityPlatforms}}" hint-placeholder-val="{{ true }}">
+<section id="sa-community" class="sa-comm" aria-labelledby="sa-comm-heading">
+<div class="sa-comm-inner">
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; max-width: 1120px; width: 100%; margin: 0 auto">
+<div style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.22em; color: var(--subtle)"><span style="width: 18px; height: 2px; background-color: #C41E1E"></span>THE SPORTSALGO COMMUNITY</div>
+<h2 id="sa-comm-heading" style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(28px, 3.6vw, 48px); line-height: 1.04; text-transform: uppercase">The Game Continues <span style="color: #C41E1E; white-space: nowrap">Off the Field.</span></h2>
+<p style="margin: 0; max-width: 640px; font-size: 16px; line-height: 1.6; color: var(--muted)">Stay connected with SportsAlgo for match highlights, upcoming events, exclusive updates and everything sports.</p>
+</div>
+<div class="sa-comm-grid" style="{{communityGridStyle}}">
+<sc-for list="{{communityPlatforms}}" as="sp" hint-placeholder-count="3">
+<a class="sa-comm-card" href="{{sp.url}}" target="_blank" rel="noopener noreferrer" aria-label="{{sp.ariaLabel}}" style="{{sp.cardStyle}}">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+<span style="{{sp.iconBadgeStyle}}">
+<sc-if value="{{sp.isInstagram}}" hint-placeholder-val="{{ true }}">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"></circle></svg>
+</sc-if>
+<sc-if value="{{sp.isYoutube}}" hint-placeholder-val="{{ false }}">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"></rect><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"></path></svg>
+</sc-if>
+<sc-if value="{{sp.isWhatsapp}}" hint-placeholder-val="{{ false }}">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.6a8.2 8.2 0 0 1-12.2 7.2L4 20l1.3-3.7A8.2 8.2 0 1 1 20 11.6z"></path></svg>
+</sc-if>
+<sc-if value="{{sp.isBand}}" hint-placeholder-val="{{ false }}">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 12h8M12 8v8"></path></svg>
+</sc-if>
+</span>
+<span class="sa-comm-arrow" style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 999px; border: 1px solid rgba(var(--ink),0.12); color: var(--muted)" aria-hidden="true">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"></path><path d="M7 7h10v10"></path></svg>
+</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 19px; font-weight: 700; color: var(--fg); line-height: 1.25">{{sp.name}}</div>
+<div style="font-size: 14px; color: var(--muted); line-height: 1.5">{{sp.description}}</div>
+</div>
+<div style="display: inline-flex; align-items: center; gap: 8px; padding-top: 12px; border-top: 1px solid rgba(var(--ink),0.08); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg)">
+<span>{{sp.ctaLabel}}</span>
+<span style="color: #C41E1E" aria-hidden="true">→</span>
+</div>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+</sc-if>
 <footer style="width: 100%; background-color: var(--bg3); border-top: 1px solid rgba(var(--ink),0.06); font-family: Inter, system-ui, sans-serif; color: var(--fg)">
 <div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px 32px; display: flex; flex-direction: column; gap: 56px">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 40px">
@@ -30,10 +93,10 @@ body{margin:0}
 </a>
 <p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--subtle); max-width: 300px">4K match coverage, highlights and performance analytics for grassroots clubs, academies, coaches and leagues in Delhi NCR.</p>
 <div style="display: flex; gap: 10px">
-<a class="sa-flink" href="https://www.instagram.com/sportsalgo.in" aria-label="SportsAlgo on Instagram" style="width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(var(--ink),0.1); border-radius: 999px">
+<a class="sa-flink" href="{{igUrl}}" target="_blank" rel="noopener noreferrer" aria-label="SportsAlgo on Instagram" style="width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(var(--ink),0.1); border-radius: 999px">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6"></circle></svg>
 </a>
-<a class="sa-flink" href="https://www.youtube.com/@SportsAlgo" aria-label="SportsAlgo on YouTube" style="width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(var(--ink),0.1); border-radius: 999px">
+<a class="sa-flink" href="{{ytUrl}}" target="_blank" rel="noopener noreferrer" aria-label="SportsAlgo on YouTube" style="width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(var(--ink),0.1); border-radius: 999px">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"></rect><path d="M10 9.5v5l4.5-2.5z"></path></svg>
 </a>
 </div>
@@ -73,7 +136,7 @@ body{margin:0}
 </div>
 </footer>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":420}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":760}}'>
 class Component extends DCLogic {
   renderVals() {
     var cfg = (typeof window !== 'undefined' && window.SA_CONFIG) || {};
@@ -82,9 +145,32 @@ class Component extends DCLogic {
     var phoneDisplay = waDigits.length === 12 && waDigits.indexOf('91') === 0
       ? '+91 ' + waDigits.slice(2, 7) + ' ' + waDigits.slice(7)
       : '+' + waDigits;
+    var social = typeof window !== 'undefined' && window.SA_SOCIAL ? window.SA_SOCIAL : null;
+    var hideComm = !!(this.props && (this.props.hideCommunity === true || this.props.hideCommunity === '1' || this.props.hideCommunity === 'true'));
+    var platforms = !hideComm && social ? social.getPlatforms('footer') : [];
+    var colCount = Math.min(4, Math.max(1, platforms.length || 3));
     return {
       phoneHref: phoneHref,
-      phoneDisplay: phoneDisplay
+      phoneDisplay: phoneDisplay,
+      igUrl: social ? social.getUrlById('instagram') : 'https://www.instagram.com/sportsalgo.in',
+      ytUrl: social ? social.getUrlById('youtube') : 'https://www.youtube.com/@SportsAlgo',
+      hasCommunityPlatforms: platforms.length > 0,
+      communityGridStyle: '--sa-comm-cols: ' + colCount,
+      communityPlatforms: platforms.map(function (p) {
+        return {
+          name: p.name,
+          url: p.url,
+          description: p.description,
+          ctaLabel: p.ctaLabel,
+          ariaLabel: p.ariaLabel,
+          isInstagram: p.isInstagram,
+          isYoutube: p.isYoutube,
+          isWhatsapp: p.isWhatsapp,
+          isBand: p.isBand,
+          cardStyle: '--acc-border: ' + p.accentBorder,
+          iconBadgeStyle: 'width: 48px; height: 48px; border-radius: 14px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; background-color: ' + p.accentBg + '; border: 1px solid ' + p.accentBorder + '; color: ' + p.accentColor
+        };
+      })
     };
   }
 }

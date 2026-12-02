@@ -52,15 +52,6 @@
     return url;
   }
 
-  function buildOpenMapsUrl(p) {
-    var coords = p.lat.toFixed(6) + ',' + p.lng.toFixed(6);
-    var url = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(coords);
-    if (p.placeId) {
-      url += '&query_place_id=' + encodeURIComponent(p.placeId);
-    }
-    return url;
-  }
-
   function injectStyles() {
     if (document.getElementById('sa-gmaps-styles')) { return; }
     var style = document.createElement('style');
@@ -96,27 +87,20 @@
   function renderSelectedCard(p) {
     window.SA_SELECTED_PLACE = p || null;
 
-    var openBtn = document.getElementById('sa-open-maps');
     var card = document.getElementById('sa-selected-place-card');
     var nameEl = document.getElementById('sa-selected-name');
     var addrEl = document.getElementById('sa-selected-address');
     var badgeEl = document.getElementById('sa-selected-badge');
     var dirBtn = document.getElementById('sa-get-directions');
-    var cardOpenBtn = document.getElementById('sa-card-open-maps');
 
     if (!p || typeof p.lat !== 'number' || typeof p.lng !== 'number') {
-      if (openBtn) { openBtn.href = 'https://www.google.com/maps'; }
       if (card) { card.removeAttribute('data-active'); }
-      setStatus('No pin yet. Search above, tap on the map, or type the ground name — our coordinator confirms slot availability.');
+      setStatus('Search above or tap on the map to pin the ground.');
       return;
     }
 
-    var placeUrl = buildOpenMapsUrl(p);
     var dirUrl = buildDirectionsUrl(p);
-
-    if (openBtn) { openBtn.href = placeUrl; }
     if (dirBtn) { dirBtn.href = dirUrl; }
-    if (cardOpenBtn) { cardOpenBtn.href = placeUrl; }
 
     if (nameEl) { nameEl.textContent = p.name || 'Selected sports ground'; }
     if (addrEl) {
@@ -252,6 +236,10 @@
     if (searchWrap) {
       searchWrap.style.display = 'none';
     }
+    var fallbackWrap = document.getElementById('sa-fallback-ground-wrap');
+    if (fallbackWrap) {
+      fallbackWrap.style.display = 'flex';
+    }
   }
 
   function extractCoords(loc) {
@@ -380,6 +368,8 @@
         var layers = ensureMapLayers(box);
         if (layers.fallback) { layers.fallback.style.display = 'none'; }
         if (layers.canvas) { layers.canvas.style.display = 'block'; }
+        var fallbackWrap = document.getElementById('sa-fallback-ground-wrap');
+        if (fallbackWrap) { fallbackWrap.style.display = 'none'; }
 
         var mapOptions = {
           center: initialCenter,

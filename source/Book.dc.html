@@ -28,6 +28,30 @@ a{color:var(--fg)}a:hover{color:var(--fg)}
 .sa-opt:hover{border-color:rgba(var(--ink),.35)}
 .sa-btn{transition:background-color .2s,border-color .2s}
 .sa-btn-red:hover{background-color:#A81919}
+.sa-confirm-wrap{max-width:1200px;width:100%;margin:0 auto;padding:56px 24px 72px;box-sizing:border-box}
+.sa-confirm-shell{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(340px,1fr);gap:28px;align-items:stretch;width:100%}
+.sa-confirm-main,.sa-confirm-side{height:100%;padding:36px;border:1px solid rgba(var(--ink),0.1);border-radius:22px;background-color:var(--card);display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:20px;box-sizing:border-box;min-width:0}
+.sa-confirm-side{justify-content:space-between;gap:24px}
+.sa-confirm-actions{display:flex;gap:10px;flex-wrap:wrap;width:100%;margin-top:auto;padding-top:4px}
+.sa-confirm-social-grid{display:flex;flex-direction:column;gap:14px;width:100%;flex:1 1 auto;justify-content:space-between}
+.sa-confirm-social-btn{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;flex:1 1 auto;min-height:84px;padding:18px 20px;border-radius:16px;border:1px solid rgba(var(--ink),0.1);background-color:var(--field);color:var(--fg);text-decoration:none;box-sizing:border-box;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease,background-color .2s ease}
+.sa-confirm-social-btn:hover{transform:translateY(-2px);border-color:var(--acc-border,rgba(196,30,30,0.5));box-shadow:0 14px 30px rgba(0,0,0,0.24)}
+.sa-confirm-social-btn:focus-visible{outline:2px solid #C41E1E;outline-offset:3px}
+.sa-confirm-social-arrow{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:999px;border:1px solid rgba(var(--ink),0.12);color:var(--muted);flex-shrink:0;transition:transform .2s ease,border-color .2s ease}
+.sa-confirm-social-btn:hover .sa-confirm-social-arrow{transform:translate(2px,-2px);border-color:rgba(var(--ink),0.28);color:var(--fg)}
+@media (max-width:960px){
+.sa-confirm-wrap{padding:40px 20px 56px}
+.sa-confirm-shell{grid-template-columns:1fr;gap:20px}
+.sa-confirm-main,.sa-confirm-side{height:auto}
+.sa-confirm-social-btn{min-height:76px;padding:16px}
+}
+@media (max-width:640px){
+.sa-confirm-main,.sa-confirm-side{padding:24px 20px;border-radius:18px;gap:18px}
+.sa-confirm-actions>a,.sa-confirm-actions>button{width:100%;justify-content:center;box-sizing:border-box}
+}
+@media (prefers-reduced-motion:reduce){
+.sa-confirm-social-btn,.sa-confirm-social-arrow{transition:none!important;transform:none!important}
+}
 .sa-step:hover{border-color:rgba(var(--ink),.4)}
 .sa-mbar{display:none}
 .sa-mbar{transition:opacity .2s,transform .2s}
@@ -82,35 +106,133 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 <div style="background-color: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif">
 <dc-import name="Nav" active="book" hint-size="100%,76px"></dc-import>
 <sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
-<section class="sa-grid" style="min-height: 760px; display: flex; align-items: center">
-<div style="max-width: 720px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px">
-<span style="width: 64px; height: 64px; border-radius: 999px; background-color: rgba(196,30,30,0.15); display: inline-flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C41E1E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.24em; color: var(--subtle)">ONE LAST STEP · REF {{refId}}</div>
-<h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(44px, 6vw, 76px); line-height: 0.95; text-transform: uppercase">Send it on<br><span style="color: #C41E1E">WhatsApp</span></h1>
-<p style="margin: 0; max-width: 520px; font-size: 16px; line-height: 1.65; color: var(--muted)">We've opened WhatsApp with your booking details filled in — just tap send. If it didn't open, use the button below. Once we confirm the slot, we'll send the UPI, QR and bank details for the {{advanceLabel}} advance. Nothing has been charged.</p>
-<div style="width: 100%; max-width: 520px; border: 1px solid rgba(var(--ink),0.08); border-radius: 18px; overflow: hidden; text-align: left">
-<div style="padding: 16px 20px; display: flex; justify-content: space-between; gap: 12px; font-size: 14px"><span style="color: var(--subtle)">Service</span><span>{{serviceName}}</span></div>
-<div style="padding: 16px 20px; border-top: 1px solid rgba(var(--ink),0.06); display: flex; justify-content: space-between; gap: 12px; font-size: 14px"><span style="color: var(--subtle)">Sport</span><span>{{sportName}}</span></div>
-<div style="padding: 16px 20px; border-top: 1px solid rgba(var(--ink),0.06); display: flex; justify-content: space-between; gap: 12px; font-size: 14px"><span style="color: var(--subtle)">Ground</span><span>{{groundName}}</span></div>
-<div style="padding: 16px 20px; border-top: 1px solid rgba(var(--ink),0.06); display: flex; justify-content: space-between; gap: 12px; font-size: 14px"><span style="color: var(--subtle)">Estimated total</span><span>{{totalLabel}}</span></div>
+<section class="sa-grid" style="min-height: 640px; display: flex; align-items: center">
+<div class="sa-confirm-wrap">
+<div class="sa-confirm-shell">
+<div class="sa-confirm-main">
+<div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap">
+<span style="width: 48px; height: 48px; border-radius: 999px; background-color: rgba(196,30,30,0.15); border: 1px solid rgba(196,30,30,0.3); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C41E1E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: var(--subtle)">REQUEST SUBMITTED · REF {{refId}} · PENDING CONFIRMATION</span>
 </div>
-<div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center">
-<a href="{{waBooking}}" target="_blank" rel="noopener" style="min-height: 52px; padding: 0 24px; display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; background-color: #25D366; color: #FFFFFF; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.6a8.2 8.2 0 0 1-12.2 7.2L4 20l1.3-3.7A8.2 8.2 0 1 1 20 11.6z"></path></svg>SEND BOOKING ON WHATSAPP</a>
-<button type="button" onClick="{{again}}" style="min-height: 52px; padding: 0 24px; border: 1px solid rgba(var(--ink),0.22); border-radius: 999px; background: none; color: var(--fg); font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; cursor: pointer">BOOK ANOTHER MATCH</button>
+<h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(36px, 4.4vw, 56px); line-height: 0.96; text-transform: uppercase">Booking Request <span style="color: #C41E1E">Received!</span></h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: var(--fg); font-weight: 500">Our team will connect with you shortly.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted)">This is a booking request (not yet confirmed or paid). We've opened WhatsApp with your details filled in — tap send if needed. Once we verify coordinator availability, we'll share UPI, QR and bank details for the {{advanceLabel}} advance.</p>
+<div style="width: 100%; border: 1px solid rgba(var(--ink),0.08); border-radius: 16px; background-color: var(--field); overflow: hidden; text-align: left">
+<div style="padding: 14px 18px; display: flex; justify-content: space-between; gap: 12px; font-size: 14px"><span style="color: var(--subtle)">Service</span><span style="text-align: right; font-weight: 500">{{serviceName}}</span></div>
+<div style="padding: 14px 18px; border-top: 1px solid rgba(var(--ink),0.06); display: flex; justify-content: space-between; gap: 12px; font-size: 14px"><span style="color: var(--subtle)">Sport</span><span style="text-align: right; font-weight: 500">{{sportName}}</span></div>
+<div style="padding: 14px 18px; border-top: 1px solid rgba(var(--ink),0.06); display: flex; justify-content: space-between; gap: 12px; font-size: 14px"><span style="color: var(--subtle)">Ground</span><span style="text-align: right; font-weight: 500">{{groundName}}</span></div>
+<div style="padding: 14px 18px; border-top: 1px solid rgba(var(--ink),0.06); display: flex; justify-content: space-between; gap: 12px; font-size: 14px"><span style="color: var(--subtle)">Estimated total</span><span style="text-align: right; font-weight: 600">{{totalLabel}}</span></div>
+</div>
+<div class="sa-confirm-actions">
+<a href="{{waBooking}}" target="_blank" rel="noopener noreferrer" style="min-height: 48px; padding: 0 22px; display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; background-color: #25D366; color: #FFFFFF; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.6a8.2 8.2 0 0 1-12.2 7.2L4 20l1.3-3.7A8.2 8.2 0 1 1 20 11.6z"></path></svg>SEND BOOKING ON WHATSAPP</a>
+<button type="button" onClick="{{again}}" style="min-height: 48px; padding: 0 20px; border: 1px solid rgba(var(--ink),0.22); border-radius: 999px; background: none; color: var(--fg); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; cursor: pointer">BOOK ANOTHER MATCH</button>
+<a href="Main.dc.html" style="min-height: 48px; padding: 0 20px; display: inline-flex; align-items: center; border: 1px solid rgba(var(--ink),0.14); border-radius: 999px; color: var(--muted); text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em">BACK TO HOME</a>
+</div>
+</div>
+<sc-if value="{{hasConfirmSocials}}" hint-placeholder-val="{{ true }}">
+<aside id="sa-booking-social" class="sa-confirm-side" aria-label="SportsAlgo social channels">
+<div style="display: flex; flex-direction: column; gap: 10px; width: 100%; padding-bottom: 18px; border-bottom: 1px solid rgba(var(--ink),0.08)">
+<div style="display: inline-flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: var(--subtle)"><span style="width: 16px; height: 2px; background-color: #C41E1E"></span>STAY CONNECTED</div>
+<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(32px, 3vw, 38px); line-height: 1.02; text-transform: uppercase; color: var(--fg)">You're Part of the <span style="color: #C41E1E">Game.</span></h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted)">Stay connected with SportsAlgo while we process your booking.</p>
+</div>
+<div class="sa-confirm-social-grid">
+<sc-for list="{{confirmSocials}}" as="cs" hint-placeholder-count="3">
+<a class="sa-confirm-social-btn" href="{{cs.url}}" target="_blank" rel="noopener noreferrer" aria-label="{{cs.ariaLabel}}" style="{{cs.btnStyle}}">
+<span style="display: flex; align-items: center; gap: 14px; min-width: 0">
+<span style="{{cs.iconStyle}}">
+<sc-if value="{{cs.isInstagram}}" hint-placeholder-val="{{ true }}">
+<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"></circle></svg>
+</sc-if>
+<sc-if value="{{cs.isYoutube}}" hint-placeholder-val="{{ false }}">
+<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"></rect><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"></path></svg>
+</sc-if>
+<sc-if value="{{cs.isWhatsapp}}" hint-placeholder-val="{{ false }}">
+<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.6a8.2 8.2 0 0 1-12.2 7.2L4 20l1.3-3.7A8.2 8.2 0 1 1 20 11.6z"></path></svg>
+</sc-if>
+<sc-if value="{{cs.isBand}}" hint-placeholder-val="{{ false }}">
+<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 12h8M12 8v8"></path></svg>
+</sc-if>
+</span>
+<span style="display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 3px; line-height: 1.25; min-width: 0">
+<span style="font-size: 16px; font-weight: 700; color: var(--fg)">{{cs.name}}</span>
+<span style="font-size: 13px; color: var(--muted)">{{cs.description}}</span>
+</span>
+</span>
+<span style="display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft)">{{cs.ctaLabel}}</span>
+<span class="sa-confirm-social-arrow" aria-hidden="true">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"></path><path d="M7 7h10v10"></path></svg>
+</span>
+</span>
+</a>
+</sc-for>
+</div>
+</aside>
+</sc-if>
 </div>
 </div>
 </section>
 </sc-if>
 <sc-if value="{{orgDone}}" hint-placeholder-val="{{ false }}">
-<section class="sa-grid" style="min-height: 760px; display: flex; align-items: center">
-<div style="max-width: 720px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px">
-<span style="width: 64px; height: 64px; border-radius: 999px; background-color: rgba(196,30,30,0.15); display: inline-flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C41E1E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.24em; color: var(--subtle)">ONE LAST STEP · REF {{refId}}</div>
-<h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(44px, 6vw, 76px); line-height: 0.95; text-transform: uppercase">Send your request<br><span style="color: #C41E1E">on WhatsApp</span></h1>
-<p style="margin: 0; max-width: 540px; font-size: 16px; line-height: 1.65; color: var(--muted)">We've opened WhatsApp with your {{orgDatesLabel}} ({{orgHoursLabel}} of coverage) filled in — just tap send. We'll reply with a priced quote the same working day; covering several dates usually works out cheaper per match. Nothing has been charged.</p>
-<div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center">
-<a href="{{waOrg}}" target="_blank" rel="noopener" style="min-height: 52px; padding: 0 24px; display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; background-color: #25D366; color: #FFFFFF; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.6a8.2 8.2 0 0 1-12.2 7.2L4 20l1.3-3.7A8.2 8.2 0 1 1 20 11.6z"></path></svg>SEND REQUEST ON WHATSAPP</a>
-<button type="button" onClick="{{again}}" style="min-height: 52px; padding: 0 24px; border: 1px solid rgba(var(--ink),0.22); border-radius: 999px; background: none; color: var(--fg); font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; cursor: pointer">BACK TO BOOKING</button>
+<section class="sa-grid" style="min-height: 640px; display: flex; align-items: center">
+<div class="sa-confirm-wrap">
+<div class="sa-confirm-shell">
+<div class="sa-confirm-main">
+<div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap">
+<span style="width: 48px; height: 48px; border-radius: 999px; background-color: rgba(196,30,30,0.15); border: 1px solid rgba(196,30,30,0.3); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C41E1E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: var(--subtle)">REQUEST SUBMITTED · REF {{refId}} · PENDING CONFIRMATION</span>
+</div>
+<h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(36px, 4.4vw, 56px); line-height: 0.96; text-transform: uppercase">Booking Request <span style="color: #C41E1E">Received!</span></h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: var(--fg); font-weight: 500">Our team will connect with you shortly.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted)">This is a quote request (not yet confirmed or paid). We've opened WhatsApp with your {{orgDatesLabel}} ({{orgHoursLabel}} of coverage) filled in — we'll reply with a priced quote the same working day.</p>
+<div class="sa-confirm-actions">
+<a href="{{waOrg}}" target="_blank" rel="noopener noreferrer" style="min-height: 48px; padding: 0 22px; display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; background-color: #25D366; color: #FFFFFF; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.6a8.2 8.2 0 0 1-12.2 7.2L4 20l1.3-3.7A8.2 8.2 0 1 1 20 11.6z"></path></svg>SEND REQUEST ON WHATSAPP</a>
+<button type="button" onClick="{{again}}" style="min-height: 48px; padding: 0 20px; border: 1px solid rgba(var(--ink),0.22); border-radius: 999px; background: none; color: var(--fg); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; cursor: pointer">BACK TO BOOKING</button>
+<a href="Main.dc.html" style="min-height: 48px; padding: 0 20px; display: inline-flex; align-items: center; border: 1px solid rgba(var(--ink),0.14); border-radius: 999px; color: var(--muted); text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em">BACK TO HOME</a>
+</div>
+</div>
+<sc-if value="{{hasConfirmSocials}}" hint-placeholder-val="{{ true }}">
+<aside id="sa-org-booking-social" class="sa-confirm-side" aria-label="SportsAlgo social channels">
+<div style="display: flex; flex-direction: column; gap: 10px; width: 100%; padding-bottom: 18px; border-bottom: 1px solid rgba(var(--ink),0.08)">
+<div style="display: inline-flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: var(--subtle)"><span style="width: 16px; height: 2px; background-color: #C41E1E"></span>STAY CONNECTED</div>
+<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(32px, 3vw, 38px); line-height: 1.02; text-transform: uppercase; color: var(--fg)">You're Part of the <span style="color: #C41E1E">Game.</span></h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted)">Stay connected with SportsAlgo while we process your booking.</p>
+</div>
+<div class="sa-confirm-social-grid">
+<sc-for list="{{confirmSocials}}" as="cs" hint-placeholder-count="3">
+<a class="sa-confirm-social-btn" href="{{cs.url}}" target="_blank" rel="noopener noreferrer" aria-label="{{cs.ariaLabel}}" style="{{cs.btnStyle}}">
+<span style="display: flex; align-items: center; gap: 14px; min-width: 0">
+<span style="{{cs.iconStyle}}">
+<sc-if value="{{cs.isInstagram}}" hint-placeholder-val="{{ true }}">
+<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"></circle></svg>
+</sc-if>
+<sc-if value="{{cs.isYoutube}}" hint-placeholder-val="{{ false }}">
+<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"></rect><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"></path></svg>
+</sc-if>
+<sc-if value="{{cs.isWhatsapp}}" hint-placeholder-val="{{ false }}">
+<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.6a8.2 8.2 0 0 1-12.2 7.2L4 20l1.3-3.7A8.2 8.2 0 1 1 20 11.6z"></path></svg>
+</sc-if>
+<sc-if value="{{cs.isBand}}" hint-placeholder-val="{{ false }}">
+<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 12h8M12 8v8"></path></svg>
+</sc-if>
+</span>
+<span style="display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 3px; line-height: 1.25; min-width: 0">
+<span style="font-size: 16px; font-weight: 700; color: var(--fg)">{{cs.name}}</span>
+<span style="font-size: 13px; color: var(--muted)">{{cs.description}}</span>
+</span>
+</span>
+<span style="display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft)">{{cs.ctaLabel}}</span>
+<span class="sa-confirm-social-arrow" aria-hidden="true">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"></path><path d="M7 7h10v10"></path></svg>
+</span>
+</span>
+</a>
+</sc-for>
+</div>
+</aside>
+</sc-if>
 </div>
 </div>
 </section>
@@ -186,16 +308,17 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 14px">
 <legend style="padding: 0; margin-bottom: 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: var(--subtle)">04 · GROUND (GOOGLE MAPS)</legend>
 <div style="display: flex; flex-direction: column; gap: 12px">
-<div id="sa-places-search-wrap" style="display: none; flex-direction: column; gap: 6px">
-<span style="font-size: 13px; color: var(--muted)">Search Google Maps for a sports ground, turf or stadium</span>
+<div id="sa-places-search-wrap" style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; color: var(--muted)">Search Google Maps for a sports ground, turf or stadium *</span>
 <div id="sa-places-search-box" style="width: 100%; max-width: 100%"></div>
 </div>
+<div id="sa-fallback-ground-wrap" style="display: none; flex-direction: column; gap: 8px">
 <label style="position: relative; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted)">Ground name or address *
-<input id="sa-ground-input" name="ground_other" class="sa-field" type="text" required autocomplete="off" placeholder="e.g. Rohini Sports Complex (filled automatically from search or type manually)" style="min-height: 50px; padding: 0 14px; border: 1px solid rgba(var(--ink),0.12); border-radius: 12px; background-color: var(--field); color: var(--fg); font-family: Inter, sans-serif; font-size: 15px">
+<input id="sa-ground-input" name="ground_other" class="sa-field" type="text" autocomplete="off" placeholder="e.g. Rohini Sports Complex" style="min-height: 50px; padding: 0 14px; border: 1px solid rgba(var(--ink),0.12); border-radius: 12px; background-color: var(--field); color: var(--fg); font-family: Inter, sans-serif; font-size: 15px">
 </label>
+</div>
 <div style="display: flex; gap: 10px; flex-wrap: wrap">
 <button id="sa-use-location" class="sa-step" type="button" style="min-height: 44px; padding: 0 16px; border: 1px solid rgba(var(--ink),0.16); border-radius: 999px; background: none; color: var(--soft); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; cursor: pointer">USE MY LOCATION</button>
-<a id="sa-open-maps" class="sa-step" href="https://www.google.com/maps" target="_blank" rel="noopener" style="min-height: 44px; padding: 0 16px; display: inline-flex; align-items: center; border: 1px solid rgba(var(--ink),0.16); border-radius: 999px; color: var(--soft); text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em">OPEN GOOGLE MAPS</a>
 </div>
 <div id="sa-map-picker" style="height: 320px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(var(--ink),0.12); background-color: var(--field); display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 24px; font-size: 13px; line-height: 1.6; color: var(--subtle)">Loading interactive Google Map… Search above, click anywhere on the map, or drag the red pin onto the exact pitch.</div>
 <div id="sa-selected-place-card">
@@ -209,10 +332,9 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 </div>
 <div style="display: flex; gap: 10px; flex-wrap: wrap">
 <a id="sa-get-directions" href="https://www.google.com/maps" target="_blank" rel="noopener" style="min-height: 38px; padding: 0 14px; display: inline-flex; align-items: center; border-radius: 999px; background-color: #C41E1E; color: #FFFFFF; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em">GET DIRECTIONS</a>
-<a id="sa-card-open-maps" href="https://www.google.com/maps" target="_blank" rel="noopener" style="min-height: 38px; padding: 0 14px; display: inline-flex; align-items: center; border: 1px solid rgba(var(--ink),0.16); border-radius: 999px; color: var(--soft); text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em">OPEN IN GOOGLE MAPS</a>
 </div>
 </div>
-<p id="sa-place-status" style="margin: 0; font-size: 13px; color: var(--subtle)">No pin yet. Typing the ground name is enough — the pin just helps your coordinator find it.</p>
+<p id="sa-place-status" style="margin: 0; font-size: 13px; color: var(--subtle)">Search above or tap on the map to pin the ground.</p>
 </div>
 </fieldset>
 <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 16px">
@@ -404,7 +526,7 @@ This number is on WhatsApp — send updates there too
 </section>
 </sc-if>
 </sc-if>
-<dc-import name="Footer" hint-size="100%,420px"></dc-import>
+<dc-import name="Footer" hide-community="{{hideFooterCommunity}}" hint-size="100%,420px"></dc-import>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2450}}'>
@@ -437,7 +559,7 @@ class Component extends DCLogic {
       return show ? "font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #FFFFFF; background-color: #C41E1E; padding: 2px 6px; border-radius: 999px" : 'display: none';
     };
     var SP = [
-      ['Football', false], ['Cricket', false], ['Hockey', false], ['Basketball', false], ['Rugby', false], ['Volleyball', false],
+      ['Football', false], ['Cricket', false], ['Hockey', false], ['Basketball', false], ['Volleyball', false],
       ['Badminton', true], ['Pickleball', true], ['Padel', true], ['Tennis', true], ['Other', false]
     ];
     var S = [
@@ -473,9 +595,29 @@ class Component extends DCLogic {
       self.setState({ rows: st.rows.map(function (r) { return r.id === id ? Object.assign({}, r, patch) : r; }) });
     };
 
+    var social = typeof window !== 'undefined' && window.SA_SOCIAL ? window.SA_SOCIAL : null;
+    var confirmSocials = social ? social.getPlatforms('confirmation') : [];
+
     return {
       done: st.done,
       orgDone: st.orgDone,
+      hideFooterCommunity: !!(st.done || st.orgDone),
+      hasConfirmSocials: confirmSocials.length > 0,
+      confirmSocials: confirmSocials.map(function (p) {
+        return {
+          name: p.name,
+          url: p.url,
+          description: p.description,
+          ctaLabel: p.ctaLabel,
+          ariaLabel: p.ariaLabel,
+          isInstagram: p.isInstagram,
+          isYoutube: p.isYoutube,
+          isWhatsapp: p.isWhatsapp,
+          isBand: p.isBand,
+          btnStyle: '--acc-border: ' + p.accentBorder,
+          iconStyle: 'width: 46px; height: 46px; border-radius: 13px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; background-color: ' + p.accentBg + '; border: 1px solid ' + p.accentBorder + '; color: ' + p.accentColor
+        };
+      }),
       showForm: !st.done && !st.orgDone,
       isTeam: isTeam,
       isOrg: !isTeam,
@@ -525,7 +667,19 @@ class Component extends DCLogic {
         if (e && e.preventDefault) { e.preventDefault(); }
         var f = fd(e), ref = newRef();
         var pin = (typeof window !== 'undefined' && window.SA_SELECTED_PLACE) || null;
-        var ground = f.ground_other || (pin && pin.name) || 'Not given';
+        var acEl = typeof document !== 'undefined' ? document.querySelector('#sa-places-search-box gmp-place-autocomplete') : null;
+        var acText = acEl && typeof acEl.value === 'string' ? acEl.value.trim() : '';
+        var ground = (f.ground_other || '').trim() || (pin && pin.name) || acText;
+        if (!ground) {
+          var statusEl = typeof document !== 'undefined' ? document.getElementById('sa-place-status') : null;
+          if (statusEl) {
+            statusEl.textContent = 'Please search and select a sports ground or pin a location on the map.';
+            statusEl.style.color = '#E05252';
+          }
+          var mapWrap = typeof document !== 'undefined' ? (document.getElementById('sa-places-search-wrap') || document.getElementById('sa-map-picker')) : null;
+          if (mapWrap && mapWrap.scrollIntoView) { mapWrap.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+          return;
+        }
         var lines = [
           'New booking request — ' + ref,
           '',

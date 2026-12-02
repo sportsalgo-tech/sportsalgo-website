@@ -124,7 +124,7 @@ describe('Public site/maps.js Google Maps & Places API (New) picker', () => {
 
     document.body.innerHTML = `
       <div id="sa-places-search-wrap" style="display:flex"><div id="sa-places-search-box"></div></div>
-      <input id="sa-ground-input" value="" />
+      <div id="sa-fallback-ground-wrap" style="display:none"><input id="sa-ground-input" value="" /></div>
       <div id="sa-map-picker"></div>
       <p id="sa-place-status"></p>
     `;
@@ -135,6 +135,7 @@ describe('Public site/maps.js Google Maps & Places API (New) picker', () => {
     expect(document.querySelectorAll('script[data-sa-google-maps="1"]')).toHaveLength(0);
     expect(document.getElementById('sa-map-picker')?.textContent).toMatch(/browser API key is configured/i);
     expect(document.getElementById('sa-places-search-wrap')?.style.display).toBe('none');
+    expect(document.getElementById('sa-fallback-ground-wrap')?.style.display).toBe('flex');
   });
 
   it('mounts PlaceAutocompleteElement, fetches minimal fields once per selection, switches markers, and clears cleanly', async () => {
@@ -199,16 +200,14 @@ describe('Public site/maps.js Google Maps & Places API (New) picker', () => {
     };
 
     document.body.innerHTML = `
-      <div id="sa-places-search-wrap" style="display:none"><div id="sa-places-search-box"></div></div>
-      <input id="sa-ground-input" value="" />
-      <a id="sa-open-maps" href="https://www.google.com/maps">OPEN</a>
+      <div id="sa-places-search-wrap" style="display:flex"><div id="sa-places-search-box"></div></div>
+      <div id="sa-fallback-ground-wrap" style="display:none"><input id="sa-ground-input" value="" /></div>
       <div id="sa-map-picker"></div>
       <div id="sa-selected-place-card">
         <span id="sa-selected-badge"></span>
         <div id="sa-selected-name"></div>
         <div id="sa-selected-address"></div>
         <a id="sa-get-directions" href="#">DIR</a>
-        <a id="sa-card-open-maps" href="#">MAPS</a>
         <button id="sa-clear-pin" type="button">CLEAR</button>
       </div>
       <p id="sa-place-status"></p>
