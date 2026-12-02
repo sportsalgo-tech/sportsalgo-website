@@ -13,7 +13,7 @@ SportsAlgo deploys as **one unified Vercel application** (`vercel.json`) backed 
 
 ### Security Model
 1. **No Service Account Credentials for Google Sheets**: Google Sheets API v4 / `googleapis` has been removed completely. All administrative spreadsheet reads and writes run through signed POST envelopes to `admin/Code.gs`.
-2. **Firebase Auth (`sportsalgo-pwa`)**: Used exclusively to sign in the single authorized administrator (`ADMIN_ALLOWED_EMAIL`, `ADMIN_ALLOWED_UID`). Every `/api/admin/*` route (except `/api/admin/health`) calls `requireAdmin()` in `server/auth/firebaseAdmin.ts`.
+2. **Firebase Auth (`sportsalgo-pwa`)**: Used exclusively to sign in authorized SportsAlgo administrators (`ADMIN_ALLOWED_EMAILS`, verified email match without pre-registered UID restrictions). Every `/api/admin/*` route (except `/api/admin/health`) calls `requireAdmin()` in `server/auth/firebaseAdmin.ts`.
 3. **HMAC-SHA256 & Replay Protection**: Every request from `server/integrations/appsScriptClient.ts` signs `v1:${timestamp}:${nonce}:${action}:${serializedPayload}` using `APPS_SCRIPT_ADMIN_SECRET`. `admin/Code.gs` verifies signature in constant time, enforces a 300-second window, records used nonces in `SA_ADMIN_REPLAY_CACHE_V1`, and serializes every read/write under `LockService.getScriptLock()`.
 4. **PWA Isolation**:
    - `admin-public/manifest.webmanifest` uses `id: "/admin/"`, `start_url: "/admin/"`, `scope: "/admin/"`.
@@ -44,8 +44,7 @@ In Vercel **Project Settings -> Environment Variables** (for Production & Previe
 | `FIREBASE_PROJECT_ID` | `sportsalgo-pwa` |
 | `FIREBASE_CLIENT_EMAIL` | Firebase Admin service account email |
 | `FIREBASE_PRIVATE_KEY` | Firebase Admin private key (escaped `\n` newlines) |
-| `ADMIN_ALLOWED_EMAIL` | Authorized administrator Google email |
-| `ADMIN_ALLOWED_UID` | Authorized administrator Firebase UID (recommended) |
+| `ADMIN_ALLOWED_EMAILS` | Comma-separated authorized administrator Gmail addresses (`Sehgal.piyush.91@gmail.com,sanidhya494@gmail.com`); no pre-configured Firebase UID needed (Firebase generates UIDs automatically on first sign-in) |
 
 ### Step 2: Configure Firebase Authorized Domains & Mobile Redirects
 1. Open **Firebase Console -> Authentication -> Settings -> Authorized domains**.

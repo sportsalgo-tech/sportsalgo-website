@@ -7,7 +7,7 @@ SportsAlgo is a unified full-stack project combining:
    - Sports match coverage & highlights booking calculator, interactive Leaflet + OpenStreetMap ground pin picker, WhatsApp booking handover, and Google Apps Script spreadsheet + email notifications.
 2. **Private Admin PWA** (`/admin/`, `/admin/login`, `/admin/bookings`, `/admin/calendar`, `/admin/events`, `/admin/enquiries`, `/admin/payments`, `/admin/settings`):
    - React + TypeScript + Tailwind CSS Progressive Web App built into `site/admin/` by Vite (`base: '/admin/'`).
-   - Protected by Firebase Google Sign-In + server-side `firebase-admin` token revocation check + single administrator allowlist (`ADMIN_ALLOWED_EMAIL`, `ADMIN_ALLOWED_UID`).
+   - Protected by Firebase Google Sign-In + server-side `firebase-admin` token revocation check + verified administrator email allowlist (`ADMIN_ALLOWED_EMAILS`).
    - Installable on desktop and mobile devices with `/admin/manifest.webmanifest` and `/admin/sw.js` strictly scoped to `/admin/`.
 3. **Vercel Serverless API & Extended Google Apps Script Backend** (`/api/admin/*` -> `admin/Code.gs`):
    - Zero service-account Google Sheets API credentials required.
@@ -36,7 +36,7 @@ Key variables in `.env`:
 Key variables in `.env.local`:
 - `VITE_FIREBASE_*` (Firebase web app configuration for `sportsalgo-pwa`)
 - `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY` (or `FIREBASE_SERVICE_ACCOUNT_PATH` / `FIREBASE_SERVICE_ACCOUNT_JSON`)
-- `ADMIN_ALLOWED_EMAIL`, `ADMIN_ALLOWED_UID`
+- `ADMIN_ALLOWED_EMAILS` (comma-separated verified Google email allowlist; Firebase auto-generates UIDs on first login)
 - `APPS_SCRIPT_ADMIN_URL`
 - `APPS_SCRIPT_ADMIN_SECRET` (must match `ADMIN_HMAC_SECRET` in Apps Script Script Properties)
 - `ENABLE_SHEETS_WRITES="false"` (set to `"true"` only after deploying and verifying `admin/Code.gs`)

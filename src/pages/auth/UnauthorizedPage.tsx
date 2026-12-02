@@ -22,7 +22,7 @@ export const UnauthorizedPage: React.FC = () => {
       </h2>
       <p className="mt-2 text-xs text-typography-muted leading-relaxed">
         This Google account is not on the approved SportsAlgo administrator allowlist. Please sign
-        in with the founder&apos;s authorized Google account.
+        in with an authorized administrator Google account.
       </p>
       <button
         type="button"

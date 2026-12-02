@@ -76,6 +76,7 @@ describe('Admin API endpoints (/api/admin/*)', () => {
     delete process.env.FIREBASE_PROJECT_ID;
     delete process.env.FIREBASE_CLIENT_EMAIL;
     delete process.env.FIREBASE_PRIVATE_KEY;
+    delete process.env.ADMIN_ALLOWED_EMAILS;
     delete process.env.ADMIN_ALLOWED_EMAIL;
     delete process.env.ADMIN_ALLOWED_UID;
   });
@@ -117,7 +118,7 @@ describe('Admin API endpoints (/api/admin/*)', () => {
     process.env.FIREBASE_PROJECT_ID = 'sportsalgo-pwa';
     process.env.FIREBASE_CLIENT_EMAIL = 'admin@sportsalgo-pwa.iam.gserviceaccount.com';
     process.env.FIREBASE_PRIVATE_KEY = '-----BEGIN PRIVATE KEY-----\\nabc\\n-----END PRIVATE KEY-----';
-    process.env.ADMIN_ALLOWED_EMAIL = 'sanidhya494@gmail.com';
+    process.env.ADMIN_ALLOWED_EMAILS = 'Sehgal.piyush.91@gmail.com,sanidhya494@gmail.com';
 
     for (const handler of [snapshotHandler, dashboardHandler, bookingsHandler]) {
       const { res, getStatus, getJson } = createMockRes();

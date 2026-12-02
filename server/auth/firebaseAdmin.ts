@@ -101,13 +101,41 @@ export function isFirebaseAdminConfigured(): boolean {
   return resolveServiceAccountCredentials() !== null;
 }
 
-export function isAllowlistConfigured(): boolean {
+const PLACEHOLDER_ALLOWLIST_EMAILS = new Set([
+  'your-admin-email@gmail.com',
+  'admin1@gmail.com',
+  'admin2@gmail.com',
+]);
+
+/**
+ * Parses server-side authorized administrator emails from `ADMIN_ALLOWED_EMAILS`
+ * (or fallback `ADMIN_ALLOWED_EMAIL`). Case-insensitive; requires verified Google emails.
+ */
+export function getAllowedAdminEmails(): string[] {
   ensureServerEnvLoaded();
-  const allowedEmail = cleanEnvValue(process.env.ADMIN_ALLOWED_EMAIL);
-  const allowedUid = cleanEnvValue(process.env.ADMIN_ALLOWED_UID);
-  if (allowedEmail && allowedEmail !== 'your-admin-email@gmail.com') return true;
-  if (allowedUid) return true;
-  return false;
+  const primary = cleanEnvValue(process.env.ADMIN_ALLOWED_EMAILS);
+  const fallback = cleanEnvValue(process.env.ADMIN_ALLOWED_EMAIL);
+  const combined = primary || fallback;
+
+  if (!combined) {
+    return [];
+  }
+
+  const normalized = combined
+    .split(/[,\s;]+/)
+    .map((entry) => entry.replace(/^["']|["']$/g, '').trim().toLowerCase())
+    .filter(
+      (email) =>
+        email.length > 0 &&
+        !PLACEHOLDER_ALLOWLIST_EMAILS.has(email) &&
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+    );
+
+  return Array.from(new Set(normalized));
+}
+
+export function isAllowlistConfigured(): boolean {
+  return getAllowedAdminEmails().length > 0;
 }
 
 function getFirebaseAdminApp(): App {
@@ -135,33 +163,23 @@ function getFirebaseAdminApp(): App {
 }
 
 /**
- * Verifies whether a decoded Firebase token belongs to the configured single administrator.
+ * Verifies whether a decoded Firebase ID token belongs to an email-verified administrator
+ * on the server-side email allowlist (no pre-registered Firebase UID required).
  */
-export function isAuthorizedAdministrator(decoded: Pick<DecodedIdToken, 'uid' | 'email' | 'email_verified'>): boolean {
-  const allowedEmailRaw = cleanEnvValue(process.env.ADMIN_ALLOWED_EMAIL);
-  const allowedUid = cleanEnvValue(process.env.ADMIN_ALLOWED_UID);
-
-  if (!allowedEmailRaw && !allowedUid) {
+export function isAuthorizedAdministrator(
+  decoded: Pick<DecodedIdToken, 'email' | 'email_verified'> & { uid?: string }
+): boolean {
+  const allowedEmails = getAllowedAdminEmails();
+  if (allowedEmails.length === 0) {
     return false;
   }
 
-  if (allowedUid && decoded.uid !== allowedUid) {
+  const tokenEmail = (decoded.email || '').trim().toLowerCase();
+  if (!tokenEmail || decoded.email_verified !== true) {
     return false;
   }
 
-  if (allowedEmailRaw && allowedEmailRaw !== 'your-admin-email@gmail.com') {
-    const allowedEmails = allowedEmailRaw
-      .split(',')
-      .map((e) => e.trim().toLowerCase())
-      .filter(Boolean);
-    const tokenEmail = (decoded.email || '').trim().toLowerCase();
-
-    if (!tokenEmail || !decoded.email_verified || !allowedEmails.includes(tokenEmail)) {
-      return false;
-    }
-  }
-
-  return true;
+  return allowedEmails.includes(tokenEmail);
 }
 
 export interface AuthVerificationResult {
@@ -187,7 +205,7 @@ export async function verifyBearerToken(authHeader?: string): Promise<AuthVerifi
       ok: false,
       statusCode: 503,
       code: 'ADMIN_ALLOWLIST_NOT_CONFIGURED',
-      error: 'ADMIN_ALLOWED_EMAIL or ADMIN_ALLOWED_UID is not configured on the server.',
+      error: 'ADMIN_ALLOWED_EMAILS is not configured on the server.',
     };
   }
 

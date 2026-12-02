@@ -1,16 +1,19 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import {
+  getAllowedAdminEmails,
+  isAllowlistConfigured,
   isAuthorizedAdministrator,
   isFirebaseAdminConfigured,
   resolveServiceAccountCredentials,
   verifyBearerToken,
 } from '../../server/auth/firebaseAdmin';
 
-describe('Single Administrator Authentication Verification', () => {
+describe('Administrator Email Allowlist Authentication Verification', () => {
   const originalEnv = { ...process.env };
 
   beforeEach(() => {
-    process.env.ADMIN_ALLOWED_EMAIL = 'founder@sportsalgo.in';
+    process.env.ADMIN_ALLOWED_EMAILS = 'Sehgal.piyush.91@gmail.com,sanidhya494@gmail.com';
+    delete process.env.ADMIN_ALLOWED_EMAIL;
     delete process.env.ADMIN_ALLOWED_UID;
     delete process.env.FIREBASE_PROJECT_ID;
     delete process.env.FIREBASE_CLIENT_EMAIL;
@@ -24,27 +27,64 @@ describe('Single Administrator Authentication Verification', () => {
     process.env = { ...originalEnv };
   });
 
-  it('authorizes verified email matching ADMIN_ALLOWED_EMAIL (case-insensitive)', () => {
+  it('authorizes both configured verified Gmail accounts regardless of casing or dynamic Firebase UID', () => {
+    expect(isAllowlistConfigured()).toBe(true);
+    expect(getAllowedAdminEmails()).toEqual([
+      'sehgal.piyush.91@gmail.com',
+      'sanidhya494@gmail.com',
+    ]);
+
     expect(
       isAuthorizedAdministrator({
-        uid: 'uid_123',
-        email: 'Founder@SportsAlgo.in',
+        uid: 'auto_generated_uid_piyush_first_signin',
+        email: 'sehgal.piyush.91@gmail.com',
+        email_verified: true,
+      })
+    ).toBe(true);
+
+    expect(
+      isAuthorizedAdministrator({
+        uid: 'auto_generated_uid_sanidhya_first_signin',
+        email: 'SANIDHYA494@GMAIL.COM',
         email_verified: true,
       })
     ).toBe(true);
   });
 
-  it('rejects unverified email even if address matches', () => {
+  it('ignores legacy ADMIN_ALLOWED_UID restrictions when allowlist emails match', () => {
+    process.env.ADMIN_ALLOWED_UID = 'stale_legacy_uid_that_should_not_block';
+    expect(
+      isAuthorizedAdministrator({
+        uid: 'brand_new_uid_for_piyush',
+        email: 'Sehgal.piyush.91@gmail.com',
+        email_verified: true,
+      })
+    ).toBe(true);
+  });
+
+  it('supports single-variable ADMIN_ALLOWED_EMAIL fallback cleanly', () => {
+    delete process.env.ADMIN_ALLOWED_EMAILS;
+    process.env.ADMIN_ALLOWED_EMAIL = 'Sehgal.piyush.91@gmail.com, sanidhya494@gmail.com';
+    expect(
+      isAuthorizedAdministrator({
+        uid: 'uid_1',
+        email: 'sanidhya494@gmail.com',
+        email_verified: true,
+      })
+    ).toBe(true);
+  });
+
+  it('rejects unverified email even if address is on allowlist', () => {
     expect(
       isAuthorizedAdministrator({
         uid: 'uid_123',
-        email: 'founder@sportsalgo.in',
+        email: 'sanidhya494@gmail.com',
         email_verified: false,
       })
     ).toBe(false);
   });
 
-  it('rejects other Google accounts not in allowlist', () => {
+  it('rejects unauthorized Google accounts cleanly even with email_verified=true', () => {
     expect(
       isAuthorizedAdministrator({
         uid: 'uid_999',
@@ -52,34 +92,34 @@ describe('Single Administrator Authentication Verification', () => {
         email_verified: true,
       })
     ).toBe(false);
-  });
 
-  it('enforces ADMIN_ALLOWED_UID when configured', () => {
-    process.env.ADMIN_ALLOWED_UID = 'strict_admin_uid';
     expect(
       isAuthorizedAdministrator({
-        uid: 'wrong_uid',
-        email: 'founder@sportsalgo.in',
+        uid: 'uid_old',
+        email: 'bhomeruturaj@gmail.com',
         email_verified: true,
       })
     ).toBe(false);
-    expect(
-      isAuthorizedAdministrator({
-        uid: 'strict_admin_uid',
-        email: 'founder@sportsalgo.in',
-        email_verified: true,
-      })
-    ).toBe(true);
   });
 
-  it('fails closed with 503 when Firebase Admin credentials are missing', async () => {
-    const res = await verifyBearerToken('Bearer some_token');
-    expect(res.ok).toBe(false);
-    expect(res.statusCode).toBe(503);
-    expect(res.code).toBe('AUTH_NOT_CONFIGURED');
+  it('fails closed with 503 when Firebase Admin credentials or allowlist are missing', async () => {
+    const missingCredsRes = await verifyBearerToken('Bearer some_token');
+    expect(missingCredsRes.ok).toBe(false);
+    expect(missingCredsRes.statusCode).toBe(503);
+    expect(missingCredsRes.code).toBe('AUTH_NOT_CONFIGURED');
+
+    process.env.FIREBASE_PROJECT_ID = 'real-project-123';
+    process.env.FIREBASE_CLIENT_EMAIL = 'admin@real-project-123.iam.gserviceaccount.com';
+    process.env.FIREBASE_PRIVATE_KEY = '-----BEGIN PRIVATE KEY-----\\nabc\\n-----END PRIVATE KEY-----';
+    delete process.env.ADMIN_ALLOWED_EMAILS;
+
+    const missingAllowlistRes = await verifyBearerToken('Bearer some_token');
+    expect(missingAllowlistRes.ok).toBe(false);
+    expect(missingAllowlistRes.statusCode).toBe(503);
+    expect(missingAllowlistRes.code).toBe('ADMIN_ALLOWLIST_NOT_CONFIGURED');
   });
 
-  it('rejects missing bearer header with 401 when credentials are present', async () => {
+  it('rejects missing bearer header with 401 when credentials and allowlist are present', async () => {
     process.env.FIREBASE_PROJECT_ID = 'real-project-123';
     process.env.FIREBASE_CLIENT_EMAIL = 'admin@real-project-123.iam.gserviceaccount.com';
     process.env.FIREBASE_PRIVATE_KEY = '-----BEGIN PRIVATE KEY-----\\nabc\\n-----END PRIVATE KEY-----';
