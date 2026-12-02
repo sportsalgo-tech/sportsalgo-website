@@ -1,6 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'http';
-import { AppsScriptClient } from '../../server/integrations/appsScriptClient';
-import { sendJson, setNoCacheJsonHeaders } from '../../server/http/apiHelpers';
+import { AppsScriptClient } from '../../server/integrations/appsScriptClient.js';
+import { sendJson, setNoCacheJsonHeaders } from '../../server/http/apiHelpers.js';
 
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
   setNoCacheJsonHeaders(res);

@@ -1,13 +1,13 @@
 import type { IncomingMessage, ServerResponse } from 'http';
-import { requireAdmin } from '../../server/auth/firebaseAdmin';
-import { AppsScriptClient } from '../../server/integrations/appsScriptClient';
-import { updateEventSchema } from '../../server/validation/schemas';
+import { requireAdmin } from '../../server/auth/firebaseAdmin.js';
+import { AppsScriptClient } from '../../server/integrations/appsScriptClient.js';
+import { updateEventSchema } from '../../server/validation/schemas.js';
 import {
   handleApiError,
   readJsonBody,
   sendJson,
   setNoCacheJsonHeaders,
-} from '../../server/http/apiHelpers';
+} from '../../server/http/apiHelpers.js';
 
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
   setNoCacheJsonHeaders(res);

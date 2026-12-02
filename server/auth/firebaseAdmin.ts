@@ -1,10 +1,10 @@
 import fs from 'fs';
 import path from 'path';
-import { cert, getApps, initializeApp, App } from 'firebase-admin/app';
-import { getAuth, DecodedIdToken } from 'firebase-admin/auth';
+import { cert, getApps, initializeApp, type App } from 'firebase-admin/app';
+import { getAuth, type DecodedIdToken } from 'firebase-admin/auth';
 import type { IncomingMessage, ServerResponse } from 'http';
-import { AdminUser } from '@/types';
-import { ensureServerEnvLoaded } from '../config/env';
+import type { AdminUser } from '../../src/types/index.js';
+import { ensureServerEnvLoaded } from '../config/env.js';
 
 let adminApp: App | null = null;
 

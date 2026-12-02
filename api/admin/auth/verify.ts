@@ -1,6 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'http';
-import { requireAdmin } from '../../../server/auth/firebaseAdmin';
-import { sendJson, setNoCacheJsonHeaders } from '../../../server/http/apiHelpers';
+import { requireAdmin } from '../../../server/auth/firebaseAdmin.js';
+import { sendJson, setNoCacheJsonHeaders } from '../../../server/http/apiHelpers.js';
 
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
   setNoCacheJsonHeaders(res);

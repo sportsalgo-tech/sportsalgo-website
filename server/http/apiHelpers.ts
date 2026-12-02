@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from 'http';
-import { AppsScriptError } from '../integrations/appsScriptClient';
+import { AppsScriptError } from '../integrations/appsScriptClient.js';
 
 const MAX_BODY_BYTES = 65536;
 
