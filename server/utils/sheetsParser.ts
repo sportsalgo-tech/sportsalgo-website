@@ -1,11 +1,11 @@
 import crypto from 'crypto';
 import {
-  BookingRecord,
-  BookingStatus,
   BOOKING_STATUSES,
-  EventRequestRecord,
-  EnquiryRecord,
-} from '@/types';
+  type BookingRecord,
+  type BookingStatus,
+  type EventRequestRecord,
+  type EnquiryRecord,
+} from '../../src/types/index.js';
 
 const VALID_STATUS_SET = new Set<string>(BOOKING_STATUSES);
 

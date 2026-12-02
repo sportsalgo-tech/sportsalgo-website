@@ -1,12 +1,12 @@
-import {
+import type {
   AdminSnapshot,
   BackendHealth,
   BookingRecord,
   DashboardMetrics,
   EnquiryRecord,
   EventRequestRecord,
-} from '@/types';
-import { AppsScriptClient } from '../integrations/appsScriptClient';
+} from '../../src/types/index.js';
+import type { AppsScriptClient } from '../integrations/appsScriptClient.js';
 
 export function getTodayIsoIST(): string {
   const now = new Date();

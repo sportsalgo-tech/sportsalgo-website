@@ -1,19 +1,19 @@
 import crypto from 'crypto';
-import {
+import type {
   BackendHealth,
   BookingRecord,
   BookingStatus,
   EnquiryRecord,
   EventRequestRecord,
   WriteMode,
-} from '@/types';
+} from '../../src/types/index.js';
 import {
   parseBookingRows,
   parseEnquiryRows,
   parseEventRows,
-} from '../utils/sheetsParser';
-import { isAllowlistConfigured, isFirebaseAdminConfigured } from '../auth/firebaseAdmin';
-import { ensureServerEnvLoaded } from '../config/env';
+} from '../utils/sheetsParser.js';
+import { isAllowlistConfigured, isFirebaseAdminConfigured } from '../auth/firebaseAdmin.js';
+import { ensureServerEnvLoaded } from '../config/env.js';
 
 export type AppsScriptAction =
   | 'admin_getSnapshot'
