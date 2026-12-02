@@ -39,18 +39,100 @@ function serveStaticFile(filePath: string, res: import('http').ServerResponse): 
   return true;
 }
 
-function integratedDevPlugin(): Plugin {
-  const siteRoot = path.resolve(__dirname, './site');
+const MANAGED_KEYS_SYM = Symbol.for('sportsalgo.managedEnvKeys');
+const EXTERNAL_KEYS_SYM = Symbol.for('sportsalgo.externalEnvKeys');
+
+function getGlobalKeySet(sym: symbol, init?: () => Set<string>): Set<string> {
+  const g = globalThis as unknown as Record<symbol, Set<string> | undefined>;
+  if (!g[sym]) {
+    g[sym] = init ? init() : new Set<string>();
+  }
+  return g[sym]!;
+}
+
+let lastEnvSignature = '';
+
+function getEnvSignature(rootDir: string, mode: string): string {
+  const candidates = ['.env', `.env.${mode}`, '.env.local', `.env.${mode}.local`];
+  return candidates
+    .map((name) => {
+      const fullPath = path.join(rootDir, name);
+      try {
+        const st = fs.statSync(fullPath);
+        return `${name}:${st.mtimeMs}:${st.size}`;
+      } catch {
+        return `${name}:missing`;
+      }
+    })
+    .join('|');
+}
+
+function syncServerEnvFromFiles(mode: string, rootDir: string, force = false): void {
+  const managedDevEnvKeys = getGlobalKeySet(MANAGED_KEYS_SYM);
+  // Capture genuine non-empty OS/CI env vars ONCE per Node process (before .env* writes to process.env)
+  const externalKeys = getGlobalKeySet(EXTERNAL_KEYS_SYM, () => {
+    const pre = new Set<string>();
+    for (const [k, v] of Object.entries(process.env)) {
+      if (v !== undefined && v !== '' && !managedDevEnvKeys.has(k)) {
+        pre.add(k);
+      }
+    }
+    return pre;
+  });
+
+  const sig = getEnvSignature(rootDir, mode);
+  if (!force && sig === lastEnvSignature) {
+    return;
+  }
+
+  const env = loadEnv(mode, rootDir, '');
+
+  for (const key of Array.from(managedDevEnvKeys)) {
+    if (!(key in env)) {
+      delete process.env[key];
+      managedDevEnvKeys.delete(key);
+    }
+  }
+
+  for (const [key, value] of Object.entries(env)) {
+    if (!externalKeys.has(key)) {
+      process.env[key] = value;
+      managedDevEnvKeys.add(key);
+    }
+  }
+
+  lastEnvSignature = sig;
+}
+
+function integratedDevPlugin(rootDir: string): Plugin {
+  const siteRoot = path.resolve(rootDir, './site');
 
   return {
     name: 'sportsalgo-integrated-dev',
     configureServer(server) {
+      const mode = server.config.mode || 'development';
+      syncServerEnvFromFiles(mode, rootDir, true);
+
+      const envFiles = ['.env', `.env.${mode}`, '.env.local', `.env.${mode}.local`].map((name) =>
+        path.join(rootDir, name)
+      );
+      server.watcher.add(envFiles);
+      const handleEnvFileUpdate = (changedPath: string) => {
+        if (envFiles.some((f) => path.resolve(f) === path.resolve(changedPath))) {
+          syncServerEnvFromFiles(mode, rootDir, true);
+        }
+      };
+      server.watcher.on('change', handleEnvFileUpdate);
+      server.watcher.on('add', handleEnvFileUpdate);
+      server.watcher.on('unlink', handleEnvFileUpdate);
+
       server.middlewares.use(async (req, res, next) => {
         if (!req.url) return next();
         const pathname = req.url.split('?')[0];
 
         // 1. Handle Protected Admin API routes
         if (pathname.startsWith('/api/')) {
+          syncServerEnvFromFiles(mode, rootDir);
           const routeMap: Record<string, string> = {
             '/api/admin/health': '/api/admin/health.ts',
             '/api/admin/auth/verify': '/api/admin/auth/verify.ts',
@@ -118,17 +200,13 @@ function integratedDevPlugin(): Plugin {
 }
 
 export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd(), '');
-  for (const [key, value] of Object.entries(env)) {
-    if (process.env[key] === undefined) {
-      process.env[key] = value;
-    }
-  }
+  const rootDir = path.resolve(__dirname);
+  syncServerEnvFromFiles(mode, rootDir, true);
 
   return {
     base: '/admin/',
     publicDir: 'admin-public',
-    plugins: [react(), integratedDevPlugin()],
+    plugins: [react(), integratedDevPlugin(rootDir)],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, './src'),

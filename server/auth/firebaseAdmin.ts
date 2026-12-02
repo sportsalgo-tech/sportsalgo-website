@@ -4,6 +4,7 @@ import { cert, getApps, initializeApp, App } from 'firebase-admin/app';
 import { getAuth, DecodedIdToken } from 'firebase-admin/auth';
 import type { IncomingMessage, ServerResponse } from 'http';
 import { AdminUser } from '@/types';
+import { ensureServerEnvLoaded } from '../config/env';
 
 let adminApp: App | null = null;
 
@@ -60,6 +61,7 @@ function parseServiceAccountJson(rawJson: string): ServiceAccountCredentials | n
 }
 
 export function resolveServiceAccountCredentials(): ServiceAccountCredentials | null {
+  ensureServerEnvLoaded();
   const projectId = cleanEnvValue(process.env.FIREBASE_PROJECT_ID);
   const clientEmail = cleanEnvValue(process.env.FIREBASE_CLIENT_EMAIL);
   const privateKey = cleanEnvValue(process.env.FIREBASE_PRIVATE_KEY).replace(/\\n/g, '\n');
@@ -100,6 +102,7 @@ export function isFirebaseAdminConfigured(): boolean {
 }
 
 export function isAllowlistConfigured(): boolean {
+  ensureServerEnvLoaded();
   const allowedEmail = cleanEnvValue(process.env.ADMIN_ALLOWED_EMAIL);
   const allowedUid = cleanEnvValue(process.env.ADMIN_ALLOWED_UID);
   if (allowedEmail && allowedEmail !== 'your-admin-email@gmail.com') return true;

@@ -13,6 +13,7 @@ import {
   parseEventRows,
 } from '../utils/sheetsParser';
 import { isAllowlistConfigured, isFirebaseAdminConfigured } from '../auth/firebaseAdmin';
+import { ensureServerEnvLoaded } from '../config/env';
 
 export type AppsScriptAction =
   | 'admin_getSnapshot'
@@ -49,6 +50,24 @@ export class AppsScriptError extends Error {
 function cleanEnv(val?: string): string {
   if (!val) return '';
   return val.trim().replace(/^["']|["']$/g, '');
+}
+
+function isValidAppsScriptUrl(url: string): boolean {
+  if (!url || !url.startsWith('https://')) return false;
+  if (url.includes('YOUR_SCRIPT_ID') || url.includes('YOUR_DEPLOYMENT_ID')) return false;
+  return true;
+}
+
+function isValidHmacSecret(secret: string): boolean {
+  if (!secret) return false;
+  if (
+    secret.includes('GENERATE_A_STRONG') ||
+    secret.includes('YOUR_ADMIN_HMAC_SECRET') ||
+    secret.includes('replace-with')
+  ) {
+    return false;
+  }
+  return true;
 }
 
 const REQUEST_TIMEOUT_MS = 15000;
@@ -134,6 +153,9 @@ export class AppsScriptClient {
   private secret: string;
 
   constructor(url?: string, secret?: string) {
+    if (url === undefined || secret === undefined) {
+      ensureServerEnvLoaded();
+    }
     const primaryUrl = cleanEnv(url ?? process.env.APPS_SCRIPT_ADMIN_URL);
     const fallbackUrl = cleanEnv(process.env.BOOKINGS_SHEET_URL);
     this.url = primaryUrl || fallbackUrl;
@@ -141,14 +163,14 @@ export class AppsScriptClient {
   }
 
   public getAppsScriptUrl(): string {
-    if (!this.url || !this.url.startsWith('https://')) {
+    if (!isValidAppsScriptUrl(this.url)) {
       return '';
     }
     return this.url;
   }
 
   public isConfigured(): boolean {
-    return Boolean(this.getAppsScriptUrl() && this.secret);
+    return Boolean(this.getAppsScriptUrl() && isValidHmacSecret(this.secret));
   }
 
   public getWriteMode(): WriteMode {
@@ -161,7 +183,7 @@ export class AppsScriptClient {
 
   public getHealth(): BackendHealth {
     const urlOk = Boolean(this.getAppsScriptUrl());
-    const secretOk = Boolean(this.secret);
+    const secretOk = isValidHmacSecret(this.secret);
     const writeMode = this.getWriteMode();
     return {
       firebaseAdminConfigured: isFirebaseAdminConfigured() && isAllowlistConfigured(),
@@ -182,7 +204,7 @@ export class AppsScriptClient {
         'APPS_SCRIPT_NOT_CONFIGURED'
       );
     }
-    if (!this.secret) {
+    if (!isValidHmacSecret(this.secret)) {
       throw new AppsScriptError(
         'APPS_SCRIPT_ADMIN_SECRET is not configured on the server.',
         503,
