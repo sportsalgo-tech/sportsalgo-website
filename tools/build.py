@@ -9,6 +9,7 @@ import base64
 import os
 import pathlib
 import re
+import shutil
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / 'source'
@@ -101,6 +102,12 @@ def page(name):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{DESCRIPTION}">
+<meta name="theme-color" content="#C41E1E">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="apple-touch-icon.png">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="shortcut icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script src="site-config.js"></script>
 <script src="social-config.js"></script>
 <script src="booking-log.js"></script>
@@ -112,7 +119,19 @@ def page(name):
 '''
 
 
+def sync_favicons():
+    assets = [
+        (ROOT / 'admin-public' / 'favicon.ico', OUT / 'favicon.ico'),
+        (ROOT / 'admin-public' / 'icons' / 'icon.svg', OUT / 'favicon.svg'),
+        (ROOT / 'admin-public' / 'icons' / 'icon-192.png', OUT / 'apple-touch-icon.png'),
+    ]
+    for src, dst in assets:
+        if src.exists():
+            shutil.copyfile(src, dst)
+
+
 sync_config()
+sync_favicons()
 for p in PAGES:
     (OUT / f'{p}.dc.html').write_text(page(p), encoding='utf-8')
 (OUT / 'index.html').write_text(page('Main'), encoding='utf-8')
