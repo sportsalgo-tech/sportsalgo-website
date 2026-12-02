@@ -4,9 +4,9 @@ This guide covers deploying the unified **SportsAlgo Public Website**, **Admin P
 
 ---
 
-## 1. Before Merging to `main`: Crucial Vercel Project Settings
+## 1. Vercel Project Settings Check
 
-Because the repository now contains both the static public site (`site/`) and the Node/Vite Admin Console (`src/`, `server/`, `api/`), verify these settings in **Vercel Dashboard -> Project Settings** before or immediately after merging into `main`:
+Because the repository now contains both the static public site (`site/`) and the Node/Vite Admin Console (`src/`, `server/`, `api/`), verify these settings in **Vercel Dashboard -> Project Settings** immediately (and update them before redeploying if needed):
 
 | Vercel Setting | Required Value | Why It Matters |
 | :--- | :--- | :--- |
@@ -15,7 +15,6 @@ Because the repository now contains both the static public site (`site/`) and th
 | **Build Command** | `npm run build` *(configured in `vercel.json`)* | Runs `tools/build.py` (Python 3), `tsc --noEmit`, `vite build`, and the secret-leak verifier. |
 | **Output Directory** | `site` *(configured in `vercel.json`)* | Serves public HTML at `/` and built Admin PWA at `/admin/`. |
 | **Node.js Version** | **`22.x`** *(recommended; minimum `20.x`)* | Avoid legacy Node 18. Verified locally on Node `v22.19.0`. |
-| **Git Branches** | Merge to `main` after **Preview** verification | Test all secrets on a Preview deployment first if desired, keeping writes disabled on Preview. |
 
 ---
 
@@ -54,13 +53,13 @@ Add these variables in **Vercel Dashboard -> Project Settings -> Environment Var
 | `FIREBASE_PROJECT_ID` | `sportsalgo-pwa` | Production, Preview | Must match your Firebase Admin SDK project. |
 | `FIREBASE_CLIENT_EMAIL` | `firebase-adminsdk-xxxxx@sportsalgo-pwa.iam.gserviceaccount.com` | Production, Preview | Copy exact `client_email` from `.env.local` without quotes. |
 | `FIREBASE_PRIVATE_KEY` | `-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n` | Production, Preview | **Do not wrap in outer double quotes** when pasting into the Vercel UI. Paste either the exact multi-line PEM or the single-line string with `\n` escapes — `server/auth/firebaseAdmin.ts` automatically normalizes `\\n` -> `\n`. |
-| `ADMIN_ALLOWED_EMAILS` | `Sehgal.piyush.91@gmail.com,sanidhya494@gmail.com` | Production, Preview | Comma-separated Gmail allowlist. Case-insensitive, verified-email enforced. **Do not set `ADMIN_ALLOWED_UID`** — Firebase generates each admin's UID automatically on first sign-in. |
+| `ADMIN_ALLOWED_EMAILS` | `Sehgal.piyush.91@gmail.com,sanidhya494@gmail.com,bhomeruturaj@gmail.com` | Production, Preview | Comma-separated Gmail allowlist. Case-insensitive, verified-email enforced. **Do not set `ADMIN_ALLOWED_UID`** — Firebase generates each admin's UID automatically on first sign-in. |
 | `APPS_SCRIPT_ADMIN_URL` | `https://script.google.com/macros/s/<ID>/exec` | Production, Preview | Same active `/exec` Web App URL as `BOOKINGS_SHEET_URL`. |
 | `APPS_SCRIPT_ADMIN_SECRET` | Your 64-character hex HMAC secret | Production, Preview | Must **exactly match** `ADMIN_HMAC_SECRET` saved in Google Apps Script **Script Properties**. Mark as **Sensitive** in Vercel. |
 | `ENABLE_SHEETS_WRITES` | `"false"` initially -> `"true"` after read verification | **Production: `false` then `true`** / **Preview: keep `false`** | **Safety Guard:** Keep `false` on Preview branches so preview testing cannot alter live spreadsheet rows. |
 
 > **Note on Copying Values into Vercel UI:**
-> When entering values individually in the Vercel Web UI, **do not include surrounding quotes** (`"` or `'`). For example, paste `Sehgal.piyush.91@gmail.com,sanidhya494@gmail.com` cleanly (though backend helpers strip accidental outer quotes as a fallback). Never leave trailing spaces.
+> When entering values individually in the Vercel Web UI, **do not include surrounding quotes** (`"` or `'`). For example, paste `Sehgal.piyush.91@gmail.com,sanidhya494@gmail.com,bhomeruturaj@gmail.com` cleanly (though backend helpers strip accidental outer quotes as a fallback). Never leave trailing spaces.
 
 ---
 
@@ -92,23 +91,34 @@ Your Vercel Serverless API communicates exclusively with `admin/Code.gs` via HMA
    - Your production Vercel domain (`<your-project>.vercel.app`)
    - `localhost` (for local development)
 3. Ensure **Google** is enabled under **Authentication -> Sign-in method**.
-4. Do **not** manually pre-create UIDs or set `ADMIN_ALLOWED_UID`. Both `Sehgal.piyush.91@gmail.com` and `sanidhya494@gmail.com` will automatically receive Firebase UIDs on their first Google Sign-In.
+4. Do **not** manually pre-create UIDs or set `ADMIN_ALLOWED_UID`. Each authorized admin (`Sehgal.piyush.91@gmail.com`, `sanidhya494@gmail.com`, and `bhomeruturaj@gmail.com`) will automatically receive a Firebase UID on first Google Sign-In.
 
 ---
 
-## 5. Safe Production Rollout Order (Recommended)
+## 5. Step-by-Step Deployment & Activation Flow
 
-Follow this sequence so zero downtime or accidental sheet edits occur:
+> **Already merged to `main` before adding secrets?**
+> Saving Environment Variables in Vercel does **not** update an already-finished deployment. Both build-time variables (`WHATSAPP_NUMBER`, `BOOKINGS_SHEET_URL`, `VITE_*`) and serverless secrets (`FIREBASE_*`, `APPS_SCRIPT_*`, `ADMIN_ALLOWED_EMAILS`) only take effect after you trigger a **Redeploy**.
 
-1. **Add all environment variables in Vercel** with `ENABLE_SHEETS_WRITES` set to `false` initially.
-2. **Merge branch into `main`** to trigger the Vercel Production deployment.
-3. **Check Vercel Build Logs** to confirm:
-   - `Step 1/3: Building public SportsAlgo website` rebuilt 8 pages + `site/site-config.js`
-   - `Step 2/3: Typechecking TypeScript sources` passed
-   - `Step 3/3: Building SportsAlgo Admin PWA into site/admin/` succeeded
-   - `Verified public site/, Admin PWA site/admin/, and zero client secret leaks.` printed
-   - Serverless Functions under `api/admin/*` compiled cleanly.
-4. **Verify Public Health Endpoint:**
+Follow this exact order so everything switches on cleanly without touching live sheet data prematurely:
+
+1. **Confirm Project Settings (Section 1):**
+   - In **Vercel -> Project Settings -> General**, verify **Root Directory** is **empty / `.`** and **Node.js Version** is **`22.x`**.
+2. **Add All Environment Variables in Vercel (Section 2):**
+   - Add every variable in **Section 2A, 2B, and 2C** to **Project Settings -> Environment Variables** (select **Production** and **Preview**).
+   - Set `ENABLE_SHEETS_WRITES` to **`false`** first (for both Production and Preview).
+3. **Confirm External Setup (Sections 3 & 4):**
+   - Verify Google Apps Script (`admin/Code.gs`) is deployed as a **New version** with `ADMIN_HMAC_SECRET` and `SPREADSHEET_ID` in **Script Properties**.
+   - Verify Firebase **Authorized domains** includes your Vercel domain(s) and custom domain (`sportsalgo.in`, `www.sportsalgo.in`).
+4. **Trigger a Clean Redeploy on Vercel (`main`):**
+   - Go to **Vercel Dashboard -> Deployments**, open the latest `main` deployment, click **⋯ -> Redeploy**, and **uncheck "Use existing Build Cache"** so `site/site-config.js`, `site/admin/`, and `/api/admin/*` rebuild cleanly with all newly saved variables.
+   - Check the **Build Logs** to verify:
+     - `Step 1/3: Building public SportsAlgo website` rebuilt 8 pages + `site/site-config.js`
+     - `Step 2/3: Typechecking TypeScript sources` passed
+     - `Step 3/3: Building SportsAlgo Admin PWA into site/admin/` succeeded
+     - `Verified public site/, Admin PWA site/admin/, and zero client secret leaks.` printed
+     - Serverless Functions under `api/admin/*` compiled cleanly.
+5. **Verify Public Health Endpoint:**
    Open `https://<your-domain>/api/admin/health` in a browser and confirm:
    ```json
    {
@@ -123,16 +133,17 @@ Follow this sequence so zero downtime or accidental sheet edits occur:
      }
    }
    ```
-5. **Verify Public Website Smoke Test:**
+   *(If `/api/admin/health` returns `500` with `ERR_MODULE_NOT_FOUND` for `@/types`, check Section 6 below.)*
+6. **Verify Public Website Smoke Test:**
    - Open `/`, `/services`, `/book` -> verify dark/light theme, mobile nav, pricing calculator, Leaflet map picker, and WhatsApp links.
-6. **Verify Admin PWA Authentication & Read Sync:**
+7. **Verify Admin PWA Authentication & Read Sync:**
    - Open `https://<your-domain>/admin/` on desktop and mobile.
-   - Sign in with `Sehgal.piyush.91@gmail.com` or `sanidhya494@gmail.com`.
+   - Sign in with `Sehgal.piyush.91@gmail.com`, `sanidhya494@gmail.com`, or `bhomeruturaj@gmail.com`.
    - Confirm dashboard metrics, Bookings, Calendar, Requests, and Enquiries load cleanly from the Google Sheet.
-   - Sign in with an unauthorized Google account in an incognito window to verify `/admin/unauthorized` blocks access (`403 Forbidden`).
-7. **Enable Live Writes in Production:**
-   - Once read sync looks accurate, change `ENABLE_SHEETS_WRITES` from `false` to `true` for **Production only** in Vercel Environment Variables.
-   - Trigger a **Redeploy** in Vercel (Environment Variable changes only take effect on a new deployment).
+   - Sign in with an unauthorized Google account in an incognito window to confirm `/admin/unauthorized` blocks access (`403 Forbidden`).
+8. **Enable Live Writes in Production:**
+   - Once read sync works cleanly, update `ENABLE_SHEETS_WRITES` from `false` to `true` for **Production only** (keep Preview as `false`).
+   - Trigger another **Redeploy** in Vercel so `api/admin/*` receives `ENABLE_SHEETS_WRITES="true"`.
    - Recheck `/api/admin/health` -> confirm `"writeMode": "apps_script"`, `"writesEnabled": true`.
    - Update Status/Notes on one test booking in `/admin/bookings` and confirm the change persists in Google Sheets with the `Map pin` `=HYPERLINK(...)` formula intact.
 
@@ -143,7 +154,7 @@ Follow this sequence so zero downtime or accidental sheet edits occur:
 | Symptom / Error | Likely Cause | Fix |
 | :--- | :--- | :--- |
 | `/admin/` returns 404 or serves old static page | Vercel **Root Directory** is still set to `site` | Clear **Root Directory** in Vercel Project Settings (set to `.`) and redeploy. |
-| `/api/admin/health` -> `firebaseAdminConfigured: false` | Missing `ADMIN_ALLOWED_EMAILS` or malformed `FIREBASE_PRIVATE_KEY` | Verify `ADMIN_ALLOWED_EMAILS="Sehgal.piyush.91@gmail.com,sanidhya494@gmail.com"`, `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, and `FIREBASE_PRIVATE_KEY` (no surrounding quotes, intact `BEGIN/END PRIVATE KEY`). |
+| `/api/admin/health` -> `firebaseAdminConfigured: false` | Missing `ADMIN_ALLOWED_EMAILS` or malformed `FIREBASE_PRIVATE_KEY` | Verify `ADMIN_ALLOWED_EMAILS="Sehgal.piyush.91@gmail.com,sanidhya494@gmail.com,bhomeruturaj@gmail.com"`, `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, and `FIREBASE_PRIVATE_KEY` (no surrounding quotes, intact `BEGIN/END PRIVATE KEY`). |
 | `/api/admin/health` -> `appsScriptSecretConfigured: false` | `APPS_SCRIPT_ADMIN_SECRET` missing or still has template placeholder | Paste your 64-char hex secret into Vercel and redeploy. |
 | `502 INVALID_SIGNATURE` | Vercel `APPS_SCRIPT_ADMIN_SECRET` does not match Apps Script `ADMIN_HMAC_SECRET` | Re-copy identical hex secret into both Vercel and Apps Script **Script Properties**, then redeploy. |
 | `502 APPS_SCRIPT_INVALID_RESPONSE` | Live Apps Script deployment is still running old v1 code (returning text/HTML instead of JSON) | Paste upgraded [admin/Code.gs](admin/Code.gs) and publish **New version** under **Deploy -> Manage deployments**. |

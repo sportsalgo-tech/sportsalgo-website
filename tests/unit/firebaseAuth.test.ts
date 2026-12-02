@@ -12,7 +12,8 @@ describe('Administrator Email Allowlist Authentication Verification', () => {
   const originalEnv = { ...process.env };
 
   beforeEach(() => {
-    process.env.ADMIN_ALLOWED_EMAILS = 'Sehgal.piyush.91@gmail.com,sanidhya494@gmail.com';
+    process.env.ADMIN_ALLOWED_EMAILS =
+      'Sehgal.piyush.91@gmail.com,sanidhya494@gmail.com,bhomeruturaj@gmail.com';
     delete process.env.ADMIN_ALLOWED_EMAIL;
     delete process.env.ADMIN_ALLOWED_UID;
     delete process.env.FIREBASE_PROJECT_ID;
@@ -27,11 +28,12 @@ describe('Administrator Email Allowlist Authentication Verification', () => {
     process.env = { ...originalEnv };
   });
 
-  it('authorizes both configured verified Gmail accounts regardless of casing or dynamic Firebase UID', () => {
+  it('authorizes all configured verified Gmail accounts regardless of casing or dynamic Firebase UID', () => {
     expect(isAllowlistConfigured()).toBe(true);
     expect(getAllowedAdminEmails()).toEqual([
       'sehgal.piyush.91@gmail.com',
       'sanidhya494@gmail.com',
+      'bhomeruturaj@gmail.com',
     ]);
 
     expect(
@@ -46,6 +48,14 @@ describe('Administrator Email Allowlist Authentication Verification', () => {
       isAuthorizedAdministrator({
         uid: 'auto_generated_uid_sanidhya_first_signin',
         email: 'SANIDHYA494@GMAIL.COM',
+        email_verified: true,
+      })
+    ).toBe(true);
+
+    expect(
+      isAuthorizedAdministrator({
+        uid: 'auto_generated_uid_ruturaj_first_signin',
+        email: 'Bhomeruturaj@gmail.com',
         email_verified: true,
       })
     ).toBe(true);
@@ -95,8 +105,8 @@ describe('Administrator Email Allowlist Authentication Verification', () => {
 
     expect(
       isAuthorizedAdministrator({
-        uid: 'uid_old',
-        email: 'bhomeruturaj@gmail.com',
+        uid: 'uid_other',
+        email: 'someone.else@gmail.com',
         email_verified: true,
       })
     ).toBe(false);
