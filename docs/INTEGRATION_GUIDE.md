@@ -44,7 +44,7 @@ In Vercel **Project Settings -> Environment Variables** (for Production & Previe
 | `FIREBASE_PROJECT_ID` | `sportsalgo-pwa` |
 | `FIREBASE_CLIENT_EMAIL` | Firebase Admin service account email |
 | `FIREBASE_PRIVATE_KEY` | Firebase Admin private key (escaped `\n` newlines) |
-| `ADMIN_ALLOWED_EMAILS` | Comma-separated authorized administrator Gmail addresses (`Sehgal.piyush.91@gmail.com,sanidhya494@gmail.com`); no pre-configured Firebase UID needed (Firebase generates UIDs automatically on first sign-in) |
+| `ADMIN_ALLOWED_EMAILS` | Comma-separated authorized administrator Gmail addresses (`Sehgal.piyush.91@gmail.com,sanidhya494@gmail.com,bhomeruturaj@gmail.com`); no pre-configured Firebase UID needed (Firebase generates UIDs automatically on first sign-in) |
 
 ### Step 2: Configure Firebase Authorized Domains & Mobile Redirects
 1. Open **Firebase Console -> Authentication -> Settings -> Authorized domains**.
