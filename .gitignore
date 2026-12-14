@@ -37,6 +37,11 @@ __pycache__/
 Thumbs.db
 ehthumbs.db
 
+# Unpackaged v4 handover zips/folders (kept local until Step 2 migration finishes)
+SportsAlgo_Website_v4_code/
+SportsAlgo_Website_v4_footage/
+SportsAlgo_Website_v4_*.zip
+
 # Editor & IDE files
 .vscode/
 .idea/

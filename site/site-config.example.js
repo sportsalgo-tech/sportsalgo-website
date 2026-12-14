@@ -17,5 +17,21 @@ window.SA_CONFIG = {
   GOOGLE_MAPS_API_KEY: '',
 
   // Google Cloud Map ID for AdvancedMarkerElement
-  GOOGLE_MAP_ID: ''
+  GOOGLE_MAP_ID: '',
+
+  // Accounts, phone login, online payments and videos (ACCOUNTS.md, part A)
+  // Publishable key only (safe for browser). Leave both blank during Step 1.
+  SUPABASE_URL: '',
+  SUPABASE_PUBLISHABLE_KEY: '',
+  OTP_CHANNEL: 'sms',
+
+  // Home page background match clips
+  YOUTUBE_CHANNEL: 'https://www.youtube.com/@SportsAlgo',
+  REEL: [
+    { src: 'reel/mnf-jan-1.mp4', poster: 'reel/mnf-jan-1.jpg' },
+    { src: 'reel/den-classic-jun-1.mp4', poster: 'reel/den-classic-jun-1.jpg' },
+    { src: 'reel/mnf-jan-2.mp4', poster: 'reel/mnf-jan-2.jpg' },
+    { src: 'reel/den-classic-jun-2.mp4', poster: 'reel/den-classic-jun-2.jpg' }
+  ],
+  DEMO: false
 };

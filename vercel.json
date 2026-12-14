@@ -37,6 +37,18 @@
       "destination": "/Book.dc.html"
     },
     {
+      "source": "/account",
+      "destination": "/Account.dc.html"
+    },
+    {
+      "source": "/watch",
+      "destination": "/Watch.dc.html"
+    },
+    {
+      "source": "/admin-v4",
+      "destination": "/Admin.dc.html"
+    },
+    {
       "source": "/__/auth/(.*)",
       "destination": "https://sportsalgo-pwa.firebaseapp.com/__/auth/$1"
     },
@@ -79,6 +91,24 @@
         {
           "key": "Cache-Control",
           "value": "no-store, no-cache, must-revalidate, private"
+        }
+      ]
+    },
+    {
+      "source": "/(Account|Watch|Admin).dc.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/(account|watch|admin-v4)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
         }
       ]
     },

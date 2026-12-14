@@ -15,8 +15,10 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / 'source'
 OUT = ROOT / 'site'
 
-PAGES = ['Main', 'Services', 'Process', 'About', 'FAQ', 'Contact', 'Book']
+PAGES = ['Main', 'Services', 'Process', 'About', 'FAQ', 'Contact', 'Book', 'Account', 'Watch', 'Admin']
 PARTS = ['Nav', 'Footer', 'LogoWall']
+ACCOUNT_PAGES = {'Book', 'Contact', 'Account', 'Watch', 'Admin'}
+PRIVATE = {'Account', 'Watch', 'Admin'}
 DESCRIPTION = 'SportsAlgo — 4K match coverage, highlights and AI performance analytics for grassroots sport in Delhi NCR.'
 
 
@@ -25,7 +27,11 @@ def load_env():
         'WHATSAPP_NUMBER': '919205898007',
         'BOOKINGS_SHEET_URL': '',
         'VITE_GOOGLE_MAPS_API_KEY': '',
-        'VITE_GOOGLE_MAP_ID': ''
+        'VITE_GOOGLE_MAP_ID': '',
+        'SUPABASE_URL': '',
+        'SUPABASE_PUBLISHABLE_KEY': '',
+        'OTP_CHANNEL': 'sms',
+        'YOUTUBE_CHANNEL': 'https://www.youtube.com/@SportsAlgo'
     }
     for env_name in ['.env', '.env.local']:
         env_file = ROOT / env_name
@@ -79,7 +85,28 @@ window.SA_CONFIG = {{
   GOOGLE_MAPS_API_KEY: '{_js_escape(cfg["VITE_GOOGLE_MAPS_API_KEY"])}',
 
   // Google Cloud Map ID for AdvancedMarkerElement
-  GOOGLE_MAP_ID: '{_js_escape(cfg["VITE_GOOGLE_MAP_ID"])}'
+  GOOGLE_MAP_ID: '{_js_escape(cfg["VITE_GOOGLE_MAP_ID"])}',
+
+  // Accounts, phone login, online payments and videos (ACCOUNTS.md, part A)
+  // Publishable key only — safe in client code. Never put secret or service keys here.
+  // While these two are blank (Step 1), the site uses WhatsApp + Google Sheet.
+  SUPABASE_URL: '{_js_escape(cfg["SUPABASE_URL"])}',
+  SUPABASE_PUBLISHABLE_KEY: '{_js_escape(cfg["SUPABASE_PUBLISHABLE_KEY"])}',
+
+  // How login codes are sent: 'sms' or 'whatsapp' (must match the Supabase phone provider).
+  OTP_CHANNEL: '{_js_escape(cfg["OTP_CHANNEL"] or "sms")}',
+
+  // Match footage in the background of the home page (behind first screen and two framed windows).
+  YOUTUBE_CHANNEL: '{_js_escape(cfg["YOUTUBE_CHANNEL"] or "https://www.youtube.com/@SportsAlgo")}',
+  REEL: [
+    {{ src: 'reel/mnf-jan-1.mp4', poster: 'reel/mnf-jan-1.jpg' }},
+    {{ src: 'reel/den-classic-jun-1.mp4', poster: 'reel/den-classic-jun-1.jpg' }},
+    {{ src: 'reel/mnf-jan-2.mp4', poster: 'reel/mnf-jan-2.jpg' }},
+    {{ src: 'reel/den-classic-jun-2.mp4', poster: 'reel/den-classic-jun-2.jpg' }}
+  ],
+
+  // true = sample data, no real logins or payments (or append ?demo=1 to any URL).
+  DEMO: false
 }};
 '''
     cfg_file.write_text(content, encoding='utf-8')
@@ -94,7 +121,9 @@ def page(name):
     title = re.search(r'<title>(.*?)</title>', text).group(1)
     deps = ['Nav', 'Footer'] + (['LogoWall'] if name == 'Main' else [])
     bundle = '{' + ','.join(f'"{n}":"{enc[n]}"' for n in [name] + deps) + '}'
-    maps = '<script src="maps.js" defer></script>\n' if name == 'Book' else ''
+    maps = ('<script src="maps.js" defer></script>\n' if name == 'Book' else '') + ('<script src="reel.js" defer></script>\n' if name == 'Main' else '')
+    acct = '<script src="vendor/supabase.js"></script>\n<script src="account.js"></script>\n' if name in ACCOUNT_PAGES else ''
+    robots = '<meta name="robots" content="noindex">\n' if name in PRIVATE else ''
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -102,7 +131,7 @@ def page(name):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{DESCRIPTION}">
-<meta name="theme-color" content="#C41E1E">
+{robots}<meta name="theme-color" content="#C41E1E">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="apple-touch-icon.png">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
@@ -110,7 +139,7 @@ def page(name):
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script src="site-config.js"></script>
 <script src="social-config.js"></script>
-<script src="booking-log.js"></script>
+{acct}<script src="booking-log.js"></script>
 <script>window.__DC_PAGE="{name}";window.__DC_SRC={bundle};</script>
 {maps}<script src="support.js"></script>
 </head>

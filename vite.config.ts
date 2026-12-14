@@ -13,6 +13,9 @@ const PUBLIC_REWRITES: Record<string, string> = {
   '/faq': 'FAQ.dc.html',
   '/contact': 'Contact.dc.html',
   '/book': 'Book.dc.html',
+  '/account': 'Account.dc.html',
+  '/watch': 'Watch.dc.html',
+  '/admin-v4': 'Admin.dc.html',
 };
 
 const MIME_TYPES: Record<string, string> = {

@@ -71,6 +71,7 @@ body{padding-bottom:84px}
 <style>
 /* ---- phones ---- */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+[hidden]{display:none!important}
 img,video{max-width:100%}
 fieldset{min-width:0}
 .sa-only-sm{display:none!important}
@@ -112,11 +113,16 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 <div class="sa-confirm-main">
 <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap">
 <span style="width: 48px; height: 48px; border-radius: 999px; background-color: rgba(196,30,30,0.15); border: 1px solid rgba(196,30,30,0.3); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C41E1E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: var(--subtle)">REQUEST SUBMITTED · REF {{refId}} · PENDING CONFIRMATION</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: var(--subtle)">{{doneEyebrow}} · REF {{refId}} · PENDING CONFIRMATION</span>
 </div>
 <h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(36px, 4.4vw, 56px); line-height: 0.96; text-transform: uppercase">Booking Request <span style="color: #C41E1E">Received!</span></h1>
 <p style="margin: 0; font-size: 16px; line-height: 1.55; color: var(--fg); font-weight: 500">Our team will connect with you shortly.</p>
+<sc-if value="{{viaWa}}" hint-placeholder-val="{{ true }}">
 <p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted)">This is a booking request (not yet confirmed or paid). We've opened WhatsApp with your details filled in — tap send if needed. Once we verify coordinator availability, we'll share UPI, QR and bank details for the {{advanceLabel}} advance.</p>
+</sc-if>
+<sc-if value="{{viaAccount}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted)">We've emailed you and the SportsAlgo team. Once we verify coordinator availability, you'll receive an email with a link to pay the {{advanceLabel}} advance online. Track status anytime in your account.</p>
+</sc-if>
 <div style="width: 100%; border: 1px solid rgba(var(--ink),0.08); border-radius: 16px; background-color: var(--field); overflow: hidden; text-align: left">
 <div style="padding: 14px 18px; display: flex; justify-content: space-between; gap: 12px; font-size: 14px"><span style="color: var(--subtle)">Service</span><span style="text-align: right; font-weight: 500">{{serviceName}}</span></div>
 <div style="padding: 14px 18px; border-top: 1px solid rgba(var(--ink),0.06); display: flex; justify-content: space-between; gap: 12px; font-size: 14px"><span style="color: var(--subtle)">Sport</span><span style="text-align: right; font-weight: 500">{{sportName}}</span></div>
@@ -124,7 +130,13 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 <div style="padding: 14px 18px; border-top: 1px solid rgba(var(--ink),0.06); display: flex; justify-content: space-between; gap: 12px; font-size: 14px"><span style="color: var(--subtle)">Estimated total</span><span style="text-align: right; font-weight: 600">{{totalLabel}}</span></div>
 </div>
 <div class="sa-confirm-actions">
+<sc-if value="{{viaAccount}}" hint-placeholder-val="{{ false }}">
+<a href="{{bookingLink}}" style="min-height: 48px; padding: 0 22px; display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; background-color: #C41E1E; color: #FFFFFF; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em">VIEW MY BOOKING →</a>
+<a href="{{waBooking}}" target="_blank" rel="noopener noreferrer" style="min-height: 48px; padding: 0 22px; display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; border: 1px solid #25D366; background: none; color: var(--fg); text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.6a8.2 8.2 0 0 1-12.2 7.2L4 20l1.3-3.7A8.2 8.2 0 1 1 20 11.6z"></path></svg>ALSO WHATSAPP US</a>
+</sc-if>
+<sc-if value="{{viaWa}}" hint-placeholder-val="{{ true }}">
 <a href="{{waBooking}}" target="_blank" rel="noopener noreferrer" style="min-height: 48px; padding: 0 22px; display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; background-color: #25D366; color: #FFFFFF; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.6a8.2 8.2 0 0 1-12.2 7.2L4 20l1.3-3.7A8.2 8.2 0 1 1 20 11.6z"></path></svg>SEND BOOKING ON WHATSAPP</a>
+</sc-if>
 <button type="button" onClick="{{again}}" style="min-height: 48px; padding: 0 20px; border: 1px solid rgba(var(--ink),0.22); border-radius: 999px; background: none; color: var(--fg); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; cursor: pointer">BOOK ANOTHER MATCH</button>
 <a href="Main.dc.html" style="min-height: 48px; padding: 0 20px; display: inline-flex; align-items: center; border: 1px solid rgba(var(--ink),0.14); border-radius: 999px; color: var(--muted); text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em">BACK TO HOME</a>
 </div>
@@ -181,13 +193,24 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 <div class="sa-confirm-main">
 <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap">
 <span style="width: 48px; height: 48px; border-radius: 999px; background-color: rgba(196,30,30,0.15); border: 1px solid rgba(196,30,30,0.3); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C41E1E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: var(--subtle)">REQUEST SUBMITTED · REF {{refId}} · PENDING CONFIRMATION</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: var(--subtle)">{{doneEyebrow}} · REF {{refId}} · PENDING CONFIRMATION</span>
 </div>
 <h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(36px, 4.4vw, 56px); line-height: 0.96; text-transform: uppercase">Booking Request <span style="color: #C41E1E">Received!</span></h1>
 <p style="margin: 0; font-size: 16px; line-height: 1.55; color: var(--fg); font-weight: 500">Our team will connect with you shortly.</p>
+<sc-if value="{{viaWa}}" hint-placeholder-val="{{ true }}">
 <p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted)">This is a quote request (not yet confirmed or paid). We've opened WhatsApp with your {{orgDatesLabel}} ({{orgHoursLabel}} of coverage) filled in — we'll reply with a priced quote the same working day.</p>
+</sc-if>
+<sc-if value="{{viaAccount}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted)">We've emailed you and the SportsAlgo team with your {{orgDatesLabel}} ({{orgHoursLabel}} of coverage). We'll send a priced quote by email the same working day with a link to pay the advance online.</p>
+</sc-if>
 <div class="sa-confirm-actions">
+<sc-if value="{{viaAccount}}" hint-placeholder-val="{{ false }}">
+<a href="{{bookingLink}}" style="min-height: 48px; padding: 0 22px; display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; background-color: #C41E1E; color: #FFFFFF; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em">VIEW MY REQUEST →</a>
+<a href="{{waOrg}}" target="_blank" rel="noopener noreferrer" style="min-height: 48px; padding: 0 22px; display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; border: 1px solid #25D366; background: none; color: var(--fg); text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.6a8.2 8.2 0 0 1-12.2 7.2L4 20l1.3-3.7A8.2 8.2 0 1 1 20 11.6z"></path></svg>ALSO WHATSAPP US</a>
+</sc-if>
+<sc-if value="{{viaWa}}" hint-placeholder-val="{{ true }}">
 <a href="{{waOrg}}" target="_blank" rel="noopener noreferrer" style="min-height: 48px; padding: 0 22px; display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; background-color: #25D366; color: #FFFFFF; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.6a8.2 8.2 0 0 1-12.2 7.2L4 20l1.3-3.7A8.2 8.2 0 1 1 20 11.6z"></path></svg>SEND REQUEST ON WHATSAPP</a>
+</sc-if>
 <button type="button" onClick="{{again}}" style="min-height: 48px; padding: 0 20px; border: 1px solid rgba(var(--ink),0.22); border-radius: 999px; background: none; color: var(--fg); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; cursor: pointer">BACK TO BOOKING</button>
 <a href="Main.dc.html" style="min-height: 48px; padding: 0 20px; display: inline-flex; align-items: center; border: 1px solid rgba(var(--ink),0.14); border-radius: 999px; color: var(--muted); text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em">BACK TO HOME</a>
 </div>
@@ -244,7 +267,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 <div style="display: inline-flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.24em; color: var(--subtle)"><span style="width: 18px; height: 2px; background-color: #C41E1E"></span>BOOKING</div>
 <sc-if value="{{isTeam}}" hint-placeholder-val="{{ true }}">
 <h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(44px, 6vw, 84px); line-height: 0.95; text-transform: uppercase">Book your <span style="color: #C41E1E">match</span></h1>
-<p style="margin: 0; max-width: 560px; font-size: 16px; line-height: 1.6; color: var(--muted)">Takes about a minute. No account needed — we confirm the slot, then email you the payment details.</p>
+<p style="margin: 0; max-width: 560px; font-size: 16px; line-height: 1.6; color: var(--muted)">{{introText}}</p>
 </sc-if>
 <sc-if value="{{isOrg}}" hint-placeholder-val="{{ false }}">
 <h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(44px, 6vw, 84px); line-height: 0.95; text-transform: uppercase">Book event <span style="color: #C41E1E">coverage</span></h1>
@@ -307,7 +330,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 </fieldset>
 <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 14px">
 <legend style="padding: 0; margin-bottom: 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: var(--subtle)">04 · GROUND (GOOGLE MAPS)</legend>
-<div style="display: flex; flex-direction: column; gap: 12px">
+<div id="sa-ground-widget" data-sa-keep="1" style="display: flex; flex-direction: column; gap: 12px">
 <div id="sa-places-search-wrap" style="display: flex; flex-direction: column; gap: 6px">
 <span style="font-size: 13px; color: var(--muted)">Search Google Maps for a sports ground, turf or stadium *</span>
 <div id="sa-places-search-box" style="width: 100%; max-width: 100%"></div>
@@ -339,13 +362,39 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 </fieldset>
 <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 16px">
 <legend style="padding: 0; margin-bottom: 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: var(--subtle)">05 · YOUR DETAILS</legend>
+<sc-if value="{{acctOut}}" hint-placeholder-val="{{ false }}">
+<div class="sa-acctbox" style="display: flex; flex-direction: column; gap: 14px; padding: 22px; border: 1px solid rgba(196,30,30,0.45); border-radius: 18px; background-color: rgba(196,30,30,0.05)">
+<div style="font-size: 17px; font-weight: 600; color: var(--fg)">Log in or create an account to book</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted)">It takes about 30 seconds: we text a 6-digit code to your phone, no password. Your account keeps your bookings, payments and match videos in one place.</p>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<button type="button" onClick="{{doRegister}}" style="min-height: 48px; padding: 0 22px; border: 0; border-radius: 999px; background-color: #C41E1E; color: #FFFFFF; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; cursor: pointer">CREATE AN ACCOUNT →</button>
+<button type="button" onClick="{{doLogin}}" style="min-height: 48px; padding: 0 22px; border: 1px solid rgba(var(--ink),0.22); border-radius: 999px; background: none; color: var(--fg); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; cursor: pointer">I HAVE AN ACCOUNT · LOG IN</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{acctIn}}" hint-placeholder-val="{{ false }}">
+<div class="sa-acctbox" style="display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center; justify-content: space-between; padding: 18px 20px; border: 1px solid rgba(var(--ink),0.12); border-radius: 18px; background-color: var(--card)">
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: var(--subtle)">BOOKING AS</span>
+<span style="font-size: 17px; font-weight: 600; color: var(--fg)">{{acctName}}</span>
+<span style="font-size: 14px; color: var(--muted); overflow-wrap: anywhere">{{acctPhone}} <span style="color: #2BB673">✓ verified</span> · {{acctEmail}}</span>
+</div>
+<div style="display: flex; gap: 16px; flex-wrap: wrap">
+<a href="Account.dc.html#profile" style="color: var(--muted); font-size: 13px">Edit details</a>
+<button type="button" onClick="{{doLogout}}" style="padding: 0; border: 0; background: none; color: var(--muted); font-size: 13px; text-decoration: underline; cursor: pointer; font-family: Inter, sans-serif">Not you? Log out</button>
+</div>
+</div>
+</sc-if>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px">
+<sc-if value="{{acctOff}}" hint-placeholder-val="{{ false }}">
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted)">Your name *
 <input name="name" class="sa-field" type="text" required placeholder="Full name" style="min-height: 50px; padding: 0 14px; border: 1px solid rgba(var(--ink),0.12); border-radius: 12px; background-color: var(--field); color: var(--fg); font-family: Inter, sans-serif; font-size: 15px">
 </label>
+</sc-if>
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted)">Team or club
 <input name="team" class="sa-field" type="text" placeholder="Optional" style="min-height: 50px; padding: 0 14px; border: 1px solid rgba(var(--ink),0.12); border-radius: 12px; background-color: var(--field); color: var(--fg); font-family: Inter, sans-serif; font-size: 15px">
 </label>
+<sc-if value="{{acctOff}}" hint-placeholder-val="{{ false }}">
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted)">Phone *
 <span style="display: flex; border: 1px solid rgba(var(--ink),0.12); border-radius: 12px; background-color: var(--field); overflow: hidden">
 <span style="display: inline-flex; align-items: center; padding: 0 14px; border-right: 1px solid rgba(var(--ink),0.12); color: var(--muted); font-size: 15px">+91</span>
@@ -355,10 +404,11 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted)">Email *
 <input name="email" class="sa-field" type="email" required placeholder="you@club.com" style="min-height: 50px; padding: 0 14px; border: 1px solid rgba(var(--ink),0.12); border-radius: 12px; background-color: var(--field); color: var(--fg); font-family: Inter, sans-serif; font-size: 15px">
 </label>
+</sc-if>
 </div>
 <label style="display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--soft); min-height: 44px; cursor: pointer">
 <input name="whatsapp_ok" type="checkbox" checked style="width: 20px; height: 20px; accent-color: #C41E1E">
-This number is on WhatsApp — send updates there too
+{{waOkLabel}}
 </label>
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted)">Anything we should know?
 <textarea name="notes" class="sa-field" rows="3" placeholder="Pitch or court number, gate to use, kit colours…" style="padding: 14px; border: 1px solid rgba(var(--ink),0.12); border-radius: 12px; background-color: var(--field); color: var(--fg); font-family: Inter, sans-serif; font-size: 15px; line-height: 1.5; resize: vertical"></textarea>
@@ -369,8 +419,9 @@ This number is on WhatsApp — send updates there too
 <input type="checkbox" required style="width: 20px; height: 20px; margin-top: 1px; flex-shrink: 0; accent-color: #C41E1E">
 <span>I accept the <a href="#terms" style="color: var(--fg)">terms</a>, <a href="#service" style="color: var(--fg)">service policy</a> and <a href="#refund" style="color: var(--fg)">refund policy</a>, agree to my details being processed as set out in the <a href="#privacy" style="color: var(--fg)">privacy policy</a>, and confirm I have the right to have this match filmed. *</span>
 </label>
-<button class="sa-btn sa-btn-red sa-mbar-stop" type="submit" style="align-self: flex-start; min-height: 56px; padding: 0 32px; border: 0; border-radius: 999px; background-color: #C41E1E; color: #FFFFFF; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.14em; cursor: pointer">SEND BOOKING REQUEST →</button>
-<p style="margin: 0; font-size: 13px; line-height: 1.6; color: var(--subtle)">Sending a request doesn't charge you anything. We check coordinator availability, then email the UPI ID, QR and bank details for the 50% advance. The slot is held for 24 hours after that.</p>
+<button class="sa-btn sa-btn-red sa-mbar-stop" type="submit" style="align-self: flex-start; min-height: 56px; padding: 0 32px; border: 0; border-radius: 999px; background-color: #C41E1E; color: #FFFFFF; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.14em; cursor: pointer" disabled="{{sending}}" data-send="team">{{sendLabel}}</button>
+<sc-if value="{{err}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; font-size: 14px; line-height: 1.6; color: #E5484D">{{err}}</p></sc-if>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: var(--subtle)">{{teamPayNote}}</p>
 </div>
 </form>
 <aside id="sa-summary" style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px; scroll-margin-top: 16px">
@@ -410,6 +461,29 @@ This number is on WhatsApp — send updates there too
 <form onSubmit="{{submitOrg}}" style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 36px">
 <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 16px">
 <legend style="padding: 0; margin-bottom: 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: var(--subtle)">01 · YOUR ORGANISATION</legend>
+<sc-if value="{{acctOut}}" hint-placeholder-val="{{ false }}">
+<div class="sa-acctbox" style="display: flex; flex-direction: column; gap: 14px; padding: 22px; border: 1px solid rgba(196,30,30,0.45); border-radius: 18px; background-color: rgba(196,30,30,0.05)">
+<div style="font-size: 17px; font-weight: 600; color: var(--fg)">Log in or create an account to book</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted)">It takes about 30 seconds: we text a 6-digit code to your phone, no password. Your account keeps your bookings, payments and match videos in one place.</p>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<button type="button" onClick="{{doRegister}}" style="min-height: 48px; padding: 0 22px; border: 0; border-radius: 999px; background-color: #C41E1E; color: #FFFFFF; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; cursor: pointer">CREATE AN ACCOUNT →</button>
+<button type="button" onClick="{{doLogin}}" style="min-height: 48px; padding: 0 22px; border: 1px solid rgba(var(--ink),0.22); border-radius: 999px; background: none; color: var(--fg); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; cursor: pointer">I HAVE AN ACCOUNT · LOG IN</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{acctIn}}" hint-placeholder-val="{{ false }}">
+<div class="sa-acctbox" style="display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center; justify-content: space-between; padding: 18px 20px; border: 1px solid rgba(var(--ink),0.12); border-radius: 18px; background-color: var(--card)">
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: var(--subtle)">BOOKING AS</span>
+<span style="font-size: 17px; font-weight: 600; color: var(--fg)">{{acctName}}</span>
+<span style="font-size: 14px; color: var(--muted); overflow-wrap: anywhere">{{acctPhone}} <span style="color: #2BB673">✓ verified</span> · {{acctEmail}}</span>
+</div>
+<div style="display: flex; gap: 16px; flex-wrap: wrap">
+<a href="Account.dc.html#profile" style="color: var(--muted); font-size: 13px">Edit details</a>
+<button type="button" onClick="{{doLogout}}" style="padding: 0; border: 0; background: none; color: var(--muted); font-size: 13px; text-decoration: underline; cursor: pointer; font-family: Inter, sans-serif">Not you? Log out</button>
+</div>
+</div>
+</sc-if>
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
 <sc-for list="{{orgTypes}}" as="o" hint-placeholder-count="4">
 <button class="sa-opt" type="button" onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" style="{{o.style}}">{{o.label}}</button>
@@ -422,12 +496,15 @@ This number is on WhatsApp — send updates there too
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted)">Address / venue *
 <input name="venue" class="sa-field" type="text" required placeholder="Where the matches will be played" style="min-height: 50px; padding: 0 14px; border: 1px solid rgba(var(--ink),0.12); border-radius: 12px; background-color: var(--field); color: var(--fg); font-family: Inter, sans-serif; font-size: 15px">
 </label>
+<sc-if value="{{acctOff}}" hint-placeholder-val="{{ false }}">
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted)">Contact person *
 <input name="contact_name" class="sa-field" type="text" required placeholder="Full name" style="min-height: 50px; padding: 0 14px; border: 1px solid rgba(var(--ink),0.12); border-radius: 12px; background-color: var(--field); color: var(--fg); font-family: Inter, sans-serif; font-size: 15px">
 </label>
+</sc-if>
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted)">Role
 <input name="role" class="sa-field" type="text" placeholder="e.g. Sports coordinator, venue manager" style="min-height: 50px; padding: 0 14px; border: 1px solid rgba(var(--ink),0.12); border-radius: 12px; background-color: var(--field); color: var(--fg); font-family: Inter, sans-serif; font-size: 15px">
 </label>
+<sc-if value="{{acctOff}}" hint-placeholder-val="{{ false }}">
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted)">Phone *
 <span style="display: flex; border: 1px solid rgba(var(--ink),0.12); border-radius: 12px; background-color: var(--field); overflow: hidden">
 <span style="display: inline-flex; align-items: center; padding: 0 14px; border-right: 1px solid rgba(var(--ink),0.12); color: var(--muted); font-size: 15px">+91</span>
@@ -437,6 +514,7 @@ This number is on WhatsApp — send updates there too
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted)">Email *
 <input name="email" class="sa-field" type="email" required placeholder="sports@yourschool.edu.in" style="min-height: 50px; padding: 0 14px; border: 1px solid rgba(var(--ink),0.12); border-radius: 12px; background-color: var(--field); color: var(--fg); font-family: Inter, sans-serif; font-size: 15px">
 </label>
+</sc-if>
 </div>
 </fieldset>
 <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 16px">
@@ -489,7 +567,8 @@ This number is on WhatsApp — send updates there too
 <input type="checkbox" required style="width: 20px; height: 20px; margin-top: 1px; flex-shrink: 0; accent-color: #C41E1E">
 <span>I accept the <a href="#terms" style="color: var(--fg)">terms</a> and <a href="#privacy" style="color: var(--fg)">privacy policy</a>, and confirm we have permission to film at this event (including consent for any students filmed). *</span>
 </label>
-<button class="sa-btn sa-btn-red" type="submit" style="align-self: flex-start; min-height: 56px; padding: 0 32px; border: 0; border-radius: 999px; background-color: #C41E1E; color: #FFFFFF; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.14em; cursor: pointer">REQUEST A QUOTE →</button>
+<button class="sa-btn sa-btn-red" type="submit" style="align-self: flex-start; min-height: 56px; padding: 0 32px; border: 0; border-radius: 999px; background-color: #C41E1E; color: #FFFFFF; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.14em; cursor: pointer" disabled="{{sending}}" data-send="org">{{quoteLabel}}</button>
+<sc-if value="{{err}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; font-size: 14px; line-height: 1.6; color: #E5484D">{{err}}</p></sc-if>
 <p style="margin: 0; font-size: 13px; line-height: 1.6; color: var(--subtle)">No payment now. We'll reply with a priced quote by email the same working day.</p>
 </div>
 </form>
@@ -538,6 +617,13 @@ class Component extends DCLogic {
       orgType: 0, orgService: 1, orgSports: { 0: true }, rows: [{ id: 1, date: '', hours: 3 }], nextId: 2
     };
   }
+  componentDidMount() {
+    var self = this;
+    if (typeof document !== 'undefined') { document.addEventListener('sa-place-change', function () { self.setState({ placeTick: Date.now() }); }); }
+    if (typeof window !== 'undefined' && window.SA && window.SA.enabled) {
+      window.SA.profile().then(function (p) { self.setState({ acct: p || null, acctReady: true }); if (p) { window.SA.prefill(); } });
+    }
+  }
   renderVals() {
     var self = this, st = this.state;
     var cfg = (typeof window !== 'undefined' && window.SA_CONFIG) || {};
@@ -547,6 +633,16 @@ class Component extends DCLogic {
       ? '+91 ' + waDigits.slice(2, 7) + ' ' + waDigits.slice(7)
       : '+' + waDigits;
     var wa = function (text) { return 'https://wa.me/' + waDigits + '?text=' + encodeURIComponent(text); };
+    var acct = !!(typeof window !== 'undefined' && window.SA && window.SA.enabled);
+    var phone10 = function (p) { return String(p || '').replace(/[^0-9]/g, '').replace(/^91(?=\d{10}$)/, ''); };
+    var signIn = function (mode, opts) {
+      return window.SA.login(Object.assign({ mode: mode }, opts || {})).then(function (p) { self.setState({ acct: p, err: null }); return p; });
+    };
+    var needAccount = function (which) {
+      signIn('register', { intro: 'Create your SportsAlgo account to send this booking. Already have one? Switch to "Log in" above.' }).then(function () {
+        setTimeout(function () { var b = document.querySelector('button[data-send="' + which + '"]'); if (b && b.form) { if (b.form.requestSubmit) { b.form.requestSubmit(b); } else { b.click(); } } }, 60);
+      }, function () {});
+    };
     var openWa = function (text) { try { window.open(wa(text), '_blank', 'noopener'); } catch (e) {} };
     var newRef = function () { var d = new Date(); var p = function (n) { return (n < 10 ? '0' : '') + n; }; return 'SA-' + p(d.getDate()) + p(d.getMonth() + 1) + '-' + Math.floor(1000 + Math.random() * 9000); };
     var fd = function (e) { var f = e && e.target; var o = {}; if (f && f.elements) { for (var k = 0; k < f.elements.length; k++) { var el = f.elements[k]; if (el.name) { o[el.name] = el.type === 'checkbox' ? el.checked : el.value; } } } return o; };
@@ -651,7 +747,7 @@ class Component extends DCLogic {
       rateNote: rateNote,
       rateNoteStyle: 'display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 12px; font-size: 13px; line-height: 1.5; color: var(--soft); border: 1px solid ' + (known && !offPeak ? 'rgba(196,30,30,0.4)' : 'rgba(var(--ink),0.1)') + '; background-color: ' + (known && !offPeak ? 'rgba(196,30,30,0.06)' : 'rgba(var(--ink),0.03)'),
       rateDotStyle: 'flex-shrink: 0; width: 8px; height: 8px; border-radius: 999px; background-color: ' + (known && !offPeak ? '#C41E1E' : 'var(--subtle)'),
-      groundName: ((typeof window !== 'undefined' && window.SA_SELECTED_PLACE && window.SA_SELECTED_PLACE.name) || 'Pick on Google Maps'),
+      groundName: ((typeof window !== 'undefined' && window.SA_SELECTED_PLACE && window.SA_SELECTED_PLACE.name) || (typeof document !== 'undefined' && document.getElementById('sa-ground-input') && document.getElementById('sa-ground-input').value) || 'Pick on Google Maps'),
       serviceName: s.name,
       sportName: SP[st.sport][0],
       racquet: racquet,
@@ -665,21 +761,25 @@ class Component extends DCLogic {
       more: function () { self.setState({ hours: Math.min(8, h + 1) }); },
       submit: function (e) {
         if (e && e.preventDefault) { e.preventDefault(); }
+        if (acct && !st.acct) { needAccount('team'); return; }
         var f = fd(e), ref = newRef();
+        if (acct) { f.name = st.acct.name || ''; f.email = st.acct.email || ''; f.phone = phone10(st.acct.phone); }
         var pin = (typeof window !== 'undefined' && window.SA_SELECTED_PLACE) || null;
         var acEl = typeof document !== 'undefined' ? document.querySelector('#sa-places-search-box gmp-place-autocomplete') : null;
         var acText = acEl && typeof acEl.value === 'string' ? acEl.value.trim() : '';
-        var ground = (f.ground_other || '').trim() || (pin && pin.name) || acText;
+        var ground = (f.ground_other || '').trim() || (pin ? pin.name + (pin.address && pin.address.indexOf(pin.name) === -1 ? ', ' + pin.address : '') : '') || acText;
         if (!ground) {
           var statusEl = typeof document !== 'undefined' ? document.getElementById('sa-place-status') : null;
           if (statusEl) {
             statusEl.textContent = 'Please search and select a sports ground or pin a location on the map.';
             statusEl.style.color = '#E05252';
           }
-          var mapWrap = typeof document !== 'undefined' ? (document.getElementById('sa-places-search-wrap') || document.getElementById('sa-map-picker')) : null;
+          self.setState({ err: 'Please search and select a sports ground or pin a location on the map.' });
+          var mapWrap = typeof document !== 'undefined' ? (document.getElementById('sa-ground-widget') || document.getElementById('sa-places-search-wrap') || document.getElementById('sa-map-picker')) : null;
           if (mapWrap && mapWrap.scrollIntoView) { mapWrap.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
           return;
         }
+        var mapPinUrl = (pin && pin.lat) ? 'https://www.google.com/maps/search/?api=1&query=' + pin.lat.toFixed(6) + ',' + pin.lng.toFixed(6) + (pin.placeId ? '&query_place_id=' + encodeURIComponent(pin.placeId) : '') : '';
         var lines = [
           'New booking request — ' + ref,
           '',
@@ -689,7 +789,7 @@ class Component extends DCLogic {
           'Hours: ' + h,
           'Ground: ' + ground
         ];
-        if (pin && pin.lat) { lines.push('Map pin: https://www.google.com/maps/search/?api=1&query=' + pin.lat.toFixed(6) + ',' + pin.lng.toFixed(6) + (pin.placeId ? '&query_place_id=' + encodeURIComponent(pin.placeId) : '')); }
+        if (mapPinUrl) { lines.push('Map pin: ' + mapPinUrl); }
         lines = lines.concat([
           'Estimated total: ' + fmt(total) + ' (advance ' + fmt(Math.round(total / 2)) + ')',
           '',
@@ -701,21 +801,34 @@ class Component extends DCLogic {
         ]);
         if (f.notes) { lines.push('Notes: ' + f.notes); }
         var msg = lines.join('\n');
-        if (typeof window !== 'undefined' && window.SA_LOG) {
+        if (!acct && typeof window !== 'undefined' && window.SA_LOG) {
           window.SA_LOG('booking', {
             ref: ref, service: s.name, sport: SP[st.sport][0] + (racquet ? ' (−25%)' : ''),
             date: st.date || '', kickoff: st.time || '', rate: known ? (offPeak ? 'Off-peak' : 'Peak') : '',
-            hours: h, ground: ground,
-            mapPin: (pin && pin.lat) ? 'https://www.google.com/maps/search/?api=1&query=' + pin.lat.toFixed(6) + ',' + pin.lng.toFixed(6) + (pin.placeId ? '&query_place_id=' + encodeURIComponent(pin.placeId) : '') : '',
+            hours: h, ground: ground, mapPin: mapPinUrl,
             total: Math.round(total), advance: Math.round(total / 2),
             name: f.name || '', team: f.team || '', phone: f.phone ? '+91 ' + f.phone : '', email: f.email || '',
             whatsappUpdates: f.whatsapp_ok ? 'Yes' : 'No', notes: f.notes || ''
           });
         }
+        if (acct) {
+          self.setState({ sending: true, err: null });
+          window.SA.book({
+            kind: 'team', service: s.name, sport: SP[st.sport][0] + (racquet ? ' (−25%)' : ''),
+            date: st.date || '', kickoff: st.time || '', hours: h, ground: ground,
+            mapPin: mapPinUrl, place: pin, rate: known ? (offPeak ? 'Off-peak' : 'Peak') : '', estimatedTotal: Math.round(total),
+            name: f.name || '', team: f.team || '', phone: f.phone || '', email: f.email || '',
+            whatsapp_ok: !!f.whatsapp_ok, notes: f.notes || '', consent: true
+          }).then(function (res) {
+            self.setState({ sending: false, done: true, via: 'account', ref: res.ref, msg: msg.replace(ref, res.ref) });
+            window.scrollTo(0, 0);
+          }, function (e2) { self.setState({ sending: false, err: e2.code === 'cancelled' ? null : e2.message }); });
+          return;
+        }
         openWa(msg);
-        self.setState({ done: true, ref: ref, msg: msg });
+        self.setState({ done: true, via: 'wa', ref: ref, msg: msg, err: null });
       },
-      again: function () { self.setState({ done: false, orgDone: false, msg: null, ref: null }); },
+      again: function () { self.setState({ done: false, orgDone: false, msg: null, ref: null, err: null }); },
 
       orgTypes: OT.map(function (o, i) {
         var on = st.orgType === i;
@@ -757,7 +870,9 @@ class Component extends DCLogic {
       orgHoursLabel: totalHours + (totalHours === 1 ? ' hour' : ' hours'),
       submitOrg: function (e) {
         if (e && e.preventDefault) { e.preventDefault(); }
+        if (acct && !st.acct) { needAccount('org'); return; }
         var f = fd(e), ref = newRef();
+        if (acct) { f.contact_name = st.acct.name || ''; f.email = st.acct.email || ''; f.phone = phone10(st.acct.phone); }
         var lines = [
           'New event coverage request — ' + ref,
           '',
@@ -776,7 +891,7 @@ class Component extends DCLogic {
         lines.push('Total: ' + totalHours + ' hours over ' + st.rows.length + (st.rows.length === 1 ? ' day' : ' days'));
         if (f.notes) { lines.push('', 'Notes: ' + f.notes); }
         var msg = lines.join('\n');
-        if (typeof window !== 'undefined' && window.SA_LOG) {
+        if (!acct && typeof window !== 'undefined' && window.SA_LOG) {
           window.SA_LOG('event', {
             ref: ref, orgType: OT[st.orgType][0], orgName: f.org_name || '', venue: f.venue || '',
             contact: f.contact_name || '', role: f.role || '', phone: f.phone ? '+91 ' + f.phone : '', email: f.email || '',
@@ -786,10 +901,47 @@ class Component extends DCLogic {
             totalHours: totalHours, days: st.rows.length, notes: f.notes || ''
           });
         }
+        if (acct) {
+          self.setState({ sending: true, err: null });
+          window.SA.book({
+            kind: 'event', orgType: OT[st.orgType][0], orgName: f.org_name || '', venue: f.venue || '',
+            name: f.contact_name || '', role: f.role || '', phone: f.phone || '', email: f.email || '',
+            service: OS[st.orgService], sports: picked.join(', '), event: f.event_name || '',
+            dates: st.rows.map(function (r) { return { date: r.date, hours: r.hours }; }), notes: f.notes || '', consent: true
+          }).then(function (res) {
+            self.setState({ sending: false, orgDone: true, via: 'account', ref: res.ref, msg: msg.replace(ref, res.ref) });
+            window.scrollTo(0, 0);
+          }, function (e2) { self.setState({ sending: false, err: e2.code === 'cancelled' ? null : e2.message }); });
+          return;
+        }
         openWa(msg);
-        self.setState({ orgDone: true, ref: ref, msg: msg });
+        self.setState({ orgDone: true, via: 'wa', ref: ref, msg: msg, err: null });
       },
       refId: st.ref || 'SA-—',
+      viaAccount: st.via === 'account',
+      introText: acct
+        ? 'Takes about a minute. Booking needs a free SportsAlgo account: log in or create one in 30 seconds, then track the booking, pay online and watch your videos.'
+        : 'Takes about a minute. No account needed — we confirm the slot, then email you the payment details.',
+      acctOff: !acct,
+      acctOut: !!acct && !!st.acctReady && !st.acct,
+      acctIn: !!acct && !!st.acct,
+      acctName: (st.acct && st.acct.name) || 'Your account',
+      acctPhone: st.acct ? window.SA.prettyPhone(st.acct.phone || '') : '',
+      acctEmail: (st.acct && st.acct.email) || 'add an email in your account',
+      waOkLabel: acct ? 'My number is on WhatsApp: send updates there too' : 'This number is on WhatsApp — send updates there too',
+      doLogin: function () { signIn('login').catch(function () {}); },
+      doRegister: function () { signIn('register').catch(function () {}); },
+      doLogout: function () { window.SA.logout().then(function () { self.setState({ acct: null }); }); },
+      viaWa: st.via !== 'account',
+      doneEyebrow: st.via === 'account' ? 'REQUEST SENT' : 'REQUEST SUBMITTED',
+      bookingLink: 'Account.dc.html#booking=' + encodeURIComponent(st.ref || ''),
+      sending: !!st.sending,
+      err: st.err || null,
+      sendLabel: st.sending ? 'SENDING…' : 'SEND BOOKING REQUEST →',
+      quoteLabel: st.sending ? 'SENDING…' : 'REQUEST A QUOTE →',
+      teamPayNote: acct
+        ? "Sending a request doesn't charge you anything. We check coordinator availability, then email you a link to pay the 50% advance online (UPI, cards or net banking). The slot is held for 24 hours after that."
+        : "Sending a request doesn't charge you anything. We check coordinator availability, then email the UPI ID, QR and bank details for the 50% advance. The slot is held for 24 hours after that.",
       phoneHref: phoneHref,
       phoneDisplay: phoneDisplay,
       waBooking: wa(st.msg || 'Hi SportsAlgo, I would like to book match coverage.'),
