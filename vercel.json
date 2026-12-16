@@ -45,6 +45,14 @@
       "destination": "/Watch.dc.html"
     },
     {
+      "source": "/connect",
+      "destination": "/Connect.dc.html"
+    },
+    {
+      "source": "/login",
+      "destination": "/Login.dc.html"
+    },
+    {
       "source": "/admin-v4",
       "destination": "/Admin.dc.html"
     },

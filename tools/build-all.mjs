@@ -50,6 +50,8 @@ function verifyOutputs() {
     'site/Account.dc.html',
     'site/Watch.dc.html',
     'site/Admin.dc.html',
+    'site/Connect.dc.html',
+    'site/Login.dc.html',
     'site/site-config.js',
     'site/social-config.js',
     'site/reel.js',

@@ -395,11 +395,14 @@ class Component extends DCLogic {
   }
   componentDidMount() {
     var self = this, SA = window.SA;
-    if (!SA || !SA.enabled) { this.setState({ phase: 'off' }); return; }
+    if (!SA || !SA.requireAuth) {
+      window.location.replace('/login?redirect=' + encodeURIComponent('/account' + (window.location.hash || '')));
+      return;
+    }
     window.addEventListener('hashchange', function () { self.route(); });
-    SA.profile().then(function (p) {
-      if (!p) { self.setState({ phase: 'out' }); return; }
-      self.setState({ phase: 'in', profile: p });
+    SA.requireAuth().then(function (res) {
+      if (!res || !res.profile) return;
+      self.setState({ phase: 'in', profile: res.profile });
       self.route();
       self.loadLists();
     });
@@ -417,7 +420,7 @@ class Component extends DCLogic {
     var self = this, SA = window.SA;
     return Promise.all([SA.api('/api/bookings'), SA.api('/api/videos')]).then(function (r) {
       self.setState({ bookings: r[0].bookings || [], videos: r[1].videos || [] });
-    }, function (e) { if (e.code === 'login_required') self.setState({ phase: 'out' }); else SA.toast(e.message); });
+    }, function (e) { if (e.code === 'login_required') window.location.replace(SA.buildLoginUrl()); else SA.toast(e.message); });
   }
   openBooking(ref) {
     var self = this;
@@ -597,7 +600,7 @@ class Component extends DCLogic {
       doRegister: function () {
         SA.login({ mode: 'register' }).then(function (pr) { self.setState({ phase: 'in', profile: pr }); self.route(); self.loadLists(); }, function () {});
       },
-      doLogout: function () { SA.logout().then(function () { SA_SETH(''); SA_RELOAD(); }); },
+      doLogout: function () { SA.logout({ redirect: '/login' }); },
       redeem: function (e) {
         e.preventDefault();
         var code = e.target.elements.code.value;

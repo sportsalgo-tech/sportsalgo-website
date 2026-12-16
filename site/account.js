@@ -22,6 +22,7 @@
   var sb = LIVE && !DEMO ? window.supabase.createClient(C.SUPABASE_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: 'sa-auth' } }) : null;
 
   // ───────────────────────── helpers
+  function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v || '')); }
   function inr(n) { return '₹' + Math.round(Number(n) || 0).toLocaleString('en-IN'); }
   function niceDate(s) {
     if (!s) return '';
@@ -275,12 +276,103 @@
     return Promise.reject(err('unknown_action'));
   }
 
+  // ───────────────────────── centralized auth routing & open-redirect guard
+  var AUTH_ROUTE_MAP = {
+    '/': '/',
+    '/home': '/',
+    '/index.html': '/',
+    '/main.dc.html': '/',
+    '/services': '/services',
+    '/services.dc.html': '/services',
+    '/process': '/process',
+    '/process.dc.html': '/process',
+    '/about': '/about',
+    '/about.dc.html': '/about',
+    '/faq': '/faq',
+    '/faq.dc.html': '/faq',
+    '/contact': '/contact',
+    '/contact.dc.html': '/contact',
+    '/connect': '/connect',
+    '/connect.dc.html': '/connect',
+    '/book': '/book',
+    '/book.dc.html': '/book',
+    '/account': '/account',
+    '/account.dc.html': '/account',
+    '/watch': '/watch',
+    '/watch.dc.html': '/watch'
+  };
+  var PROTECTED_ROUTES = { '/book': true, '/account': true, '/watch': true };
+
+  function normalizePathname(rawPath) {
+    var p = String(rawPath || '').trim().toLowerCase().replace(/\/+$/, '');
+    return p || '/';
+  }
+
+  function sanitizeRedirect(raw, fallback) {
+    var fb = typeof fallback === 'string' ? fallback : '/account';
+    if (!raw || typeof raw !== 'string') return fb;
+    var s = raw.trim();
+    if (!s || /[\x00-\x1f\x7f\\]/.test(s)) return fb;
+    if (s.indexOf('//') === 0 || /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(s)) return fb;
+    if (s.charAt(0) !== '/') {
+      if (s.indexOf('./') === 0) s = s.slice(2);
+      s = '/' + s;
+    }
+    if (s.indexOf('//') === 0) return fb;
+    try {
+      var parsed = new URL(s, 'https://sportsalgo.local');
+      if (parsed.origin !== 'https://sportsalgo.local' || parsed.username || parsed.password) return fb;
+      var mapped = AUTH_ROUTE_MAP[normalizePathname(parsed.pathname)];
+      if (!mapped) return fb;
+      return mapped + (parsed.search || '') + (parsed.hash || '');
+    } catch (e) {
+      return fb;
+    }
+  }
+
+  function isProtectedRoute(pathname) {
+    var p = normalizePathname(pathname == null ? location.pathname : pathname);
+    return !!PROTECTED_ROUTES[AUTH_ROUTE_MAP[p] || p];
+  }
+
+  function getCurrentReturnPath() {
+    var cur = (location.pathname || '/') + (location.search || '') + (location.hash || '');
+    return sanitizeRedirect(cur, '/account');
+  }
+
+  function buildLoginUrl(target) {
+    var safeTarget = sanitizeRedirect(target || getCurrentReturnPath(), '');
+    return safeTarget ? '/login?redirect=' + encodeURIComponent(safeTarget) : '/login';
+  }
+
+  function getPostLoginTarget() {
+    var params;
+    try { params = new URLSearchParams(location.search || ''); } catch (e) { params = null; }
+    var raw = params ? params.get('redirect') : null;
+    return sanitizeRedirect(raw, '/account');
+  }
+
   // ───────────────────────── session + API
   function demoState() { return DemoStore.load(); }
   function getSession() {
     if (DEMO) { var s = demoState(); return Promise.resolve(s.session); }
     if (!sb) return Promise.resolve(null);
-    return sb.auth.getSession().then(function (r) { return (r && r.data && r.data.session) || null; });
+    return sb.auth.getSession().then(function (r) {
+      var session = (r && r.data && r.data.session) || null;
+      if (!session) return null;
+      if (session.expires_at && session.expires_at * 1000 <= Date.now() + 5000) {
+        return sb.auth.refreshSession().then(function (rr) {
+          var next = (rr && rr.data && rr.data.session) || null;
+          if (!next) { _profile = null; try { sb.auth.signOut(); } catch (e) {} return null; }
+          return next;
+        }, function () {
+          _profile = null;
+          try { sb.auth.signOut(); } catch (e) {}
+          return null;
+        });
+      }
+      return session;
+    }, function () { return null; });
   }
   function api(path, opts) {
     opts = opts || {};
@@ -292,7 +384,15 @@
       return fetch(path, { method: opts.method || 'GET', headers: headers, body: opts.body ? JSON.stringify(opts.body) : undefined });
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) {
-        if (!r.ok) throw err(j.error || 'http_' + r.status, j.message || 'Something went wrong. Please try again.');
+        if (!r.ok) {
+          if (r.status === 401 || j.error === 'login_required') {
+            _profile = null;
+            if (isProtectedRoute(location.pathname)) {
+              location.replace(buildLoginUrl(getCurrentReturnPath()));
+            }
+          }
+          throw err(j.error || 'http_' + r.status, j.message || 'Something went wrong. Please try again.');
+        }
         return j;
       });
     });
@@ -302,13 +402,51 @@
     if (_profile && !force) return Promise.resolve(_profile);
     return getSession().then(function (s) {
       if (!s) { _profile = null; return null; }
-      return api('/api/me').then(function (j) { _profile = j.profile; return _profile; }, function () { return null; });
+      return api('/api/me').then(function (j) { _profile = j.profile; return _profile; }, function () { _profile = null; return null; });
     });
   }
-  function logout() {
+  function logout(opts) {
     _profile = null;
-    if (DEMO) { var s = demoState(); s.session = null; DemoStore.save(s); return Promise.resolve(); }
-    return sb ? sb.auth.signOut() : Promise.resolve();
+    var p = DEMO
+      ? (function () { var s = demoState(); s.session = null; DemoStore.save(s); return Promise.resolve(); })()
+      : (sb ? sb.auth.signOut() : Promise.resolve());
+    return p.then(function () {
+      if (opts && opts.redirect) {
+        location.replace(opts.redirect === '/login' ? '/login' : sanitizeRedirect(opts.redirect, '/'));
+      }
+    });
+  }
+  function requireAuth(opts) {
+    opts = opts || {};
+    var returnTo = opts.redirect || getCurrentReturnPath();
+    return getSession().then(function (s) {
+      if (!s) {
+        if (opts.redirectOnUnauth !== false) location.replace(buildLoginUrl(returnTo));
+        return null;
+      }
+      return profile().then(function (p) {
+        if (!p) {
+          return logout().then(function () {
+            if (opts.redirectOnUnauth !== false) location.replace(buildLoginUrl(returnTo));
+            return null;
+          });
+        }
+        return { session: s, profile: p };
+      });
+    });
+  }
+
+  if (sb && !DEMO && sb.auth && sb.auth.onAuthStateChange) {
+    sb.auth.onAuthStateChange(function (event, session) {
+      if (event === 'SIGNED_OUT' || !session) {
+        _profile = null;
+        if (isProtectedRoute(location.pathname)) {
+          location.replace(buildLoginUrl(getCurrentReturnPath()));
+        }
+      } else if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') {
+        _profile = null;
+      }
+    });
   }
 
   // ───────────────────────── account dialog: "Create an account" or "Log in", then the 6-digit code
@@ -361,7 +499,6 @@
         var n = 30; resend.disabled = true; clearInterval(timer);
         timer = setInterval(function () { n--; resend.textContent = n > 0 ? 'Resend in ' + n + 's' : 'Resend code'; if (n <= 0) { clearInterval(timer); resend.disabled = false; } }, 1000);
       }
-      var validEmail = function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); };
       function send() {
         errEl.textContent = '';
         if (mode === 'register') {
@@ -421,6 +558,33 @@
         busy(f3, true, 'SAVING…');
         saveDetails(n, m).then(finish, function (er) { busy(f3, false, 'SAVE AND CONTINUE →'); errEl.textContent = er.message; });
       });
+    });
+  }
+  function sendOtp(rawPhone) {
+    var phone = normPhone(rawPhone);
+    if (!/^\+91[6-9]\d{9}$/.test(phone)) return Promise.reject(err('invalid_phone', 'Enter a 10-digit Indian mobile number.'));
+    if (DEMO) return new Promise(function (r) { setTimeout(function () { r(phone); }, 250); });
+    if (!sb) return Promise.reject(err('not_configured', 'Supabase Phone Auth is not configured yet. Set SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY and deploy backend auth endpoints to sign in.'));
+    return sb.auth.signInWithOtp({ phone: phone, options: { channel: C.OTP_CHANNEL === 'whatsapp' ? 'whatsapp' : 'sms' } })
+      .then(function (r) { if (r.error) throw r.error; return phone; });
+  }
+  function saveBasicProfile(name, email) {
+    return api('/api/me', { method: 'POST', body: { name: name, email: email } })
+      .then(function (j) { _profile = j.profile; return j.profile; });
+  }
+  function verifyOtp(rawPhone, token, opts) {
+    opts = opts || {};
+    var phone = normPhone(rawPhone);
+    var c = String(token || '').replace(/[^0-9]/g, '');
+    if (!/^\d{6}$/.test(c)) return Promise.reject(err('invalid_code', 'The code is 6 digits.'));
+    var p = DEMO
+      ? new Promise(function (r) { setTimeout(function () { var s = demoState(); s.session = { demo: true, phone: phone }; s.profile.phone = phone; if (opts.mode === 'register') { s.profile.name = ''; s.profile.email = ''; } DemoStore.save(s); r(); }, 250); })
+      : (sb
+          ? sb.auth.verifyOtp({ phone: phone, token: c, type: 'sms' }).then(function (r) { if (r.error) throw r.error; })
+          : Promise.reject(err('not_configured', 'Supabase Phone Auth is not configured yet.')));
+    return p.then(function () { return profile(true); }).then(function (pr) {
+      if (!pr) throw err('session_unverified', 'Unable to verify your session with the backend.');
+      return pr;
     });
   }
   function ensureLogin(phone, opts) {
@@ -516,6 +680,9 @@
   window.SA = {
     enabled: DEMO || !!sb, demo: DEMO, live: !!sb,
     api: api, login: login, logout: logout, profile: profile, getSession: getSession, ensureLogin: ensureLogin,
+    sendOtp: sendOtp, verifyOtp: verifyOtp, saveBasicProfile: saveBasicProfile, validEmail: validEmail,
+    requireAuth: requireAuth, sanitizeRedirect: sanitizeRedirect, buildLoginUrl: buildLoginUrl,
+    getPostLoginTarget: getPostLoginTarget, isProtectedRoute: isProtectedRoute, getCurrentReturnPath: getCurrentReturnPath,
     book: book, pay: pay, prefill: prefill, toast: toast,
     inr: inr, niceDate: niceDate, normPhone: normPhone, prettyPhone: prettyPhone, STATUS: STATUS, payableOf: payableOf
   };

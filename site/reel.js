@@ -27,9 +27,16 @@
       '.sa-win{position:relative;overflow:hidden;box-sizing:border-box;width:calc(100% - 48px);max-width:1192px;margin:0 auto;aspect-ratio:21/9;border-radius:24px;background:#050507;border:1px solid rgba(var(--ink),.10)}',
       '.sa-win-gap{margin-bottom:96px}',
       '.sa-win[hidden]{display:none!important}',
-      '.sa-win video{position:absolute;left:0;top:-6%;width:100%;height:112%;object-fit:cover;object-position:50% 55%;will-change:transform}',
-      '.sa-win i{position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 60px rgba(5,5,7,.35)}',
-      '@media (max-width:600px){.sa-win{width:calc(100% - 40px);aspect-ratio:16/10;border-radius:18px}.sa-win-gap{margin-bottom:56px}}'
+      '.sa-win video{position:absolute;left:0;top:-6%;width:100%;height:112%;object-fit:cover;object-position:50% 55%;will-change:transform;pointer-events:none}',
+      '.sa-win i{position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 60px rgba(5,5,7,.35);pointer-events:none}',
+      '.sa-win-link{position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;justify-content:flex-end;padding:20px;box-sizing:border-box;text-decoration:none;color:#FFFFFF;cursor:pointer;background:linear-gradient(180deg,rgba(10,10,13,0) 50%,rgba(10,10,13,0.4) 100%);transition:background .25s ease}',
+      '.sa-win-link:hover,.sa-win-link:focus-visible{background:linear-gradient(180deg,rgba(10,10,13,0.16) 0%,rgba(10,10,13,0.72) 100%)}',
+      '.sa-win-link:focus-visible{outline:2px solid #C41E1E;outline-offset:-2px}',
+      '.sa-win-pill{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,0.22);background-color:rgba(10,10,13,0.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#FFFFFF;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;box-shadow:0 10px 26px rgba(0,0,0,0.35);transition:transform .2s ease,border-color .2s ease,background-color .2s ease,opacity .2s ease}',
+      '.sa-win-link:hover .sa-win-pill,.sa-win-link:focus-visible .sa-win-pill{border-color:#C41E1E;background-color:#C41E1E;transform:translateY(-2px)}',
+      '@media (hover:hover){.sa-win-pill{opacity:0;transform:translateY(6px)}.sa-win-link:hover .sa-win-pill,.sa-win-link:focus-visible .sa-win-pill{opacity:1;transform:translateY(0)}}',
+      '@media (max-width:600px){.sa-win{width:calc(100% - 40px);aspect-ratio:16/10;border-radius:18px}.sa-win-gap{margin-bottom:56px}.sa-win-link{padding:14px}.sa-win-pill{min-height:44px;padding:0 14px;font-size:10px;letter-spacing:0.1em}}',
+      '@media (prefers-reduced-motion:reduce){.sa-win-link,.sa-win-pill{transition:none!important;transform:none!important}}'
     ].join('\n');
     document.head.appendChild(st);
   }
@@ -70,11 +77,31 @@
     live.push({ el: el, stop: function () { io.disconnect(); a.pause(); b.pause(); }, pause: function () { vids[front].pause(); }, resume: function () { if (seen) play(vids[front]); } });
   }
 
+  function ytVideosUrl() {
+    var raw = (C.YOUTUBE_CHANNEL || '').trim();
+    if (!raw && window.SA_SOCIAL && window.SA_SOCIAL.getUrlById) {
+      raw = window.SA_SOCIAL.getUrlById('youtube') || '';
+    }
+    raw = (raw || 'https://www.youtube.com/@SportsAlgo').replace(/\/+$/, '');
+    return /\/videos$/i.test(raw) ? raw : raw + '/videos';
+  }
+
   // Window strips between sections
   function win(el) {
+    el.removeAttribute('aria-hidden');
     var i = Math.min(Math.max(parseInt(el.getAttribute('data-clip') || '0', 10) || 0, 0), CLIPS.length - 1);
     var v = vid(CLIPS[i], true), shade = document.createElement('i');
-    el.appendChild(v); el.appendChild(shade);
+    var link = document.createElement('a');
+    link.className = 'sa-win-link';
+    link.href = ytVideosUrl();
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.setAttribute('aria-label', 'Watch SportsAlgo match videos on YouTube (opens in a new tab)');
+    link.innerHTML = '<span class="sa-win-pill">' +
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"></rect><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"></path></svg>' +
+      '<span>Watch on YouTube ↗</span>' +
+      '</span>';
+    el.appendChild(v); el.appendChild(shade); el.appendChild(link);
     var on = false;
     var io = watch(el, function (vis) {
       on = vis;

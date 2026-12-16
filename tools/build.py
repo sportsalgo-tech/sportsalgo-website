@@ -15,9 +15,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / 'source'
 OUT = ROOT / 'site'
 
-PAGES = ['Main', 'Services', 'Process', 'About', 'FAQ', 'Contact', 'Book', 'Account', 'Watch', 'Admin']
+PAGES = ['Main', 'Services', 'Process', 'About', 'FAQ', 'Contact', 'Book', 'Account', 'Watch', 'Admin', 'Connect', 'Login']
 PARTS = ['Nav', 'Footer', 'LogoWall']
-ACCOUNT_PAGES = {'Book', 'Contact', 'Account', 'Watch', 'Admin'}
+ACCOUNT_PAGES = {'Book', 'Contact', 'Account', 'Watch', 'Admin', 'Login'}
 PRIVATE = {'Account', 'Watch', 'Admin'}
 DESCRIPTION = 'SportsAlgo — 4K match coverage, highlights and AI performance analytics for grassroots sport in Delhi NCR.'
 

@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sign in — SportsAlgo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+:root{--tile:#000000;--bg:#0A0A0D;--bg-rgb:10,10,13;--bg2:#0D0D11;--bg3:#08080B;--field:#111116;--card:#0F0F14;--fg:#FFFFFF;--ink:255,255,255;--muted:#B4B4BC;--subtle:#9A9AA3;--soft:#D6D6DC;--faint:#6F6F78;--faint2:#55555E;color-scheme:dark}
+[data-theme="light"]{--tile:#FFFFFF;--bg:#FFFFFF;--bg-rgb:255,255,255;--bg2:#F6F6F7;--bg3:#F1F1F3;--field:#F6F6F8;--card:#FAFAFB;--fg:#111111;--ink:17,17,17;--muted:#4A4A52;--subtle:#5C5C64;--soft:#2B2B31;--faint:#74747C;--faint2:#9A9AA2;color-scheme:light}
+[data-theme="light"] .sa-logo{filter:invert(1)}
+.sa-ld{display:none}
+[data-theme="light"] .sa-dk{display:none}
+[data-theme="light"] .sa-ld{display:block}
+html,body{background:var(--bg);margin:0}
+a{color:var(--fg)}
+.sa-grid{background-image:linear-gradient(rgba(var(--ink),.035) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--ink),.035) 1px,transparent 1px);background-size:64px 64px}
+.sa-login-wrap{min-height:calc(100vh - 120px);display:flex;align-items:center;justify-content:center;padding:56px 24px 88px;box-sizing:border-box}
+.sa-login-card{width:100%;max-width:460px;padding:34px;border-radius:22px;border:1px solid rgba(var(--ink),.12);background-color:var(--card);box-shadow:0 24px 60px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:20px;box-sizing:border-box}
+.sa-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;border:1px solid rgba(var(--ink),.12);background-color:var(--field)}
+.sa-tab{min-height:44px;border:0;border-radius:10px;background:none;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background-color .2s,color .2s}
+.sa-tab[aria-pressed="true"]{background-color:#C41E1E;color:#FFFFFF}
+.sa-tab:focus-visible,.sa-inp:focus-visible,.sa-b:focus-visible{outline:2px solid #C41E1E;outline-offset:2px}
+.sa-inp{width:100%;box-sizing:border-box;min-height:48px;padding:12px 14px;border:1px solid rgba(var(--ink),.14);border-radius:12px;background-color:var(--field);color:var(--fg);font-family:Inter,sans-serif;font-size:16px}
+.sa-inp::placeholder{color:var(--faint)}
+.sa-phone-row{display:flex;align-items:stretch;border:1px solid rgba(var(--ink),.14);border-radius:12px;background-color:var(--field);overflow:hidden}
+.sa-phone-row:focus-within{border-color:#C41E1E}
+.sa-prefix{display:inline-flex;align-items:center;padding:0 14px;border-right:1px solid rgba(var(--ink),.1);font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted)}
+.sa-b{min-height:48px;padding:0 22px;border-radius:999px;border:1px solid rgba(var(--ink),.2);background:none;color:var(--fg);font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;transition:background-color .2s,border-color .2s}
+.sa-b-red{background-color:#C41E1E;border-color:#C41E1E;color:#FFFFFF}
+.sa-b-red:hover{background-color:#A81919}
+.sa-b[disabled]{opacity:.55;cursor:wait}
+@media (max-width:640px){
+  .sa-login-wrap{padding:32px 16px 64px;min-height:auto}
+  .sa-login-card{padding:24px 20px;border-radius:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  .sa-tab,.sa-b{transition:none!important}
+}
+</style>
+</helmet>
+<div style="background-color: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif">
+<dc-import name="Nav" hint-size="100%,76px"></dc-import>
+<main class="sa-grid sa-login-wrap">
+<sc-if value="{{isLoading}}" hint-placeholder-val="{{ false }}">
+<div class="sa-login-card" role="status" aria-live="polite" style="align-items: center; text-align: center; padding: 48px 28px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: var(--subtle)">CHECKING SESSION…</div>
+<p style="margin: 0; font-size: 14px; color: var(--muted)">Verifying your SportsAlgo account.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{isUnavailable}}" hint-placeholder-val="{{ false }}">
+<section class="sa-login-card" aria-labelledby="sa-login-unavail">
+<div style="display: flex; align-items: center; gap: 12px">
+<svg viewBox="-640 -640 1280 1280" width="34" height="34" aria-hidden="true"><g fill="none" stroke="#C41E1E" stroke-width="81"><path d="M -292.3 -124.1 A 317.5 317.5 0 1 0 -218.6 -230.3"></path><path d="M 391.0 -225.7 A 451.5 451.5 0 1 0 441.6 -93.9"></path><path d="M -209.8 546.6 A 585.5 585.5 0 1 0 -331.6 482.5"></path></g></svg>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: #C41E1E">AUTHENTICATION REQUIRED</span>
+</div>
+<h1 id="sa-login-unavail" style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(32px, 5vw, 42px); line-height: 0.98; text-transform: uppercase">Customer Accounts <span style="color: #C41E1E">Pending Setup</span></h1>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted)">{{destinationNote}}</p>
+<div style="padding: 14px 16px; border-radius: 14px; border: 1px solid rgba(196,30,30,0.28); background-color: rgba(196,30,30,0.08); font-size: 13px; line-height: 1.55; color: var(--soft)">
+<strong>Configuration needed:</strong> Verified phone sign-in requires <code>SUPABASE_URL</code>, <code>SUPABASE_PUBLISHABLE_KEY</code>, and the Step 2 <code>/api/*</code> authentication endpoints to be enabled.
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<a class="sa-b sa-b-red" href="Main.dc.html">BACK TO WEBSITE →</a>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<a class="sa-b" href="Services.dc.html" style="flex: 1 1 140px">SERVICES</a>
+<a class="sa-b" href="Contact.dc.html" style="flex: 1 1 140px">CONTACT US</a>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isReady}}" hint-placeholder-val="{{ true }}">
+<section class="sa-login-card" aria-labelledby="sa-login-heading">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: #C41E1E">SPORTSALGO ACCOUNT</span>
+<sc-if value="{{isDemo}}" hint-placeholder-val="{{ false }}">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; padding: 4px 8px; border-radius: 999px; background-color: rgba(196,30,30,0.16); color: #C41E1E">PREVIEW MODE</span>
+</sc-if>
+</div>
+
+<h1 id="sa-login-heading" style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(32px, 5vw, 44px); line-height: 0.96; text-transform: uppercase">{{heading}} <span style="color: #C41E1E">{{headingAccent}}</span></h1>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: var(--muted)">{{destinationNote}}</p>
+
+<sc-if value="{{isStep1}}" hint-placeholder-val="{{ true }}">
+<div class="sa-tabs" role="tablist" aria-label="Authentication mode">
+<button type="button" class="sa-tab" role="tab" aria-pressed="{{tabLoginPressed}}" onClick="{{pickLogin}}">Log in</button>
+<button type="button" class="sa-tab" role="tab" aria-pressed="{{tabRegPressed}}" onClick="{{pickRegister}}">Create account</button>
+</div>
+<form onSubmit="{{sendCode}}" style="display: flex; flex-direction: column; gap: 14px">
+<sc-if value="{{isRegister}}" hint-placeholder-val="{{ false }}">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted)">Full name *
+<input name="name" type="text" required autocomplete="name" placeholder="Your name" class="sa-inp">
+</label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted)">Email *
+<input name="email" type="email" required autocomplete="email" placeholder="you@example.com" class="sa-inp">
+</label>
+</sc-if>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted)">Indian mobile number *
+<div class="sa-phone-row">
+<span class="sa-prefix">+91</span>
+<input name="phone" type="tel" required inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="98765 43210" style="flex: 1; border: 0; background: none; color: var(--fg); padding: 12px 14px; font-size: 16px; outline: none; min-width: 0">
+</div>
+</label>
+<button type="submit" class="sa-b sa-b-red" disabled="{{busy}}" style="width: 100%">{{sendLabel}}</button>
+</form>
+</sc-if>
+
+<sc-if value="{{isStep2}}" hint-placeholder-val="{{ false }}">
+<form onSubmit="{{verifyCode}}" style="display: flex; flex-direction: column; gap: 14px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted)">6-digit verification code *
+<input name="code" type="text" required inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" class="sa-inp" style="text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 22px; letter-spacing: 0.35em">
+</label>
+<button type="submit" class="sa-b sa-b-red" disabled="{{busy}}" style="width: 100%">{{verifyLabel}}</button>
+<div style="display: flex; gap: 10px; justify-content: space-between; flex-wrap: wrap">
+<button type="button" class="sa-b" onClick="{{changeNumber}}" style="flex: 1 1 140px; min-height: 44px">CHANGE NUMBER</button>
+<button type="button" class="sa-b" onClick="{{resendCode}}" disabled="{{busy}}" style="flex: 1 1 120px; min-height: 44px">RESEND CODE</button>
+</div>
+</form>
+</sc-if>
+
+<sc-if value="{{isStep3}}" hint-placeholder-val="{{ false }}">
+<form onSubmit="{{finishProfile}}" style="display: flex; flex-direction: column; gap: 14px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted)">Full name *
+<input name="name" type="text" required autocomplete="name" placeholder="Your name" class="sa-inp">
+</label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted)">Email *
+<input name="email" type="email" required autocomplete="email" placeholder="you@example.com" class="sa-inp">
+</label>
+<button type="submit" class="sa-b sa-b-red" disabled="{{busy}}" style="width: 100%">{{saveLabel}}</button>
+</form>
+</sc-if>
+
+<sc-if value="{{err}}" hint-placeholder-val="{{ false }}">
+<p role="alert" style="margin: 0; padding: 12px 14px; border-radius: 10px; background-color: rgba(229,72,77,0.12); border: 1px solid rgba(229,72,77,0.3); font-size: 13px; line-height: 1.5; color: #FF7B7F">{{err}}</p>
+</sc-if>
+
+<sc-if value="{{isDemo}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-size: 12px; color: var(--subtle)">Demo preview active: use any valid 10-digit mobile number (e.g. 9876543210) and any 6 digits as the code.</p>
+</sc-if>
+
+<div style="padding-top: 14px; border-top: 1px solid rgba(var(--ink),0.08); display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 12px; color: var(--subtle)">
+<span>Redirecting to: <code style="color: var(--soft)">{{targetLabel}}</code></span>
+<a href="Main.dc.html" style="color: var(--muted); text-decoration: none">Back to home</a>
+</div>
+</section>
+</sc-if>
+</main>
+<dc-import name="Footer" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":920}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      phase: 'loading',
+      mode: 'login',
+      step: 1,
+      phone: '',
+      name: '',
+      email: '',
+      busy: false,
+      err: null,
+      target: '/account'
+    };
+  }
+  componentDidMount() {
+    var self = this;
+    var SA = typeof window !== 'undefined' ? window.SA : null;
+    var target = SA && SA.getPostLoginTarget ? SA.getPostLoginTarget() : '/account';
+    this.setState({ target: target });
+    if (!SA) {
+      this.setState({ phase: 'unavailable' });
+      return;
+    }
+    SA.getSession().then(function (s) {
+      if (!s) {
+        self.setState({ phase: SA.enabled ? 'ready' : 'unavailable' });
+        return;
+      }
+      return SA.profile().then(function (p) {
+        if (p) {
+          window.location.replace(target);
+          return;
+        }
+        self.setState({ phase: SA.enabled ? 'ready' : 'unavailable' });
+      });
+    });
+  }
+  renderVals() {
+    var self = this;
+    var st = this.state;
+    var SA = typeof window !== 'undefined' ? window.SA : null;
+    var target = st.target || '/account';
+    var isBook = target.indexOf('/book') === 0;
+    var isWatch = target.indexOf('/watch') === 0;
+    var destinationNote = st.step === 2
+      ? 'We sent a 6-digit verification code to ' + (SA ? SA.prettyPhone(st.phone) : st.phone) + '.'
+      : st.step === 3
+        ? 'Complete your name and email so we can send receipts and payment links.'
+        : isBook
+          ? 'Sign in or create an account to schedule a match booking and manage payments.'
+          : isWatch
+            ? 'Sign in with your verified mobile number to watch your match footage.'
+            : 'Sign in with your verified mobile number to access your bookings, payments, and footage.';
+
+    return {
+      isLoading: st.phase === 'loading',
+      isUnavailable: st.phase === 'unavailable',
+      isReady: st.phase === 'ready',
+      isDemo: !!(SA && SA.demo),
+      isStep1: st.step === 1,
+      isStep2: st.step === 2,
+      isStep3: st.step === 3,
+      isRegister: st.mode === 'register',
+      tabLoginPressed: st.mode === 'login' ? 'true' : 'false',
+      tabRegPressed: st.mode === 'register' ? 'true' : 'false',
+      heading: st.step === 3 ? 'Finish your' : (st.mode === 'register' ? 'Create your' : 'Sign in to'),
+      headingAccent: st.step === 3 ? 'account' : (st.mode === 'register' ? 'account' : 'SportsAlgo'),
+      destinationNote: destinationNote,
+      targetLabel: target,
+      busy: !!st.busy,
+      err: st.err,
+      sendLabel: st.busy ? 'SENDING…' : 'SEND CODE →',
+      verifyLabel: st.busy ? 'VERIFYING…' : 'VERIFY & CONTINUE →',
+      saveLabel: st.busy ? 'SAVING…' : 'SAVE & CONTINUE →',
+      pickLogin: function () { self.setState({ mode: 'login', err: null }); },
+      pickRegister: function () { self.setState({ mode: 'register', err: null }); },
+      sendCode: function (e) {
+        e.preventDefault();
+        if (!SA) return;
+        var el = e.target.elements;
+        var rawPhone = el.phone ? el.phone.value.trim() : '';
+        var nm = el.name ? el.name.value.trim() : '';
+        var em = el.email ? el.email.value.trim() : '';
+        if (st.mode === 'register') {
+          if (!nm) { self.setState({ err: 'Please enter your full name.' }); return; }
+          if (!SA.validEmail(em)) { self.setState({ err: 'Please enter a valid email address.' }); return; }
+        }
+        self.setState({ busy: true, err: null });
+        SA.sendOtp(rawPhone).then(function (normed) {
+          self.setState({ busy: false, step: 2, phone: normed, name: nm, email: em, err: null });
+        }, function (er) {
+          self.setState({ busy: false, err: (er && er.message) || 'Could not send verification code.' });
+        });
+      },
+      resendCode: function () {
+        if (!SA || !st.phone) return;
+        self.setState({ busy: true, err: null });
+        SA.sendOtp(st.phone).then(function () {
+          self.setState({ busy: false, err: null });
+        }, function (er) {
+          self.setState({ busy: false, err: (er && er.message) || 'Could not resend code.' });
+        });
+      },
+      changeNumber: function () {
+        self.setState({ step: 1, err: null, busy: false });
+      },
+      verifyCode: function (e) {
+        e.preventDefault();
+        if (!SA) return;
+        var code = e.target.elements.code ? e.target.elements.code.value.trim() : '';
+        self.setState({ busy: true, err: null });
+        SA.verifyOtp(st.phone, code, { mode: st.mode }).then(function (pr) {
+          if (st.mode === 'register') {
+            return SA.saveBasicProfile(st.name, st.email).then(function () {
+              window.location.replace(target);
+            });
+          }
+          if (pr && pr.name && pr.email) {
+            window.location.replace(target);
+            return;
+          }
+          self.setState({ busy: false, step: 3, err: null });
+        }, function (er) {
+          self.setState({ busy: false, err: (er && er.message) || 'Verification failed. Please try again.' });
+        });
+      },
+      finishProfile: function (e) {
+        e.preventDefault();
+        if (!SA) return;
+        var el = e.target.elements;
+        var nm = el.name ? el.name.value.trim() : '';
+        var em = el.email ? el.email.value.trim() : '';
+        if (!nm) { self.setState({ err: 'Please enter your full name.' }); return; }
+        if (!SA.validEmail(em)) { self.setState({ err: 'Please enter a valid email address.' }); return; }
+        self.setState({ busy: true, err: null });
+        SA.saveBasicProfile(nm, em).then(function () {
+          window.location.replace(target);
+        }, function (er) {
+          self.setState({ busy: false, err: (er && er.message) || 'Could not save your profile.' });
+        });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

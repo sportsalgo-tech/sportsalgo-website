@@ -260,6 +260,11 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 </div>
 </section>
 </sc-if>
+<sc-if value="{{authChecking}}" hint-placeholder-val="{{ false }}">
+<section class="sa-grid" style="min-height: 60vh; display: flex; align-items: center; justify-content: center; padding: 64px 24px">
+<div role="status" aria-live="polite" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: var(--subtle)">VERIFYING YOUR SESSION…</div>
+</section>
+</sc-if>
 <sc-if value="{{showForm}}" hint-placeholder-val="{{ true }}">
 <header class="sa-grid" style="border-bottom: 1px solid rgba(var(--ink),0.06)">
 <div style="max-width: 1240px; margin: 0 auto; padding: 80px 24px 56px; display: flex; flex-direction: column; gap: 28px">
@@ -613,6 +618,7 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     this.state = {
+      authChecking: true,
       who: 'team', service: 1, hours: 1, sport: 0, date: '', time: '', done: false, orgDone: false,
       orgType: 0, orgService: 1, orgSports: { 0: true }, rows: [{ id: 1, date: '', hours: 3 }], nextId: 2
     };
@@ -620,9 +626,29 @@ class Component extends DCLogic {
   componentDidMount() {
     var self = this;
     if (typeof document !== 'undefined') { document.addEventListener('sa-place-change', function () { self.setState({ placeTick: Date.now() }); }); }
-    if (typeof window !== 'undefined' && window.SA && window.SA.enabled) {
-      window.SA.profile().then(function (p) { self.setState({ acct: p || null, acctReady: true }); if (p) { window.SA.prefill(); } });
+    try {
+      var params = new URLSearchParams(window.location.search || '');
+      var patch = {};
+      var svc = (params.get('service') || '').toLowerCase();
+      if (svc === '0' || svc === 'match-coverage' || svc === 'coverage') patch.service = 0;
+      else if (svc === '1' || svc === 'coverage-highlights' || svc === 'highlights') patch.service = 1;
+      var who = (params.get('who') || '').toLowerCase();
+      if (who === 'org' || who === 'team') patch.who = who;
+      var sp = (params.get('sport') || '').toLowerCase();
+      var sportSlugs = ['football', 'cricket', 'hockey', 'basketball', 'volleyball', 'badminton', 'pickleball', 'padel', 'tennis', 'other'];
+      var spIdx = sportSlugs.indexOf(sp);
+      if (spIdx !== -1) patch.sport = spIdx;
+      if (Object.keys(patch).length) this.setState(patch);
+    } catch (e) {}
+    if (typeof window === 'undefined' || !window.SA || !window.SA.requireAuth) {
+      window.location.replace('/login?redirect=' + encodeURIComponent('/book' + (window.location.search || '') + (window.location.hash || '')));
+      return;
     }
+    window.SA.requireAuth().then(function (res) {
+      if (!res || !res.profile) return;
+      self.setState({ authChecking: false, acct: res.profile, acctReady: true });
+      window.SA.prefill();
+    });
   }
   renderVals() {
     var self = this, st = this.state;
@@ -714,7 +740,8 @@ class Component extends DCLogic {
           iconStyle: 'width: 46px; height: 46px; border-radius: 13px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; background-color: ' + p.accentBg + '; border: 1px solid ' + p.accentBorder + '; color: ' + p.accentColor
         };
       }),
-      showForm: !st.done && !st.orgDone,
+      authChecking: !!st.authChecking,
+      showForm: !st.authChecking && !st.done && !st.orgDone,
       isTeam: isTeam,
       isOrg: !isTeam,
       whoTabs: [['team', 'Team or player'], ['org', 'School, venue or academy']].map(function (w) {

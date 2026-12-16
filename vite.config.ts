@@ -15,6 +15,8 @@ const PUBLIC_REWRITES: Record<string, string> = {
   '/book': 'Book.dc.html',
   '/account': 'Account.dc.html',
   '/watch': 'Watch.dc.html',
+  '/connect': 'Connect.dc.html',
+  '/login': 'Login.dc.html',
   '/admin-v4': 'Admin.dc.html',
 };
 

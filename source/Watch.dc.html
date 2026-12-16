@@ -249,9 +249,15 @@ class Component extends DCLogic {
   }
   componentDidMount() {
     var self = this, SA = window.SA;
-    if (!SA || !SA.enabled) { SA_NAV('Account.dc.html'); return; }
+    if (!SA || !SA.requireAuth) {
+      window.location.replace('/login?redirect=' + encodeURIComponent('/watch' + (window.location.hash || '')));
+      return;
+    }
     window.addEventListener('hashchange', function () { self.load(); });
-    SA.profile().then(function (p) { if (!p) self.setState({ phase: 'out' }); else self.load(); });
+    SA.requireAuth().then(function (res) {
+      if (!res || !res.profile) return;
+      self.load();
+    });
   }
   load() {
     var self = this, m = SA_H().match(/v=([^&]+)/);
@@ -260,7 +266,7 @@ class Component extends DCLogic {
     window.SA.api('/api/videos?id=' + encodeURIComponent(decodeURIComponent(m[1]))).then(function (r) {
       self.setState({ phase: 'in', v: r.video });
     }, function (e) {
-      if (e.code === 'login_required') self.setState({ phase: 'out' }); else self.setState({ phase: 'in', err: e.message });
+      if (e.code === 'login_required') window.location.replace(window.SA.buildLoginUrl()); else self.setState({ phase: 'in', err: e.message });
     });
   }
   renderVals() {
