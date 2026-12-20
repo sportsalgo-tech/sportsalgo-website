@@ -1,12 +1,11 @@
 import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
-import { AlertCircle, Info, LogIn } from 'lucide-react';
+import { AlertCircle, Info } from 'lucide-react';
 
 export const LoginPage: React.FC = () => {
   const {
     signInWithGoogle,
-    signInWithGoogleRedirect,
     isAuthenticated,
     isConfigured,
     isLoading,
@@ -49,12 +48,9 @@ export const LoginPage: React.FC = () => {
         <div className="mt-6 flex items-start gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-xs text-amber-200">
           <Info className="h-4 w-4 shrink-0 mt-0.5 text-amber-400" />
           <div className="space-y-1.5 leading-relaxed">
-            <p className="font-semibold text-white">Firebase Configuration Required</p>
+            <p className="font-semibold text-white">Supabase Configuration Required</p>
             <p>
-              Set <code className="font-mono text-amber-300">VITE_FIREBASE_API_KEY</code>,{' '}
-              <code className="font-mono text-amber-300">VITE_FIREBASE_AUTH_DOMAIN</code>, and{' '}
-              <code className="font-mono text-amber-300">VITE_FIREBASE_PROJECT_ID</code> in{' '}
-              <code className="font-mono">.env.local</code> to enable Google Sign-In.
+              Configure the public Supabase URL and publishable key before building.
             </p>
           </div>
         </div>
@@ -74,17 +70,8 @@ export const LoginPage: React.FC = () => {
           disabled={!isConfigured || isLoading}
           className="flex w-full items-center justify-center gap-3 rounded-2xl bg-brand-red py-3.5 px-4 font-mono text-xs font-semibold uppercase tracking-wider text-white shadow-lg shadow-brand-red/20 hover:bg-brand-redHover transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
         >
-          <LogIn className="h-4 w-4" />
-          <span>{isLoading ? 'Verifying Session...' : 'Sign in with Google'}</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => signInWithGoogleRedirect()}
-          disabled={!isConfigured || isLoading}
-          className="flex w-full items-center justify-center rounded-xl border border-white/10 py-2.5 px-4 font-mono text-[11px] text-typography-muted hover:text-white hover:border-white/25 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
-        >
-          Popup blocked on mobile? Sign in with redirect
+          <img src="/google.svg" alt="" className="h-6 w-6 bg-white rounded-full p-1" />
+          <span>{isLoading ? 'Verifying Session...' : 'Continue with Google'}</span>
         </button>
 
         <p className="pt-1 text-center text-[11px] text-typography-faint leading-relaxed">

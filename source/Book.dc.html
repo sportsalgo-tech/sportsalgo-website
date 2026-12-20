@@ -370,7 +370,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 <sc-if value="{{acctOut}}" hint-placeholder-val="{{ false }}">
 <div class="sa-acctbox" style="display: flex; flex-direction: column; gap: 14px; padding: 22px; border: 1px solid rgba(196,30,30,0.45); border-radius: 18px; background-color: rgba(196,30,30,0.05)">
 <div style="font-size: 17px; font-weight: 600; color: var(--fg)">Log in or create an account to book</div>
-<p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted)">It takes about 30 seconds: we text a 6-digit code to your phone, no password. Your account keeps your bookings, payments and match videos in one place.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted)">Continue with Google. Your account keeps your bookings, payments and match videos in one place.</p>
 <div style="display: flex; gap: 10px; flex-wrap: wrap">
 <button type="button" onClick="{{doRegister}}" style="min-height: 48px; padding: 0 22px; border: 0; border-radius: 999px; background-color: #C41E1E; color: #FFFFFF; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; cursor: pointer">CREATE AN ACCOUNT →</button>
 <button type="button" onClick="{{doLogin}}" style="min-height: 48px; padding: 0 22px; border: 1px solid rgba(var(--ink),0.22); border-radius: 999px; background: none; color: var(--fg); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; cursor: pointer">I HAVE AN ACCOUNT · LOG IN</button>
@@ -382,7 +382,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: var(--subtle)">BOOKING AS</span>
 <span style="font-size: 17px; font-weight: 600; color: var(--fg)">{{acctName}}</span>
-<span style="font-size: 14px; color: var(--muted); overflow-wrap: anywhere">{{acctPhone}} <span style="color: #2BB673">✓ verified</span> · {{acctEmail}}</span>
+<span style="font-size: 14px; color: var(--muted); overflow-wrap: anywhere">{{acctPhone}} · {{acctEmail}}</span>
 </div>
 <div style="display: flex; gap: 16px; flex-wrap: wrap">
 <a href="Account.dc.html#profile" style="color: var(--muted); font-size: 13px">Edit details</a>
@@ -412,7 +412,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 </sc-if>
 </div>
 <label style="display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--soft); min-height: 44px; cursor: pointer">
-<input name="whatsapp_ok" type="checkbox" checked style="width: 20px; height: 20px; accent-color: #C41E1E">
+<input name="whatsapp_ok" type="checkbox" style="width: 20px; height: 20px; accent-color: #C41E1E">
 {{waOkLabel}}
 </label>
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted)">Anything we should know?
@@ -469,7 +469,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 <sc-if value="{{acctOut}}" hint-placeholder-val="{{ false }}">
 <div class="sa-acctbox" style="display: flex; flex-direction: column; gap: 14px; padding: 22px; border: 1px solid rgba(196,30,30,0.45); border-radius: 18px; background-color: rgba(196,30,30,0.05)">
 <div style="font-size: 17px; font-weight: 600; color: var(--fg)">Log in or create an account to book</div>
-<p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted)">It takes about 30 seconds: we text a 6-digit code to your phone, no password. Your account keeps your bookings, payments and match videos in one place.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted)">Continue with Google. Your account keeps your bookings, payments and match videos in one place.</p>
 <div style="display: flex; gap: 10px; flex-wrap: wrap">
 <button type="button" onClick="{{doRegister}}" style="min-height: 48px; padding: 0 22px; border: 0; border-radius: 999px; background-color: #C41E1E; color: #FFFFFF; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; cursor: pointer">CREATE AN ACCOUNT →</button>
 <button type="button" onClick="{{doLogin}}" style="min-height: 48px; padding: 0 22px; border: 1px solid rgba(var(--ink),0.22); border-radius: 999px; background: none; color: var(--fg); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; cursor: pointer">I HAVE AN ACCOUNT · LOG IN</button>
@@ -481,7 +481,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: var(--subtle)">BOOKING AS</span>
 <span style="font-size: 17px; font-weight: 600; color: var(--fg)">{{acctName}}</span>
-<span style="font-size: 14px; color: var(--muted); overflow-wrap: anywhere">{{acctPhone}} <span style="color: #2BB673">✓ verified</span> · {{acctEmail}}</span>
+<span style="font-size: 14px; color: var(--muted); overflow-wrap: anywhere">{{acctPhone}} · {{acctEmail}}</span>
 </div>
 <div style="display: flex; gap: 16px; flex-wrap: wrap">
 <a href="Account.dc.html#profile" style="color: var(--muted); font-size: 13px">Edit details</a>
@@ -648,6 +648,25 @@ class Component extends DCLogic {
       if (!res || !res.profile) return;
       self.setState({ authChecking: false, acct: res.profile, acctReady: true });
       window.SA.prefill();
+      try {
+        const draft=JSON.parse(sessionStorage.getItem('sa-draft'));
+        sessionStorage.removeItem('sa-draft');
+        if(draft && draft.owner===res.profile.id && draft.expires>Date.now()){
+          const patch={};
+          for(const key of ['who','service','sport','date','time','hours','orgType','orgService','orgSports','rows','nextId'])
+            if(key in draft.state) patch[key]=draft.state[key];
+          self.setState(patch);
+          setTimeout(()=>{for(const input of document.querySelectorAll('input[name],textarea[name]'))
+            if(Object.hasOwn(draft.fields,input.name)) input.value=draft.fields[input.name];},100);
+        }
+      }catch(e){}
+      window.addEventListener('sa-reauth',()=>{
+        const fields={},state={};
+        for(const key of ['who','service','sport','date','time','hours','orgType','orgService','orgSports','rows','nextId']) state[key]=self.state[key];
+        for(const input of document.querySelectorAll('input[name],textarea[name]'))
+          if(['ground_other','notes','org_name','venue','event_name','role','team'].includes(input.name)) fields[input.name]=input.value;
+        sessionStorage.setItem('sa-draft',JSON.stringify({owner:res.profile.id,expires:Date.now()+900000,fields,state}));
+      });
     });
   }
   renderVals() {
@@ -661,15 +680,8 @@ class Component extends DCLogic {
     var wa = function (text) { return 'https://wa.me/' + waDigits + '?text=' + encodeURIComponent(text); };
     var acct = !!(typeof window !== 'undefined' && window.SA && window.SA.enabled);
     var phone10 = function (p) { return String(p || '').replace(/[^0-9]/g, '').replace(/^91(?=\d{10}$)/, ''); };
-    var signIn = function (mode, opts) {
-      return window.SA.login(Object.assign({ mode: mode }, opts || {})).then(function (p) { self.setState({ acct: p, err: null }); return p; });
-    };
-    var needAccount = function (which) {
-      signIn('register', { intro: 'Create your SportsAlgo account to send this booking. Already have one? Switch to "Log in" above.' }).then(function () {
-        setTimeout(function () { var b = document.querySelector('button[data-send="' + which + '"]'); if (b && b.form) { if (b.form.requestSubmit) { b.form.requestSubmit(b); } else { b.click(); } } }, 60);
-      }, function () {});
-    };
-    var openWa = function (text) { try { window.open(wa(text), '_blank', 'noopener'); } catch (e) {} };
+    var signIn = function () { window.SA.login(); };
+    var needAccount = signIn;
     var newRef = function () { var d = new Date(); var p = function (n) { return (n < 10 ? '0' : '') + n; }; return 'SA-' + p(d.getDate()) + p(d.getMonth() + 1) + '-' + Math.floor(1000 + Math.random() * 9000); };
     var fd = function (e) { var f = e && e.target; var o = {}; if (f && f.elements) { for (var k = 0; k < f.elements.length; k++) { var el = f.elements[k]; if (el.name) { o[el.name] = el.type === 'checkbox' ? el.checked : el.value; } } } return o; };
     var niceDate = function (s) { if (!s) { return ''; } var d = new Date(s + 'T00:00:00'); return d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }); };
@@ -828,16 +840,7 @@ class Component extends DCLogic {
         ]);
         if (f.notes) { lines.push('Notes: ' + f.notes); }
         var msg = lines.join('\n');
-        if (!acct && typeof window !== 'undefined' && window.SA_LOG) {
-          window.SA_LOG('booking', {
-            ref: ref, service: s.name, sport: SP[st.sport][0] + (racquet ? ' (−25%)' : ''),
-            date: st.date || '', kickoff: st.time || '', rate: known ? (offPeak ? 'Off-peak' : 'Peak') : '',
-            hours: h, ground: ground, mapPin: mapPinUrl,
-            total: Math.round(total), advance: Math.round(total / 2),
-            name: f.name || '', team: f.team || '', phone: f.phone ? '+91 ' + f.phone : '', email: f.email || '',
-            whatsappUpdates: f.whatsapp_ok ? 'Yes' : 'No', notes: f.notes || ''
-          });
-        }
+        if (!acct) {self.setState({err:'Booking service unavailable.'});return;}
         if (acct) {
           self.setState({ sending: true, err: null });
           window.SA.book({
@@ -852,8 +855,6 @@ class Component extends DCLogic {
           }, function (e2) { self.setState({ sending: false, err: e2.code === 'cancelled' ? null : e2.message }); });
           return;
         }
-        openWa(msg);
-        self.setState({ done: true, via: 'wa', ref: ref, msg: msg, err: null });
       },
       again: function () { self.setState({ done: false, orgDone: false, msg: null, ref: null, err: null }); },
 
@@ -918,16 +919,7 @@ class Component extends DCLogic {
         lines.push('Total: ' + totalHours + ' hours over ' + st.rows.length + (st.rows.length === 1 ? ' day' : ' days'));
         if (f.notes) { lines.push('', 'Notes: ' + f.notes); }
         var msg = lines.join('\n');
-        if (!acct && typeof window !== 'undefined' && window.SA_LOG) {
-          window.SA_LOG('event', {
-            ref: ref, orgType: OT[st.orgType][0], orgName: f.org_name || '', venue: f.venue || '',
-            contact: f.contact_name || '', role: f.role || '', phone: f.phone ? '+91 ' + f.phone : '', email: f.email || '',
-            service: OS[st.orgService], sports: picked.length ? picked.join(', ') : '', event: f.event_name || '',
-            dates: st.rows.map(function (r) { return (niceDate(r.date) || 'date not set') + ' (' + r.hours + 'h)'; }).join('; '),
-            firstDate: st.rows.map(function (r) { return r.date; }).filter(Boolean).sort()[0] || '',
-            totalHours: totalHours, days: st.rows.length, notes: f.notes || ''
-          });
-        }
+        if (!acct) {self.setState({err:'Booking service unavailable.'});return;}
         if (acct) {
           self.setState({ sending: true, err: null });
           window.SA.book({
@@ -941,8 +933,6 @@ class Component extends DCLogic {
           }, function (e2) { self.setState({ sending: false, err: e2.code === 'cancelled' ? null : e2.message }); });
           return;
         }
-        openWa(msg);
-        self.setState({ orgDone: true, via: 'wa', ref: ref, msg: msg, err: null });
       },
       refId: st.ref || 'SA-—',
       viaAccount: st.via === 'account',
@@ -956,8 +946,8 @@ class Component extends DCLogic {
       acctPhone: st.acct ? window.SA.prettyPhone(st.acct.phone || '') : '',
       acctEmail: (st.acct && st.acct.email) || 'add an email in your account',
       waOkLabel: acct ? 'My number is on WhatsApp: send updates there too' : 'This number is on WhatsApp — send updates there too',
-      doLogin: function () { signIn('login').catch(function () {}); },
-      doRegister: function () { signIn('register').catch(function () {}); },
+      doLogin: function () { signIn(); },
+      doRegister: function () { signIn(); },
       doLogout: function () { window.SA.logout().then(function () { self.setState({ acct: null }); }); },
       viaWa: st.via !== 'account',
       doneEyebrow: st.via === 'account' ? 'REQUEST SENT' : 'REQUEST SUBMITTED',

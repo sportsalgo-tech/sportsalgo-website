@@ -1,3 +1,4 @@
+import {createRequire} from 'node:module';
 /// <reference types="vitest" />
 import fs from 'fs';
 import path from 'path';
@@ -16,6 +17,7 @@ const PUBLIC_REWRITES: Record<string, string> = {
   '/account': 'Account.dc.html',
   '/watch': 'Watch.dc.html',
   '/connect': 'Connect.dc.html',
+  '/auth/callback':'callback.html',
   '/login': 'Login.dc.html',
   '/admin-v4': 'Admin.dc.html',
 };
@@ -135,9 +137,15 @@ function integratedDevPlugin(rootDir: string): Plugin {
         if (!req.url) return next();
         const pathname = req.url.split('?')[0];
 
+        if(/^\/(admin\/)?(server|tests|supabase|tools|\.env)(\/|$)/i.test(pathname)){res.statusCode=404;res.end();return;}
         // 1. Handle Protected Admin API routes
         if (pathname.startsWith('/api/')) {
           syncServerEnvFromFiles(mode, rootDir);
+          if(/^\/api\/(admin|bookings|contact|me|pay|pay-verify|razorpay-webhook|redeem|videos)$/.test(pathname)){
+            const handler=createRequire(import.meta.url)(path.join(rootDir,'server/v4',pathname.slice(5)+'.js'));
+            Object.assign(req,{query:Object.fromEntries(new URL(req.url,'http://localhost').searchParams)});
+            return handler(req,res);
+          }
           const routeMap: Record<string, string> = {
             '/api/admin/health': '/api/admin/health.ts',
             '/api/admin/auth/verify': '/api/admin/auth/verify.ts',

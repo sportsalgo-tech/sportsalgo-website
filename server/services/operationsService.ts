@@ -6,7 +6,7 @@ import type {
   EnquiryRecord,
   EventRequestRecord,
 } from '../../src/types/index.js';
-import type { AppsScriptClient } from '../integrations/appsScriptClient.js';
+import type { Operations } from '../integrations/operations.js';
 
 export function getTodayIsoIST(): string {
   const now = new Date();
@@ -74,7 +74,7 @@ export function computeDashboardMetrics(
   };
 }
 
-export async function buildAdminSnapshot(client: AppsScriptClient): Promise<AdminSnapshot> {
+export async function buildAdminSnapshot(client: Operations): Promise<AdminSnapshot> {
   const raw = await client.getSnapshotRaw();
   const backendStatus = client.getHealth();
   const metrics = computeDashboardMetrics(

@@ -1,3 +1,5 @@
+> Historical setup only. Follow docs/SUPABASE_INTEGRATION.md at the repository root. Do not enable legacy writes.
+
 # SportsAlgo — Complete Vercel Deployment, API Keys & Secrets Guide
 
 This guide covers deploying the unified **SportsAlgo Public Website**, **Admin PWA (`/admin/`)**, **Vercel Serverless API (`/api/admin/*`)**, and **Google Apps Script Backend (`admin/Code.gs`)** cleanly onto Vercel without runtime, build, or authentication errors.

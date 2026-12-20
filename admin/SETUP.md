@@ -1,3 +1,5 @@
+> Historical setup only. Follow docs/SUPABASE_INTEGRATION.md at the repository root. Do not enable legacy writes.
+
 # Setting up the booking log & Admin PWA backend
 
 All booking enquiries, school/venue requests, and general enquiries land in one Google Sheet with four tabs (`Bookings`, `School & venue requests`, `Enquiries`, `Overview`).

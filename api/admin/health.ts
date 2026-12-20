@@ -1,5 +1,6 @@
+import { requireAdmin } from '../../server/auth/admin.js';
 import type { IncomingMessage, ServerResponse } from 'http';
-import { AppsScriptClient } from '../../server/integrations/appsScriptClient.js';
+import { Operations } from '../../server/integrations/operations.js';
 import { sendJson, setNoCacheJsonHeaders } from '../../server/http/apiHelpers.js';
 
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
@@ -10,7 +11,8 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     return;
   }
 
-  const client = new AppsScriptClient();
+  if(!await requireAdmin(req,res)) return;
+  const client = new Operations();
   sendJson(res, 200, {
     success: true,
     data: client.getHealth(),

@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from 'http';
-import { AppsScriptError } from '../integrations/appsScriptClient.js';
+import { OperationError } from '../integrations/operations.js';
 
 const MAX_BODY_BYTES = 65536;
 
@@ -14,13 +14,15 @@ export function sendJson(res: ServerResponse, statusCode: number, body: unknown)
 }
 
 export function readJsonBody(req: IncomingMessage): Promise<unknown> {
+  const bodyValue=(req as IncomingMessage & {body?:unknown}).body;
+  if(bodyValue!==undefined && typeof bodyValue==='object' && !Buffer.isBuffer(bodyValue)) return Promise.resolve(bodyValue);
   return new Promise((resolve, reject) => {
     let size = 0;
     let body = '';
     req.on('data', (chunk: Buffer | string) => {
       size += chunk.length;
       if (size > MAX_BODY_BYTES) {
-        reject(new AppsScriptError('Request body exceeds allowed size.', 413, 'PAYLOAD_TOO_LARGE'));
+        reject(new OperationError('Request body exceeds allowed size.', 413, 'PAYLOAD_TOO_LARGE'));
         req.destroy();
         return;
       }
@@ -30,7 +32,7 @@ export function readJsonBody(req: IncomingMessage): Promise<unknown> {
       try {
         resolve(JSON.parse(body || '{}'));
       } catch {
-        reject(new AppsScriptError('Invalid JSON request body.', 400, 'INVALID_JSON'));
+        reject(new OperationError('Invalid JSON request body.', 400, 'INVALID_JSON'));
       }
     });
     req.on('error', reject);
@@ -38,7 +40,7 @@ export function readJsonBody(req: IncomingMessage): Promise<unknown> {
 }
 
 export function handleApiError(res: ServerResponse, err: unknown): void {
-  if (err instanceof AppsScriptError) {
+  if (err instanceof OperationError) {
     sendJson(res, err.statusCode, {
       success: false,
       code: err.code,
@@ -51,7 +53,7 @@ export function handleApiError(res: ServerResponse, err: unknown): void {
   sendJson(res, 500, {
     success: false,
     code: 'INTERNAL_ERROR',
-    error: err instanceof Error ? err.message : 'Internal server error',
+    error: 'Database request failed',
     timestamp: new Date().toISOString(),
   });
 }

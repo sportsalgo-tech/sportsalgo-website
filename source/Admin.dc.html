@@ -213,8 +213,8 @@ details.sa-fold[open]>summary::after{content:'–'}
 
 <sc-if value="{{isLoading}}" hint-placeholder-val="{{ false }}"><p class="sa-mono" style="padding: 40px 0">LOADING…</p></sc-if>
 <sc-if value="{{isOff}}" hint-placeholder-val="{{ false }}"><div class="sa-card" style="max-width: 640px"><p style="margin: 0; color: var(--muted); line-height: 1.6">Accounts are not switched on yet. Add the Supabase settings in <code>site-config.js</code> (see HANDOVER.md), or open this page with <code>?demo=1</code> to try it with sample data.</p></div></sc-if>
-<sc-if value="{{isOut}}" hint-placeholder-val="{{ false }}"><div class="sa-card" style="max-width: 560px; display: flex; flex-direction: column; gap: 14px"><p style="margin: 0; color: var(--muted)">Log in with an admin phone number.</p><div><button class="sa-b sa-b-red" type="button" onClick="{{doLogin}}">LOG IN →</button></div></div></sc-if>
-<sc-if value="{{notAdmin}}" hint-placeholder-val="{{ false }}"><div class="sa-card" style="max-width: 640px"><p style="margin: 0; color: var(--muted); line-height: 1.6">This account ({{myPhone}}) is not an admin. In Supabase → Table Editor → profiles, tick <code>is_admin</code> for this phone number, then reload.</p></div></sc-if>
+<sc-if value="{{isOut}}" hint-placeholder-val="{{ false }}"><div class="sa-card" style="max-width: 560px; display: flex; flex-direction: column; gap: 14px"><p style="margin: 0; color: var(--muted)">Log in with your approved Google account.</p><div><button class="sa-b sa-b-red" type="button" onClick="{{doLogin}}">LOG IN →</button></div></div></sc-if>
+<sc-if value="{{notAdmin}}" hint-placeholder-val="{{ false }}"><div class="sa-card" style="max-width: 640px"><p style="margin: 0; color: var(--muted); line-height: 1.6">This account ({{myPhone}}) is not an admin. Contact the site owner to request access.</p></div></sc-if>
 <sc-if value="{{err}}" hint-placeholder-val="{{ false }}"><p class="sa-err">{{err}}</p></sc-if>
 
 <!-- ───── overview -->
@@ -289,7 +289,7 @@ details.sa-fold[open]>summary::after{content:'–'}
 <div class="sa-card">
 <div class="sa-mono" style="margin-bottom: 8px">CUSTOMER</div>
 <div class="sa-row2"><span>Name</span><span>{{bk.name}}</span></div>
-<div class="sa-row2"><span>Phone (verified)</span><span><a href="{{bk.tel}}">{{bk.phone}}</a> · <a href="{{bk.wa}}" target="_blank" rel="noopener">WhatsApp</a></span></div>
+<div class="sa-row2"><span>Contact number</span><span><a href="{{bk.tel}}">{{bk.phone}}</a> · <a href="{{bk.wa}}" target="_blank" rel="noopener">WhatsApp</a></span></div>
 <div class="sa-row2"><span>Email</span><span><a href="{{bk.mailto}}">{{bk.email}}</a></span></div>
 <sc-for list="{{bk.custRows}}" as="r" hint-placeholder-count="2"><div class="sa-row2"><span>{{r.k}}</span><span>{{r.v}}</span></div></sc-for>
 </div>
@@ -470,7 +470,8 @@ class Component extends DCLogic {
     var self = this, SA = window.SA;
     if (!SA || !SA.enabled) { this.setState({ phase: 'off' }); return; }
     window.addEventListener('hashchange', function () { self.route(); });
-    SA.profile().then(function (p) {
+    SA.requireAuth().then(function (result) {
+      var p=result && result.profile;
       if (!p) { self.setState({ phase: 'out' }); return; }
       if (!p.is_admin) { self.setState({ phase: 'notadmin', profile: p }); return; }
       self.setState({ phase: 'in', profile: p });
@@ -649,7 +650,7 @@ class Component extends DCLogic {
     var isIn = st.phase === 'in';
 
     return {
-      headEyebrow: head[0] + (SA && SA.demo ? ' · DEMO DATA' : ''), headTitle: head[1],
+      headEyebrow: head[0], headTitle: head[1],
       liveLabel: hhmm ? 'LIVE · UPDATED ' + hhmm.toUpperCase() : 'LIVE',
       updatedTitle: hhmm ? 'Refresh (last updated ' + hhmm + ')' : 'Refresh',
       hasNew: newCount > 0, newLabel: newCount === 1 ? '1 new request waiting for you' : newCount + ' new requests waiting for you',
@@ -666,9 +667,9 @@ class Component extends DCLogic {
         try { localStorage.setItem('sa-theme', light ? 'light' : 'dark'); } catch (x) {}
       },
       doLogout: function () { SA.logout().then(function () { SA_SETH(''); SA_RELOAD(); }); },
-      demoTag: SA && SA.demo ? ' · DEMO DATA' : '',
+      demoTag: '',
       isLoading: st.phase === 'loading', isOff: st.phase === 'off', isOut: st.phase === 'out', notAdmin: st.phase === 'notadmin',
-      myPhone: st.profile ? (SA ? SA.prettyPhone(st.profile.phone || '') : '') : '',
+      myPhone: st.profile ? (SA ? st.profile.auth_email || st.profile.email : '') : '',
       isAdmin: isIn, err: st.err, busy: !!st.busy, tabs: tabs,
       showOverview: isIn && !st.ref && st.tab === 'overview', stats: stats, latest: (ov.latest || []).map(row),
       showBookings: isIn && !st.ref && st.tab === 'bookings', rows: bookRows, noRows: !bookRows.length,
@@ -679,7 +680,7 @@ class Component extends DCLogic {
       showEvents: isIn && !st.ref && st.tab === 'events', events: events, noEvents: !events.length,
       showPayments: isIn && !st.ref && st.tab === 'payments', payments: pays, noPayments: !pays.length,
       showMessages: isIn && !st.ref && st.tab === 'messages', messages: msgs, noMessages: !msgs.length,
-      doLogin: function () { SA.login().then(function () { SA_RELOAD(); }, function () {}); },
+      doLogin: function () { SA.login(); },
       confirm: function (e) {
         e.preventDefault(); var f = e.target.elements, b = st.bk.booking;
         var total = f.total.value.replace(/[^0-9]/g, '') || (b.estimated_total ? String(b.estimated_total) : '');

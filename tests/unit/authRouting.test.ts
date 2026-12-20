@@ -11,7 +11,7 @@ interface SAAuthApi {
   buildLoginUrl: (target?: string) => string;
   getPostLoginTarget: () => string;
   requireAuth: (opts?: { redirect?: string; redirectOnUnauth?: boolean }) => Promise<unknown>;
-  sendOtp: (rawPhone: string) => Promise<string>;
+  oauth: (rawPhone: string) => Promise<string>;
 }
 
 function loadAccountModule(): SAAuthApi {
@@ -53,8 +53,6 @@ describe('Centralized Authentication Routing (site/account.js)', () => {
       '/login',
       '/Login.dc.html',
       '/login?redirect=/book',
-      '/admin',
-      '/admin-v4',
       '/api/bookings',
       '/not-a-route',
       '',
@@ -109,6 +107,8 @@ describe('Centralized Authentication Routing (site/account.js)', () => {
       SUPABASE_PUBLISHABLE_KEY: '',
     };
 
+    window.history.replaceState({}, '', '/?demo=1');
+    localStorage.setItem('sa-demo-on','1');
     const sa = loadAccountModule();
     expect(sa.live).toBe(false);
     expect(sa.demo).toBe(false);
@@ -117,6 +117,6 @@ describe('Centralized Authentication Routing (site/account.js)', () => {
     const authResult = await sa.requireAuth({ redirectOnUnauth: false });
     expect(authResult).toBeNull();
 
-    await expect(sa.sendOtp('9876543210')).rejects.toThrow(/not configured/i);
+    await expect(sa.oauth('9876543210')).rejects.toThrow(/not configured/i);
   });
 });

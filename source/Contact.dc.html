@@ -188,11 +188,7 @@ class Component extends DCLogic {
                   function (e2) { self.setState({ sending: false, err: e2.message }); });
           return;
         }
-        if (window.SA_LOG) {
-          window.SA_LOG('enquiry', { topic: topics[self.state.topic], name: o.name || '', email: o.email || '', phone: o.phone ? '+91 ' + o.phone : '', message: o.message || '' });
-        }
-        try { window.open(wa(msg), '_blank', 'noopener'); } catch (err) {}
-        self.setState({ sent: true, via: 'wa', msg: msg });
+        self.setState({err:'Enquiry service unavailable. Please try again.'});
       },
       phoneHref: phoneHref,
       phoneDisplay: phoneDisplay,

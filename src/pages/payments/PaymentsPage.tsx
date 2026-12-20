@@ -59,7 +59,7 @@ export const PaymentsPage: React.FC = () => {
             PAYMENT TRACKING
           </h1>
           <p className="text-xs font-mono text-typography-muted">
-            Derived strictly from Bookings sheet Est. total, Advance, and Status columns
+            Supabase booking totals and receipts
           </p>
         </div>
 
@@ -73,13 +73,7 @@ export const PaymentsPage: React.FC = () => {
       <div className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-xs text-typography-muted">
         <Info className="h-4 w-4 shrink-0 mt-0.5 text-brand-red" />
         <p className="leading-relaxed">
-          <strong>Schema Scope Note:</strong> The existing Google Sheet records booking{' '}
-          <code className="font-mono text-white">Est. total (₹)</code>,{' '}
-          <code className="font-mono text-white">Advance (₹)</code>, and{' '}
-          <code className="font-mono text-white">Status</code>. It does not store separate UPI
-          transaction IDs or verified cash-receipt columns. Values below represent{' '}
-          <strong>booking estimates grouped by recorded status</strong> rather than bank-reconciled
-          revenue.
+          Booking summary. <a href="/admin-v4" className="underline">Open the full portal for receipts, videos and event management.</a>
         </p>
       </div>
 

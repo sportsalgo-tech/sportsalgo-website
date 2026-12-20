@@ -8,9 +8,7 @@ import {
   EventRequestRecord,
 } from '@/types';
 
-const rawApiBase = import.meta.env.VITE_API_BASE_URL || '/api/admin';
-const API_BASE = rawApiBase === '/api' ? '/api/admin' : rawApiBase;
-
+const API_BASE='/api/admin';
 export class ApiError extends Error {
   public readonly statusCode: number;
   public readonly code?: string;
@@ -65,8 +63,8 @@ async function requestJson<T>(
 }
 
 export const apiClient = {
-  getHealth(): Promise<BackendHealth> {
-    return requestJson<BackendHealth>('/health', null);
+  getHealth(token:string|null): Promise<BackendHealth> {
+    return requestJson<BackendHealth>('/health', token);
   },
 
   getSnapshot(token: string | null): Promise<AdminSnapshot> {

@@ -1,6 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'http';
-import { requireAdmin } from '../../server/auth/firebaseAdmin.js';
-import { AppsScriptClient } from '../../server/integrations/appsScriptClient.js';
+import { requireAdmin } from '../../server/auth/admin.js';
+import { Operations } from '../../server/integrations/operations.js';
 import { updateEnquirySchema } from '../../server/validation/schemas.js';
 import {
   handleApiError,
@@ -15,7 +15,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
   const user = await requireAdmin(req, res);
   if (!user) return;
 
-  const client = new AppsScriptClient();
+  const client = new Operations();
 
   try {
     if (req.method === 'GET') {

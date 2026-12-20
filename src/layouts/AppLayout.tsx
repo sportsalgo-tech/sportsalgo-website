@@ -46,10 +46,10 @@ export const AppLayout: React.FC = () => {
       return { dot: 'bg-red-500', text: 'Offline · Updates Disabled' };
     }
     if (snapshotQuery.isError) {
-      return { dot: 'bg-red-500', text: 'Sync Failed · Check Apps Script Setup' };
+      return { dot: 'bg-red-500', text: 'Sync Failed · Check Supabase Setup' };
     }
     if (snapshotQuery.isLoading || snapshotQuery.isFetching) {
-      return { dot: 'bg-amber-400 animate-pulse', text: 'Syncing with Google Sheet...' };
+      return { dot: 'bg-amber-400 animate-pulse', text: 'Syncing with Supabase...' };
     }
     if (snapshotQuery.data) {
       const writes = snapshotQuery.data.backendStatus.writesEnabled;

@@ -40,7 +40,7 @@ export const SyncStatusBar: React.FC<SyncStatusBarProps> = ({
         type="button"
         onClick={onRefresh}
         disabled={isFetching || !isOnline}
-        title={isOnline ? 'Refresh from Google Sheets' : 'Cannot refresh while offline'}
+        title={isOnline ? 'Refresh from Supabase' : 'Cannot refresh while offline'}
         className={clsx(
           'inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-dark-card px-3 py-1.5 font-mono text-[11px] text-typography-muted transition-colors',
           'hover:border-white/25 hover:text-white disabled:opacity-50 disabled:cursor-not-allowed'

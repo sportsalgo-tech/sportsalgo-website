@@ -190,7 +190,7 @@ details.sa-fold[open]>summary::after{content:'–'}
 <sc-if value="{{isOut}}" hint-placeholder-val="{{ false }}">
 <div class="sa-card" style="max-width: 560px; display: flex; flex-direction: column; gap: 16px">
 <h1 class="sa-h" style="font-size: 40px">Log in to <span class="sa-red">watch</span></h1>
-<p style="margin: 0; color: var(--muted); line-height: 1.6">Videos are kept in your SportsAlgo account. Log in with the phone number you booked with.</p>
+<p style="margin: 0; color: var(--muted); line-height: 1.6">Videos are kept in your SportsAlgo account. Log in with the Google account you booked with.</p>
 <div><button class="sa-b sa-b-red" type="button" onClick="{{doLogin}}">LOG IN →</button></div>
 </div>
 </sc-if>
@@ -297,8 +297,8 @@ class Component extends DCLogic {
       isLoading: st.phase === 'loading', isOut: st.phase === 'out',
       err: st.err, hasVideo: !!v && !st.err && st.phase === 'in', v: v || {}, busy: !!st.busy,
       waHelp: 'https://wa.me/' + String(cfg.WHATSAPP_NUMBER || '').replace(/[^0-9]/g, '') + '?text=' + encodeURIComponent('Hi SportsAlgo, a question about a video' + (x ? ': ' + x.title : '') + '.'),
-      doLogin: function () { SA.login().then(function () { self.load(); }, function () {}); },
-      // demo player: stop the preview at 1:00
+      doLogin: function () { SA.login(); },
+      // stop the preview at 1:00
       limit: function (e) { if (x && x.access !== 'full' && e.target.currentTime > 60) { e.target.pause(); e.target.currentTime = 60; SA.toast('That is the end of the preview. Unlock the full match to keep watching.'); } },
       unlock: function () {
         self.setState({ busy: true });

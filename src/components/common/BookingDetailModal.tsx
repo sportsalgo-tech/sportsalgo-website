@@ -70,7 +70,7 @@ export const BookingDetailModal: React.FC<BookingDetailModalProps> = ({
     onSuccess: (updated) => {
       setFeedback({
         type: 'success',
-        message: `Verified in Google Sheets: ${updated.ref} updated to "${updated.status}".`,
+        message: `Verified in Supabase: ${updated.ref} updated to "${updated.status}".`,
       });
       setConfirmCancelOpen(false);
       queryClient.invalidateQueries({ queryKey: ADMIN_SNAPSHOT_QUERY_KEY });
@@ -81,7 +81,7 @@ export const BookingDetailModal: React.FC<BookingDetailModalProps> = ({
       const msg =
         err instanceof ApiError || err instanceof Error
           ? err.message
-          : 'Failed to update booking in Google Sheets.';
+          : 'Failed to update booking in Supabase.';
       setFeedback({ type: 'error', message: msg });
     },
   });
@@ -145,9 +145,9 @@ export const BookingDetailModal: React.FC<BookingDetailModalProps> = ({
             <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-red-500/30 bg-red-500/10 p-3.5 text-xs text-red-300">
               <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
               <p>
-                <strong>Duplicate Reference Detected:</strong> Multiple rows in the sheet share{' '}
+                <strong>Duplicate Reference Detected:</strong> Multiple records share{' '}
                 <span className="font-mono">{booking.ref}</span>. Updates are blocked to prevent
-                modifying the wrong record. Resolve duplicates in Google Sheets first.
+                modifying the wrong record. Resolve duplicates in Supabase first.
               </p>
             </div>
           )}
@@ -289,7 +289,8 @@ export const BookingDetailModal: React.FC<BookingDetailModalProps> = ({
                 Update Booking Status
               </label>
               <div className="flex flex-wrap gap-2">
-                {BOOKING_STATUSES.map((s) => (
+                <a href={'/admin-v4#booking='+encodeURIComponent(booking.ref)} className="w-full text-sm text-white underline">Manage quote, payments and match status</a>
+                {BOOKING_STATUSES.filter(s=>s===booking.status || (['New','Contacted'].includes(booking.status) && ['New','Contacted','Cancelled'].includes(s))).map((s) => (
                   <button
                     key={s}
                     type="button"
@@ -314,7 +315,7 @@ export const BookingDetailModal: React.FC<BookingDetailModalProps> = ({
                 htmlFor="booking-internal-notes"
                 className="block font-mono text-[10px] uppercase tracking-wider text-typography-subtle mb-1.5"
               >
-                Internal Notes (Synced to Sheet Column T)
+                Internal Notes
               </label>
               <textarea
                 id="booking-internal-notes"
@@ -354,7 +355,7 @@ export const BookingDetailModal: React.FC<BookingDetailModalProps> = ({
                 className="inline-flex items-center gap-2 rounded-xl bg-brand-red px-5 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-white hover:bg-brand-redHover transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 <Save className="h-3.5 w-3.5" />
-                {updateMutation.isPending ? 'Saving...' : 'Save to Sheet'}
+                {updateMutation.isPending ? 'Saving...' : 'Save changes'}
               </button>
             </div>
           </div>
@@ -364,7 +365,7 @@ export const BookingDetailModal: React.FC<BookingDetailModalProps> = ({
       <ConfirmDialog
         open={confirmCancelOpen}
         title="Confirm Booking Cancellation"
-        description={`Are you sure you want to mark booking ${booking.ref} (${booking.name}) as Cancelled? The record will remain preserved in Google Sheets.`}
+        description={`Are you sure you want to mark booking ${booking.ref} (${booking.name}) as Cancelled? The record will remain preserved in Supabase.`}
         confirmLabel="Yes, Mark Cancelled"
         isBusy={updateMutation.isPending}
         onCancel={() => setConfirmCancelOpen(false)}

@@ -25,7 +25,9 @@ function findPython() {
       return cmd;
     }
   }
-  throw new Error('Python 3 is required to run tools/build.py but was not found on PATH.');
+  throw new Error(
+    'Python 3 is required to run tools/build.py but was not found on PATH.'
+  );
 }
 
 function runStep(label, command, args) {
@@ -66,7 +68,7 @@ function verifyOutputs() {
     'site/apple-touch-icon.png',
     'site/support.js',
     'site/maps.js',
-    'site/booking-log.js',
+    'site/callback.html',
     'site/admin/index.html',
     'site/admin/manifest.webmanifest',
     'site/admin/sw.js',
@@ -112,20 +114,58 @@ function verifyOutputs() {
       const content = fs.readFileSync(path.join(adminAssetsDir, file), 'utf8');
       for (const token of forbidden) {
         if (content.includes(token)) {
-          throw new Error(`Security check failed: ${token} leaked in site/admin/assets/${file}`);
+          throw new Error(
+            `Security check failed: ${token} leaked in site/admin/assets/${file}`
+          );
         }
       }
     }
   }
 
-  console.log('\n✓ Verified public site/, Admin PWA site/admin/, and zero client secret leaks.');
+  const privateValues = [];
+  const sensitive =
+    /^(SUPABASE_SECRET_KEY|SUPABASE_SERVICE_ROLE_KEY|BUNNY_TOKEN_KEY|RESEND_API_KEY|RAZORPAY_KEY_SECRET|RAZORPAY_WEBHOOK_SECRET|FIREBASE_PRIVATE_KEY|APPS_SCRIPT_ADMIN_SECRET)$/;
+  for (const name of ['.env', '.env.local']) {
+    if (!fs.existsSync(name)) continue;
+    for (const line of fs.readFileSync(name, 'utf8').split(/\r?\n/)) {
+      const i = line.indexOf('=');
+      if (i > 0 && sensitive.test(line.slice(0, i).trim()))
+        privateValues.push(
+          line
+            .slice(i + 1)
+            .trim()
+            .replace(/^['"]|['"]$/g, '')
+        );
+    }
+  }
+  for (const [name, value] of Object.entries(process.env))
+    if (sensitive.test(name)) privateValues.push(value);
+  if (fs.existsSync('site/api'))
+    throw new Error('Remove server sources from static output.');
+  for (const name of fs.readdirSync('site', { recursive: true })) {
+    if (!/\.(js|css|html|json|map|webmanifest|svg)$/i.test(name)) continue;
+    const content = fs.readFileSync(path.join('site', name), 'utf8');
+    if (
+      /sb_secret_[A-Za-z0-9_-]{14,}|-----BEGIN (RSA )?PRIVATE KEY-----/.test(content) ||
+      privateValues.some((v) => v.length > 8 && content.includes(v))
+    )
+      throw new Error('Private credentials detected in ' + name);
+  }
+  console.log(
+    '\n✓ Verified public site/, Admin PWA site/admin/, and checked client assets for secrets.'
+  );
 }
 
 const py = findPython();
-runStep('Step 1/3: Building public SportsAlgo website (tools/build.py)', py, ['tools/build.py']);
+runStep('Step 1/3: Building public SportsAlgo website (tools/build.py)', py, [
+  'tools/build.py',
+]);
 
 const npxCmd = process.platform === 'win32' ? 'npx.cmd' : 'npx';
 runStep('Step 2/3: Typechecking TypeScript sources', npxCmd, ['tsc', '--noEmit']);
-runStep('Step 3/3: Building SportsAlgo Admin PWA into site/admin/', npxCmd, ['vite', 'build']);
+runStep('Step 3/3: Building SportsAlgo Admin PWA into site/admin/', npxCmd, [
+  'vite',
+  'build',
+]);
 
 verifyOutputs();

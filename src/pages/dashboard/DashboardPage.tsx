@@ -61,10 +61,7 @@ export const DashboardPage: React.FC = () => {
         <div className="flex items-start gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-3.5 text-xs text-amber-200">
           <ShieldAlert className="h-4 w-4 shrink-0 mt-0.5 text-amber-400" />
           <p className="leading-relaxed">
-            <strong>Production Read-Only Safeguard Active:</strong> Live records are synced from
-            Apps Script, while spreadsheet updates remain disabled until{' '}
-            <code className="font-mono text-amber-300">ENABLE_SHEETS_WRITES=&quot;true&quot;</code> is
-            authorized.
+            Administrative writes are disabled.
           </p>
         </div>
       )}
@@ -73,7 +70,7 @@ export const DashboardPage: React.FC = () => {
         <div className="flex items-start gap-3 rounded-2xl border border-red-500/30 bg-red-500/10 p-4 text-xs text-red-300">
           <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
           <div>
-            <p className="font-semibold text-white">Unable to Sync Spreadsheet Data</p>
+            <p className="font-semibold text-white">Unable to Sync Supabase Data</p>
             <p className="mt-0.5">{errorMessage || 'Backend request failed.'}</p>
           </div>
         </div>
@@ -171,7 +168,7 @@ export const DashboardPage: React.FC = () => {
                 <EmptyState
                   icon={CalendarCheck}
                   title="No Bookings Loaded"
-                  description="Bookings from the Google Sheet will appear here once synced."
+                  description="Bookings from the Supabase will appear here once synced."
                 />
               ) : (
                 metrics.recentBookings.map((b) => (

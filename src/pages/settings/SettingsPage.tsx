@@ -7,13 +7,13 @@ import { useNetworkStatus } from '@/hooks/useNetworkStatus';
 import { apiClient } from '@/services/apiClient';
 
 export const SettingsPage: React.FC = () => {
-  const { user, logout, isConfigured } = useAuth();
+  const { user, logout, isConfigured, getIdToken } = useAuth();
   const isOnline = useNetworkStatus();
   const navigate = useNavigate();
 
   const { data: health } = useQuery({
     queryKey: ['backendHealth'],
-    queryFn: () => apiClient.getHealth(),
+    queryFn: async () => apiClient.getHealth(await getIdToken()),
   });
 
   const handleLogout = async () => {
@@ -29,7 +29,7 @@ export const SettingsPage: React.FC = () => {
             SETTINGS &amp; DIAGNOSTICS
           </h1>
           <p className="text-xs font-mono text-typography-muted">
-            Session security, Apps Script backend connection, and PWA status
+            Session security, Supabase backend connection, and PWA status
           </p>
         </div>
 
@@ -61,7 +61,7 @@ export const SettingsPage: React.FC = () => {
               <span className="font-mono text-white">{user?.email || '—'}</span>
             </div>
             <div className="flex items-center justify-between border-b border-white/5 py-2">
-              <span className="text-typography-muted">Firebase Client Config:</span>
+              <span className="text-typography-muted">Supabase Client Config:</span>
               <span
                 className={`font-mono font-bold ${
                   isConfigured ? 'text-emerald-400' : 'text-amber-400'
@@ -74,10 +74,10 @@ export const SettingsPage: React.FC = () => {
               <span className="text-typography-muted">Server Token Verifier:</span>
               <span
                 className={`font-mono font-bold ${
-                  health?.firebaseAdminConfigured ? 'text-emerald-400' : 'text-amber-400'
+                  health?.supabaseConfigured ? 'text-emerald-400' : 'text-amber-400'
                 }`}
               >
-                {health?.firebaseAdminConfigured ? 'Active' : 'Needs Env Setup'}
+                {health?.supabaseConfigured ? 'Active' : 'Needs Env Setup'}
               </span>
             </div>
           </div>
@@ -87,42 +87,22 @@ export const SettingsPage: React.FC = () => {
           <div className="flex items-center gap-2.5 text-brand-red">
             <Database className="h-5 w-5" />
             <h3 className="font-heading text-lg font-bold text-white tracking-wide">
-              APPS SCRIPT BACKEND
+              Supabase BACKEND
             </h3>
           </div>
           <div className="space-y-3 text-xs">
             <div className="flex items-center justify-between border-b border-white/5 py-2">
               <span className="text-typography-muted">Single Source of Truth:</span>
-              <span className="font-mono text-white">SportsAlgo — Website Bookings</span>
+              <span className="font-mono text-white">SportsAlgo — Supabase</span>
             </div>
             <div className="flex items-center justify-between border-b border-white/5 py-2">
-              <span className="text-typography-muted">Apps Script URL:</span>
-              <span
-                className={`font-mono font-bold ${
-                  health?.appsScriptUrlConfigured ? 'text-emerald-400' : 'text-amber-400'
-                }`}
-              >
-                {health?.appsScriptUrlConfigured ? 'Configured' : 'Not Configured'}
-              </span>
-            </div>
-            <div className="flex items-center justify-between border-b border-white/5 py-2">
-              <span className="text-typography-muted">HMAC Signing Secret:</span>
-              <span
-                className={`font-mono font-bold ${
-                  health?.appsScriptSecretConfigured ? 'text-emerald-400' : 'text-amber-400'
-                }`}
-              >
-                {health?.appsScriptSecretConfigured ? 'Configured' : 'Missing Secret'}
-              </span>
-            </div>
-            <div className="flex items-center justify-between py-2">
               <span className="text-typography-muted">Administrative Writes:</span>
               <span
                 className={`font-mono font-bold ${
                   health?.writesEnabled ? 'text-emerald-400' : 'text-amber-400'
                 }`}
               >
-                {health?.writesEnabled ? 'Enabled (Apps Script Lock)' : 'Disabled (Safety Guard)'}
+                {health?.writesEnabled ? 'Enabled' : 'Disabled (Safety Guard)'}
               </span>
             </div>
           </div>

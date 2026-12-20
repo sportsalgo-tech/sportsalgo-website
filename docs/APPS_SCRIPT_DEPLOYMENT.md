@@ -1,3 +1,5 @@
+> Historical setup only. Follow docs/SUPABASE_INTEGRATION.md at the repository root. Do not enable legacy writes.
+
 # Google Apps Script Deployment & Cutover Runbook (`admin/Code.gs`)
 
 This runbook upgrades the live SportsAlgo Google Apps Script backend (`admin/Code.gs`) safely without disrupting public website booking submissions.
