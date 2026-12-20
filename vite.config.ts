@@ -189,6 +189,18 @@ function integratedDevPlugin(rootDir: string): Plugin {
           return;
         }
 
+        // 2.5. Serve shared public scripts when Vite dev rewrites /... to /admin/...
+        if (
+          pathname === '/admin/site-config.js' ||
+          pathname === '/admin/vendor/supabase.js' ||
+          pathname === '/admin/account.js'
+        ) {
+          const rel = pathname.slice('/admin/'.length);
+          if (serveStaticFile(path.join(siteRoot, rel), res)) {
+            return;
+          }
+        }
+
         // 3. Let Vite handle everything under /admin/ (SPA, HMR, admin-public)
         if (pathname.startsWith('/admin/')) {
           return next();

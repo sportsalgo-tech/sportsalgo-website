@@ -34,7 +34,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [authError, setAuthError] = useState<string | null>(null);
   const isConfigured = !!window.SA?.enabled;
   const getIdToken = useCallback(
-    async () => (await window.SA.getSession())?.access_token || null,
+    async () =>
+      window.SA?.enabled && typeof window.SA.getSession === 'function'
+        ? (await window.SA.getSession())?.access_token || null
+        : null,
     []
   );
   useEffect(() => {
@@ -66,6 +69,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [getIdToken, queryClient]);
   const signInWithGoogleRedirect = async () => {
     try {
+      if (!window.SA?.enabled || typeof window.SA.oauth !== 'function') {
+        setAuthError('Google sign-in unavailable. Please try again.');
+        return;
+      }
       await window.SA.oauth('/admin/');
     } catch (e) {
       setAuthError('Google sign-in unavailable. Please try again.');
@@ -78,7 +85,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const logout = async () => {
     setUser(null);
     queryClient.clear();
-    await window.SA.logout();
+    if (typeof window.SA?.logout === 'function') {
+      await window.SA.logout();
+    }
   };
   const clearAuthError = () => setAuthError(null);
 
