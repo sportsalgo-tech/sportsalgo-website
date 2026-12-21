@@ -1,20 +1,22 @@
-import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
-import {
-  getRedirectResult,
-  onAuthStateChanged,
-  signInWithPopup,
-  signInWithRedirect,
-  signOut,
-  User,
-} from 'firebase/auth';
+import React, {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  useCallback,
+} from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { AdminUser, AuthSession } from '@/types';
-import {
-  getFirebaseAuth,
-  createGoogleProvider,
-  isFirebaseClientConfigured,
-} from '@/config/firebase';
-
+declare global {
+  interface Window {
+    SA: {
+      enabled: boolean;
+      getSession(): Promise<{ access_token: string } | null>;
+      oauth(target: string): Promise<void>;
+      logout(): Promise<void>;
+    };
+  }
+}
 interface AuthContextType extends AuthSession {
   signInWithGoogle: () => Promise<boolean>;
   signInWithGoogleRedirect: () => Promise<void>;
@@ -25,195 +27,68 @@ interface AuthContextType extends AuthSession {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-const rawApiBase = import.meta.env.VITE_API_BASE_URL || '/api/admin';
-const API_BASE = rawApiBase === '/api' ? '/api/admin' : rawApiBase;
-
-function getFirebaseErrorCode(err: unknown): string | undefined {
-  if (typeof err === 'object' && err !== null && 'code' in err) {
-    const code = (err as { code?: unknown }).code;
-    return typeof code === 'string' ? code : undefined;
-  }
-  return undefined;
-}
-
-function formatAuthError(err: unknown, fallback: string): string {
-  const code = getFirebaseErrorCode(err);
-  switch (code) {
-    case 'auth/popup-closed-by-user':
-    case 'auth/cancelled-popup-request':
-      return 'Google Sign-In was cancelled before completion.';
-    case 'auth/unauthorized-domain':
-      return 'This domain is not authorized for Google Sign-In in Firebase Authentication settings.';
-    case 'auth/operation-not-allowed':
-      return 'Google Sign-In is not enabled in Firebase Authentication → Sign-in method.';
-    case 'auth/network-request-failed':
-      return 'Network error communicating with Firebase Authentication. Check your connection.';
-    case 'auth/user-disabled':
-      return 'This Firebase user account has been disabled.';
-    default:
-      return err instanceof Error ? err.message : fallback;
-  }
-}
-
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const queryClient = useQueryClient();
   const [user, setUser] = useState<AdminUser | null>(null);
-  const [firebaseUser, setFirebaseUser] = useState<User | null>(null);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [isLoading, setLoading] = useState(true);
   const [authError, setAuthError] = useState<string | null>(null);
-  const isPopupSigningInRef = useRef<boolean>(false);
-
-  const isConfigured = isFirebaseClientConfigured();
-
-  const verifyWithBackend = useCallback(async (fbUser: User): Promise<AdminUser> => {
-    const idToken = await fbUser.getIdToken(true);
-    const res = await fetch(`${API_BASE}/auth/verify`, {
-      method: 'GET',
-      headers: {
-        Authorization: `Bearer ${idToken}`,
-      },
-    });
-
-    const json = await res.json().catch(() => ({}));
-    if (!res.ok || !json.success) {
-      const errMsg =
-        json.error ||
-        (res.status === 403
-          ? 'This Google account is not authorized as the SportsAlgo administrator.'
-          : 'Unable to verify administrator session with the backend.');
-      throw new Error(errMsg);
-    }
-
-    return json.data.user as AdminUser;
-  }, []);
-
+  const isConfigured = !!window.SA?.enabled;
+  const getIdToken = useCallback(
+    async () =>
+      window.SA?.enabled && typeof window.SA.getSession === 'function'
+        ? (await window.SA.getSession())?.access_token || null
+        : null,
+    []
+  );
   useEffect(() => {
-    const auth = getFirebaseAuth();
-    if (!auth) {
-      setIsLoading(false);
-      return;
+    let active = true;
+    async function verify() {
+      const token = await getIdToken();
+      if (!token) return;
+      const res = await fetch('/api/admin/auth/verify', {
+        headers: { Authorization: 'Bearer ' + token },
+      });
+      const json = await res.json();
+      if (!res.ok || !json.success)
+        throw new Error(json.error || 'Administrator access denied.');
+      if (active) setUser(json.data.user);
     }
-
-    let isMounted = true;
-
-    getRedirectResult(auth).catch((err: unknown) => {
-      if (!isMounted) return;
-      setAuthError(formatAuthError(err, 'Google Sign-In redirect failed. Please try again.'));
-    });
-
-    const unsubscribe = onAuthStateChanged(auth, async (fbUser) => {
-      if (!isMounted || isPopupSigningInRef.current) {
-        return;
-      }
-
-      if (!fbUser) {
-        setFirebaseUser(null);
-        setUser(null);
-        setIsLoading(false);
-        return;
-      }
-
-      try {
-        setIsLoading(true);
-        const verifiedUser = await verifyWithBackend(fbUser);
-        if (!isMounted) return;
-        setFirebaseUser(fbUser);
-        setUser(verifiedUser);
-        setAuthError(null);
-      } catch (err: unknown) {
-        if (!isMounted) return;
-        setAuthError(formatAuthError(err, 'Unauthorized administrator access.'));
-        setFirebaseUser(null);
-        setUser(null);
-        queryClient.clear();
-        await signOut(auth).catch(() => {});
-      } finally {
-        if (isMounted) {
-          setIsLoading(false);
+    verify()
+      .catch((e) => {
+        if (active) {
+          queryClient.clear();
+          setAuthError(e.message);
         }
-      }
-    });
-
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
     return () => {
-      isMounted = false;
-      unsubscribe();
+      active = false;
     };
-  }, [verifyWithBackend, queryClient]);
-
-  const signInWithGoogle = async (): Promise<boolean> => {
-    const auth = getFirebaseAuth();
-    if (!auth) {
-      setAuthError('Firebase client configuration is missing in environment variables.');
-      return false;
-    }
-
-    setIsLoading(true);
-    setAuthError(null);
-    isPopupSigningInRef.current = true;
-    const provider = createGoogleProvider();
-
+  }, [getIdToken, queryClient]);
+  const signInWithGoogleRedirect = async () => {
     try {
-      const credential = await signInWithPopup(auth, provider);
-      const verifiedUser = await verifyWithBackend(credential.user);
-      setFirebaseUser(credential.user);
-      setUser(verifiedUser);
-      return true;
-    } catch (err: unknown) {
-      if (getFirebaseErrorCode(err) === 'auth/popup-blocked') {
-        try {
-          await signInWithRedirect(auth, provider);
-          return false;
-        } catch (redirectErr: unknown) {
-          setAuthError(
-            formatAuthError(redirectErr, 'Google Sign-In redirect failed. Please try again.')
-          );
-          return false;
-        }
+      if (!window.SA?.enabled || typeof window.SA.oauth !== 'function') {
+        setAuthError('Google sign-in unavailable. Please try again.');
+        return;
       }
-
-      setAuthError(formatAuthError(err, 'Google Sign-In failed. Please try again.'));
-      await signOut(auth).catch(() => {});
-      setFirebaseUser(null);
-      setUser(null);
-      queryClient.clear();
-      return false;
-    } finally {
-      isPopupSigningInRef.current = false;
-      setIsLoading(false);
+      await window.SA.oauth('/admin/');
+    } catch (e) {
+      setAuthError('Google sign-in unavailable. Please try again.');
     }
   };
-
-  const signInWithGoogleRedirect = async (): Promise<void> => {
-    const auth = getFirebaseAuth();
-    if (!auth) {
-      setAuthError('Firebase client configuration is missing in environment variables.');
-      return;
-    }
-    setAuthError(null);
-    const provider = createGoogleProvider();
-    await signInWithRedirect(auth, provider);
+  const signInWithGoogle = async () => {
+    await signInWithGoogleRedirect();
+    return false;
   };
-
   const logout = async () => {
-    const auth = getFirebaseAuth();
     setUser(null);
-    setFirebaseUser(null);
-    setAuthError(null);
     queryClient.clear();
-    if (auth) {
-      await signOut(auth).catch(() => {});
+    if (typeof window.SA?.logout === 'function') {
+      await window.SA.logout();
     }
   };
-
-  const getIdToken = useCallback(async (): Promise<string | null> => {
-    if (!firebaseUser) return null;
-    try {
-      return await firebaseUser.getIdToken();
-    } catch {
-      return null;
-    }
-  }, [firebaseUser]);
-
   const clearAuthError = () => setAuthError(null);
 
   return (

@@ -7,7 +7,7 @@
  * - Never caches authentication tokens, customer personal info, or booking data
  */
 
-const CACHE_NAME = 'sportsalgo-admin-shell-v3';
+const CACHE_NAME = 'sportsalgo-admin-shell-v4';
 const STATIC_ASSETS = [
   '/admin/',
   '/admin/index.html',
@@ -73,6 +73,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  if (!/^\/admin\/(assets|icons)\//.test(url.pathname)) return;
   // 4. Stale-while-revalidate for /admin/ static assets only
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {

@@ -12,19 +12,21 @@
     "lint": "eslint src server api --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview --port 3000",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "test:db": "node tests/db/lifecycle.test.js",
+    "predev": "python tools/build.py",
+    "test:browser": "node tests/browser.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.28.9",
     "clsx": "^2.1.0",
-    "firebase": "^13.4.0",
-    "firebase-admin": "^13.10.0",
     "lucide-react": "^0.363.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-router-dom": "^6.22.3",
     "tailwind-merge": "^2.2.2",
-    "zod": "^3.22.4"
+    "zod": "^3.22.4",
+    "@supabase/supabase-js": "2.120.1"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^6.4.2",
@@ -44,6 +46,8 @@
     "tailwindcss": "^3.4.1",
     "typescript": "^5.4.3",
     "vite": "^5.1.6",
-    "vitest": "^1.4.0"
+    "vitest": "^1.4.0",
+    "@electric-sql/pglite": "0.6.3",
+    "playwright-core": "1.66.0"
   }
 }

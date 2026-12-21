@@ -1,6 +1,6 @@
 /**
  * SportsAlgo Admin PWA — Core Domain Types
- * Strictly aligned with "SportsAlgo — Website Bookings" Google Sheet schema.
+ * Strictly aligned with "SportsAlgo — Website Bookings" Supabase schema.
  */
 
 export type BookingStatus =
@@ -118,13 +118,10 @@ export interface EnquiryRecord {
   internalNotes: string; // Column H
 }
 
-export type WriteMode = 'disabled' | 'apps_script';
+export type WriteMode = 'disabled' | 'supabase';
 
 export interface BackendHealth {
-  firebaseAdminConfigured: boolean;
-  appsScriptUrlConfigured: boolean;
-  appsScriptSecretConfigured: boolean;
-  appsScriptConfigured: boolean;
+  supabaseConfigured: boolean;
   writeMode: WriteMode;
   writesEnabled: boolean;
 }

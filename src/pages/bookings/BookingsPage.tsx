@@ -199,7 +199,7 @@ export const BookingsPage: React.FC = () => {
             selectedService !== 'All' ||
             dateFilter
               ? 'Try clearing your active search or filter criteria.'
-              : 'No bookings recorded in the Google Sheet yet.'
+              : 'No bookings recorded in the Supabase yet.'
           }
         />
       ) : (

@@ -75,10 +75,10 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 <sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
 <div style="min-height: 420px; display: flex; flex-direction: column; justify-content: center; gap: 16px">
 <span style="width: 52px; height: 52px; border-radius: 999px; background-color: rgba(196,30,30,0.15); display: inline-flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C41E1E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
-<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 40px; text-transform: uppercase; line-height: 1">Almost there</h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: var(--muted); max-width: 440px">We've opened WhatsApp with your message filled in — just tap send. We reply on weekdays, 10am–6pm.</p>
+<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 40px; text-transform: uppercase; line-height: 1">{{sentTitle}}</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: var(--muted); max-width: 440px">{{sentText}}</p>
 <div style="display: flex; gap: 10px; flex-wrap: wrap">
-<a href="{{waSent}}" target="_blank" rel="noopener" style="min-height: 44px; padding: 0 18px; display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; background-color: #25D366; color: #FFFFFF; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em">OPEN WHATSAPP AGAIN</a>
+<a href="{{waSent}}" target="_blank" rel="noopener" style="min-height: 44px; padding: 0 18px; display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; background-color: #25D366; color: #FFFFFF; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em">{{waAgainLabel}}</a>
 <button type="button" onClick="{{reset}}" style="align-self: flex-start; min-height: 44px; padding: 0 18px; background: none; border: 1px solid rgba(var(--ink),0.22); border-radius: 999px; color: var(--fg); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; cursor: pointer">SEND ANOTHER</button>
 </div>
 </div>
@@ -110,7 +110,8 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 <label style="display: flex; flex-direction: column; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: var(--subtle)">MESSAGE *
 <textarea name="message" class="sa-field" required rows="5" placeholder="{{messageHint}}" style="padding: 14px 16px; border: 1px solid rgba(var(--ink),0.12); border-radius: 12px; background-color: var(--bg); color: var(--fg); font-family: Inter, sans-serif; font-size: 15px; line-height: 1.5; letter-spacing: 0; resize: vertical"></textarea>
 </label>
-<button class="sa-btn sa-btn-red" type="submit" style="align-self: flex-start; min-height: 52px; padding: 0 28px; border: 0; border-radius: 999px; background-color: #C41E1E; color: #FFFFFF; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; cursor: pointer">SEND MESSAGE →</button>
+<button class="sa-btn sa-btn-red" type="submit" style="align-self: flex-start; min-height: 52px; padding: 0 28px; border: 0; border-radius: 999px; background-color: #C41E1E; color: #FFFFFF; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; cursor: pointer" disabled="{{sending}}">{{sendLabel}}</button>
+<sc-if value="{{err}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; font-size: 14px; line-height: 1.6; color: #E5484D">{{err}}</p></sc-if>
 </form>
 </sc-if>
 </div>
@@ -159,6 +160,12 @@ class Component extends DCLogic {
     return {
       sent: this.state.sent,
       notSent: !this.state.sent,
+      sending: !!this.state.sending,
+      err: this.state.err || null,
+      sendLabel: this.state.sending ? 'SENDING…' : 'SEND MESSAGE →',
+      sentTitle: this.state.via === 'email' ? 'Message sent' : 'Almost there',
+      sentText: this.state.via === 'email' ? "Thanks, it's with the SportsAlgo team. We reply by email or phone on weekdays, 10am–6pm. In a hurry? WhatsApp us too." : "We've opened WhatsApp with your message filled in — just tap send. We reply on weekdays, 10am–6pm.",
+      waAgainLabel: this.state.via === 'email' ? 'WHATSAPP US' : 'OPEN WHATSAPP AGAIN',
       messageHint: hints[this.state.topic],
       topics: topics.map(function (label, i) {
         var on = self.state.topic === i;
@@ -174,11 +181,14 @@ class Component extends DCLogic {
         var f = e && e.target, o = {};
         if (f && f.elements) { for (var k = 0; k < f.elements.length; k++) { var el = f.elements[k]; if (el.name) { o[el.name] = el.value; } } }
         var msg = ['Website enquiry — ' + topics[self.state.topic], '', 'Name: ' + (o.name || ''), 'Email: ' + (o.email || ''), 'Phone: ' + (o.phone ? '+91 ' + o.phone : '—'), '', o.message || ''].join('\n');
-        if (window.SA_LOG) {
-          window.SA_LOG('enquiry', { topic: topics[self.state.topic], name: o.name || '', email: o.email || '', phone: o.phone ? '+91 ' + o.phone : '', message: o.message || '' });
+        if (window.SA && window.SA.enabled) {
+          self.setState({ sending: true, err: null });
+          window.SA.api('/api/contact', { method: 'POST', body: { topic: topics[self.state.topic], name: o.name || '', email: o.email || '', phone: o.phone ? '+91 ' + o.phone : '', message: o.message || '' } })
+            .then(function () { self.setState({ sending: false, sent: true, via: 'email', msg: msg }); },
+                  function (e2) { self.setState({ sending: false, err: e2.message }); });
+          return;
         }
-        try { window.open(wa(msg), '_blank', 'noopener'); } catch (err) {}
-        self.setState({ sent: true, msg: msg });
+        self.setState({err:'Enquiry service unavailable. Please try again.'});
       },
       phoneHref: phoneHref,
       phoneDisplay: phoneDisplay,

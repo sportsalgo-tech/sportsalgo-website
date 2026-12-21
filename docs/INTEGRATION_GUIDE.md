@@ -1,3 +1,5 @@
+> Historical setup only. Follow docs/SUPABASE_INTEGRATION.md at the repository root. Do not enable legacy writes.
+
 # SportsAlgo — Unified Architecture & Deployment Guide
 
 ## 1. Repository & Runtime Architecture

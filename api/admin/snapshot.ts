@@ -1,6 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'http';
-import { requireAdmin } from '../../server/auth/firebaseAdmin.js';
-import { AppsScriptClient } from '../../server/integrations/appsScriptClient.js';
+import { requireAdmin } from '../../server/auth/admin.js';
+import { Operations } from '../../server/integrations/operations.js';
 import { buildAdminSnapshot } from '../../server/services/operationsService.js';
 import { handleApiError, sendJson, setNoCacheJsonHeaders } from '../../server/http/apiHelpers.js';
 
@@ -16,7 +16,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
   if (!user) return;
 
   try {
-    const client = new AppsScriptClient();
+    const client = new Operations();
     const snapshot = await buildAdminSnapshot(client);
     sendJson(res, 200, {
       success: true,

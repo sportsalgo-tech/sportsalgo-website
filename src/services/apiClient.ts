@@ -8,9 +8,7 @@ import {
   EventRequestRecord,
 } from '@/types';
 
-const rawApiBase = import.meta.env.VITE_API_BASE_URL || '/api/admin';
-const API_BASE = rawApiBase === '/api' ? '/api/admin' : rawApiBase;
-
+const API_BASE='/api/admin';
 export class ApiError extends Error {
   public readonly statusCode: number;
   public readonly code?: string;
@@ -65,8 +63,8 @@ async function requestJson<T>(
 }
 
 export const apiClient = {
-  getHealth(): Promise<BackendHealth> {
-    return requestJson<BackendHealth>('/health', null);
+  getHealth(token:string|null): Promise<BackendHealth> {
+    return requestJson<BackendHealth>('/health', token);
   },
 
   getSnapshot(token: string | null): Promise<AdminSnapshot> {
@@ -143,6 +141,70 @@ export const apiClient = {
         ...payload,
         operationId: payload.operationId || createOperationId(),
       }),
+    });
+  },
+
+  getAdminVideos(
+    token: string | null,
+    q = ''
+  ): Promise<{ bookings: Record<string, unknown>[]; auditLogs: Record<string, unknown>[] }> {
+    const qs = q ? `?q=${encodeURIComponent(q)}` : '';
+    return requestJson(`/videos${qs}`, token);
+  },
+
+  assignAdminVideos(
+    token: string | null,
+    payload: { bookingId: string; videos: Record<string, unknown>[] }
+  ): Promise<{ videos: Record<string, unknown>[] }> {
+    return requestJson('/videos', token, {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  updateAdminVideo(
+    token: string | null,
+    payload: Record<string, unknown>
+  ): Promise<{ video: Record<string, unknown> }> {
+    return requestJson('/videos', token, {
+      method: 'PATCH',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  deleteAdminVideo(token: string | null, id: string): Promise<{ deleted: string }> {
+    return requestJson(`/videos?id=${encodeURIComponent(id)}`, token, {
+      method: 'DELETE',
+    });
+  },
+
+  getAdminLiveStreams(token: string | null): Promise<{
+    serverTime: string;
+    streams: Record<string, unknown>[];
+    bookings: Record<string, unknown>[];
+    events: Record<string, unknown>[];
+    auditLogs: Record<string, unknown>[];
+  }> {
+    return requestJson('/live', token);
+  },
+
+  createAdminLiveStream(
+    token: string | null,
+    payload: Record<string, unknown>
+  ): Promise<{ stream: Record<string, unknown> }> {
+    return requestJson('/live', token, {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  updateAdminLiveStream(
+    token: string | null,
+    payload: Record<string, unknown>
+  ): Promise<{ stream: Record<string, unknown> }> {
+    return requestJson('/live', token, {
+      method: 'PATCH',
+      body: JSON.stringify(payload),
     });
   },
 };

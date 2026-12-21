@@ -13,6 +13,8 @@ import { EnquiriesPage } from '@/pages/enquiries/EnquiriesPage';
 import { CalendarPage } from '@/pages/calendar/CalendarPage';
 import { PaymentsPage } from '@/pages/payments/PaymentsPage';
 import { SettingsPage } from '@/pages/settings/SettingsPage';
+import { VideosPage } from '@/pages/videos/VideosPage';
+import { LiveStreamsPage } from '@/pages/live/LiveStreamsPage';
 
 const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { isAuthenticated, isLoading } = useAuth();
@@ -53,6 +55,8 @@ export const AppRoutes: React.FC = () => {
       >
         <Route path="/" element={<DashboardPage />} />
         <Route path="/bookings" element={<BookingsPage />} />
+        <Route path="/videos" element={<VideosPage />} />
+        <Route path="/live" element={<LiveStreamsPage />} />
         <Route path="/calendar" element={<CalendarPage />} />
         <Route path="/events" element={<EventsPage />} />
         <Route path="/enquiries" element={<EnquiriesPage />} />

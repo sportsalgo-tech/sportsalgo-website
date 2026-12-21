@@ -1,0 +1,908 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My SportsAlgo account</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0D;--bg-rgb:10,10,13;--bg2:#0D0D11;--bg3:#08080B;--field:#111116;--card:#0F0F14;--fg:#FFFFFF;--ink:255,255,255;--muted:#B4B4BC;--subtle:#9A9AA3;--soft:#D6D6DC;--faint:#6F6F78;--faint2:#55555E;color-scheme:dark}
+[data-theme="light"]{--bg:#FFFFFF;--bg-rgb:255,255,255;--bg2:#F6F6F7;--bg3:#F1F1F3;--field:#F6F6F8;--card:#FAFAFB;--fg:#111111;--ink:17,17,17;--muted:#4A4A52;--subtle:#5C5C64;--soft:#2B2B31;--faint:#74747C;--faint2:#9A9AA2;color-scheme:light}
+[data-theme="light"] .sa-logo{filter:invert(1)}
+html,body{background:var(--bg)}
+body{margin:0}
+a{color:var(--fg)}a:hover{color:var(--fg)}
+.sa-grid{background-image:linear-gradient(rgba(var(--ink),.035) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--ink),.035) 1px,transparent 1px);background-size:64px 64px}
+.sa-btn{transition:background-color .2s,border-color .2s}
+.sa-btn-red:hover{background-color:#A81919}
+</style>
+<style>
+/* ---- phones ---- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+img,video{max-width:100%}
+fieldset{min-width:0}
+.sa-only-sm{display:none!important}
+@media (max-width: 640px){
+[style*="padding: 112px 24px;"],[style$="padding: 112px 24px"]{padding:64px 24px!important}
+[style*="padding: 112px 24px 120px;"],[style$="padding: 112px 24px 120px"]{padding:64px 24px 72px!important}
+[style*="padding: 112px 24px 0;"],[style$="padding: 112px 24px 0"]{padding:64px 24px 0!important}
+[style*="padding: 96px 24px 80px;"],[style$="padding: 96px 24px 80px"]{padding:48px 24px 48px!important}
+[style*="padding: 96px 24px;"],[style$="padding: 96px 24px"]{padding:56px 24px!important}
+[style*="padding: 88px 24px 112px;"],[style$="padding: 88px 24px 112px"]{padding:40px 24px 64px!important}
+[style*="padding: 88px 24px;"],[style$="padding: 88px 24px"]{padding:48px 24px!important}
+[style*="padding: 56px 24px 112px;"],[style$="padding: 56px 24px 112px"]{padding:32px 24px 64px!important}
+[style*="padding: 80px 24px 56px;"],[style$="padding: 80px 24px 56px"]{padding:48px 24px 40px!important}
+[style*="padding: 72px 24px 32px;"],[style$="padding: 72px 24px 32px"]{padding:48px 24px 28px!important}
+[style*="padding: 40px 24px 40px;"],[style$="padding: 40px 24px 40px"]{padding:16px 24px 24px!important}
+[style*="padding: 48px 56px;"],[style$="padding: 48px 56px"]{padding:28px 22px!important}
+[style*="padding: 44px;"],[style$="padding: 44px"]{padding:24px!important}
+[style*="padding: 40px;"],[style$="padding: 40px"]{padding:22px!important}
+[style*="padding: 32px;"],[style$="padding: 32px"]{padding:22px!important}
+[style*="padding: 28px;"],[style$="padding: 28px"]{padding:22px!important}
+[style*="gap: 56px"]{gap:36px!important}
+[style*="gap: 48px"]{gap:28px!important}
+input,select,textarea{font-size:16px!important}
+input[type="date"],input[type="time"]{-webkit-appearance:none;appearance:none;min-height:48px;min-width:0;text-align:left}
+input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date-and-time-value{text-align:left}
+.sa-hide-sm{display:none!important}
+.sa-only-sm{display:flex!important}
+.sa-btns-sm{width:100%}
+.sa-btns-sm>a{flex:1 1 100%;text-align:center;justify-content:center;box-sizing:border-box;letter-spacing:.1em!important}
+}
+</style>
+<style>
+/* ---- account / admin building blocks ---- */
+.sa-wrap{max-width:1240px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.sa-mono{font-family:'JetBrains Mono',monospace;letter-spacing:.16em;font-size:11px;color:var(--subtle)}
+.sa-h{margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;line-height:.95}
+.sa-red{color:#C41E1E}
+.sa-card{border:1px solid rgba(var(--ink),.1);border-radius:20px;background-color:var(--card);padding:24px;box-sizing:border-box;min-width:0}
+.sa-card-tight{padding:18px 20px}
+.sa-row2{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid rgba(var(--ink),.06);font-size:14px}
+.sa-row2:first-child{border-top:0}
+.sa-row2>span:first-child{color:var(--subtle);flex-shrink:0}
+.sa-row2>span:last-child{text-align:right;min-width:0;overflow-wrap:anywhere}
+.sa-row2.sa-rowl>span:first-child{flex-shrink:1;min-width:0;color:var(--fg)}
+.sa-row2.sa-rowl>span:last-child{flex-shrink:0;color:var(--subtle);white-space:nowrap}
+.sa-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;white-space:nowrap;border:1px solid rgba(var(--ink),.16);color:var(--muted)}
+.sa-pill[data-s="requested"]{border-color:rgba(var(--ink),.3);color:var(--fg)}
+.sa-pill[data-s="awaiting_advance"],.sa-pill[data-s="awaiting_balance"]{border-color:#C41E1E;color:#C41E1E;background-color:rgba(196,30,30,.08)}
+.sa-pill[data-s="booked"]{border-color:rgba(var(--ink),.3);color:var(--fg);background-color:rgba(var(--ink),.06)}
+.sa-pill[data-s="completed"]{border-color:transparent;color:#FFFFFF;background-color:#C41E1E}
+.sa-pill[data-s="cancelled"]{opacity:.6;text-decoration:line-through}
+.sa-b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-decoration:none;cursor:pointer;box-sizing:border-box;white-space:nowrap;transition:background-color .2s,border-color .2s}
+.sa-b-red{border:0;background-color:#C41E1E;color:#FFFFFF}
+.sa-b-red:hover{background-color:#A81919;color:#FFFFFF}
+.sa-b-line{border:1px solid rgba(var(--ink),.22);background:none;color:var(--fg)}
+.sa-b-line:hover{border-color:rgba(var(--ink),.45)}
+.sa-b-wa{border:1px solid #25D366;background:none;color:var(--fg)}
+.sa-b-sm{min-height:38px;padding:0 14px;font-size:10px}
+.sa-b[disabled]{opacity:.55;cursor:default}
+.sa-tabs{display:flex;gap:6px;flex-wrap:wrap;padding:6px;border:1px solid rgba(var(--ink),.1);border-radius:999px;width:max-content;max-width:100%;box-sizing:border-box}
+.sa-tab{min-height:40px;padding:0 16px;border-radius:999px;border:0;background:none;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;cursor:pointer}
+.sa-tab[aria-pressed="true"]{background-color:rgba(var(--ink),.09);color:var(--fg)}
+.sa-lbl{display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--muted);min-width:0}
+.sa-in{height:48px;padding:0 14px;border:1px solid rgba(var(--ink),.14);border-radius:12px;background-color:var(--field);color:var(--fg);font-family:Inter,sans-serif;font-size:15px;box-sizing:border-box;width:100%;min-width:0}
+textarea.sa-in{height:auto;padding:12px 14px;line-height:1.5}
+select.sa-in{appearance:auto}
+.sa-in:focus{outline:0;border-color:#C41E1E}
+.sa-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px}
+.sa-note{padding:14px 16px;border-left:3px solid #C41E1E;background-color:rgba(var(--ink),.04);border-radius:0 12px 12px 0;font-size:14px;line-height:1.6;color:var(--soft)}
+.sa-err{color:#E5484D;font-size:14px;line-height:1.6;margin:0}
+.sa-steps{display:flex;gap:0;margin:4px 0 0;padding:0;list-style:none;overflow-x:auto}
+.sa-steps li{flex:1 1 0;min-width:96px;display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--subtle);position:relative;padding-top:18px}
+.sa-steps li::before{content:'';position:absolute;top:5px;left:0;right:0;height:2px;background-color:rgba(var(--ink),.12)}
+.sa-steps li::after{content:'';position:absolute;top:0;left:0;width:12px;height:12px;border-radius:999px;background-color:var(--bg);border:2px solid rgba(var(--ink),.25);box-sizing:border-box}
+.sa-steps li[data-on="1"]{color:var(--fg)}
+.sa-steps li[data-on="1"]::before{background-color:#C41E1E}
+.sa-steps li[data-on="1"]::after{border-color:#C41E1E;background-color:#C41E1E}
+.sa-vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:16px}
+.sa-vcard{display:flex;flex-direction:column;border:1px solid rgba(var(--ink),.1);border-radius:18px;overflow:hidden;text-decoration:none;color:var(--fg);background-color:var(--card);transition:border-color .2s}
+.sa-vcard:hover{border-color:rgba(var(--ink),.3)}
+.sa-thumb{position:relative;aspect-ratio:16/9;background-color:#111;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center}
+.sa-thumb::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.55))}
+.sa-play{position:relative;z-index:1;width:54px;height:54px;border-radius:999px;background-color:rgba(196,30,30,.92);display:flex;align-items:center;justify-content:center}
+.sa-lock{position:absolute;z-index:1;left:12px;bottom:12px;padding:5px 10px;border-radius:999px;background-color:rgba(0,0,0,.72);color:#fff;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em}
+.sa-table{width:100%;border-collapse:collapse;font-size:14px}
+.sa-table th{text-align:left;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:var(--subtle);font-weight:500;padding:10px 12px;border-bottom:1px solid rgba(var(--ink),.1);white-space:nowrap}
+.sa-table td{padding:12px;border-bottom:1px solid rgba(var(--ink),.06);vertical-align:top}
+.sa-table tr.sa-click{cursor:pointer}
+.sa-table td.sa-nw{white-space:nowrap}
+.sa-table tr.sa-click:hover td{background-color:rgba(var(--ink),.035)}
+.sa-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid rgba(var(--ink),.08);border-radius:16px}
+.sa-stat{display:flex;flex-direction:column;gap:6px}
+.sa-stat b{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:40px;line-height:1}
+.sa-player{position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background-color:#000}
+.sa-player iframe,.sa-player video{position:absolute;inset:0;width:100%;height:100%;border:0}
+details.sa-fold>summary{cursor:pointer;list-style:none;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--fg);display:flex;justify-content:space-between;align-items:center;min-height:44px}
+details.sa-fold>summary::-webkit-details-marker{display:none}
+details.sa-fold>summary::after{content:'+';font-size:18px;color:var(--subtle)}
+details.sa-fold[open]>summary::after{content:'–'}
+@media (max-width:640px){
+.sa-card{padding:18px}
+.sa-steps li{min-width:0;font-size:11px;padding-right:4px}
+.sa-statgrid{grid-template-columns:1fr 1fr!important;gap:10px!important}
+.sa-scroll .sa-table{min-width:680px}
+.sa-stat b{font-size:32px}
+.sa-tabs{border-radius:16px;width:100%}
+.sa-tab{flex:1 1 auto;padding:0 10px}
+.sa-hide-sm{display:none!important}
+}
+
+/* ---- customer dashboard ---- */
+.sa-dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px}
+.sa-dcard{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--fg);transition:border-color .2s}
+.sa-dcard:hover{border-color:rgba(var(--ink),.3)}
+.sa-sumgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px}
+.sa-livebanner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:18px 22px;border-radius:18px;border:1px solid rgba(196,30,30,.55);background:linear-gradient(135deg,rgba(196,30,30,.16),rgba(196,30,30,.04))}
+.sa-avatar{width:64px;height:64px;border-radius:999px;object-fit:cover;border:2px solid rgba(196,30,30,.6);background-color:rgba(196,30,30,.14);display:inline-flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:24px;color:#fff;flex-shrink:0}
+.sa-badge-ok{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;background-color:rgba(43,182,115,.14);border:1px solid rgba(43,182,115,.35);color:#2BB673;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em}
+.sa-filters{display:flex;gap:8px;flex-wrap:wrap}
+.sa-fbtn{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(var(--ink),.14);background:none;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;cursor:pointer}
+.sa-fbtn[aria-pressed="true"]{border-color:#C41E1E;background-color:rgba(196,30,30,.14);color:var(--fg)}
+.sa-dcard[data-due="1"]{border-color:rgba(196,30,30,.55);background-color:rgba(196,30,30,.06)}
+.sa-dbig{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:30px;line-height:1.05;text-transform:uppercase}
+/* ---- admin list cards (phone) ---- */
+.sa-cards{flex-direction:column;gap:10px}
+.sa-rowcard{display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%;text-align:left;font:inherit;color:var(--fg);cursor:pointer;padding:16px 18px}
+/* ---- admin app shell ---- */
+.sa-apphead{position:sticky;top:0;z-index:60;padding-top:env(safe-area-inset-top);background-color:rgba(var(--bg-rgb),.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(var(--ink),.08)}
+.sa-apphead-in{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px}
+.sa-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg);flex-shrink:0}
+.sa-word{font-weight:700;font-size:17px;letter-spacing:-.01em}
+.sa-admintag{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.16em;padding:3px 7px;border-radius:6px;background-color:#C41E1E;color:#fff}
+.sa-headact{display:flex;align-items:center;gap:8px}
+.sa-iconbtn{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;border:1px solid rgba(var(--ink),.14);background:none;color:var(--fg);cursor:pointer}
+.sa-apphead .sa-tabs{border:0;padding:0}
+.sa-tbadge,.sa-bbadge{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;margin-left:6px;border-radius:999px;background-color:#C41E1E;color:#fff;font:700 10px/1 Inter,sans-serif;letter-spacing:0;box-sizing:border-box}
+.sa-pagehead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;padding-top:28px;padding-bottom:18px}
+.sa-pagehead .sa-mono{margin-bottom:8px}
+.sa-live{display:inline-flex;align-items:center;gap:8px}
+.sa-live i{width:8px;height:8px;border-radius:999px;background-color:#2BB673;box-shadow:0 0 0 4px rgba(43,182,115,.18)}
+.sa-dot{display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:999px;background-color:#C41E1E;vertical-align:middle;flex-shrink:0}
+.sa-newbar{display:flex;align-items:center;gap:10px;width:100%;text-align:left;cursor:pointer;color:var(--fg);font:inherit;border-color:rgba(196,30,30,.55)!important;background-color:rgba(196,30,30,.07)!important}
+.sa-bottomnav{display:none}
+.sa-ico{display:block;width:22px;height:22px;background-color:currentColor;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
+.sa-ico[data-i="overview"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='9' rx='1.5'/%3E%3Crect x='14' y='3' width='7' height='5' rx='1.5'/%3E%3Crect x='14' y='12' width='7' height='9' rx='1.5'/%3E%3Crect x='3' y='16' width='7' height='5' rx='1.5'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='9' rx='1.5'/%3E%3Crect x='14' y='3' width='7' height='5' rx='1.5'/%3E%3Crect x='14' y='12' width='7' height='9' rx='1.5'/%3E%3Crect x='3' y='16' width='7' height='5' rx='1.5'/%3E%3C/svg%3E")}
+.sa-ico[data-i="bookings"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M16 3v4M8 3v4M3 10h18'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M16 3v4M8 3v4M3 10h18'/%3E%3C/svg%3E")}
+.sa-ico[data-i="events"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10H7z'/%3E%3Cpath d='M3 9V5a2 2 0 0 1 2-2h4M21 9V5a2 2 0 0 0-2-2h-4M3 15v4a2 2 0 0 0 2 2h4M21 15v4a2 2 0 0 1-2 2h-4'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10H7z'/%3E%3Cpath d='M3 9V5a2 2 0 0 1 2-2h4M21 9V5a2 2 0 0 0-2-2h-4M3 15v4a2 2 0 0 0 2 2h4M21 15v4a2 2 0 0 1-2 2h-4'/%3E%3C/svg%3E")}
+.sa-ico[data-i="payments"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='5' width='20' height='14' rx='2'/%3E%3Cpath d='M2 10h20M6 15h4'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='5' width='20' height='14' rx='2'/%3E%3Cpath d='M2 10h20M6 15h4'/%3E%3C/svg%3E")}
+.sa-ico[data-i="messages"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z'/%3E%3C/svg%3E")}
+@media (max-width:760px){
+.sa-word{display:none}
+.sa-bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background-color:rgba(var(--bg-rgb),.96);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid rgba(var(--ink),.1)}
+.sa-bn{position:relative;flex:1 1 0;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;border-radius:12px;background:none;color:var(--subtle);font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;cursor:pointer}
+.sa-bn[aria-pressed="true"]{color:var(--fg);background-color:rgba(var(--ink),.07)}
+.sa-bn[aria-pressed="true"] .sa-ico{background-color:#C41E1E}
+.sa-bbadge{position:absolute;top:4px;left:calc(50% + 6px);margin:0}
+.sa-adminmain{padding-bottom:calc(110px + env(safe-area-inset-bottom))!important}
+.sa-pagehead{padding-top:18px;padding-bottom:12px}
+}
+@media (display-mode: standalone){ .sa-apphead .sa-b-line[href]{display:none} }
+</style>
+</helmet>
+<div style="background-color: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif; min-height: 100vh">
+<dc-import name="Nav" active="account" hint-size="100%,76px"></dc-import>
+<header class="sa-grid" style="border-bottom: 1px solid rgba(var(--ink),0.06)">
+<div class="sa-wrap" style="padding-top: 72px; padding-bottom: 56px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 16px; min-width: 0">
+<div class="sa-mono">MY ACCOUNT</div>
+<h1 class="sa-h" style="font-size: clamp(44px, 6.4vw, 84px)">{{heroA}}<br><span class="sa-red">{{heroB}}</span></h1>
+<sc-if value="{{isIn}}" hint-placeholder-val="{{ true }}"><p style="margin: 0; font-size: 15px; color: var(--muted)">{{whoLine}}</p></sc-if>
+</div>
+<sc-if value="{{isIn}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<sc-if value="{{isAdmin}}" hint-placeholder-val="{{ false }}"><a class="sa-b sa-b-line" href="/admin/">ADMIN PORTAL →</a></sc-if>
+<a class="sa-b sa-b-red" href="Book.dc.html">BOOK A MATCH →</a>
+</div>
+</sc-if>
+</div>
+</header>
+
+<main class="sa-wrap" style="padding-top: 40px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 28px">
+
+<sc-if value="{{isLoading}}" hint-placeholder-val="{{ false }}">
+<p class="sa-mono" style="padding: 40px 0">LOADING…</p>
+</sc-if>
+
+<sc-if value="{{isOff}}" hint-placeholder-val="{{ false }}">
+<div class="sa-card" style="max-width: 640px; display: flex; flex-direction: column; gap: 14px">
+<h2 class="sa-h" style="font-size: 34px">Accounts are <span class="sa-red">coming soon</span></h2>
+<p style="margin: 0; color: var(--muted); line-height: 1.6">Soon you will be able to log in with Google to track bookings, pay online and watch your match videos. Until then, book as usual and we will send everything by email and WhatsApp.</p>
+<div style="display: flex; gap: 10px; flex-wrap: wrap"><a class="sa-b sa-b-red" href="Book.dc.html">BOOK A MATCH →</a><a class="sa-b sa-b-wa" href="{{waHelp}}" target="_blank" rel="noopener">WHATSAPP US</a></div>
+</div>
+</sc-if>
+
+<sc-if value="{{isOut}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: stretch">
+<div class="sa-card" style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 18px">
+<h2 class="sa-h" style="font-size: 38px">Log in or<br><span class="sa-red">create an account</span></h2>
+<p style="margin: 0; color: var(--muted); line-height: 1.6">You need an account to book. Log in with your Google account, or create one in about 30 seconds. We text you a 6-digit code, no password.</p>
+<div style="display: flex; gap: 10px; flex-wrap: wrap"><button class="sa-b sa-b-red" type="button" onClick="{{doRegister}}">CREATE AN ACCOUNT →</button><button class="sa-b sa-b-line" type="button" onClick="{{doLogin}}">LOG IN</button></div>
+</div>
+<div class="sa-card" style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 12px">
+<div class="sa-mono">IN YOUR ACCOUNT</div>
+<div class="sa-row2"><span>Bookings</span><span>Status of every match you've booked</span></div>
+<div class="sa-row2"><span>Payments</span><span>Pay the advance and balance online</span></div>
+<div class="sa-row2"><span>Videos</span><span>Full matches once everything is paid</span></div>
+<div class="sa-row2"><span>Access codes</span><span>Unlock videos from leagues and events</span></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{showTabs}}" hint-placeholder-val="{{ true }}">
+<div class="sa-tabs" role="group" aria-label="Account sections">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button class="sa-tab" type="button" aria-pressed="{{t.on}}" onClick="{{t.go}}">{{t.label}}</button></sc-for>
+</div>
+</sc-if>
+
+<!-- ───── bookings list -->
+<sc-if value="{{showBookings}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{hasLiveNotifs}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{liveNotifs}}" as="ln" hint-placeholder-count="1">
+<div class="sa-livebanner">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span class="sa-live"><i aria-hidden="true"></i><span class="sa-mono" style="color: #fff">{{ln.message}}</span></span>
+<strong style="font-size: 17px">{{ln.title}}</strong>
+<sc-if value="{{ln.booking_ref}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: var(--muted)">Booking {{ln.booking_ref}}</span></sc-if>
+</div>
+<a class="sa-b sa-b-red sa-b-sm" href="{{ln.watchLink}}">WATCH LIVE →</a>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<div class="sa-sumgrid">
+<div class="sa-card sa-card-tight sa-stat"><span class="sa-mono">TOTAL BOOKINGS</span><b>{{summary.total}}</b></div>
+<div class="sa-card sa-card-tight sa-stat"><span class="sa-mono">UPCOMING</span><b>{{summary.upcoming}}</b></div>
+<div class="sa-card sa-card-tight sa-stat"><span class="sa-mono">COMPLETED</span><b>{{summary.completed}}</b></div>
+<div class="sa-card sa-card-tight sa-stat"><span class="sa-mono">RECORDINGS</span><b>{{summary.recordings}}</b></div>
+<div class="sa-card sa-card-tight sa-stat"><span class="sa-mono">HIGHLIGHTS</span><b>{{summary.highlights}}</b></div>
+</div>
+
+<div class="sa-dash">
+<a class="sa-card sa-dcard" href="{{dash.nextLink}}">
+<span class="sa-mono">NEXT MATCH</span>
+<b class="sa-dbig">{{dash.nextTitle}}</b>
+<span style="font-size: 14px; color: var(--muted)">{{dash.nextSub}}</span>
+<sc-if value="{{dash.nextStatus}}" hint-placeholder-val="{{ true }}"><span class="sa-pill" data-s="{{dash.nextStatus}}" style="align-self: flex-start">{{dash.nextStatusLabel}}</span></sc-if>
+</a>
+<a class="sa-card sa-dcard" href="{{dash.payLink}}" data-due="{{dash.dueFlag}}">
+<span class="sa-mono">TO PAY</span>
+<b class="sa-dbig">{{dash.due}}</b>
+<span style="font-size: 14px; color: var(--muted)">{{dash.dueSub}}</span>
+</a>
+<a class="sa-card sa-dcard" href="Account.dc.html#videos">
+<span class="sa-mono">VIDEOS</span>
+<b class="sa-dbig">{{dash.videos}}</b>
+<span style="font-size: 14px; color: var(--muted)">{{dash.videosSub}}</span>
+</a>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 6px">
+<div class="sa-mono">MY BOOKINGS</div>
+<div class="sa-filters" role="group" aria-label="Filter bookings">
+<sc-for list="{{bookingFilters}}" as="bf" hint-placeholder-count="6">
+<button class="sa-fbtn" type="button" aria-pressed="{{bf.on}}" onClick="{{bf.go}}">{{bf.label}}</button>
+</sc-for>
+</div>
+</div>
+
+<sc-if value="{{noBookings}}" hint-placeholder-val="{{ false }}">
+<div class="sa-card" style="display: flex; flex-direction: column; gap: 14px; align-items: flex-start">
+<p style="margin: 0; color: var(--muted)">{{emptyBookingsText}}</p>
+<a class="sa-b sa-b-red" href="Book.dc.html">BOOK YOUR FIRST MATCH →</a>
+</div>
+</sc-if>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{bookings}}" as="b" hint-placeholder-count="3">
+<div class="sa-card sa-card-tight" style="display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between">
+<a href="{{b.link}}" style="display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: var(--fg); flex: 1 1 320px; min-width: 0">
+<span style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><span class="sa-mono" style="color: var(--fg)">{{b.ref}}</span><span class="sa-pill" data-s="{{b.status}}">{{b.statusLabel}}</span><sc-if value="{{b.isLive}}" hint-placeholder-val="{{ false }}"><span class="sa-badge-ok" style="border-color:#C41E1E;color:#C41E1E;background-color:rgba(196,30,30,.12)">● LIVE NOW</span></sc-if></span>
+<span style="font-size: 17px; font-weight: 600">{{b.title}}</span>
+<span style="font-size: 14px; color: var(--muted)">{{b.sub}}</span>
+<sc-if value="{{b.coordinator}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: var(--subtle)">Coordinator: {{b.coordinator}}</span></sc-if>
+</a>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap">
+<span style="font-size: 14px; color: var(--muted)">{{b.money}}</span>
+<sc-if value="{{b.payLabel}}" hint-placeholder-val="{{ false }}"><button class="sa-b sa-b-red sa-b-sm" type="button" onClick="{{b.pay}}">{{b.payLabel}}</button></sc-if>
+<a class="sa-b sa-b-line sa-b-sm" href="{{b.link}}">VIEW BOOKING DETAILS</a>
+</div>
+</div>
+</sc-for>
+</div>
+
+<div class="sa-card" style="display: flex; flex-direction: column; gap: 12px; margin-top: 8px">
+<div class="sa-mono">RECENT ACTIVITY &amp; HISTORY</div>
+<sc-if value="{{noActivities}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-size: 14px; color: var(--muted)">No recorded account activity yet. Your booking submissions, confirmations, payments, and video deliveries will appear here.</p>
+</sc-if>
+<sc-for list="{{activities}}" as="act" hint-placeholder-count="3">
+<div class="sa-row2 sa-rowl">
+<span><strong>{{act.label}}</strong><sc-if value="{{act.detail}}" hint-placeholder-val="{{ false }}"> · <span style="color: var(--muted)">{{act.detail}}</span></sc-if></span>
+<span>{{act.when}}</span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<!-- ───── one booking -->
+<sc-if value="{{showDetail}}" hint-placeholder-val="{{ false }}">
+<div><a href="Account.dc.html" class="sa-mono" style="text-decoration: none">← ALL BOOKINGS</a></div>
+<sc-if value="{{detailErr}}" hint-placeholder-val="{{ false }}"><p class="sa-err">{{detailErr}}</p></sc-if>
+<sc-if value="{{d.ready}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<div class="sa-card" style="display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center">
+<h2 class="sa-h" style="font-size: 40px">{{d.ref}}</h2>
+<span class="sa-pill" data-s="{{d.status}}">{{d.statusLabel}}</span>
+</div>
+<p style="margin: 0; color: var(--muted)">{{d.statusHint}}</p>
+<ol class="sa-steps" aria-label="Progress">
+<sc-for list="{{d.steps}}" as="s" hint-placeholder-count="5"><li data-on="{{s.on}}">{{s.label}}</li></sc-for>
+</ol>
+<sc-if value="{{d.note}}" hint-placeholder-val="{{ false }}"><div class="sa-note">{{d.note}}</div></sc-if>
+<div class="sa-only-sm" style="flex-direction: column; gap: 10px">
+<sc-for list="{{d.payButtons}}" as="pb" hint-placeholder-count="1"><button class="{{pb.cls}}" type="button" onClick="{{pb.go}}" disabled="{{busy}}" style="width: 100%">{{pb.label}}</button></sc-for>
+</div>
+</div>
+<div class="sa-card">
+<div class="sa-mono" style="margin-bottom: 8px">{{d.detailsTitle}}</div>
+<sc-for list="{{d.rows}}" as="r" hint-placeholder-count="6"><div class="sa-row2"><span>{{r.k}}</span><span>{{r.v}}</span></div></sc-for>
+</div>
+<sc-if value="{{d.hasLiveStream}}" hint-placeholder-val="{{ false }}">
+<div class="sa-livebanner">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span class="sa-live"><i aria-hidden="true"></i><span class="sa-mono" style="color: #fff">YOUR GAME IS NOW LIVE!</span></span>
+<strong style="font-size: 17px">{{d.liveTitle}}</strong>
+<span style="font-size: 13px; color: var(--muted)">{{d.liveMeta}}</span>
+</div>
+<a class="sa-b sa-b-red sa-b-sm" href="{{d.liveWatchLink}}">WATCH LIVE →</a>
+</div>
+</sc-if>
+<sc-if value="{{d.hasVideos}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div class="sa-mono">MATCH CONTENT</div>
+<div class="sa-vgrid">
+<sc-for list="{{d.videos}}" as="v" hint-placeholder-count="1">
+<a class="sa-vcard" href="{{v.link}}">
+<span class="sa-thumb" style="{{v.thumbStyle}}"><span class="sa-play"><svg width="20" height="20" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg></span><sc-if value="{{v.lockLabel}}" hint-placeholder-val="{{ false }}"><span class="sa-lock">{{v.lockLabel}}</span></sc-if></span>
+<span style="padding: 14px 16px; display: flex; flex-direction: column; gap: 4px"><span class="sa-mono" style="font-size: 10px">{{v.typeLabel}}</span><span style="font-weight: 600">{{v.title}}</span><span style="font-size: 13px; color: var(--subtle)">{{v.meta}}</span></span>
+</a>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{d.noVideos}}" hint-placeholder-val="{{ false }}">
+<div class="sa-card" style="display: flex; flex-direction: column; gap: 8px">
+<div class="sa-mono">MATCH CONTENT</div>
+<p style="margin: 0; font-size: 14px; color: var(--muted)">No match recordings or highlights have been published for this booking yet. Once SportsAlgo delivers your footage, it will appear here.</p>
+</div>
+</sc-if>
+</div>
+<aside style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div class="sa-card" style="display: flex; flex-direction: column; gap: 14px">
+<div class="sa-mono">PAYMENT</div>
+<div>
+<sc-for list="{{d.money}}" as="m" hint-placeholder-count="3"><div class="sa-row2"><span>{{m.k}}</span><span style="font-weight: 600">{{m.v}}</span></div></sc-for>
+</div>
+<sc-for list="{{d.payButtons}}" as="pb" hint-placeholder-count="1"><button class="{{pb.cls}}" type="button" onClick="{{pb.go}}" disabled="{{busy}}" style="width: 100%">{{pb.label}}</button></sc-for>
+<sc-if value="{{d.payHint}}" hint-placeholder-val="{{ true }}"><p style="margin: 0; font-size: 13px; line-height: 1.6; color: var(--subtle)">{{d.payHint}}</p></sc-if>
+</div>
+<sc-if value="{{d.hasPayments}}" hint-placeholder-val="{{ false }}">
+<div class="sa-card">
+<div class="sa-mono" style="margin-bottom: 8px">RECEIPTS</div>
+<sc-for list="{{d.payments}}" as="p" hint-placeholder-count="2"><div class="sa-row2"><span>{{p.k}}</span><span>{{p.v}}</span></div></sc-for>
+</div>
+</sc-if>
+<a class="sa-b sa-b-wa" href="{{d.wa}}" target="_blank" rel="noopener">QUESTION? WHATSAPP US</a>
+</aside>
+</div>
+</sc-if>
+</sc-if>
+
+<!-- ───── videos -->
+<sc-if value="{{showVideos}}" hint-placeholder-val="{{ false }}">
+<form onSubmit="{{redeem}}" class="sa-card" style="display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: flex-end">
+<label class="sa-lbl" style="flex: 1 1 260px">Have an access code from a league, venue or organiser?
+<input class="sa-in" name="code" required autocomplete="off" autocapitalize="characters" placeholder="e.g. GPL-26-7K2Q" style="text-transform: uppercase; font-family: 'JetBrains Mono', monospace; letter-spacing: .08em">
+</label>
+<button class="sa-b sa-b-red" type="submit" disabled="{{busy}}">{{redeemLabel}}</button>
+<sc-if value="{{codeMsg}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; flex-basis: 100%; font-size: 14px; color: var(--fg)">{{codeMsg}}</p></sc-if>
+<sc-if value="{{codeErr}}" hint-placeholder-val="{{ false }}"><p class="sa-err" style="flex-basis: 100%">{{codeErr}}</p></sc-if>
+</form>
+<sc-if value="{{noVideos}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: var(--muted)">No videos yet. Your match videos appear here once the match is played and paid for. Videos from leagues and events appear when you enter their access code.</p></sc-if>
+<sc-for list="{{videoGroups}}" as="g" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap"><span class="sa-h" style="font-size: 26px">{{g.name}}</span><span class="sa-mono">{{g.sub}}</span></div>
+<div class="sa-vgrid">
+<sc-for list="{{g.videos}}" as="v" hint-placeholder-count="3">
+<a class="sa-vcard" href="{{v.link}}">
+<span class="sa-thumb" style="{{v.thumbStyle}}"><span class="sa-play"><svg width="20" height="20" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg></span><sc-if value="{{v.lockLabel}}" hint-placeholder-val="{{ false }}"><span class="sa-lock">{{v.lockLabel}}</span></sc-if></span>
+<span style="padding: 14px 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600">{{v.title}}</span><span style="font-size: 13px; color: var(--subtle)">{{v.meta}}</span></span>
+</a>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</sc-if>
+
+<!-- ───── profile -->
+<sc-if value="{{showProfile}}" hint-placeholder-val="{{ false }}">
+<div class="sa-card" style="max-width: 780px; display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between">
+<div style="display: flex; align-items: center; gap: 16px; min-width: 0">
+<sc-if value="{{prof.hasAvatar}}" hint-placeholder-val="{{ false }}"><img class="sa-avatar" src="{{prof.avatarUrl}}" alt=""></sc-if>
+<sc-if value="{{prof.noAvatar}}" hint-placeholder-val="{{ true }}"><span class="sa-avatar" aria-hidden="true">{{prof.initials}}</span></sc-if>
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+<strong style="font-size: 20px">{{prof.displayName}}</strong>
+<sc-if value="{{prof.emailVerified}}" hint-placeholder-val="{{ true }}"><span class="sa-badge-ok">✓ VERIFIED GOOGLE EMAIL</span></sc-if>
+</div>
+<span style="font-size: 14px; color: var(--muted)">{{prof.authEmail}}</span>
+<span style="font-size: 13px; color: var(--subtle)">{{prof.metaLine}}</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px">
+<span class="sa-mono">PROFILE STATUS</span>
+<span class="sa-pill" data-s="{{prof.completePill}}">{{prof.completeLabel}}</span>
+</div>
+</div>
+
+<form onSubmit="{{saveProfile}}" class="sa-card" style="max-width: 780px; display: flex; flex-direction: column; gap: 18px">
+<div class="sa-mono">PERSONAL INFORMATION</div>
+<div class="sa-grid2">
+<label class="sa-lbl">Full name<input class="sa-in" name="name" autocomplete="name" placeholder="Full name"></label>
+<label class="sa-lbl">Contact email (receipts &amp; updates)<input class="sa-in" name="email" type="email" autocomplete="email" placeholder="you@club.com"></label>
+<label class="sa-lbl">Mobile number (self-reported)<input class="sa-in" name="phone" autocomplete="tel" placeholder="+91 98765 43210"></label>
+<label class="sa-lbl">City<input class="sa-in" name="city" placeholder="e.g. Gurugram, Delhi"></label>
+<label class="sa-lbl">Preferred sport<input class="sa-in" name="preferred_sport" placeholder="e.g. Football, Cricket"></label>
+<label class="sa-lbl">Team name<input class="sa-in" name="team" placeholder="Optional"></label>
+<label class="sa-lbl">Club or academy<input class="sa-in" name="club_or_academy" placeholder="Optional"></label>
+<label class="sa-lbl">Customer type
+<select class="sa-in" name="customer_type">
+<option value="">Select (optional)</option>
+<option value="Player">Player</option>
+<option value="Team / Captain">Team / Captain</option>
+<option value="Coach">Coach</option>
+<option value="Academy / School">Academy / School</option>
+<option value="Tournament Organiser">Tournament Organiser</option>
+</select>
+</label>
+</div>
+<label style="display: flex; gap: 12px; align-items: center; font-size: 14px; color: var(--muted)"><input type="checkbox" name="whatsapp_ok" style="width: 20px; height: 20px; accent-color: #C41E1E">Send me updates on WhatsApp too</label>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center">
+<button class="sa-b sa-b-red" type="submit" disabled="{{busy}}">SAVE PROFILE</button>
+<button class="sa-b sa-b-line" type="button" onClick="{{doLogout}}">LOG OUT</button>
+<sc-if value="{{profileMsg}}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; color: var(--muted)">{{profileMsg}}</span></sc-if>
+</div>
+</form>
+
+<form onSubmit="{{savePassword}}" class="sa-card" style="max-width: 780px; display: flex; flex-direction: column; gap: 16px">
+<div class="sa-mono">PASSWORD &amp; SECURITY</div>
+<p style="margin: 0; font-size: 13px; color: var(--muted); line-height: 1.55">Set or update a password for your SportsAlgo account. Accounts created with Google or Email OTP can also add a password here to sign in with Email &amp; Password.</p>
+<div class="sa-grid2">
+<label class="sa-lbl">New password<input class="sa-in" type="{{profPwType}}" name="newPassword" required minlength="8" autocomplete="new-password" placeholder="Min. 8 chars, letter + number"></label>
+<label class="sa-lbl">Confirm password<input class="sa-in" type="{{profPwType}}" name="confirmPassword" required minlength="8" autocomplete="new-password" placeholder="Re-enter password"></label>
+</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center">
+<button class="sa-b sa-b-red sa-b-sm" type="submit" disabled="{{busy}}">UPDATE PASSWORD</button>
+<button class="sa-b sa-b-line sa-b-sm" type="button" onClick="{{toggleProfPw}}">{{profPwLabel}}</button>
+<sc-if value="{{pwMsg}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: var(--muted)">{{pwMsg}}</span></sc-if>
+<sc-if value="{{pwErr}}" hint-placeholder-val="{{ false }}"><span class="sa-err" style="font-size: 13px">{{pwErr}}</span></sc-if>
+</div>
+</form>
+</sc-if>
+
+</main>
+<dc-import name="Footer" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1800}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      phase: 'loading',
+      tab: 'bookings',
+      bookingFilter: 'all',
+      bookings: [],
+      videos: [],
+      summary: null,
+      activities: [],
+      liveNotifs: [],
+      ref: null,
+      d: null,
+      busy: false,
+    };
+  }
+  componentDidMount() {
+    var self = this, SA = window.SA;
+    if (!SA || !SA.requireAuth) {
+      window.location.replace('/login?redirect=' + encodeURIComponent('/account' + (window.location.hash || '')));
+      return;
+    }
+    window.addEventListener('hashchange', function () { self.route(); });
+    SA.requireAuth().then(function (res) {
+      if (!res || !res.profile) return;
+      self.setState({ phase: 'in', profile: res.profile });
+      self.route();
+      self.loadLists();
+      self._liveTimer = setInterval(function () {
+        if (!document.hidden) self.loadMe();
+      }, 30000);
+    });
+  }
+  componentWillUnmount() {
+    if (this._liveTimer) clearInterval(this._liveTimer);
+  }
+  loadMe() {
+    var self = this, SA = window.SA;
+    return SA.api('/api/me').then(function (r) {
+      self.setState({
+        profile: r.profile || self.state.profile,
+        summary: r.summary || null,
+        activities: r.activities || [],
+        liveNotifs: r.live_notifications || [],
+      });
+    }, function () {});
+  }
+  route() {
+    var h = SA_H();
+    var m = h.match(/booking=([^&]+)/);
+    if (m) { this.openBooking(decodeURIComponent(m[1])); return; }
+    var tab = h === '#videos' ? 'videos' : h === '#profile' ? 'profile' : 'bookings';
+    this.setState({ ref: null, d: null, detailErr: null, tab: tab });
+    if (tab === 'profile') this.fillProfile();
+    window.scrollTo(0, 0);
+  }
+  loadLists() {
+    var self = this, SA = window.SA;
+    return Promise.all([SA.api('/api/bookings'), SA.api('/api/videos'), SA.api('/api/me')]).then(function (r) {
+      self.setState({
+        bookings: r[0].bookings || [],
+        videos: r[1].videos || [],
+        profile: r[2].profile || self.state.profile,
+        summary: r[2].summary || null,
+        activities: r[2].activities || [],
+        liveNotifs: r[2].live_notifications || [],
+      });
+      if (self.state.tab === 'profile') self.fillProfile();
+    }, function (e) { if (e.code === 'login_required') window.location.replace(SA.buildLoginUrl()); else SA.toast(e.message); });
+  }
+  openBooking(ref) {
+    var self = this;
+    this.setState({ ref: ref, d: null, detailErr: null });
+    window.scrollTo(0, 0);
+    return window.SA.api('/api/bookings?ref=' + encodeURIComponent(ref)).then(function (r) { self.setState({ d: r }); },
+      function (e) { self.setState({ detailErr: e.message }); });
+  }
+  fillProfile() {
+    var p = this.state.profile || {};
+    setTimeout(function () {
+      var f = document.querySelector('form input[name="name"]'); if (!f) return;
+      var form = f.form;
+      ['name', 'email', 'team', 'city', 'preferred_sport', 'club_or_academy', 'customer_type'].forEach(function (k) {
+        if (form.elements[k]) form.elements[k].value = p[k] || '';
+      });
+      if (form.elements.phone) form.elements.phone.value = p.phone || '';
+      if (form.elements.whatsapp_ok) form.elements.whatsapp_ok.checked = p.whatsapp_ok === true;
+    }, 0);
+  }
+  payNow(opts) {
+    var self = this, SA = window.SA;
+    this.setState({ busy: true });
+    SA.pay(opts).then(function (res) {
+      self.setState({ busy: false });
+      if (res === 'paid') {
+        SA.toast('Payment received. Thank you! A receipt is on its way to your email.');
+        if (self.state.ref) self.openBooking(self.state.ref);
+        self.loadLists();
+      }
+    }, function (e) { self.setState({ busy: false }); SA.toast(e.message); });
+  }
+  renderVals() {
+    var self = this, st = this.state, SA = (typeof window !== 'undefined' && window.SA) || null;
+    var inr = SA ? SA.inr : function (n) { return '₹' + n; };
+    var nice = SA ? SA.niceDate : function (s) { return s; };
+    var STATUS = (SA && SA.STATUS) || {};
+    var cfg = (typeof window !== 'undefined' && window.SA_CONFIG) || {};
+    var wa = function (t) { return 'https://wa.me/' + String(cfg.WHATSAPP_NUMBER || '').replace(/[^0-9]/g, '') + '?text=' + encodeURIComponent(t); };
+    var p = st.profile || {};
+    var isIn = st.phase === 'in';
+    var labelOf = function (s, kind) { if (kind === 'event' && s === 'awaiting_advance') return 'Quote sent · advance due'; return (STATUS[s] || [s])[0]; };
+    var payLabel = function (pay) {
+      if (pay.advance) return 'PAY ADVANCE ' + inr(pay.advance);
+      if (pay.balance) return 'PAY BALANCE ' + inr(pay.balance);
+      if (pay.full) return 'PAY ' + inr(pay.full);
+      return '';
+    };
+    var firstPurpose = function (pay) { return pay.advance ? 'advance' : pay.balance ? 'balance' : 'full'; };
+    var thumb = function (v) { return v.teaser_thumb ? "background-image: url('" + String(v.teaser_thumb).replace(/'/g, '%27') + "')" : 'background-image: linear-gradient(135deg, #1a1a20, #C41E1E)'; };
+    var lockLabel = function (v) { if (v.access === 'full') return ''; if (v.reason === 'purchase') return '🔒 ' + inr(v.price) + ' · 1-MIN PREVIEW'; if (v.reason === 'balance_due') return '🔒 PAY BALANCE TO UNLOCK'; return '🔒 LOCKED'; };
+    var vMeta = function (v) { return [nice(v.recorded_on), v.duration_label].filter(Boolean).join(' · '); };
+
+    var CONTENT_LABELS = {
+      full_match: 'FULL MATCH RECORDING',
+      match_highlights: 'MATCH HIGHLIGHTS',
+      individual_highlights: 'INDIVIDUAL HIGHLIGHTS',
+      team_highlights: 'TEAM HIGHLIGHTS',
+      performance_analysis: 'PERFORMANCE ANALYSIS',
+      match_replay: 'MATCH REPLAY',
+      other: 'MATCH CONTENT'
+    };
+    var todayStr = new Date().toISOString().slice(0, 10);
+    var activeFilter = st.bookingFilter || 'all';
+    var filterMatches = function (b) {
+      if (activeFilter === 'all') return true;
+      if (activeFilter === 'upcoming') return b.status !== 'cancelled' && b.status !== 'completed' && (!b.match_date || b.match_date >= todayStr);
+      if (activeFilter === 'pending') return b.status === 'requested' || b.status === 'awaiting_advance' || b.status === 'awaiting_balance';
+      if (activeFilter === 'confirmed') return b.status === 'booked';
+      if (activeFilter === 'completed') return b.status === 'completed';
+      if (activeFilter === 'cancelled') return b.status === 'cancelled';
+      return true;
+    };
+    var bookingFilters = [
+      ['all', 'ALL'],
+      ['upcoming', 'UPCOMING'],
+      ['pending', 'PENDING'],
+      ['confirmed', 'CONFIRMED'],
+      ['completed', 'COMPLETED'],
+      ['cancelled', 'CANCELLED']
+    ].map(function (f) {
+      return { label: f[1], on: activeFilter === f[0] ? 'true' : 'false', go: function () { self.setState({ bookingFilter: f[0] }); } };
+    });
+
+    // list
+    var bookings = (st.bookings || []).filter(filterMatches).map(function (b) {
+      var title = b.kind === 'event' ? ((b.details && b.details.orgName) || 'Event') + ' · ' + (b.sport || '') : (b.sport || '') + ' · ' + (b.service || '');
+      var total = b.total_amount || b.estimated_total;
+      return {
+        ref: b.ref, status: b.status, statusLabel: labelOf(b.status, b.kind), title: title,
+        isLive: !!b.is_live,
+        coordinator: b.coordinator_name ? (b.coordinator_name + (b.coordinator_phone ? ' (' + b.coordinator_phone + ')' : '')) : null,
+        sub: [nice(b.match_date) + (b.kickoff ? ' · ' + b.kickoff : ''), b.ground].filter(Boolean).join(' · '),
+        money: total ? (b.total_amount ? inr(total) : 'est. ' + inr(total)) + (b.amount_paid ? ' · paid ' + inr(b.amount_paid) : '') : 'Quote to follow',
+        link: 'Account.dc.html#booking=' + encodeURIComponent(b.ref),
+        payLabel: payLabel(b.payable || {}),
+        pay: function () { self.payNow({ ref: b.ref, purpose: firstPurpose(b.payable || {}) }); }
+      };
+    });
+
+    // detail
+    var d = null;
+    if (st.d && st.d.booking) {
+      var b = st.d.booking, isEv = b.kind === 'event';
+      var order = ['requested', 'awaiting_advance', 'booked', 'awaiting_balance', 'completed'];
+      var at = order.indexOf(b.status);
+      var labels = isEv ? ['Quote requested', 'Quote sent', 'Advance paid', 'Event played', 'Paid in full'] : ['Requested', 'Confirmed', 'Advance paid', 'Played', 'Paid in full'];
+      var det = b.details || {};
+      var rows = isEv ? [
+        [det.orgType || 'Organisation', det.orgName], ['Venue', b.ground], ['Service', b.service], ['Sports', b.sport], ['Event', det.event],
+        ['Dates', (det.dates || []).map(function (r) { return (nice(r.date) || 'date to confirm') + ' (' + r.hours + 'h)'; }).join(', ')],
+        ['Total hours', b.hours ? b.hours + ' hours' : '']
+      ] : [
+        ['Service', b.service], ['Sport', b.sport], ['Date', nice(b.match_date) + (b.kickoff ? ' · kick-off ' + b.kickoff : '')],
+        ['Hours', b.hours ? b.hours + (Number(b.hours) === 1 ? ' hour' : ' hours') : ''], ['Rate', det.rate], ['Ground', b.ground], ['Your notes', det.notes]
+      ];
+      var total = b.total_amount || 0, paid = b.amount_paid || 0;
+      var money = b.total_amount
+        ? [['Total', inr(total)], ['Paid', inr(paid)], ['Still to pay', inr(Math.max(0, total - paid))]]
+        : [[isEv ? 'Quote' : 'Estimated total', isEv ? 'On its way' : inr(b.estimated_total)], ['Paid', inr(0)]];
+      var pay = b.payable || {}, btns = [];
+      if (pay.advance) btns.push({ label: 'PAY ADVANCE ' + inr(pay.advance) + ' →', cls: 'sa-b sa-b-red', go: function () { self.payNow({ ref: b.ref, purpose: 'advance' }); } });
+      if (pay.full) btns.push({ label: (pay.advance ? 'OR PAY IN FULL ' : 'PAY ') + inr(pay.full), cls: pay.advance ? 'sa-b sa-b-line' : 'sa-b sa-b-red', go: function () { self.payNow({ ref: b.ref, purpose: 'full' }); } });
+      if (pay.balance) btns.push({ label: 'PAY BALANCE ' + inr(pay.balance) + ' →', cls: 'sa-b sa-b-red', go: function () { self.payNow({ ref: b.ref, purpose: 'balance' }); } });
+      var hint = b.status === 'requested' ? (isEv ? 'We will email a priced quote with a payment link, usually the same working day.' : 'We are checking a coordinator is free. You will get an email with the advance payment link.')
+        : btns.length ? 'UPI, cards or net banking, secured by Razorpay. A receipt is emailed to ' + (p.email || 'you') + '.'
+          : b.status === 'completed' ? 'All paid. Thank you!' : b.status === 'cancelled' ? 'This booking was cancelled.' : '';
+      var PUR = { advance: 'Advance', balance: 'Balance', full: 'Full payment' };
+      d = {
+        ready: true, ref: b.ref, status: b.status, statusLabel: labelOf(b.status, b.kind),
+        statusHint: b.status === 'awaiting_advance' && isEv ? 'Your quote is ready. Pay the advance to confirm the dates.' : (STATUS[b.status] || ['', ''])[1],
+        steps: labels.map(function (l, i) { return { label: l, on: b.status !== 'cancelled' && i <= at ? '1' : '0' }; }),
+        note: b.admin_note || null,
+        detailsTitle: isEv ? 'EVENT' : 'MATCH',
+        rows: rows.filter(function (r) { return r[1]; }).map(function (r) { return { k: r[0], v: r[1] }; }),
+        money: money.map(function (r) { return { k: r[0], v: r[1] }; }),
+        payButtons: btns, payHint: hint,
+        hasPayments: (st.d.payments || []).length > 0,
+        payments: (st.d.payments || []).map(function (x) { return { k: (PUR[x.purpose] || x.purpose) + ' · ' + nice(x.paid_at), v: inr(x.amount) }; }),
+        hasVideos: (st.d.videos || []).length > 0,
+        noVideos: (st.d.videos || []).length === 0,
+        videos: (st.d.videos || []).map(function (v) { return { title: v.title, typeLabel: CONTENT_LABELS[v.content_type] || 'MATCH CONTENT', meta: vMeta(v), link: 'Watch.dc.html#v=' + encodeURIComponent(v.id), thumbStyle: thumb(v), lockLabel: lockLabel(v) }; }),
+        hasLiveStream: !!(st.d.live_stream && st.d.live_stream.id),
+        liveTitle: st.d.live_stream ? st.d.live_stream.title : '',
+        liveMeta: st.d.live_stream ? [st.d.live_stream.sport, st.d.live_stream.venue].filter(Boolean).join(' · ') : '',
+        liveWatchLink: st.d.live_stream ? 'Live.dc.html?stream=' + encodeURIComponent(st.d.live_stream.id) : 'Live.dc.html',
+        wa: wa('Hi SportsAlgo, a question about my booking ' + b.ref + '.')
+      };
+    }
+
+    // videos grouped
+    var groups = [], idx = {};
+    (st.videos || []).forEach(function (v) {
+      var key = (v.group || 'Videos') + '|' + (v.group_sub || '');
+      if (!(key in idx)) { idx[key] = groups.length; groups.push({ name: v.group || 'Videos', sub: v.group_sub || '', videos: [] }); }
+      groups[idx[key]].videos.push({ title: v.title, meta: vMeta(v), link: 'Watch.dc.html#v=' + encodeURIComponent(v.id), thumbStyle: thumb(v), lockLabel: lockLabel(v) });
+    });
+
+    var tabs = [['bookings', 'BOOKINGS', ''], ['videos', 'VIDEOS', '#videos'], ['profile', 'PROFILE', '#profile']].map(function (t) {
+      return { label: t[1] + (t[0] === 'videos' && (st.videos || []).length ? ' · ' + st.videos.length : ''), on: !st.ref && st.tab === t[0] ? 'true' : 'false',
+        go: function () {
+          if (t[2] && SA_H() !== t[2]) { SA_SETH(t[2]); return; }   // hashchange → route()
+          if (!t[2] && SA_H()) { SA_SETH(''); }
+          self.route();
+        } };
+    });
+    var first = String(p.name || '').split(' ')[0];
+
+    // dashboard summary
+    var today = new Date().toISOString().slice(0, 10);
+    var upcoming = (st.bookings || []).filter(function (b) { return b.status !== 'cancelled' && b.match_date && b.match_date >= today; })
+      .sort(function (a, b) { return String(a.match_date + (a.kickoff || '')).localeCompare(String(b.match_date + (b.kickoff || ''))); });
+    var nx = upcoming[0];
+    var dueList = (st.bookings || []).filter(function (b) { var pp = b.payable || {}; return pp.advance || pp.balance || pp.full; });
+    var dueSum = dueList.reduce(function (a, b) { var pp = b.payable || {}; return a + (pp.advance || pp.balance || pp.full || 0); }, 0);
+    var vids = st.videos || [], ready = vids.filter(function (v) { return v.access === 'full'; }).length;
+    var dash = {
+      nextTitle: nx ? (nx.kind === 'event' ? ((nx.details && nx.details.event) || 'Event') : (nx.sport || 'Match')) + ' · ' + nice(nx.match_date).replace(/ \d{4}$/, '') : 'Nothing booked',
+      nextSub: nx ? [nx.kickoff ? 'Kick-off ' + nx.kickoff : '', nx.ground].filter(Boolean).join(' · ') : 'Book your next match in about a minute.',
+      nextStatus: nx ? nx.status : null, nextStatusLabel: nx ? labelOf(nx.status, nx.kind) : '',
+      nextLink: nx ? 'Account.dc.html#booking=' + encodeURIComponent(nx.ref) : 'Book.dc.html',
+      due: dueSum ? inr(dueSum) : '₹0',
+      dueSub: dueList.length ? (dueList.length === 1 ? 'Due on ' + dueList[0].ref + '. Tap to pay.' : 'Across ' + dueList.length + ' bookings. Tap to pay the first.') : 'You are all paid up.',
+      dueFlag: dueSum ? '1' : '0',
+      payLink: dueList.length ? 'Account.dc.html#booking=' + encodeURIComponent(dueList[0].ref) : 'Account.dc.html',
+      videos: ready + (ready === 1 ? ' ready' : ' ready'),
+      videosSub: vids.length - ready ? (vids.length - ready) + ' locked · pay or unlock to watch' : (vids.length ? 'Tap to watch' : 'Videos appear after your match')
+    };
+
+
+    var sum = st.summary || {
+      total_bookings: (st.bookings || []).length,
+      upcoming_bookings: upcoming.length,
+      completed_bookings: (st.bookings || []).filter(function (b) { return b.status === 'completed'; }).length,
+      available_recordings: ready,
+      available_highlights: 0,
+    };
+    var profName = p.name || p.email || 'SportsAlgo Member';
+    var initials = String(profName).trim().split(/\s+/).slice(0, 2).map(function (w) { return w[0] || ''; }).join('').toUpperCase() || 'SA';
+    var isProfComplete = Boolean(p.name && p.phone && (p.email || p.auth_email));
+    var prof = {
+      hasAvatar: !!p.avatar_url,
+      noAvatar: !p.avatar_url,
+      avatarUrl: p.avatar_url || '',
+      initials: initials,
+      displayName: profName,
+      emailVerified: Boolean(p.email_verified || p.auth_email),
+      authEmail: p.auth_email || p.email || '',
+      metaLine: [p.phone ? (SA ? SA.prettyPhone(p.phone) : p.phone) : 'No mobile added', p.created_at ? 'Member since ' + nice(p.created_at) : ''].filter(Boolean).join(' · '),
+      completePill: isProfComplete ? 'completed' : 'awaiting_advance',
+      completeLabel: isProfComplete ? 'COMPLETE' : 'INCOMPLETE',
+    };
+    var liveNotifs = (st.liveNotifs || []).map(function (ln) {
+      return {
+        message: ln.message || 'Your game is now live!',
+        title: ln.title || 'Live Match',
+        booking_ref: ln.booking_ref || null,
+        watchLink: 'Live.dc.html?stream=' + encodeURIComponent(ln.stream_id),
+      };
+    });
+    var activities = (st.activities || []).map(function (a) {
+      return {
+        label: a.label,
+        detail: a.detail || null,
+        when: a.timestamp ? new Date(a.timestamp).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '',
+      };
+    });
+
+    return {
+      heroA: isIn ? (first ? 'Hi, ' + first : 'Welcome') : 'Your',
+      heroB: isIn ? 'Your matches' : 'SportsAlgo account',
+      whoLine: [SA ? SA.prettyPhone(p.phone || '') : p.phone, p.auth_email || p.email].filter(Boolean).join(' · '),
+      isIn: isIn, isAdmin: !!p.is_admin,
+      isLoading: st.phase === 'loading', isOff: st.phase === 'off', isOut: st.phase === 'out',
+      showTabs: isIn,
+      showBookings: isIn && !st.ref && st.tab === 'bookings',
+      hasLiveNotifs: liveNotifs.length > 0,
+      liveNotifs: liveNotifs,
+      summary: {
+        total: sum.total_bookings || 0,
+        upcoming: sum.upcoming_bookings || 0,
+        completed: sum.completed_bookings || 0,
+        recordings: sum.available_recordings || 0,
+        highlights: sum.available_highlights || 0,
+      },
+      bookingFilters: bookingFilters,
+      noBookings: isIn && bookings.length === 0,
+      emptyBookingsText: (st.bookings || []).length === 0 ? 'No bookings on this account yet.' : 'No bookings match the selected filter.',
+      bookings: bookings,
+      noActivities: activities.length === 0,
+      activities: activities,
+      showDetail: isIn && !!st.ref,
+      detailErr: st.detailErr || null,
+      d: d || { ready: false },
+      showVideos: isIn && !st.ref && st.tab === 'videos',
+      noVideos: !(st.videos || []).length,
+      videoGroups: groups,
+      showProfile: isIn && !st.ref && st.tab === 'profile',
+      prof: prof,
+      phonePretty: SA ? SA.prettyPhone(p.phone || '') : '',
+      busy: !!st.busy,
+      redeemLabel: st.busy ? 'CHECKING…' : 'UNLOCK →',
+      codeMsg: st.codeMsg || null, codeErr: st.codeErr || null, profileMsg: st.profileMsg || null,
+      profPwType: st.showProfPw ? 'text' : 'password',
+      profPwLabel: st.showProfPw ? 'HIDE PASSWORDS' : 'SHOW PASSWORDS',
+      pwMsg: st.pwMsg || null,
+      pwErr: st.pwErr || null,
+      toggleProfPw: function () { self.setState({ showProfPw: !st.showProfPw }); },
+      savePassword: async function (e) {
+        e.preventDefault();
+        var f = e.target.elements;
+        if (f.newPassword.value !== f.confirmPassword.value) {
+          self.setState({ pwErr: 'Passwords do not match.', pwMsg: null });
+          return;
+        }
+        self.setState({ busy: true, pwErr: null, pwMsg: null });
+        try {
+          await SA.updatePassword(f.newPassword.value);
+          e.target.reset();
+          self.setState({ busy: false, pwMsg: 'Password updated successfully.' });
+        } catch (er) {
+          self.setState({ busy: false, pwErr: er.message || 'Could not update password.' });
+        }
+      },
+      tabs: tabs,
+      dash: dash,
+      waHelp: wa('Hi SportsAlgo, I have a question about my booking.'),
+      doLogin: function () {
+        SA.login();
+      },
+      doRegister: function () {
+        SA.login();
+      },
+      doLogout: function () { SA.logout({ redirect: '/login' }); },
+      redeem: function (e) {
+        e.preventDefault();
+        var code = e.target.elements.code.value;
+        self.setState({ busy: true, codeMsg: null, codeErr: null });
+        SA.api('/api/redeem', { method: 'POST', body: { code: code } }).then(function (r) {
+          e.target.reset();
+          self.setState({ busy: false, codeMsg: 'Unlocked: ' + r.event.name + ' (' + r.videos + (r.videos === 1 ? ' video' : ' videos') + ').' });
+          self.loadLists();
+        }, function (er) { self.setState({ busy: false, codeErr: er.message }); });
+      },
+      saveProfile: function (e) {
+        e.preventDefault();
+        var f = e.target.elements;
+        self.setState({ busy: true, profileMsg: null });
+        SA.api('/api/me', {
+          method: 'POST',
+          body: {
+            name: f.name.value,
+            phone: f.phone.value,
+            email: f.email.value,
+            team: f.team.value,
+            city: f.city ? f.city.value : undefined,
+            preferred_sport: f.preferred_sport ? f.preferred_sport.value : undefined,
+            club_or_academy: f.club_or_academy ? f.club_or_academy.value : undefined,
+            customer_type: f.customer_type ? f.customer_type.value : undefined,
+            whatsapp_ok: f.whatsapp_ok.checked
+          }
+        }).then(function (r) {
+          self.setState({ busy: false, profile: Object.assign({}, r.profile, { is_admin: p.is_admin, email_verified: p.email_verified, avatar_url: p.avatar_url }), profileMsg: 'Profile saved.' });
+        }, function (er) { self.setState({ busy: false, profileMsg: er.message }); });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

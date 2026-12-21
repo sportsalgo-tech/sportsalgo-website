@@ -29,6 +29,11 @@ a{color:var(--fg)}a:hover{color:var(--fg)}
 .sa-cmp th[scope="row"],.sa-cmp thead th:first-child{position:sticky;left:0;z-index:1;background-color:var(--bg);box-shadow:1px 0 0 rgba(var(--ink),.08);padding-left:16px!important;padding-right:12px!important;width:130px}
 .sa-cmp td,.sa-cmp thead th{padding-left:10px!important;padding-right:10px!important}
 }
+@media(max-width:360px){
+ .sa-card{min-width:0;overflow-wrap:anywhere;padding:20px!important}
+ .sa-btn{white-space:normal;overflow-wrap:anywhere}
+ h1,h2,h3{overflow-wrap:anywhere}
+}
 </style>
 <style>
 /* ---- phones ---- */
@@ -86,7 +91,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 <li style="display: flex; gap: 10px"><span style="color: #C41E1E">—</span>High angle covering every player and both boxes</li>
 <li style="display: flex; gap: 10px"><span style="color: #C41E1E">—</span>Delivered within 24 hours</li>
 </ul>
-<a class="sa-btn sa-btn-ghost" href="Book.dc.html" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-decoration: none; color: var(--fg); border: 1px solid rgba(var(--ink),0.22); min-height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 999px">BOOK THIS</a>
+<a class="sa-btn sa-btn-ghost" href="Book.dc.html?service=match-coverage" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-decoration: none; color: var(--fg); border: 1px solid rgba(var(--ink),0.22); min-height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 999px">BOOK THIS</a>
 </article>
 <article class="sa-card" style="padding: 32px; border: 1px solid rgba(196,30,30,0.6); border-radius: 20px; background-color: rgba(196,30,30,0.06); display: flex; flex-direction: column; gap: 22px">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: var(--subtle)">VIDEO + HIGHLIGHTS</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: #FFFFFF; background-color: #C41E1E; padding: 5px 10px; border-radius: 999px">MOST BOOKED</span></div>
@@ -99,7 +104,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 <li style="display: flex; gap: 10px"><span style="color: #C41E1E">—</span>Formats ready for players and social media</li>
 <li style="display: flex; gap: 10px"><span style="color: #C41E1E">—</span>Delivered within 48 hours</li>
 </ul>
-<a class="sa-btn sa-btn-red" href="Book.dc.html" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-decoration: none; color: #FFFFFF; background-color: #C41E1E; min-height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 999px">BOOK THIS</a>
+<a class="sa-btn sa-btn-red" href="Book.dc.html?service=coverage-highlights" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-decoration: none; color: #FFFFFF; background-color: #C41E1E; min-height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 999px">BOOK THIS</a>
 </article>
 <article class="sa-card" style="padding: 32px; border: 1px solid rgba(var(--ink),0.08); border-radius: 20px; background-color: rgba(var(--ink),0.025); display: flex; flex-direction: column; gap: 22px">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: var(--subtle)">ANALYTICS</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: var(--soft); border: 1px solid rgba(var(--ink),0.2); padding: 4px 10px; border-radius: 999px">COMING SOON</span></div>

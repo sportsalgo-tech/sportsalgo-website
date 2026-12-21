@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watch · SportsAlgo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0D;--bg-rgb:10,10,13;--bg2:#0D0D11;--bg3:#08080B;--field:#111116;--card:#0F0F14;--fg:#FFFFFF;--ink:255,255,255;--muted:#B4B4BC;--subtle:#9A9AA3;--soft:#D6D6DC;--faint:#6F6F78;--faint2:#55555E;color-scheme:dark}
+[data-theme="light"]{--bg:#FFFFFF;--bg-rgb:255,255,255;--bg2:#F6F6F7;--bg3:#F1F1F3;--field:#F6F6F8;--card:#FAFAFB;--fg:#111111;--ink:17,17,17;--muted:#4A4A52;--subtle:#5C5C64;--soft:#2B2B31;--faint:#74747C;--faint2:#9A9AA2;color-scheme:light}
+[data-theme="light"] .sa-logo{filter:invert(1)}
+html,body{background:var(--bg)}
+body{margin:0}
+a{color:var(--fg)}a:hover{color:var(--fg)}
+.sa-grid{background-image:linear-gradient(rgba(var(--ink),.035) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--ink),.035) 1px,transparent 1px);background-size:64px 64px}
+.sa-btn{transition:background-color .2s,border-color .2s}
+.sa-btn-red:hover{background-color:#A81919}
+</style>
+<style>
+/* ---- phones ---- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+img,video{max-width:100%}
+fieldset{min-width:0}
+.sa-only-sm{display:none!important}
+@media (max-width: 640px){
+[style*="padding: 112px 24px;"],[style$="padding: 112px 24px"]{padding:64px 24px!important}
+[style*="padding: 112px 24px 120px;"],[style$="padding: 112px 24px 120px"]{padding:64px 24px 72px!important}
+[style*="padding: 112px 24px 0;"],[style$="padding: 112px 24px 0"]{padding:64px 24px 0!important}
+[style*="padding: 96px 24px 80px;"],[style$="padding: 96px 24px 80px"]{padding:48px 24px 48px!important}
+[style*="padding: 96px 24px;"],[style$="padding: 96px 24px"]{padding:56px 24px!important}
+[style*="padding: 88px 24px 112px;"],[style$="padding: 88px 24px 112px"]{padding:40px 24px 64px!important}
+[style*="padding: 88px 24px;"],[style$="padding: 88px 24px"]{padding:48px 24px!important}
+[style*="padding: 56px 24px 112px;"],[style$="padding: 56px 24px 112px"]{padding:32px 24px 64px!important}
+[style*="padding: 80px 24px 56px;"],[style$="padding: 80px 24px 56px"]{padding:48px 24px 40px!important}
+[style*="padding: 72px 24px 32px;"],[style$="padding: 72px 24px 32px"]{padding:48px 24px 28px!important}
+[style*="padding: 40px 24px 40px;"],[style$="padding: 40px 24px 40px"]{padding:16px 24px 24px!important}
+[style*="padding: 48px 56px;"],[style$="padding: 48px 56px"]{padding:28px 22px!important}
+[style*="padding: 44px;"],[style$="padding: 44px"]{padding:24px!important}
+[style*="padding: 40px;"],[style$="padding: 40px"]{padding:22px!important}
+[style*="padding: 32px;"],[style$="padding: 32px"]{padding:22px!important}
+[style*="padding: 28px;"],[style$="padding: 28px"]{padding:22px!important}
+[style*="gap: 56px"]{gap:36px!important}
+[style*="gap: 48px"]{gap:28px!important}
+input,select,textarea{font-size:16px!important}
+input[type="date"],input[type="time"]{-webkit-appearance:none;appearance:none;min-height:48px;min-width:0;text-align:left}
+input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date-and-time-value{text-align:left}
+.sa-hide-sm{display:none!important}
+.sa-only-sm{display:flex!important}
+.sa-btns-sm{width:100%}
+.sa-btns-sm>a{flex:1 1 100%;text-align:center;justify-content:center;box-sizing:border-box;letter-spacing:.1em!important}
+}
+</style>
+<style>
+/* ---- account / admin building blocks ---- */
+.sa-wrap{max-width:1240px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.sa-mono{font-family:'JetBrains Mono',monospace;letter-spacing:.16em;font-size:11px;color:var(--subtle)}
+.sa-h{margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;line-height:.95}
+.sa-red{color:#C41E1E}
+.sa-card{border:1px solid rgba(var(--ink),.1);border-radius:20px;background-color:var(--card);padding:24px;box-sizing:border-box;min-width:0}
+.sa-card-tight{padding:18px 20px}
+.sa-row2{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid rgba(var(--ink),.06);font-size:14px}
+.sa-row2:first-child{border-top:0}
+.sa-row2>span:first-child{color:var(--subtle);flex-shrink:0}
+.sa-row2>span:last-child{text-align:right;min-width:0;overflow-wrap:anywhere}
+.sa-row2.sa-rowl>span:first-child{flex-shrink:1;min-width:0;color:var(--fg)}
+.sa-row2.sa-rowl>span:last-child{flex-shrink:0;color:var(--subtle);white-space:nowrap}
+.sa-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;white-space:nowrap;border:1px solid rgba(var(--ink),.16);color:var(--muted)}
+.sa-pill[data-s="requested"]{border-color:rgba(var(--ink),.3);color:var(--fg)}
+.sa-pill[data-s="awaiting_advance"],.sa-pill[data-s="awaiting_balance"]{border-color:#C41E1E;color:#C41E1E;background-color:rgba(196,30,30,.08)}
+.sa-pill[data-s="booked"]{border-color:rgba(var(--ink),.3);color:var(--fg);background-color:rgba(var(--ink),.06)}
+.sa-pill[data-s="completed"]{border-color:transparent;color:#FFFFFF;background-color:#C41E1E}
+.sa-pill[data-s="cancelled"]{opacity:.6;text-decoration:line-through}
+.sa-b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-decoration:none;cursor:pointer;box-sizing:border-box;white-space:nowrap;transition:background-color .2s,border-color .2s}
+.sa-b-red{border:0;background-color:#C41E1E;color:#FFFFFF}
+.sa-b-red:hover{background-color:#A81919;color:#FFFFFF}
+.sa-b-line{border:1px solid rgba(var(--ink),.22);background:none;color:var(--fg)}
+.sa-b-line:hover{border-color:rgba(var(--ink),.45)}
+.sa-b-wa{border:1px solid #25D366;background:none;color:var(--fg)}
+.sa-b-sm{min-height:38px;padding:0 14px;font-size:10px}
+.sa-b[disabled]{opacity:.55;cursor:default}
+.sa-tabs{display:flex;gap:6px;flex-wrap:wrap;padding:6px;border:1px solid rgba(var(--ink),.1);border-radius:999px;width:max-content;max-width:100%;box-sizing:border-box}
+.sa-tab{min-height:40px;padding:0 16px;border-radius:999px;border:0;background:none;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;cursor:pointer}
+.sa-tab[aria-pressed="true"]{background-color:rgba(var(--ink),.09);color:var(--fg)}
+.sa-lbl{display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--muted);min-width:0}
+.sa-in{height:48px;padding:0 14px;border:1px solid rgba(var(--ink),.14);border-radius:12px;background-color:var(--field);color:var(--fg);font-family:Inter,sans-serif;font-size:15px;box-sizing:border-box;width:100%;min-width:0}
+textarea.sa-in{height:auto;padding:12px 14px;line-height:1.5}
+select.sa-in{appearance:auto}
+.sa-in:focus{outline:0;border-color:#C41E1E}
+.sa-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px}
+.sa-note{padding:14px 16px;border-left:3px solid #C41E1E;background-color:rgba(var(--ink),.04);border-radius:0 12px 12px 0;font-size:14px;line-height:1.6;color:var(--soft)}
+.sa-err{color:#E5484D;font-size:14px;line-height:1.6;margin:0}
+.sa-steps{display:flex;gap:0;margin:4px 0 0;padding:0;list-style:none;overflow-x:auto}
+.sa-steps li{flex:1 1 0;min-width:96px;display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--subtle);position:relative;padding-top:18px}
+.sa-steps li::before{content:'';position:absolute;top:5px;left:0;right:0;height:2px;background-color:rgba(var(--ink),.12)}
+.sa-steps li::after{content:'';position:absolute;top:0;left:0;width:12px;height:12px;border-radius:999px;background-color:var(--bg);border:2px solid rgba(var(--ink),.25);box-sizing:border-box}
+.sa-steps li[data-on="1"]{color:var(--fg)}
+.sa-steps li[data-on="1"]::before{background-color:#C41E1E}
+.sa-steps li[data-on="1"]::after{border-color:#C41E1E;background-color:#C41E1E}
+.sa-vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:16px}
+.sa-vcard{display:flex;flex-direction:column;border:1px solid rgba(var(--ink),.1);border-radius:18px;overflow:hidden;text-decoration:none;color:var(--fg);background-color:var(--card);transition:border-color .2s}
+.sa-vcard:hover{border-color:rgba(var(--ink),.3)}
+.sa-thumb{position:relative;aspect-ratio:16/9;background-color:#111;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center}
+.sa-thumb::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.55))}
+.sa-play{position:relative;z-index:1;width:54px;height:54px;border-radius:999px;background-color:rgba(196,30,30,.92);display:flex;align-items:center;justify-content:center}
+.sa-lock{position:absolute;z-index:1;left:12px;bottom:12px;padding:5px 10px;border-radius:999px;background-color:rgba(0,0,0,.72);color:#fff;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em}
+.sa-table{width:100%;border-collapse:collapse;font-size:14px}
+.sa-table th{text-align:left;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:var(--subtle);font-weight:500;padding:10px 12px;border-bottom:1px solid rgba(var(--ink),.1);white-space:nowrap}
+.sa-table td{padding:12px;border-bottom:1px solid rgba(var(--ink),.06);vertical-align:top}
+.sa-table tr.sa-click{cursor:pointer}
+.sa-table td.sa-nw{white-space:nowrap}
+.sa-table tr.sa-click:hover td{background-color:rgba(var(--ink),.035)}
+.sa-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid rgba(var(--ink),.08);border-radius:16px}
+.sa-stat{display:flex;flex-direction:column;gap:6px}
+.sa-stat b{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:40px;line-height:1}
+.sa-player{position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background-color:#000}
+.sa-player iframe,.sa-player video{position:absolute;inset:0;width:100%;height:100%;border:0}
+details.sa-fold>summary{cursor:pointer;list-style:none;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--fg);display:flex;justify-content:space-between;align-items:center;min-height:44px}
+details.sa-fold>summary::-webkit-details-marker{display:none}
+details.sa-fold>summary::after{content:'+';font-size:18px;color:var(--subtle)}
+details.sa-fold[open]>summary::after{content:'–'}
+@media (max-width:640px){
+.sa-card{padding:18px}
+.sa-steps li{min-width:0;font-size:11px;padding-right:4px}
+.sa-statgrid{grid-template-columns:1fr 1fr!important;gap:10px!important}
+.sa-scroll .sa-table{min-width:680px}
+.sa-stat b{font-size:32px}
+.sa-tabs{border-radius:16px;width:100%}
+.sa-tab{flex:1 1 auto;padding:0 10px}
+.sa-hide-sm{display:none!important}
+}
+
+/* ---- customer dashboard ---- */
+.sa-dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px}
+.sa-dcard{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--fg);transition:border-color .2s}
+.sa-dcard:hover{border-color:rgba(var(--ink),.3)}
+.sa-dcard[data-due="1"]{border-color:rgba(196,30,30,.55);background-color:rgba(196,30,30,.06)}
+.sa-dbig{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:30px;line-height:1.05;text-transform:uppercase}
+/* ---- admin list cards (phone) ---- */
+.sa-cards{flex-direction:column;gap:10px}
+.sa-rowcard{display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%;text-align:left;font:inherit;color:var(--fg);cursor:pointer;padding:16px 18px}
+/* ---- admin app shell ---- */
+.sa-apphead{position:sticky;top:0;z-index:60;padding-top:env(safe-area-inset-top);background-color:rgba(var(--bg-rgb),.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(var(--ink),.08)}
+.sa-apphead-in{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px}
+.sa-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg);flex-shrink:0}
+.sa-word{font-weight:700;font-size:17px;letter-spacing:-.01em}
+.sa-admintag{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.16em;padding:3px 7px;border-radius:6px;background-color:#C41E1E;color:#fff}
+.sa-headact{display:flex;align-items:center;gap:8px}
+.sa-iconbtn{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;border:1px solid rgba(var(--ink),.14);background:none;color:var(--fg);cursor:pointer}
+.sa-apphead .sa-tabs{border:0;padding:0}
+.sa-tbadge,.sa-bbadge{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;margin-left:6px;border-radius:999px;background-color:#C41E1E;color:#fff;font:700 10px/1 Inter,sans-serif;letter-spacing:0;box-sizing:border-box}
+.sa-pagehead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;padding-top:28px;padding-bottom:18px}
+.sa-pagehead .sa-mono{margin-bottom:8px}
+.sa-live{display:inline-flex;align-items:center;gap:8px}
+.sa-live i{width:8px;height:8px;border-radius:999px;background-color:#2BB673;box-shadow:0 0 0 4px rgba(43,182,115,.18)}
+.sa-dot{display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:999px;background-color:#C41E1E;vertical-align:middle;flex-shrink:0}
+.sa-newbar{display:flex;align-items:center;gap:10px;width:100%;text-align:left;cursor:pointer;color:var(--fg);font:inherit;border-color:rgba(196,30,30,.55)!important;background-color:rgba(196,30,30,.07)!important}
+.sa-install{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.sa-bottomnav{display:none}
+.sa-ico{display:block;width:22px;height:22px;background-color:currentColor;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
+.sa-ico[data-i="overview"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='9' rx='1.5'/%3E%3Crect x='14' y='3' width='7' height='5' rx='1.5'/%3E%3Crect x='14' y='12' width='7' height='9' rx='1.5'/%3E%3Crect x='3' y='16' width='7' height='5' rx='1.5'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='9' rx='1.5'/%3E%3Crect x='14' y='3' width='7' height='5' rx='1.5'/%3E%3Crect x='14' y='12' width='7' height='9' rx='1.5'/%3E%3Crect x='3' y='16' width='7' height='5' rx='1.5'/%3E%3C/svg%3E")}
+.sa-ico[data-i="bookings"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M16 3v4M8 3v4M3 10h18'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M16 3v4M8 3v4M3 10h18'/%3E%3C/svg%3E")}
+.sa-ico[data-i="events"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10H7z'/%3E%3Cpath d='M3 9V5a2 2 0 0 1 2-2h4M21 9V5a2 2 0 0 0-2-2h-4M3 15v4a2 2 0 0 0 2 2h4M21 15v4a2 2 0 0 1-2 2h-4'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10H7z'/%3E%3Cpath d='M3 9V5a2 2 0 0 1 2-2h4M21 9V5a2 2 0 0 0-2-2h-4M3 15v4a2 2 0 0 0 2 2h4M21 15v4a2 2 0 0 1-2 2h-4'/%3E%3C/svg%3E")}
+.sa-ico[data-i="payments"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='5' width='20' height='14' rx='2'/%3E%3Cpath d='M2 10h20M6 15h4'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='5' width='20' height='14' rx='2'/%3E%3Cpath d='M2 10h20M6 15h4'/%3E%3C/svg%3E")}
+.sa-ico[data-i="messages"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z'/%3E%3C/svg%3E")}
+@media (max-width:760px){
+.sa-word{display:none}
+.sa-bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background-color:rgba(var(--bg-rgb),.96);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid rgba(var(--ink),.1)}
+.sa-bn{position:relative;flex:1 1 0;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;border-radius:12px;background:none;color:var(--subtle);font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;cursor:pointer}
+.sa-bn[aria-pressed="true"]{color:var(--fg);background-color:rgba(var(--ink),.07)}
+.sa-bn[aria-pressed="true"] .sa-ico{background-color:#C41E1E}
+.sa-bbadge{position:absolute;top:4px;left:calc(50% + 6px);margin:0}
+.sa-adminmain{padding-bottom:calc(110px + env(safe-area-inset-bottom))!important}
+.sa-pagehead{padding-top:18px;padding-bottom:12px}
+}
+@media (display-mode: standalone){ .sa-apphead .sa-b-line[href]{display:none} }
+</style>
+</helmet>
+<div style="background-color: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif; min-height: 100vh">
+<dc-import name="Nav" active="account" hint-size="100%,76px"></dc-import>
+<main class="sa-wrap" style="padding-top: 40px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 24px">
+<div><a href="Account.dc.html#videos" class="sa-mono" style="text-decoration: none">← MY VIDEOS</a></div>
+
+<sc-if value="{{isLoading}}" hint-placeholder-val="{{ false }}"><p class="sa-mono" style="padding: 40px 0">LOADING…</p></sc-if>
+
+<sc-if value="{{isOut}}" hint-placeholder-val="{{ false }}">
+<div class="sa-card" style="max-width: 560px; display: flex; flex-direction: column; gap: 16px">
+<h1 class="sa-h" style="font-size: 40px">Log in to <span class="sa-red">watch</span></h1>
+<p style="margin: 0; color: var(--muted); line-height: 1.6">Videos are kept in your SportsAlgo account. Log in with the Google account you booked with.</p>
+<div><button class="sa-b sa-b-red" type="button" onClick="{{doLogin}}">LOG IN →</button></div>
+</div>
+</sc-if>
+
+<sc-if value="{{err}}" hint-placeholder-val="{{ false }}">
+<div class="sa-card" style="max-width: 640px; display: flex; flex-direction: column; gap: 14px">
+<p class="sa-err">{{err}}</p>
+<div style="display: flex; gap: 10px; flex-wrap: wrap"><a class="sa-b sa-b-red" href="Account.dc.html#videos">MY VIDEOS</a><a class="sa-b sa-b-wa" href="{{waHelp}}" target="_blank" rel="noopener">WHATSAPP US</a></div>
+</div>
+</sc-if>
+
+<sc-if value="{{hasVideo}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+<div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<div class="sa-player">
+<sc-if value="{{v.embed}}" hint-placeholder-val="{{ false }}"><iframe src="{{v.embed}}" title="{{v.title}}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></sc-if>
+<sc-if value="{{v.teaser}}" hint-placeholder-val="{{ false }}"><iframe src="{{v.teaser}}" title="Preview: {{v.title}}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></sc-if>
+<sc-if value="{{v.file}}" hint-placeholder-val="{{ false }}"><video src="{{v.file}}" poster="{{v.poster}}" controls playsinline preload="metadata" onTimeupdate="{{limit}}"></video></sc-if>
+<sc-if value="{{v.nothing}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center; color: #B4B4BC; font-size: 15px">Pay to unlock the full match. There is no preview for this video.</div></sc-if>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div class="sa-mono">{{v.context}}</div>
+<h1 class="sa-h" style="font-size: clamp(34px, 4.4vw, 56px)">{{v.title}}</h1>
+<p style="margin: 0; color: var(--muted)">{{v.meta}}</p>
+<sc-if value="{{v.watchUrl}}" hint-placeholder-val="{{ false }}">
+<div style="padding-top: 6px"><a class="sa-b sa-b-line sa-b-sm" href="{{v.watchUrl}}" target="_blank" rel="noopener noreferrer">WATCH ON YOUTUBE ↗</a></div>
+</sc-if>
+</div>
+</div>
+<aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<sc-if value="{{v.locked}}" hint-placeholder-val="{{ true }}">
+<div class="sa-card" style="display: flex; flex-direction: column; gap: 14px; border-color: rgba(196,30,30,0.5)">
+<div class="sa-mono" style="color: #C41E1E">{{v.lockEyebrow}}</div>
+<h2 class="sa-h" style="font-size: 34px">{{v.lockTitle}}</h2>
+<p style="margin: 0; color: var(--muted); line-height: 1.6">{{v.lockText}}</p>
+<button class="sa-b sa-b-red" type="button" onClick="{{unlock}}" disabled="{{busy}}" style="width: 100%">{{v.unlockLabel}}</button>
+<p style="margin: 0; font-size: 12px; color: var(--subtle)">UPI, cards or net banking, secured by Razorpay.</p>
+</div>
+</sc-if>
+<sc-if value="{{v.open}}" hint-placeholder-val="{{ false }}">
+<div class="sa-card" style="display: flex; flex-direction: column; gap: 12px">
+<div class="sa-mono">FULL MATCH</div>
+<p style="margin: 0; color: var(--muted); line-height: 1.6">This video is yours to watch any time. Tap full screen for the best view.</p>
+</div>
+</sc-if>
+<a class="sa-b sa-b-wa" href="{{waHelp}}" target="_blank" rel="noopener">PROBLEM PLAYING? WHATSAPP US</a>
+</aside>
+</div>
+</sc-if>
+</main>
+<dc-import name="Footer" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1800}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { phase: 'loading', v: null, err: null, busy: false };
+  }
+  componentDidMount() {
+    var self = this, SA = window.SA;
+    if (!SA || !SA.requireAuth) {
+      window.location.replace('/login?redirect=' + encodeURIComponent('/watch' + (window.location.hash || '')));
+      return;
+    }
+    window.addEventListener('hashchange', function () { self.load(); });
+    SA.requireAuth().then(function (res) {
+      if (!res || !res.profile) return;
+      self.load();
+    });
+  }
+  load() {
+    var self = this, m = SA_H().match(/v=([^&]+)/);
+    if (!m) { this.setState({ phase: 'in', err: 'No video chosen. Open one from My videos.' }); return; }
+    this.setState({ phase: 'loading', err: null });
+    window.SA.api('/api/videos?id=' + encodeURIComponent(decodeURIComponent(m[1]))).then(function (r) {
+      self.setState({ phase: 'in', v: r.video });
+    }, function (e) {
+      if (e.code === 'login_required') window.location.replace(window.SA.buildLoginUrl()); else self.setState({ phase: 'in', err: e.message });
+    });
+  }
+  renderVals() {
+    var self = this, st = this.state, SA = (typeof window !== 'undefined' && window.SA) || null;
+    var cfg = (typeof window !== 'undefined' && window.SA_CONFIG) || {};
+    var inr = SA ? SA.inr : String, nice = SA ? SA.niceDate : String;
+    var x = st.v, v = null;
+    if (x) {
+      var locked = x.access !== 'full';
+      var buy = x.reason === 'purchase';
+      v = {
+        title: x.title,
+        meta: [nice(x.recorded_on), x.duration_label].filter(Boolean).join(' · '),
+        context: x.context && x.context.type === 'event' ? [x.context.name, x.context.organiser].filter(Boolean).join(' · ').toUpperCase() : 'YOUR MATCH' + (x.context && x.context.ref ? ' · ' + x.context.ref : ''),
+        embed: !locked && x.embed ? x.embed : null,
+        watchUrl: !locked && x.watch_url ? x.watch_url : null,
+        teaser: locked && x.teaser_embed ? x.teaser_embed : null,
+        file: x.file || null, poster: x.poster || null,
+        nothing: locked && !x.teaser_embed && !x.file,
+        locked: locked, open: !locked,
+        lockEyebrow: buy ? 'YOU ARE WATCHING A 1-MINUTE PREVIEW' : 'BALANCE DUE · ' + (x.ref || ''),
+        lockTitle: buy ? 'Unlock the full match' : 'Pay the balance to unlock',
+        lockText: buy ? 'Get the full video for ' + inr(x.price) + '. It stays on your account, so you can watch it again any time.'
+          : 'Your match video is ready. Pay the remaining ' + inr(x.due) + ' on booking ' + (x.ref || '') + ' and the full video unlocks here straight away.',
+        unlockLabel: st.busy ? 'OPENING…' : (buy ? 'UNLOCK FOR ' + inr(x.price) + ' →' : 'PAY ' + inr(x.due) + ' AND UNLOCK →')
+      };
+    }
+    return {
+      isLoading: st.phase === 'loading', isOut: st.phase === 'out',
+      err: st.err, hasVideo: !!v && !st.err && st.phase === 'in', v: v || {}, busy: !!st.busy,
+      waHelp: 'https://wa.me/' + String(cfg.WHATSAPP_NUMBER || '').replace(/[^0-9]/g, '') + '?text=' + encodeURIComponent('Hi SportsAlgo, a question about a video' + (x ? ': ' + x.title : '') + '.'),
+      doLogin: function () { SA.login(); },
+      // stop the preview at 1:00
+      limit: function (e) { if (x && x.access !== 'full' && e.target.currentTime > 60) { e.target.pause(); e.target.currentTime = 60; SA.toast('That is the end of the preview. Unlock the full match to keep watching.'); } },
+      unlock: function () {
+        self.setState({ busy: true });
+        var opts = x.reason === 'purchase' ? { videoId: x.id } : { ref: x.ref, purpose: 'balance' };
+        SA.pay(opts).then(function (r) {
+          self.setState({ busy: false });
+          if (r === 'paid') { SA.toast('Unlocked. Enjoy the match!'); self.load(); }
+        }, function (e) { self.setState({ busy: false }); SA.toast(e.message); });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

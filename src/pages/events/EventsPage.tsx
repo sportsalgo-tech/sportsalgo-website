@@ -76,7 +76,7 @@ export const EventsPage: React.FC = () => {
       setConfirmCancel(false);
       setFeedback({
         type: 'success',
-        message: `Verified in Google Sheets: ${updated.ref} updated to "${updated.status}".`,
+        message: `Verified in Supabase: ${updated.ref} updated to "${updated.status}".`,
       });
       queryClient.invalidateQueries({ queryKey: ADMIN_SNAPSHOT_QUERY_KEY });
     },
@@ -348,7 +348,8 @@ export const EventsPage: React.FC = () => {
                   Update Request Status
                 </label>
                 <div className="flex flex-wrap gap-2">
-                  {BOOKING_STATUSES.map((s) => (
+                  <a href={'/admin-v4#booking='+encodeURIComponent(selectedEvent.ref)} className="w-full text-sm text-white underline">Manage quote, payments and match status</a>
+                {BOOKING_STATUSES.filter(s=>s===selectedEvent.status || (['New','Contacted'].includes(selectedEvent.status) && ['New','Contacted','Cancelled'].includes(s))).map((s) => (
                     <button
                       key={s}
                       type="button"
@@ -372,7 +373,7 @@ export const EventsPage: React.FC = () => {
                   htmlFor="event-internal-notes"
                   className="block font-mono text-[10px] uppercase tracking-wider text-typography-subtle mb-1.5"
                 >
-                  Internal Notes (Sheet Column S)
+                  Internal Notes
                 </label>
                 <textarea
                   id="event-internal-notes"
@@ -424,7 +425,7 @@ export const EventsPage: React.FC = () => {
                   className="inline-flex items-center gap-2 rounded-xl bg-brand-red px-5 py-2 font-mono text-xs font-semibold uppercase text-white hover:bg-brand-redHover disabled:opacity-40"
                 >
                   <Save className="h-3.5 w-3.5" />
-                  {updateMutation.isPending ? 'Saving...' : 'Save to Sheet'}
+                  {updateMutation.isPending ? 'Saving...' : 'Save changes'}
                 </button>
               </div>
             </div>

@@ -15,17 +15,20 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / 'source'
 OUT = ROOT / 'site'
 
-PAGES = ['Main', 'Services', 'Process', 'About', 'FAQ', 'Contact', 'Book']
+PAGES = ['Main', 'Services', 'Process', 'About', 'FAQ', 'Contact', 'Book', 'Account', 'Watch', 'Live', 'Admin', 'Connect', 'Login']
 PARTS = ['Nav', 'Footer', 'LogoWall']
+PRIVATE = {'Account', 'Watch', 'Admin'}
 DESCRIPTION = 'SportsAlgo — 4K match coverage, highlights and AI performance analytics for grassroots sport in Delhi NCR.'
 
 
 def load_env():
     config = {
         'WHATSAPP_NUMBER': '919205898007',
-        'BOOKINGS_SHEET_URL': '',
         'VITE_GOOGLE_MAPS_API_KEY': '',
-        'VITE_GOOGLE_MAP_ID': ''
+        'VITE_GOOGLE_MAP_ID': '',
+        'SUPABASE_URL': '',
+        'SUPABASE_PUBLISHABLE_KEY': '',
+        'YOUTUBE_CHANNEL': 'https://www.youtube.com/@SportsAlgo'
     }
     for env_name in ['.env', '.env.local']:
         env_file = ROOT / env_name
@@ -56,9 +59,12 @@ def _js_escape(val):
 def sync_config():
     cfg = load_env()
     cfg_file = OUT / 'site-config.js'
-    has_values = any(cfg.values())
-    if not has_values and cfg_file.exists():
-        return
+    if not re.fullmatch(r'https://[a-zA-Z0-9.-]+/?|http://(?:localhost|127[.]0[.]0[.]1):[0-9]+', cfg['SUPABASE_URL']) or not re.fullmatch(r'sb_publishable_[A-Za-z0-9_-]+', cfg['SUPABASE_PUBLISHABLE_KEY']):
+        raise SystemExit('Set SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY before building.')
+    if any('sb_secret_' in value or 'PRIVATE KEY' in value for value in cfg.values()):
+        raise SystemExit('Private value found in public configuration.')
+    shutil.copyfile(ROOT / 'node_modules/@supabase/supabase-js/dist/umd/supabase.js', OUT / 'vendor/supabase.js')
+    shutil.copyfile(SRC / 'callback.html', OUT / 'callback.html')
 
     content = f'''/*
  * SportsAlgo website — settings.
@@ -69,17 +75,24 @@ window.SA_CONFIG = {{
   // Country code + number, digits only, no "+" or spaces.
   WHATSAPP_NUMBER: '{_js_escape(cfg["WHATSAPP_NUMBER"])}',
 
-  // Booking log (Google Sheet). Paste the Apps Script web app URL here — it ends in /exec.
-  // Every booking, school/venue quote and contact message is saved as a row in the sheet.
-  // Leave blank and the site still works; requests then only go to WhatsApp.
-  // Setup: admin/SETUP.md
-  BOOKINGS_SHEET_URL: '{_js_escape(cfg["BOOKINGS_SHEET_URL"])}',
-
   // Google Maps JavaScript API & Places API (New) browser key (HTTP-referrer restricted)
   GOOGLE_MAPS_API_KEY: '{_js_escape(cfg["VITE_GOOGLE_MAPS_API_KEY"])}',
 
   // Google Cloud Map ID for AdvancedMarkerElement
-  GOOGLE_MAP_ID: '{_js_escape(cfg["VITE_GOOGLE_MAP_ID"])}'
+  GOOGLE_MAP_ID: '{_js_escape(cfg["VITE_GOOGLE_MAP_ID"])}',
+
+  SUPABASE_URL: '{_js_escape(cfg["SUPABASE_URL"])}',
+  SUPABASE_PUBLISHABLE_KEY: '{_js_escape(cfg["SUPABASE_PUBLISHABLE_KEY"])}',
+
+  // Match footage in the background of the home page (behind first screen and two framed windows).
+  YOUTUBE_CHANNEL: '{_js_escape(cfg["YOUTUBE_CHANNEL"] or "https://www.youtube.com/@SportsAlgo")}',
+  REEL: [
+    {{ src: 'reel/mnf-jan-1.mp4', poster: 'reel/mnf-jan-1.jpg' }},
+    {{ src: 'reel/den-classic-jun-1.mp4', poster: 'reel/den-classic-jun-1.jpg' }},
+    {{ src: 'reel/mnf-jan-2.mp4', poster: 'reel/mnf-jan-2.jpg' }},
+    {{ src: 'reel/den-classic-jun-2.mp4', poster: 'reel/den-classic-jun-2.jpg' }}
+  ],
+
 }};
 '''
     cfg_file.write_text(content, encoding='utf-8')
@@ -94,7 +107,9 @@ def page(name):
     title = re.search(r'<title>(.*?)</title>', text).group(1)
     deps = ['Nav', 'Footer'] + (['LogoWall'] if name == 'Main' else [])
     bundle = '{' + ','.join(f'"{n}":"{enc[n]}"' for n in [name] + deps) + '}'
-    maps = '<script src="maps.js" defer></script>\n' if name == 'Book' else ''
+    maps = ('<script src="maps.js" defer></script>\n' if name == 'Book' else '') + ('<script src="reel.js" defer></script>\n' if name == 'Main' else '')
+    acct = '<script src="vendor/supabase.js"></script>\n<script src="account.js"></script>\n'
+    robots = '<meta name="robots" content="noindex">\n' if name in PRIVATE else ''
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -102,7 +117,7 @@ def page(name):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{DESCRIPTION}">
-<meta name="theme-color" content="#C41E1E">
+{robots}<meta name="theme-color" content="#C41E1E">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="apple-touch-icon.png">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
@@ -110,7 +125,7 @@ def page(name):
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script src="site-config.js"></script>
 <script src="social-config.js"></script>
-<script src="booking-log.js"></script>
+{acct}
 <script>window.__DC_PAGE="{name}";window.__DC_SRC={bundle};</script>
 {maps}<script src="support.js"></script>
 </head>

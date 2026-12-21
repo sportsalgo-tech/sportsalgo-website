@@ -1,3 +1,4 @@
+import {createRequire} from 'node:module';
 /// <reference types="vitest" />
 import fs from 'fs';
 import path from 'path';
@@ -13,6 +14,13 @@ const PUBLIC_REWRITES: Record<string, string> = {
   '/faq': 'FAQ.dc.html',
   '/contact': 'Contact.dc.html',
   '/book': 'Book.dc.html',
+  '/account': 'Account.dc.html',
+  '/watch': 'Watch.dc.html',
+  '/live': 'Live.dc.html',
+  '/connect': 'Connect.dc.html',
+  '/auth/callback':'callback.html',
+  '/login': 'Login.dc.html',
+  '/admin-v4': 'Admin.dc.html',
 };
 
 const MIME_TYPES: Record<string, string> = {
@@ -130,9 +138,15 @@ function integratedDevPlugin(rootDir: string): Plugin {
         if (!req.url) return next();
         const pathname = req.url.split('?')[0];
 
+        if(/^\/(admin\/)?(server|tests|supabase|tools|\.env)(\/|$)/i.test(pathname)){res.statusCode=404;res.end();return;}
         // 1. Handle Protected Admin API routes
         if (pathname.startsWith('/api/')) {
           syncServerEnvFromFiles(mode, rootDir);
+          if(/^\/api\/(admin|bookings|contact|live|me|pay|pay-verify|razorpay-webhook|redeem|videos)$/.test(pathname)){
+            const handler=createRequire(import.meta.url)(path.join(rootDir,'server/v4',pathname.slice(5)+'.js'));
+            Object.assign(req,{query:Object.fromEntries(new URL(req.url,'http://localhost').searchParams)});
+            return handler(req,res);
+          }
           const routeMap: Record<string, string> = {
             '/api/admin/health': '/api/admin/health.ts',
             '/api/admin/auth/verify': '/api/admin/auth/verify.ts',
@@ -141,6 +155,8 @@ function integratedDevPlugin(rootDir: string): Plugin {
             '/api/admin/bookings': '/api/admin/bookings.ts',
             '/api/admin/events': '/api/admin/events.ts',
             '/api/admin/enquiries': '/api/admin/enquiries.ts',
+            '/api/admin/videos': '/api/admin/videos.ts',
+            '/api/admin/live': '/api/admin/live.ts',
           };
 
           const target = routeMap[pathname];
@@ -174,6 +190,18 @@ function integratedDevPlugin(rootDir: string): Plugin {
           res.setHeader('Location', '/admin/');
           res.end();
           return;
+        }
+
+        // 2.5. Serve shared public scripts when Vite dev rewrites /... to /admin/...
+        if (
+          pathname === '/admin/site-config.js' ||
+          pathname === '/admin/vendor/supabase.js' ||
+          pathname === '/admin/account.js'
+        ) {
+          const rel = pathname.slice('/admin/'.length);
+          if (serveStaticFile(path.join(siteRoot, rel), res)) {
+            return;
+          }
         }
 
         // 3. Let Vite handle everything under /admin/ (SPA, HMR, admin-public)

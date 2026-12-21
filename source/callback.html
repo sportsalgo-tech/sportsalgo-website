@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>Signing in · SportsAlgo</title></head>
+<body style="background:#111;color:white;font:16px system-ui;text-align:center;padding:20vh 1rem">
+<h1>Sports<span style="color:#e54343">Algo</span></h1>
+<p id="status" role="status">Finishing Google sign-in…</p>
+<a id="retry" hidden style="color:white" href="/login">Return to sign-in</a>
+<script src="/site-config.js"></script><script src="/vendor/supabase.js"></script><script src="/account.js"></script>
+<script>
+SA.callback().catch(e=>{
+ document.getElementById('status').textContent=e.code==='cancelled'?e.message:'Could not finish sign-in. Check your connection and try again.';
+ document.getElementById('retry').hidden=false;
+});
+</script></body></html>

@@ -10,7 +10,7 @@ const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
       staleTime: 1000 * 30, // 30 seconds
-      refetchInterval: 1000 * 90, // Background refresh every 90s (respects Apps Script quotas)
+      refetchInterval: 1000 * 90, // Background refresh every 90s (respects Supabase quotas)
       refetchOnWindowFocus: true,
       refetchOnReconnect: true,
       retry: 1,

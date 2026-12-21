@@ -71,7 +71,7 @@ export const EnquiriesPage: React.FC = () => {
       setSelectedEnquiry(updated);
       setFeedback({
         type: 'success',
-        message: `Verified in Google Sheets: Enquiry status updated to "${updated.status}".`,
+        message: `Verified in Supabase: Enquiry status updated to "${updated.status}".`,
       });
       queryClient.invalidateQueries({ queryKey: ADMIN_SNAPSHOT_QUERY_KEY });
     },
@@ -327,7 +327,7 @@ export const EnquiriesPage: React.FC = () => {
                   htmlFor="enquiry-internal-notes"
                   className="block font-mono text-[10px] uppercase tracking-wider text-typography-subtle mb-1.5"
                 >
-                  Internal Notes (Sheet Column H)
+                  Internal Notes
                 </label>
                 <textarea
                   id="enquiry-internal-notes"
@@ -375,7 +375,7 @@ export const EnquiriesPage: React.FC = () => {
                   className="inline-flex items-center gap-2 rounded-xl bg-brand-red px-5 py-2 font-mono text-xs font-semibold uppercase text-white hover:bg-brand-redHover disabled:opacity-40"
                 >
                   <Save className="h-3.5 w-3.5" />
-                  {updateMutation.isPending ? 'Saving...' : 'Save to Sheet'}
+                  {updateMutation.isPending ? 'Saving...' : 'Save changes'}
                 </button>
               </div>
             </div>
