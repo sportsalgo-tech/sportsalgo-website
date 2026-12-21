@@ -8,6 +8,8 @@ import {
   CalendarDays,
   CreditCard,
   Settings,
+  Video,
+  Radio,
   LogOut,
   Menu,
   X,
@@ -34,6 +36,8 @@ export const AppLayout: React.FC = () => {
   const navItems = [
     { name: 'Dashboard', path: '/', icon: LayoutDashboard },
     { name: 'Bookings', path: '/bookings', icon: CalendarCheck },
+    { name: 'Video Delivery', path: '/videos', icon: Video },
+    { name: 'Live Streaming', path: '/live', icon: Radio },
     { name: 'Calendar', path: '/calendar', icon: CalendarDays },
     { name: 'School & Venue', path: '/events', icon: Building2 },
     { name: 'Enquiries', path: '/enquiries', icon: HelpCircle },

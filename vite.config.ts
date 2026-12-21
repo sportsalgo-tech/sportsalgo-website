@@ -16,6 +16,7 @@ const PUBLIC_REWRITES: Record<string, string> = {
   '/book': 'Book.dc.html',
   '/account': 'Account.dc.html',
   '/watch': 'Watch.dc.html',
+  '/live': 'Live.dc.html',
   '/connect': 'Connect.dc.html',
   '/auth/callback':'callback.html',
   '/login': 'Login.dc.html',
@@ -141,7 +142,7 @@ function integratedDevPlugin(rootDir: string): Plugin {
         // 1. Handle Protected Admin API routes
         if (pathname.startsWith('/api/')) {
           syncServerEnvFromFiles(mode, rootDir);
-          if(/^\/api\/(admin|bookings|contact|me|pay|pay-verify|razorpay-webhook|redeem|videos)$/.test(pathname)){
+          if(/^\/api\/(admin|bookings|contact|live|me|pay|pay-verify|razorpay-webhook|redeem|videos)$/.test(pathname)){
             const handler=createRequire(import.meta.url)(path.join(rootDir,'server/v4',pathname.slice(5)+'.js'));
             Object.assign(req,{query:Object.fromEntries(new URL(req.url,'http://localhost').searchParams)});
             return handler(req,res);
@@ -154,6 +155,8 @@ function integratedDevPlugin(rootDir: string): Plugin {
             '/api/admin/bookings': '/api/admin/bookings.ts',
             '/api/admin/events': '/api/admin/events.ts',
             '/api/admin/enquiries': '/api/admin/enquiries.ts',
+            '/api/admin/videos': '/api/admin/videos.ts',
+            '/api/admin/live': '/api/admin/live.ts',
           };
 
           const target = routeMap[pathname];

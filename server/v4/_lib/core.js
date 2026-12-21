@@ -231,13 +231,22 @@ async function afterPaid(pay) {
 // Returns { access: 'full' | 'locked', reason, price } for one video and one user.
 async function videoAccess(video, userId) {
   const D = db();
-  if (!video.published) return { access:'none' };
+  if (!video.published || video.delivery_status === 'revoked' || video.delivery_status === 'draft') {
+    return { access: 'none' };
+  }
+  const { data: ent } = await D.from('video_entitlements')
+    .select('id, booking_id')
+    .eq('video_id', video.id)
+    .eq('user_id', userId)
+    .is('revoked_at', null)
+    .maybeSingle();
   if (video.booking_id) {
     const { data: b } = await D.from('bookings').select('id, ref, user_id, status, total_amount, amount_paid').eq('id', video.booking_id).single();
-    if (!b || b.user_id !== userId) return { access: 'none' };
-    if (b.status === 'completed' && b.total_amount > 0 && b.amount_paid >= b.total_amount) return { access: 'full' };
+    if (!b || (b.user_id !== userId && !ent)) return { access: 'none' };
+    if (b.status === 'completed' && b.total_amount > 0 && b.amount_paid >= b.total_amount) return { access: 'full', ref: b.ref };
     return { access: 'locked', reason: 'balance_due', ref: b.ref, due: Math.max(0, (b.total_amount || 0) - (b.amount_paid || 0)) };
   }
+  if (ent) return { access: 'full' };
   const { data: m } = await D.from('event_members').select('event_id').eq('event_id', video.event_id).eq('user_id', userId).maybeSingle();
   if (!m) return { access: 'none' };
   if (!video.price) return { access: 'full' };
@@ -258,10 +267,21 @@ function fullEmbed(v) { return v.provider === 'bunny' ? bunnyEmbed(v.full_ref) :
 
 // Public shape of a video for the browser (never includes full_ref).
 function videoCard(v, acc, extra) {
+  const thumb = v.thumbnail_url ||
+    (v.teaser_youtube_id
+      ? 'https://i.ytimg.com/vi/' + encodeURIComponent(v.teaser_youtube_id) + '/hqdefault.jpg'
+      : (v.provider === 'youtube' && acc.access === 'full'
+          ? 'https://i.ytimg.com/vi/' + encodeURIComponent(v.full_ref) + '/hqdefault.jpg'
+          : null));
   return Object.assign({
     id: v.id, title: v.title, recorded_on: v.recorded_on, duration_label: v.duration_label,
+    content_type: v.content_type || 'full_match',
+    description: v.description || null,
+    provider: v.provider || 'youtube',
+    published_at: v.published_at || v.created_at || null,
+    watch_url: acc.access === 'full' && v.provider === 'youtube' ? 'https://www.youtube.com/watch?v=' + encodeURIComponent(v.full_ref) : null,
     price: v.price || 0, has_teaser: !!v.teaser_youtube_id,
-    teaser_thumb: v.teaser_youtube_id ? 'https://i.ytimg.com/vi/' + encodeURIComponent(v.teaser_youtube_id) + '/hqdefault.jpg' : (v.provider === 'youtube' && acc.access === 'full' ? 'https://i.ytimg.com/vi/' + encodeURIComponent(v.full_ref) + '/hqdefault.jpg' : null),
+    teaser_thumb: thumb,
     access: acc.access, reason: acc.reason || null, due: acc.due || null, ref: acc.ref || null
   }, extra || {});
 }

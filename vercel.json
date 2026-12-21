@@ -45,6 +45,10 @@
       "destination": "/Watch.dc.html"
     },
     {
+      "source": "/live",
+      "destination": "/Live.dc.html"
+    },
+    {
       "source": "/connect",
       "destination": "/Connect.dc.html"
     },

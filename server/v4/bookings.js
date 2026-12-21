@@ -1,7 +1,8 @@
 // POST /api/bookings  → create a booking or event-quote request (Supabase login required)
 // GET  /api/bookings  → my bookings, newest first
-// GET  /api/bookings?ref=SA-…  → one booking with its payments and videos
+// GET  /api/bookings?ref=SA-…  → one booking with its payments, videos, and active live stream
 const C = require('./_lib/core');
+const { isStreamCurrentlyLive, validateLiveStreamUrl } = require('./_lib/media');
 const { handler, getUser, db, httpError, readJson, sendEmail, adminInbox, emails } = C;
 
 const s = (v, n) => String(v == null ? '' : v).trim().slice(0, n || 200);
@@ -14,39 +15,94 @@ module.exports = handler(['GET', 'POST'], async (req) => {
 
   if (req.method === 'GET') {
     const ref = req.query && req.query.ref;
+    const nowMs = Date.now();
+
     if (!ref) {
       const { data, error } = await D.from('bookings').select('*').eq('user_id', me.user.id).order('created_at', { ascending: false }).limit(100);
       if (error) throw error;
-      return { bookings: (data || []).map((b) => Object.assign(b, { internal_note: undefined, payable: C.payable(b) })) };
+      const rows = data || [];
+      const bIds = rows.map((b) => b.id);
+      const liveSet = new Set();
+      if (bIds.length) {
+        const { data: streams } = await D.from('live_streams').select('id, booking_id, status, starts_at, ends_at, ended_at').in('booking_id', bIds).eq('status', 'live');
+        for (const st of streams || []) {
+          if (isStreamCurrentlyLive(st, nowMs)) liveSet.add(st.booking_id);
+        }
+      }
+      return {
+        bookings: rows.map((b) => Object.assign(b, {
+          internal_note: undefined,
+          payable: C.payable(b),
+          is_live: liveSet.has(b.id),
+        })),
+      };
     }
+
     const { data: b } = await D.from('bookings').select('*').eq('ref', ref).eq('user_id', me.user.id).maybeSingle();
     if (!b) throw httpError(404, 'not_found', 'We could not find that booking on your account.');
-    const [{ data: pays }, { data: vids }] = await Promise.all([
+
+    const [{ data: pays }, { data: vids }, { data: streams }] = await Promise.all([
       D.from('payments').select('purpose, amount, status, razorpay_payment_id, paid_at, created_at').eq('booking_id', b.id).eq('status', 'paid').order('paid_at'),
-      D.from('videos').select('*').eq('booking_id', b.id).eq('published', true).order('created_at')
+      D.from('videos').select('*').eq('booking_id', b.id).eq('published', true).order('created_at'),
+      D.from('live_streams').select('*').eq('booking_id', b.id).eq('status', 'live').order('starts_at', { ascending: false }),
     ]);
-    const acc = b.status === 'completed' && b.total_amount > 0 && b.amount_paid >= b.total_amount ? { access: 'full' } : { access: 'locked', reason: 'balance_due', ref: b.ref, due: Math.max(0, (b.total_amount || 0) - (b.amount_paid || 0)) };
+
+    const acc = b.status === 'completed' && b.total_amount > 0 && b.amount_paid >= b.total_amount
+      ? { access: 'full', ref: b.ref }
+      : { access: 'locked', reason: 'balance_due', ref: b.ref, due: Math.max(0, (b.total_amount || 0) - (b.amount_paid || 0)) };
+
+    const activeStream = (streams || []).find((st) => isStreamCurrentlyLive(st, nowMs)) || null;
+    let liveStream = null;
+    if (activeStream) {
+      const urlInfo = validateLiveStreamUrl(activeStream.provider, activeStream.playback_url);
+      liveStream = {
+        id: activeStream.id,
+        title: activeStream.title,
+        home_team: activeStream.home_team,
+        away_team: activeStream.away_team,
+        sport: activeStream.sport,
+        venue: activeStream.venue,
+        provider: activeStream.provider,
+        starts_at: activeStream.starts_at,
+        ends_at: activeStream.ends_at,
+        watch_url: urlInfo.ok ? urlInfo.watchUrl : null,
+        embed_url: urlInfo.ok ? urlInfo.embedUrl : null,
+        embed_mode: urlInfo.ok ? urlInfo.embedMode : 'external_only',
+        notification_message: 'Your game is now live!',
+      };
+    }
+
+    const visibleVideos = (vids || [])
+      .filter((v) => v.delivery_status !== 'revoked' && v.delivery_status !== 'draft')
+      .map((v) => C.videoCard(v, acc));
+
     delete b.internal_note;
-    return { booking: Object.assign(b, { payable: C.payable(b) }), payments: pays || [], videos: (vids || []).map((v) => C.videoCard(v, acc)) };
+    return {
+      booking: Object.assign(b, { payable: C.payable(b) }),
+      payments: pays || [],
+      videos: visibleVideos,
+      live_stream: liveStream,
+    };
   }
 
   // ── create
-  if(!me.profile.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(me.profile.email||'') || !/^\+[1-9]\d{7,14}$/.test(me.profile.phone||''))
-    throw httpError(403,'profile_required','Complete your contact details before booking.');
+  if (!me.profile.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(me.profile.email || '') || !/^\+[1-9]\d{7,14}$/.test(me.profile.phone || '')) {
+    throw httpError(403, 'profile_required', 'Complete your contact details before booking.');
+  }
   const body = await readJson(req);
-  if(body.kind==='event' && (!Array.isArray(body.dates) || !body.dates.length || body.dates.length>60 || body.dates.some(r=>!r || !isDate(r.date) || !(r.hours>0 && r.hours<=24))))
-    throw httpError(400,'bad_dates','Check all event dates and hours.');
-  if(body.kind!=='event' && !(body.hours>0 && body.hours<=24)) throw httpError(400,'bad_hours','Check booking duration.');
+  if (body.kind === 'event' && (!Array.isArray(body.dates) || !body.dates.length || body.dates.length > 60 || body.dates.some((r) => !r || !isDate(r.date) || !(r.hours > 0 && r.hours <= 24)))) {
+    throw httpError(400, 'bad_dates', 'Check all event dates and hours.');
+  }
+  if (body.kind !== 'event' && !(body.hours > 0 && body.hours <= 24)) throw httpError(400, 'bad_hours', 'Check booking duration.');
   const kind = body.kind === 'event' ? 'event' : 'team';
   const name = s(me.profile.name, 80), email = s(me.profile.email, 120).toLowerCase();
   if (!name) throw httpError(400, 'name_required', 'Please add your name.');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw httpError(400, 'bad_email', 'Please check the email address.');
   if (body.consent !== true) throw httpError(400, 'consent_required', 'Please accept the terms to send the request.');
 
-  // A simple brake on accidental double-submits and spam: max 8 requests per account per day.
   const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
-  const { count,error:countError } = await D.from('bookings').select('id', { count: 'exact', head: true }).eq('user_id', me.user.id).gte('created_at', since);
-  if(countError) throw countError;
+  const { count, error: countError } = await D.from('bookings').select('id', { count: 'exact', head: true }).eq('user_id', me.user.id).gte('created_at', since);
+  if (countError) throw countError;
   if ((count || 0) >= 8) throw httpError(429, 'too_many', 'You have sent a lot of requests today. Please WhatsApp us instead.');
 
   let row;
@@ -70,32 +126,33 @@ module.exports = handler(['GET', 'POST'], async (req) => {
     if (!row.details.orgName) throw httpError(400, 'org_required', 'Please add the organisation name.');
   }
   row.user_id = me.user.id;
-  if (!row.service || !row.ground || !row.match_date || !row.sport || (kind==='team' && !/^([01]\d|2[0-3]):[0-5]\d$/.test(row.kickoff)))
-    throw httpError(400,'invalid_booking','Check the venue, date, service, sport and kickoff.');
-  row.details.contact={name,email,phone:me.profile.phone,team:s(body.team,80),whatsapp_ok:body.whatsapp_ok===true};
-  row.details.consented_at=new Date().toISOString();
-  if(body.requestId){
-    if(!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(body.requestId))throw httpError(400,'bad_request_id');
-    row.request_id=body.requestId;
+  if (!row.service || !row.ground || !row.match_date || !row.sport || (kind === 'team' && !/^([01]\d|2[0-3]):[0-5]\d$/.test(row.kickoff))) {
+    throw httpError(400, 'invalid_booking', 'Check the venue, date, service, sport and kickoff.');
+  }
+  row.details.contact = { name, email, phone: me.profile.phone, team: s(body.team, 80), whatsapp_ok: body.whatsapp_ok === true };
+  row.details.consented_at = new Date().toISOString();
+  if (body.requestId) {
+    if (!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(body.requestId)) throw httpError(400, 'bad_request_id');
+    row.request_id = body.requestId;
   }
   row.status = 'requested';
 
   let b, lastErr;
-  for (let i = 0; i < 4 && !b; i++) {           // retry on the rare ref collision
+  for (let i = 0; i < 4 && !b; i++) {
     row.ref = C.newRef();
     const r = await D.from('bookings').insert(row).select('*').single();
     if (r.error) { lastErr = r.error; if (r.error.code !== '23505') break; } else b = r.data;
   }
-  if(!b && lastErr?.code==='23505' && row.request_id){
-    const prior=await D.from('bookings').select('ref').eq('user_id',me.user.id).eq('request_id',row.request_id).single();
-    if(prior.data) return {ref:prior.data.ref};
+  if (!b && lastErr?.code === '23505' && row.request_id) {
+    const prior = await D.from('bookings').select('ref').eq('user_id', me.user.id).eq('request_id', row.request_id).single();
+    if (prior.data) return { ref: prior.data.ref };
   }
   if (!b) throw lastErr;
   delete b.internal_note;
 
   const profile = Object.assign({}, me.profile, { name, email, team: s(body.team, 80) || me.profile.team, whatsapp_ok: body.whatsapp_ok === true });
   await Promise.all([
-    sendEmail(adminInbox(), emails.adminNewBooking(b, profile)),   // to SportsAlgo first
+    sendEmail(adminInbox(), emails.adminNewBooking(b, profile)),
     sendEmail(email, emails.bookingReceived(b, profile))
   ]);
   return { ref: b.ref, booking: b };

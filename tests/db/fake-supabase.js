@@ -32,6 +32,7 @@ class Builder {
   neq(c, v) { this.where.push('(' + q(c) + ' is distinct from ' + this._p(v) + ')'); return this; }
   gte(c, v) { this.where.push(q(c) + ' >= ' + this._p(v)); return this; }
   in(c, arr) { this.where.push(q(c) + ' = any(' + this._p(arr) + ')'); return this; }
+  is(c, v) { if (v === null) this.where.push(q(c) + ' is null'); else throw new Error('is() unsupported'); return this; }
   not(c, op, v) { if (op === 'is' && v === null) this.where.push(q(c) + ' is not null'); else throw new Error('not() unsupported'); return this; }
   order(c, o) { this.orderBy.push(q(c) + (o && o.ascending === false ? ' desc' : ' asc')); return this; }
   limit(n) { this.lim = n; return this; }

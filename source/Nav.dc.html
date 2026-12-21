@@ -91,7 +91,7 @@ body{margin:0}
 </div>
 </header>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","services","process","about","faq","contact","book"],"default":"home"},"$preview":{"width":1440,"height":76}}'>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","services","process","about","live","faq","contact","book"],"default":"home"},"$preview":{"width":1440,"height":76}}'>
 class Component extends DCLogic {
   componentDidMount() {
     var saved = null;
@@ -105,6 +105,7 @@ class Component extends DCLogic {
       ['services', 'SERVICES', 'Services.dc.html'],
       ['process', 'PROCESS', 'Process.dc.html'],
       ['about', 'ABOUT', 'About.dc.html'],
+      ['live', 'LIVE', 'Live.dc.html'],
       ['faq', 'FAQ', 'FAQ.dc.html'],
       ['contact', 'CONTACT', 'Contact.dc.html']
     ];

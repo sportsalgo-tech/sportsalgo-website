@@ -215,6 +215,9 @@ details.sa-fold[open]>summary::after{content:'–'}
 <div class="sa-mono">{{v.context}}</div>
 <h1 class="sa-h" style="font-size: clamp(34px, 4.4vw, 56px)">{{v.title}}</h1>
 <p style="margin: 0; color: var(--muted)">{{v.meta}}</p>
+<sc-if value="{{v.watchUrl}}" hint-placeholder-val="{{ false }}">
+<div style="padding-top: 6px"><a class="sa-b sa-b-line sa-b-sm" href="{{v.watchUrl}}" target="_blank" rel="noopener noreferrer">WATCH ON YOUTUBE ↗</a></div>
+</sc-if>
 </div>
 </div>
 <aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
@@ -282,6 +285,7 @@ class Component extends DCLogic {
         meta: [nice(x.recorded_on), x.duration_label].filter(Boolean).join(' · '),
         context: x.context && x.context.type === 'event' ? [x.context.name, x.context.organiser].filter(Boolean).join(' · ').toUpperCase() : 'YOUR MATCH' + (x.context && x.context.ref ? ' · ' + x.context.ref : ''),
         embed: !locked && x.embed ? x.embed : null,
+        watchUrl: !locked && x.watch_url ? x.watch_url : null,
         teaser: locked && x.teaser_embed ? x.teaser_embed : null,
         file: x.file || null, poster: x.poster || null,
         nothing: locked && !x.teaser_embed && !x.file,

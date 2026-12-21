@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Live · SportsAlgo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0D;--bg-rgb:10,10,13;--bg2:#0D0D11;--bg3:#08080B;--field:#111116;--card:#0F0F14;--fg:#FFFFFF;--ink:255,255,255;--muted:#B4B4BC;--subtle:#9A9AA3;--soft:#D6D6DC;--faint:#6F6F78;--faint2:#55555E;color-scheme:dark}
+[data-theme="light"]{--bg:#FFFFFF;--bg-rgb:255,255,255;--bg2:#F6F6F7;--bg3:#F1F1F3;--field:#F6F6F8;--card:#FAFAFB;--fg:#111111;--ink:17,17,17;--muted:#4A4A52;--subtle:#5C5C64;--soft:#2B2B31;--faint:#74747C;--faint2:#9A9AA2;color-scheme:light}
+html,body{background:var(--bg)}
+body{margin:0}
+a{color:var(--fg)}
+.sa-grid{background-image:linear-gradient(rgba(var(--ink),.035) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--ink),.035) 1px,transparent 1px);background-size:64px 64px}
+.sa-wrap{max-width:1240px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.sa-mono{font-family:'JetBrains Mono',monospace;letter-spacing:.16em;font-size:11px;color:var(--subtle)}
+.sa-h{margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;line-height:.95}
+.sa-red{color:#C41E1E}
+.sa-card{border:1px solid rgba(var(--ink),.1);border-radius:20px;background-color:var(--card);padding:24px;box-sizing:border-box;min-width:0}
+.sa-b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-decoration:none;cursor:pointer;box-sizing:border-box;white-space:nowrap;transition:background-color .2s,border-color .2s}
+.sa-b-red{border:0;background-color:#C41E1E;color:#FFFFFF}
+.sa-b-red:hover{background-color:#A81919;color:#FFFFFF}
+.sa-b-line{border:1px solid rgba(var(--ink),.22);background:none;color:var(--fg)}
+.sa-b-wa{border:1px solid #25D366;background:none;color:var(--fg)}
+.sa-b-sm{min-height:38px;padding:0 14px;font-size:10px}
+.sa-player{position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background-color:#000;border:1px solid rgba(var(--ink),.12)}
+.sa-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.sa-livepill{display:inline-flex;align-items:center;gap:7px;padding:4px 11px;border-radius:999px;background-color:rgba(196,30,30,.15);border:1px solid rgba(196,30,30,.45);color:#fff;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em}
+.sa-livepill i{width:7px;height:7px;border-radius:999px;background-color:#C41E1E}
+.sa-lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:18px}
+@media (max-width:640px){.sa-card{padding:18px}}
+</style>
+</helmet>
+<div style="background-color: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif; min-height: 100vh">
+<dc-import name="Nav" active="live" hint-size="100%,76px"></dc-import>
+<header class="sa-grid" style="border-bottom: 1px solid rgba(var(--ink),0.06)">
+<div class="sa-wrap" style="padding-top: 64px; padding-bottom: 48px; display: flex; flex-direction: column; gap: 14px">
+<div class="sa-mono">SPORTSALGO LIVE</div>
+<h1 class="sa-h" style="font-size: clamp(42px, 6vw, 78px)">Live Match <span class="sa-red">Broadcasts</span></h1>
+<p style="margin: 0; max-width: 640px; font-size: 15px; line-height: 1.6; color: var(--muted)">Watch active SportsAlgo match streams. Discovery is public; playback requires an authenticated SportsAlgo account (and booking authorization for restricted matches).</p>
+</div>
+</header>
+
+<main class="sa-wrap" style="padding-top: 36px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 28px">
+
+<sc-if value="{{isLoading}}" hint-placeholder-val="{{ false }}">
+<p class="sa-mono" style="padding: 32px 0">LOADING BROADCASTS…</p>
+</sc-if>
+
+<sc-if value="{{err}}" hint-placeholder-val="{{ false }}">
+<div class="sa-card"><p style="margin: 0; color: #E5484D">{{err}}</p></div>
+</sc-if>
+
+<sc-if value="{{hasSelected}}" hint-placeholder-val="{{ false }}">
+<div class="sa-card" style="display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+<span class="sa-livepill"><i aria-hidden="true"></i>{{sel.statusLabel}}</span>
+<span class="sa-mono">{{sel.providerLabel}}</span>
+</div>
+<a class="sa-mono" href="Live.dc.html" style="text-decoration: none">ALL BROADCASTS →</a>
+</div>
+<div>
+<h2 class="sa-h" style="font-size: clamp(28px, 4vw, 44px)">{{sel.title}}</h2>
+<p style="margin: 8px 0 0; font-size: 14px; color: var(--muted)">{{sel.meta}}</p>
+</div>
+
+<sc-if value="{{sel.needLogin}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 24px; border-radius: 16px; border: 1px solid rgba(var(--ink),.12); display: flex; flex-direction: column; gap: 14px; align-items: flex-start">
+<p style="margin: 0; color: var(--muted)">Sign in with Google to watch this live broadcast.</p>
+<button class="sa-b sa-b-red" type="button" onClick="{{doLogin}}">CONTINUE WITH GOOGLE →</button>
+</div>
+</sc-if>
+
+<sc-if value="{{sel.isRestricted}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 24px; border-radius: 16px; border: 1px solid rgba(196,30,30,.4); display: flex; flex-direction: column; gap: 10px">
+<strong style="font-size: 16px">Restricted Broadcast</strong>
+<p style="margin: 0; color: var(--muted)">This broadcast is restricted to the authorized booking account. Sign in with the Google account used for the booking.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{sel.isEnded}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 24px; border-radius: 16px; border: 1px solid rgba(var(--ink),.12)">
+<p style="margin: 0; color: var(--muted)">This live broadcast window has ended.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{sel.canPlay}}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{sel.hasEmbed}}" hint-placeholder-val="{{ false }}">
+<div class="sa-player">
+<iframe src="{{sel.embedUrl}}" title="{{sel.title}}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+</div>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+<span style="font-size: 13px; color: var(--subtle)">Publication window ends {{sel.endsLabel}}</span>
+<sc-if value="{{sel.watchUrl}}" hint-placeholder-val="{{ false }}">
+<a class="sa-b sa-b-red sa-b-sm" href="{{sel.watchUrl}}" target="_blank" rel="noopener noreferrer">{{sel.watchBtnLabel}}</a>
+</sc-if>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{hasActive}}" hint-placeholder-val="{{ false }}">
+<div class="sa-mono">ACTIVE LIVE MATCHES</div>
+<div class="sa-lgrid">
+<sc-for list="{{active}}" as="a" hint-placeholder-count="2">
+<div class="sa-card" style="display: flex; flex-direction: column; gap: 14px; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<span class="sa-livepill"><i aria-hidden="true"></i>LIVE · ADMIN PUBLISHED</span>
+<span class="sa-mono">{{a.providerLabel}}</span>
+</div>
+<h3 class="sa-h" style="font-size: 28px">{{a.title}}</h3>
+<p style="margin: 0; font-size: 14px; color: var(--muted)">{{a.meta}}</p>
+</div>
+<button class="sa-b sa-b-red sa-b-sm" type="button" onClick="{{a.watch}}">WATCH LIVE →</button>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{hasScheduled}}" hint-placeholder-val="{{ false }}">
+<div class="sa-mono">SCHEDULED BROADCASTS</div>
+<div class="sa-lgrid">
+<sc-for list="{{scheduled}}" as="sc" hint-placeholder-count="2">
+<div class="sa-card" style="display: flex; flex-direction: column; gap: 8px">
+<span class="sa-mono">SCHEDULED · {{sc.startsLabel}}</span>
+<h3 class="sa-h" style="font-size: 24px">{{sc.title}}</h3>
+<p style="margin: 0; font-size: 14px; color: var(--muted)">{{sc.meta}}</p>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{noActive}}" hint-placeholder-val="{{ true }}">
+<div class="sa-card" style="display: flex; flex-direction: column; gap: 18px; max-width: 780px">
+<div class="sa-mono">LIVE STATUS</div>
+<h2 class="sa-h" style="font-size: clamp(32px, 4.5vw, 48px)">No live matches <span class="sa-red">currently.</span></h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted)">There are no active broadcasts right now. Explore our match coverage packages or follow SportsAlgo on YouTube and Instagram for highlights and upcoming fixtures.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<a class="sa-b sa-b-red" href="Book.dc.html">BOOK A MATCH →</a>
+<a class="sa-b sa-b-line" href="Services.dc.html">EXPLORE SERVICES</a>
+<a class="sa-b sa-b-line" href="{{ytUrl}}" target="_blank" rel="noopener noreferrer">YOUTUBE ↗</a>
+<a class="sa-b sa-b-line" href="{{igUrl}}" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a>
+<a class="sa-b sa-b-wa" href="{{waUrl}}" target="_blank" rel="noopener noreferrer">WHATSAPP</a>
+</div>
+</div>
+</sc-if>
+
+</main>
+<dc-import name="Footer" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { loading: true, active: [], scheduled: [], selected: null, err: null, authenticated: false };
+  }
+  componentDidMount() {
+    var self = this;
+    this.load();
+    this._timer = setInterval(function () {
+      if (!document.hidden) self.load();
+    }, 15000);
+  }
+  componentWillUnmount() {
+    if (this._timer) clearInterval(this._timer);
+  }
+  async load() {
+    var self = this, SA = window.SA;
+    var headers = {};
+    try {
+      if (SA && SA.getSession) {
+        var sess = await SA.getSession();
+        if (sess && sess.access_token) headers.Authorization = 'Bearer ' + sess.access_token;
+      }
+    } catch (e) {}
+    var params = new URLSearchParams(window.location.search);
+    var streamId = params.get('stream');
+    try {
+      var listRes = await fetch('/api/live', { headers: headers, cache: 'no-store' });
+      var listJson = await listRes.json();
+      if (!listRes.ok) throw new Error(listJson.message || 'Unable to load broadcasts.');
+      var sel = null;
+      if (streamId) {
+        var sRes = await fetch('/api/live?id=' + encodeURIComponent(streamId), { headers: headers, cache: 'no-store' });
+        if (sRes.ok) sel = (await sRes.json()).stream || null;
+      } else if (listJson.active && listJson.active.length === 1) {
+        sel = listJson.active[0];
+      }
+      self.setState({
+        loading: false,
+        err: null,
+        authenticated: !!listJson.authenticated,
+        active: listJson.active || [],
+        scheduled: listJson.scheduled || [],
+        selected: sel
+      });
+    } catch (e) {
+      self.setState({ loading: false, err: e.message || 'Unable to load broadcasts.' });
+    }
+  }
+  renderVals() {
+    var self = this, st = this.state;
+    var cfg = (typeof window !== 'undefined' && window.SA_CONFIG) || {};
+    var scfg = (typeof window !== 'undefined' && window.SA_SOCIAL_CONFIG) || {};
+    var ytUrl = cfg.YOUTUBE_CHANNEL || 'https://www.youtube.com/@SportsAlgo';
+    var igUrl = (scfg.instagram && scfg.instagram.url) || 'https://www.instagram.com/sportsalgo';
+    var waUrl = 'https://wa.me/' + String(cfg.WHATSAPP_NUMBER || '919205898007').replace(/[^0-9]/g, '');
+    var provLabel = function (p) { return p === 'xbotgo' ? 'XBOTGO' : p === 'youtube_live' ? 'YOUTUBE LIVE' : p === 'pixellot' ? 'PIXELLOT' : 'LIVE STREAM'; };
+    var metaOf = function (s) {
+      var teams = s.home_team && s.away_team ? s.home_team + ' vs ' + s.away_team : '';
+      return [teams, s.sport, s.competition, s.venue].filter(Boolean).join(' · ');
+    };
+    var sel = null;
+    if (st.selected) {
+      var x = st.selected;
+      sel = {
+        title: x.title,
+        meta: metaOf(x),
+        providerLabel: provLabel(x.provider),
+        statusLabel: x.access === 'ended' ? 'ENDED' : 'LIVE · ADMIN PUBLISHED',
+        needLogin: x.access === 'auth_required',
+        isRestricted: x.access === 'restricted',
+        isEnded: x.access === 'ended',
+        canPlay: x.access === 'granted',
+        hasEmbed: x.access === 'granted' && !!x.embed_url,
+        embedUrl: x.embed_url || '',
+        watchUrl: x.watch_url || x.playback_url || '',
+        watchBtnLabel: x.provider === 'xbotgo' ? 'WATCH ON XBOTGO ↗' : x.provider === 'youtube_live' ? 'WATCH ON YOUTUBE ↗' : 'OPEN STREAM ↗',
+        endsLabel: x.ends_at ? new Date(x.ends_at).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) : ''
+      };
+    }
+    var active = (st.active || []).map(function (a) {
+      return {
+        title: a.title,
+        meta: metaOf(a),
+        providerLabel: provLabel(a.provider),
+        watch: function () {
+          var u = new URL(window.location.href);
+          u.searchParams.set('stream', a.id);
+          window.history.replaceState({}, '', u.toString());
+          self.setState({ selected: a });
+        }
+      };
+    });
+    var scheduled = (st.scheduled || []).map(function (s) {
+      return {
+        title: s.title,
+        meta: metaOf(s),
+        startsLabel: s.starts_at ? new Date(s.starts_at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : ''
+      };
+    });
+    return {
+      isLoading: !!st.loading,
+      err: st.err,
+      hasSelected: !!sel,
+      sel: sel || {},
+      hasActive: active.length > 0,
+      active: active,
+      hasScheduled: scheduled.length > 0,
+      scheduled: scheduled,
+      noActive: !st.loading && active.length === 0 && !sel,
+      ytUrl: ytUrl,
+      igUrl: igUrl,
+      waUrl: waUrl,
+      doLogin: function () {
+        if (window.SA && window.SA.login) window.SA.login('/live' + window.location.search);
+        else window.location.href = '/login?redirect=' + encodeURIComponent('/live' + window.location.search);
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

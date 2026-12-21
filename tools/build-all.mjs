@@ -51,6 +51,7 @@ function verifyOutputs() {
     'site/Book.dc.html',
     'site/Account.dc.html',
     'site/Watch.dc.html',
+    'site/Live.dc.html',
     'site/Admin.dc.html',
     'site/Connect.dc.html',
     'site/Login.dc.html',
