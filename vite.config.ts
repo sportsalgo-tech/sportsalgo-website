@@ -148,15 +148,15 @@ function integratedDevPlugin(rootDir: string): Plugin {
             return handler(req,res);
           }
           const routeMap: Record<string, string> = {
-            '/api/admin/health': '/api/admin/health.ts',
-            '/api/admin/auth/verify': '/api/admin/auth/verify.ts',
-            '/api/admin/snapshot': '/api/admin/snapshot.ts',
-            '/api/admin/dashboard': '/api/admin/dashboard.ts',
-            '/api/admin/bookings': '/api/admin/bookings.ts',
-            '/api/admin/events': '/api/admin/events.ts',
-            '/api/admin/enquiries': '/api/admin/enquiries.ts',
-            '/api/admin/videos': '/api/admin/videos.ts',
-            '/api/admin/live': '/api/admin/live.ts',
+            '/api/admin/health': '/server/admin/health.ts',
+            '/api/admin/auth/verify': '/server/admin/auth-verify.ts',
+            '/api/admin/snapshot': '/server/admin/snapshot.ts',
+            '/api/admin/dashboard': '/server/admin/dashboard.ts',
+            '/api/admin/bookings': '/server/admin/bookings.ts',
+            '/api/admin/events': '/server/admin/events.ts',
+            '/api/admin/enquiries': '/server/admin/enquiries.ts',
+            '/api/admin/videos': '/server/admin/videos.ts',
+            '/api/admin/live': '/server/admin/live.ts',
           };
 
           const target = routeMap[pathname];

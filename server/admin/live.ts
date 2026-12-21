@@ -1,9 +1,9 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { createRequire } from 'node:module';
-import { requireAdmin, database } from '../../server/auth/admin.js';
-import { readJsonBody, sendJson, setNoCacheJsonHeaders } from '../../server/http/apiHelpers.js';
+import { requireAdmin, database } from '../auth/admin.js';
+import { readJsonBody, sendJson, setNoCacheJsonHeaders } from '../http/apiHelpers.js';
 
-const media = createRequire(import.meta.url)('../../server/v4/_lib/media.js');
+const media = createRequire(import.meta.url)('../v4/_lib/media.js');
 
 async function syncBookingNotification(
   db: ReturnType<typeof database>,

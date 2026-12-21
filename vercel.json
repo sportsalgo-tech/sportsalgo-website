@@ -9,6 +9,46 @@
   },
   "rewrites": [
     {
+      "source": "/api/me",
+      "destination": "/api/customer?route=me"
+    },
+    {
+      "source": "/api/bookings",
+      "destination": "/api/customer?route=bookings"
+    },
+    {
+      "source": "/api/videos",
+      "destination": "/api/customer?route=videos"
+    },
+    {
+      "source": "/api/redeem",
+      "destination": "/api/customer?route=redeem"
+    },
+    {
+      "source": "/api/live",
+      "destination": "/api/public?route=live"
+    },
+    {
+      "source": "/api/contact",
+      "destination": "/api/public?route=contact"
+    },
+    {
+      "source": "/api/pay",
+      "destination": "/api/payments?route=pay"
+    },
+    {
+      "source": "/api/pay-verify",
+      "destination": "/api/payments?route=pay-verify"
+    },
+    {
+      "source": "/api/admin/auth/verify",
+      "destination": "/api/admin-console?route=auth/verify"
+    },
+    {
+      "source": "/api/admin/:route(health|snapshot|dashboard|bookings|events|enquiries|videos|live)",
+      "destination": "/api/admin-console?route=:route"
+    },
+    {
       "source": "/home",
       "destination": "/Main.dc.html"
     },

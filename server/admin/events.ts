@@ -1,13 +1,13 @@
 import type { IncomingMessage, ServerResponse } from 'http';
-import { requireAdmin } from '../../server/auth/admin.js';
-import { Operations } from '../../server/integrations/operations.js';
-import { updateEventSchema } from '../../server/validation/schemas.js';
+import { requireAdmin } from '../auth/admin.js';
+import { Operations } from '../integrations/operations.js';
+import { updateEventSchema } from '../validation/schemas.js';
 import {
   handleApiError,
   readJsonBody,
   sendJson,
   setNoCacheJsonHeaders,
-} from '../../server/http/apiHelpers.js';
+} from '../http/apiHelpers.js';
 
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
   setNoCacheJsonHeaders(res);
