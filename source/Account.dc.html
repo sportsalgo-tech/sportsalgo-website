@@ -483,6 +483,21 @@ details.sa-fold[open]>summary::after{content:'–'}
 <sc-if value="{{profileMsg}}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; color: var(--muted)">{{profileMsg}}</span></sc-if>
 </div>
 </form>
+
+<form onSubmit="{{savePassword}}" class="sa-card" style="max-width: 780px; display: flex; flex-direction: column; gap: 16px">
+<div class="sa-mono">PASSWORD &amp; SECURITY</div>
+<p style="margin: 0; font-size: 13px; color: var(--muted); line-height: 1.55">Set or update a password for your SportsAlgo account. Accounts created with Google or Email OTP can also add a password here to sign in with Email &amp; Password.</p>
+<div class="sa-grid2">
+<label class="sa-lbl">New password<input class="sa-in" type="{{profPwType}}" name="newPassword" required minlength="8" autocomplete="new-password" placeholder="Min. 8 chars, letter + number"></label>
+<label class="sa-lbl">Confirm password<input class="sa-in" type="{{profPwType}}" name="confirmPassword" required minlength="8" autocomplete="new-password" placeholder="Re-enter password"></label>
+</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center">
+<button class="sa-b sa-b-red sa-b-sm" type="submit" disabled="{{busy}}">UPDATE PASSWORD</button>
+<button class="sa-b sa-b-line sa-b-sm" type="button" onClick="{{toggleProfPw}}">{{profPwLabel}}</button>
+<sc-if value="{{pwMsg}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: var(--muted)">{{pwMsg}}</span></sc-if>
+<sc-if value="{{pwErr}}" hint-placeholder-val="{{ false }}"><span class="sa-err" style="font-size: 13px">{{pwErr}}</span></sc-if>
+</div>
+</form>
 </sc-if>
 
 </main>
@@ -823,6 +838,27 @@ class Component extends DCLogic {
       busy: !!st.busy,
       redeemLabel: st.busy ? 'CHECKING…' : 'UNLOCK →',
       codeMsg: st.codeMsg || null, codeErr: st.codeErr || null, profileMsg: st.profileMsg || null,
+      profPwType: st.showProfPw ? 'text' : 'password',
+      profPwLabel: st.showProfPw ? 'HIDE PASSWORDS' : 'SHOW PASSWORDS',
+      pwMsg: st.pwMsg || null,
+      pwErr: st.pwErr || null,
+      toggleProfPw: function () { self.setState({ showProfPw: !st.showProfPw }); },
+      savePassword: async function (e) {
+        e.preventDefault();
+        var f = e.target.elements;
+        if (f.newPassword.value !== f.confirmPassword.value) {
+          self.setState({ pwErr: 'Passwords do not match.', pwMsg: null });
+          return;
+        }
+        self.setState({ busy: true, pwErr: null, pwMsg: null });
+        try {
+          await SA.updatePassword(f.newPassword.value);
+          e.target.reset();
+          self.setState({ busy: false, pwMsg: 'Password updated successfully.' });
+        } catch (er) {
+          self.setState({ busy: false, pwErr: er.message || 'Could not update password.' });
+        }
+      },
       tabs: tabs,
       dash: dash,
       waHelp: wa('Hi SportsAlgo, I have a question about my booking.'),

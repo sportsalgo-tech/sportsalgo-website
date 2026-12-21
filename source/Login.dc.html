@@ -14,30 +14,39 @@
 :root{--tile:#000000;--bg:#0A0A0D;--bg-rgb:10,10,13;--bg2:#0D0D11;--bg3:#08080B;--field:#111116;--card:#0F0F14;--fg:#FFFFFF;--ink:255,255,255;--muted:#B4B4BC;--subtle:#9A9AA3;--soft:#D6D6DC;--faint:#6F6F78;--faint2:#55555E;color-scheme:dark}
 [data-theme="light"]{--tile:#FFFFFF;--bg:#FFFFFF;--bg-rgb:255,255,255;--bg2:#F6F6F7;--bg3:#F1F1F3;--field:#F6F6F8;--card:#FAFAFB;--fg:#111111;--ink:17,17,17;--muted:#4A4A52;--subtle:#5C5C64;--soft:#2B2B31;--faint:#74747C;--faint2:#9A9AA2;color-scheme:light}
 [data-theme="light"] .sa-logo{filter:invert(1)}
-.sa-ld{display:none}
-[data-theme="light"] .sa-dk{display:none}
-[data-theme="light"] .sa-ld{display:block}
 html,body{background:var(--bg);margin:0}
 a{color:var(--fg)}
 .sa-grid{background-image:linear-gradient(rgba(var(--ink),.035) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--ink),.035) 1px,transparent 1px);background-size:64px 64px}
 .sa-login-wrap{min-height:calc(100vh - 120px);display:flex;align-items:center;justify-content:center;padding:56px 24px 88px;box-sizing:border-box}
-.sa-login-card{width:100%;max-width:460px;padding:34px;border-radius:22px;border:1px solid rgba(var(--ink),.12);background-color:var(--card);box-shadow:0 24px 60px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:20px;box-sizing:border-box}
+.sa-login-card{width:100%;max-width:480px;padding:34px;border-radius:22px;border:1px solid rgba(var(--ink),.12);background-color:var(--card);box-shadow:0 24px 60px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:18px;box-sizing:border-box}
 .sa-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;border:1px solid rgba(var(--ink),.12);background-color:var(--field)}
-.sa-tab{min-height:44px;border:0;border-radius:10px;background:none;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background-color .2s,color .2s}
+.sa-tab{min-height:42px;border:0;border-radius:10px;background:none;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background-color .2s,color .2s}
 .sa-tab[aria-pressed="true"]{background-color:#C41E1E;color:#FFFFFF}
-.sa-tab:focus-visible,.sa-inp:focus-visible,.sa-b:focus-visible{outline:2px solid #C41E1E;outline-offset:2px}
+.sa-tab:focus-visible,.sa-inp:focus-visible,.sa-b:focus-visible,.sa-linkbtn:focus-visible,.sa-otp-box:focus-visible{outline:2px solid #C41E1E;outline-offset:2px}
+.sa-lbl{display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--muted);min-width:0}
 .sa-inp{width:100%;box-sizing:border-box;min-height:48px;padding:12px 14px;border:1px solid rgba(var(--ink),.14);border-radius:12px;background-color:var(--field);color:var(--fg);font-family:Inter,sans-serif;font-size:16px}
 .sa-inp::placeholder{color:var(--faint)}
-.sa-phone-row{display:flex;align-items:stretch;border:1px solid rgba(var(--ink),.14);border-radius:12px;background-color:var(--field);overflow:hidden}
-.sa-phone-row:focus-within{border-color:#C41E1E}
-.sa-prefix{display:inline-flex;align-items:center;padding:0 14px;border-right:1px solid rgba(var(--ink),.1);font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted)}
+.sa-pw-wrap{position:relative;display:flex;align-items:center}
+.sa-pw-wrap .sa-inp{padding-right:64px}
+.sa-pw-toggle{position:absolute;right:8px;min-height:34px;padding:0 10px;border:1px solid rgba(var(--ink),.12);border-radius:8px;background:none;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;cursor:pointer}
 .sa-b{min-height:48px;padding:0 22px;border-radius:999px;border:1px solid rgba(var(--ink),.2);background:none;color:var(--fg);font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;transition:background-color .2s,border-color .2s}
 .sa-b-red{background-color:#C41E1E;border-color:#C41E1E;color:#FFFFFF}
 .sa-b-red:hover{background-color:#A81919}
-.sa-b[disabled]{opacity:.55;cursor:wait}
+.sa-b[disabled]{opacity:.55;cursor:not-allowed}
+.sa-google-btn{background:#fff;color:#1f1f1f;border:1px solid #747775;border-radius:24px;min-height:46px;width:100%;display:flex;align-items:center;justify-content:center;gap:12px;font:500 15px Inter,Arial,sans-serif;cursor:pointer}
+.sa-google-btn:disabled{opacity:.55;cursor:not-allowed}
+.sa-div{display:flex;align-items:center;gap:12px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:var(--subtle)}
+.sa-div::before,.sa-div::after{content:'';flex:1;height:1px;background-color:rgba(var(--ink),.1)}
+.sa-linkbtn{background:none;border:0;padding:0;color:#C41E1E;font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.sa-otp-row{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.sa-otp-box{height:52px;width:100%;box-sizing:border-box;text-align:center;border:1px solid rgba(var(--ink),.18);border-radius:12px;background-color:var(--field);color:var(--fg);font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:600}
+.sa-info-box{padding:12px 14px;border-radius:12px;border:1px solid rgba(43,182,115,.35);background-color:rgba(43,182,115,.1);color:var(--fg);font-size:13px;line-height:1.5}
+.sa-err-box{padding:12px 14px;border-radius:12px;border:1px solid rgba(229,72,77,.4);background-color:rgba(229,72,77,.1);color:#ff8a8e;font-size:13px;line-height:1.5;margin:0}
 @media (max-width:640px){
-  .sa-login-wrap{padding:32px 16px 64px;min-height:auto}
-  .sa-login-card{padding:24px 20px;border-radius:18px}
+  .sa-login-wrap{padding:28px 14px 64px;min-height:auto}
+  .sa-login-card{padding:22px 18px;border-radius:18px}
+  .sa-otp-row{gap:6px}
+  .sa-otp-box{height:46px;font-size:18px}
 }
 @media (prefers-reduced-motion:reduce){
   .sa-tab,.sa-b{transition:none!important}
@@ -47,6 +56,7 @@ a{color:var(--fg)}
 <div style="background-color: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif">
 <dc-import name="Nav" hint-size="100%,76px"></dc-import>
 <main class="sa-grid sa-login-wrap">
+
 <sc-if value="{{isLoading}}" hint-placeholder-val="{{ false }}">
 <div class="sa-login-card" role="status" aria-live="polite" style="align-items: center; text-align: center; padding: 48px 28px">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: var(--subtle)">CHECKING SESSION…</div>
@@ -56,22 +66,10 @@ a{color:var(--fg)}
 
 <sc-if value="{{isUnavailable}}" hint-placeholder-val="{{ false }}">
 <section class="sa-login-card" aria-labelledby="sa-login-unavail">
-<div style="display: flex; align-items: center; gap: 12px">
-<svg viewBox="-640 -640 1280 1280" width="34" height="34" aria-hidden="true"><g fill="none" stroke="#C41E1E" stroke-width="81"><path d="M -292.3 -124.1 A 317.5 317.5 0 1 0 -218.6 -230.3"></path><path d="M 391.0 -225.7 A 451.5 451.5 0 1 0 441.6 -93.9"></path><path d="M -209.8 546.6 A 585.5 585.5 0 1 0 -331.6 482.5"></path></g></svg>
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: #C41E1E">AUTHENTICATION REQUIRED</span>
-</div>
 <h1 id="sa-login-unavail" style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(32px, 5vw, 42px); line-height: 0.98; text-transform: uppercase">Customer Accounts <span style="color: #C41E1E">Pending Setup</span></h1>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted)">{{destinationNote}}</p>
-<div style="padding: 14px 16px; border-radius: 14px; border: 1px solid rgba(196,30,30,0.28); background-color: rgba(196,30,30,0.08); font-size: 13px; line-height: 1.55; color: var(--soft)">
-<strong>Configuration needed:</strong> Google sign-in is unavailable. Please try again later.
-</div>
-<div style="display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted)">Authentication is currently unavailable. Please configure Supabase URL and publishable key.</p>
 <a class="sa-b sa-b-red" href="Main.dc.html">BACK TO WEBSITE →</a>
-<div style="display: flex; gap: 10px; flex-wrap: wrap">
-<a class="sa-b" href="Services.dc.html" style="flex: 1 1 140px">SERVICES</a>
-<a class="sa-b" href="Contact.dc.html" style="flex: 1 1 140px">CONTACT US</a>
-</div>
-</div>
 </section>
 </sc-if>
 
@@ -79,25 +77,180 @@ a{color:var(--fg)}
 <section class="sa-login-card" aria-labelledby="sa-login-heading">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: #C41E1E">SPORTSALGO ACCOUNT</span>
+<sc-if value="{{showSwitchMode}}" hint-placeholder-val="{{ true }}">
+<span style="font-size: 12px; color: var(--muted)">{{switchPrompt}} <button type="button" class="sa-linkbtn" onClick="{{toggleAuthMode}}">{{switchAction}}</button></span>
+</sc-if>
 </div>
 
-<h1 id="sa-login-heading" style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(32px, 5vw, 44px); line-height: 0.96; text-transform: uppercase">{{heading}} <span style="color: #C41E1E">{{headingAccent}}</span></h1>
-<p style="margin: 0; font-size: 14px; line-height: 1.55; color: var(--muted)">{{destinationNote}}</p>
+<h1 id="sa-login-heading" style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(34px, 5vw, 46px); line-height: 0.96; text-transform: uppercase">{{heading}} <span style="color: #C41E1E">{{headingAccent}}</span></h1>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: var(--muted)">{{subtitle}}</p>
 
-<sc-if value="{{google}}">
-<button type="button" onClick="{{signIn}}" disabled="{{busy}}" style="background:#fff;color:#1f1f1f;border:1px solid #747775;border-radius:24px;min-height:46px;display:flex;align-items:center;justify-content:center;gap:12px;font:500 15px Arial;cursor:pointer">
-<img alt="" width="20" height="20" src="/google.svg">Continue with Google</button>
+<sc-if value="{{infoMsg}}" hint-placeholder-val="{{ false }}">
+<div class="sa-info-box" role="status">{{infoMsg}}</div>
 </sc-if>
-<sc-if value="{{finish}}">
-<form onSubmit="{{save}}" style="display:grid;gap:14px">
-<sc-if value="{{needName}}"><label>Full name<input class="sa-inp" name="name" required autocomplete="name"></label></sc-if>
-<sc-if value="{{needEmail}}"><label>Contact email<input class="sa-inp" type="email" name="email" required autocomplete="email"></label></sc-if>
-<sc-if value="{{needPhone}}"><label>Contact number<input class="sa-inp" type="tel" name="phone" placeholder="+91" required autocomplete="tel"></label></sc-if>
-<sc-if value="{{needTeam}}"><label>Club or academy (optional)<input class="sa-inp" name="team"></label></sc-if>
-<label><input name="whatsapp_ok" type="checkbox"> Send booking updates on WhatsApp</label>
-<button class="sa-b sa-b-red" disabled="{{busy}}">SAVE AND CONTINUE →</button>
-</form></sc-if>
-<p role="alert" style="color:#e5484d;margin:0">{{err}}</p>
+<sc-if value="{{err}}" hint-placeholder-val="{{ false }}">
+<p class="sa-err-box" role="alert">{{err}}</p>
+</sc-if>
+
+<!-- ── LOGIN / SIGNUP SHARED METHODS ── -->
+<sc-if value="{{isAuthEntry}}" hint-placeholder-val="{{ true }}">
+<button type="button" class="sa-google-btn" onClick="{{signInGoogle}}" disabled="{{busy}}">
+<img alt="" width="20" height="20" src="/google.svg">Continue with Google
+</button>
+
+<div class="sa-div">OR</div>
+
+<div class="sa-tabs" role="tablist" aria-label="Authentication method">
+<button type="button" role="tab" class="sa-tab" aria-pressed="{{isPasswordTab}}" onClick="{{choosePasswordTab}}">Email &amp; Password</button>
+<button type="button" role="tab" class="sa-tab" aria-pressed="{{isOtpTab}}" onClick="{{chooseOtpTab}}">Email OTP</button>
+</div>
+
+<!-- Log In: Email & Password -->
+<sc-if value="{{showLoginPassword}}" hint-placeholder-val="{{ true }}">
+<form onSubmit="{{submitLoginPassword}}" style="display: grid; gap: 14px">
+<label class="sa-lbl">Email address
+<input class="sa-inp" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+</label>
+<label class="sa-lbl">Password
+<span class="sa-pw-wrap">
+<input class="sa-inp" type="{{pwInputType}}" name="password" required autocomplete="current-password" placeholder="Enter your password">
+<button type="button" class="sa-pw-toggle" onClick="{{togglePw}}" aria-label="Toggle password visibility">{{pwToggleLabel}}</button>
+</span>
+</label>
+<div style="display: flex; justify-content: flex-end">
+<button type="button" class="sa-linkbtn" style="font-size: 12px" onClick="{{goForgot}}">Forgot Password?</button>
+</div>
+<button class="sa-b sa-b-red" type="submit" disabled="{{busy}}">{{submitLabel}}</button>
+</form>
+</sc-if>
+
+<!-- Log In: Email OTP -->
+<sc-if value="{{showLoginOtp}}" hint-placeholder-val="{{ false }}">
+<form onSubmit="{{submitLoginOtp}}" style="display: grid; gap: 14px">
+<label class="sa-lbl">Email address
+<input class="sa-inp" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+</label>
+<p style="margin: 0; font-size: 12px; color: var(--subtle)">We will send a 6-digit verification code to your email. No password needed.</p>
+<button class="sa-b sa-b-red" type="submit" disabled="{{busy}}">{{submitLabel}}</button>
+</form>
+</sc-if>
+
+<!-- Sign Up: Email & Password -->
+<sc-if value="{{showSignupPassword}}" hint-placeholder-val="{{ false }}">
+<form onSubmit="{{submitSignupPassword}}" style="display: grid; gap: 14px">
+<label class="sa-lbl">Full name
+<input class="sa-inp" name="name" required autocomplete="name" placeholder="Your full name">
+</label>
+<label class="sa-lbl">Email address
+<input class="sa-inp" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+</label>
+<label class="sa-lbl">Password
+<span class="sa-pw-wrap">
+<input class="sa-inp" type="{{pwInputType}}" name="password" required minlength="8" autocomplete="new-password" placeholder="Min. 8 chars, letter + number">
+<button type="button" class="sa-pw-toggle" onClick="{{togglePw}}" aria-label="Toggle password visibility">{{pwToggleLabel}}</button>
+</span>
+</label>
+<label class="sa-lbl">Confirm password
+<span class="sa-pw-wrap">
+<input class="sa-inp" type="{{pwInputType}}" name="confirmPassword" required minlength="8" autocomplete="new-password" placeholder="Re-enter password">
+</span>
+</label>
+<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 12px; line-height: 1.5; color: var(--muted)">
+<input type="checkbox" name="terms" required style="width: 18px; height: 18px; margin-top: 2px; accent-color: #C41E1E">
+<span>I agree to the SportsAlgo <a href="About.dc.html" target="_blank" rel="noopener">Terms of Service</a> and <a href="Contact.dc.html" target="_blank" rel="noopener">Privacy Policy</a>.</span>
+</label>
+<button class="sa-b sa-b-red" type="submit" disabled="{{busy}}">{{submitLabel}}</button>
+</form>
+</sc-if>
+
+<!-- Sign Up: Email OTP -->
+<sc-if value="{{showSignupOtp}}" hint-placeholder-val="{{ false }}">
+<form onSubmit="{{submitSignupOtp}}" style="display: grid; gap: 14px">
+<label class="sa-lbl">Full name
+<input class="sa-inp" name="name" required autocomplete="name" placeholder="Your full name">
+</label>
+<label class="sa-lbl">Email address
+<input class="sa-inp" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+</label>
+<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 12px; line-height: 1.5; color: var(--muted)">
+<input type="checkbox" name="terms" required style="width: 18px; height: 18px; margin-top: 2px; accent-color: #C41E1E">
+<span>I agree to the SportsAlgo <a href="About.dc.html" target="_blank" rel="noopener">Terms of Service</a> and <a href="Contact.dc.html" target="_blank" rel="noopener">Privacy Policy</a>.</span>
+</label>
+<button class="sa-b sa-b-red" type="submit" disabled="{{busy}}">{{submitLabel}}</button>
+</form>
+</sc-if>
+
+<div style="font-size: 11px; color: var(--subtle); line-height: 1.5; text-align: center">
+By continuing, you acknowledge our <a href="About.dc.html">Terms of Service</a> and <a href="Contact.dc.html">Privacy Policy</a>.
+</div>
+</sc-if>
+
+<!-- ── OTP 6-DIGIT VERIFICATION SCREEN ── -->
+<sc-if value="{{showOtpVerify}}" hint-placeholder-val="{{ false }}">
+<form onSubmit="{{submitVerifyOtp}}" style="display: grid; gap: 16px">
+<p style="margin: 0; font-size: 14px; color: var(--muted)">Enter the 6-digit code sent to <strong style="color: var(--fg)">{{otpEmail}}</strong>.</p>
+<div class="sa-otp-row" onPaste="{{handleOtpPaste}}">
+<input class="sa-otp-box" data-otp="0" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1" value="{{d0}}" onInput="{{onOtpInput}}" onKeyDown="{{onOtpKeyDown}}">
+<input class="sa-otp-box" data-otp="1" inputmode="numeric" maxlength="1" aria-label="Digit 2" value="{{d1}}" onInput="{{onOtpInput}}" onKeyDown="{{onOtpKeyDown}}">
+<input class="sa-otp-box" data-otp="2" inputmode="numeric" maxlength="1" aria-label="Digit 3" value="{{d2}}" onInput="{{onOtpInput}}" onKeyDown="{{onOtpKeyDown}}">
+<input class="sa-otp-box" data-otp="3" inputmode="numeric" maxlength="1" aria-label="Digit 4" value="{{d3}}" onInput="{{onOtpInput}}" onKeyDown="{{onOtpKeyDown}}">
+<input class="sa-otp-box" data-otp="4" inputmode="numeric" maxlength="1" aria-label="Digit 5" value="{{d4}}" onInput="{{onOtpInput}}" onKeyDown="{{onOtpKeyDown}}">
+<input class="sa-otp-box" data-otp="5" inputmode="numeric" maxlength="1" aria-label="Digit 6" value="{{d5}}" onInput="{{onOtpInput}}" onKeyDown="{{onOtpKeyDown}}">
+</div>
+<button class="sa-b sa-b-red" type="submit" disabled="{{busy}}">{{verifyLabel}}</button>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 12px">
+<button type="button" class="sa-linkbtn" disabled="{{resendDisabled}}" onClick="{{resendOtp}}">{{resendLabel}}</button>
+<div style="display: flex; gap: 14px">
+<button type="button" class="sa-linkbtn" style="color: var(--muted)" onClick="{{changeOtpEmail}}">Change Email</button>
+<button type="button" class="sa-linkbtn" style="color: var(--muted)" onClick="{{backToLogin}}">Return to Login</button>
+</div>
+</div>
+</form>
+</sc-if>
+
+<!-- ── FORGOT PASSWORD ── -->
+<sc-if value="{{showForgot}}" hint-placeholder-val="{{ false }}">
+<form onSubmit="{{submitForgot}}" style="display: grid; gap: 14px">
+<label class="sa-lbl">Email address
+<input class="sa-inp" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+</label>
+<button class="sa-b sa-b-red" type="submit" disabled="{{busy}}">SEND RECOVERY LINK →</button>
+<button type="button" class="sa-b" onClick="{{backToLogin}}">BACK TO LOG IN</button>
+</form>
+</sc-if>
+
+<!-- ── RESET PASSWORD ── -->
+<sc-if value="{{showReset}}" hint-placeholder-val="{{ false }}">
+<form onSubmit="{{submitReset}}" style="display: grid; gap: 14px">
+<label class="sa-lbl">New password
+<span class="sa-pw-wrap">
+<input class="sa-inp" type="{{pwInputType}}" name="password" required minlength="8" autocomplete="new-password" placeholder="Min. 8 chars, letter + number">
+<button type="button" class="sa-pw-toggle" onClick="{{togglePw}}" aria-label="Toggle password visibility">{{pwToggleLabel}}</button>
+</span>
+</label>
+<label class="sa-lbl">Confirm new password
+<input class="sa-inp" type="{{pwInputType}}" name="confirmPassword" required minlength="8" autocomplete="new-password" placeholder="Re-enter new password">
+</label>
+<button class="sa-b sa-b-red" type="submit" disabled="{{busy}}">UPDATE PASSWORD →</button>
+</form>
+</sc-if>
+
+<!-- ── ONBOARDING / PROFILE COMPLETION ── -->
+<sc-if value="{{showFinish}}" hint-placeholder-val="{{ false }}">
+<form onSubmit="{{saveOnboarding}}" style="display: grid; gap: 14px">
+<sc-if value="{{needName}}"><label class="sa-lbl">Full name<input class="sa-inp" name="name" required autocomplete="name"></label></sc-if>
+<sc-if value="{{needEmail}}"><label class="sa-lbl">Contact email<input class="sa-inp" type="email" name="email" required autocomplete="email"></label></sc-if>
+<sc-if value="{{needPhone}}"><label class="sa-lbl">Contact number (self-reported)<input class="sa-inp" type="tel" name="phone" placeholder="+91 98765 43210" required autocomplete="tel"></label></sc-if>
+<label class="sa-lbl">City (optional)<input class="sa-inp" name="city" placeholder="e.g. Gurugram, Delhi"></label>
+<label class="sa-lbl">Preferred sport (optional)<input class="sa-inp" name="preferred_sport" placeholder="e.g. Football, Cricket"></label>
+<sc-if value="{{needTeam}}"><label class="sa-lbl">Team / Club / Academy (optional)<input class="sa-inp" name="team"></label></sc-if>
+<label style="display: flex; gap: 10px; align-items: center; font-size: 13px; color: var(--muted)">
+<input name="whatsapp_ok" type="checkbox" style="width: 18px; height: 18px; accent-color: #C41E1E"> Send booking updates on WhatsApp
+</label>
+<button class="sa-b sa-b-red" type="submit" disabled="{{busy}}">SAVE AND CONTINUE →</button>
+</form>
+</sc-if>
+
 <div style="padding-top: 14px; border-top: 1px solid rgba(var(--ink),0.08); display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 12px; color: var(--subtle)">
 <span>Redirecting to: <code style="color: var(--soft)">{{targetLabel}}</code></span>
 <a href="Main.dc.html" style="color: var(--muted); text-decoration: none">Back to home</a>
@@ -110,34 +263,289 @@ a{color:var(--fg)}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":920}}'>
 class Component extends DCLogic {
-  constructor(props){super(props);this.state={loading:true};}
-  async componentDidMount(){
-    const SA=window.SA;
-    try{
-      const p=SA?.enabled?await SA.profile():null;
-      if(p && SA.complete(p)) return location.replace(SA.getPostLoginTarget());
-      this.setState({loading:false,p:p});
-    }catch(e){this.setState({loading:false,err:'Account unavailable. Please retry sign-in.'});}
+  constructor(props) {
+    super(props);
+    this.state = {
+      loading: true,
+      mode: 'login',       // 'login' | 'signup' | 'otp' | 'forgot' | 'reset' | 'finish'
+      method: 'password',  // 'password' | 'otp'
+      showPw: false,
+      otpEmail: '',
+      otpSourceMode: 'login',
+      otpVerifyType: 'email',
+      otpDigits: ['', '', '', '', '', ''],
+      resendLeft: 0,
+      busy: false,
+      err: '',
+      infoMsg: '',
+      p: null
+    };
   }
-  renderVals(){
-    const s=this.state, p=s.p, SA=window.SA, target=SA?.getPostLoginTarget()||'/account';
-    const fail=e=>this.setState({busy:false,err:e.message||'Please try again.'});
-    return {isLoading:s.loading,isUnavailable:!SA?.enabled,isReady:!!SA?.enabled&&!s.loading,
-      heading:p?'Finish your':'Sign',headingAccent:p?'profile':'in',
-      destinationNote:p?[p.name,p.email].filter(Boolean).join(' · '):'Use Google to sign in or create your SportsAlgo account.',
-      targetLabel:target.split(/[?#]/)[0],err:s.err||'',busy:!!s.busy,google:!p,finish:!!p,
-      needName:!p?.name,needEmail:!SA?.validEmail(p?.email),needPhone:!/^\+[1-9]\d{7,14}$/.test(p?.phone),needTeam:!p?.team,
-      signIn:()=>{this.setState({busy:true,err:''});SA.oauth(target).catch(fail);},
-      save:async e=>{
+  async componentDidMount() {
+    var SA = window.SA;
+    var params = new URLSearchParams(window.location.search || '');
+    var qMode = params.get('mode');
+    if (qMode === 'signup' || qMode === 'forgot' || qMode === 'reset') {
+      this.setState({ mode: qMode });
+    }
+    try {
+      if (qMode === 'reset') {
+        var sess = SA && SA.enabled ? await SA.getSession() : null;
+        if (!sess) {
+          this.setState({ loading: false, mode: 'forgot', err: 'Your password reset link has expired or is invalid. Request a new one below.' });
+          return;
+        }
+        this.setState({ loading: false, mode: 'reset' });
+        return;
+      }
+      var p = SA && SA.enabled ? await SA.profile() : null;
+      if (p && SA.complete(p)) return location.replace(SA.getPostLoginTarget());
+      if (p) {
+        this.setState({ loading: false, p: p, mode: 'finish' });
+        return;
+      }
+      this.setState({ loading: false });
+    } catch (e) {
+      this.setState({ loading: false, err: 'Account unavailable. Please retry sign-in.' });
+    }
+  }
+  componentWillUnmount() {
+    if (this._resendTimer) clearInterval(this._resendTimer);
+  }
+  startResendCountdown() {
+    var self = this;
+    if (this._resendTimer) clearInterval(this._resendTimer);
+    this.setState({ resendLeft: 60 });
+    this._resendTimer = setInterval(function () {
+      var next = (self.state.resendLeft || 0) - 1;
+      if (next <= 0) {
+        clearInterval(self._resendTimer);
+        self.setState({ resendLeft: 0 });
+      } else {
+        self.setState({ resendLeft: next });
+      }
+    }, 1000);
+  }
+  async afterAuthSuccess() {
+    var SA = window.SA, target = SA.getPostLoginTarget();
+    var p = await SA.profile();
+    if (p && SA.complete(p)) {
+      location.replace(target);
+      return;
+    }
+    this.setState({ busy: false, p: p || {}, mode: 'finish', err: '', infoMsg: '' });
+  }
+  renderVals() {
+    var self = this, s = this.state, p = s.p, SA = window.SA;
+    var target = (SA && SA.getPostLoginTarget()) || '/account';
+    var fail = function (e) { self.setState({ busy: false, err: (e && e.message) || 'Please try again.' }); };
+
+    var headings = {
+      login: ['Log', 'In', 'Sign in with Google, Email & Password, or a 6-digit Email OTP.'],
+      signup: ['Create', 'Account', 'Register with Google, Email & Password, or passwordless Email OTP.'],
+      otp: ['Verify', 'Email', 'Enter the 6-digit verification code sent to your inbox.'],
+      forgot: ['Forgot', 'Password', 'Enter your email address to receive a password recovery link.'],
+      reset: ['Reset', 'Password', 'Choose a new password for your SportsAlgo account.'],
+      finish: ['Finish your', 'profile', [p && p.name, p && p.email].filter(Boolean).join(' · ') || 'Complete your contact details to continue.']
+    };
+    var h = headings[s.mode] || headings.login;
+    var isAuthEntry = s.mode === 'login' || s.mode === 'signup';
+    var d = s.otpDigits || ['', '', '', '', '', ''];
+
+    return {
+      isLoading: s.loading,
+      isUnavailable: !SA || !SA.enabled,
+      isReady: !!(SA && SA.enabled) && !s.loading,
+      heading: h[0],
+      headingAccent: h[1],
+      subtitle: h[2],
+      showSwitchMode: isAuthEntry,
+      switchPrompt: s.mode === 'login' ? 'New to SportsAlgo?' : 'Already have an account?',
+      switchAction: s.mode === 'login' ? 'Sign Up' : 'Log In',
+      toggleAuthMode: function () {
+        self.setState({ mode: s.mode === 'login' ? 'signup' : 'login', err: '', infoMsg: '' });
+      },
+      infoMsg: s.infoMsg || '',
+      err: s.err || '',
+      busy: !!s.busy,
+      isAuthEntry: isAuthEntry,
+      isPasswordTab: s.method === 'password' ? 'true' : 'false',
+      isOtpTab: s.method === 'otp' ? 'true' : 'false',
+      choosePasswordTab: function () { self.setState({ method: 'password', err: '', infoMsg: '' }); },
+      chooseOtpTab: function () { self.setState({ method: 'otp', err: '', infoMsg: '' }); },
+      pwInputType: s.showPw ? 'text' : 'password',
+      pwToggleLabel: s.showPw ? 'HIDE' : 'SHOW',
+      togglePw: function () { self.setState({ showPw: !s.showPw }); },
+      submitLabel: s.busy ? 'PLEASE WAIT…' : (s.mode === 'signup' ? (s.method === 'otp' ? 'SEND VERIFICATION CODE →' : 'CREATE ACCOUNT →') : (s.method === 'otp' ? 'SEND VERIFICATION CODE →' : 'LOG IN →')),
+      showLoginPassword: s.mode === 'login' && s.method === 'password',
+      showLoginOtp: s.mode === 'login' && s.method === 'otp',
+      showSignupPassword: s.mode === 'signup' && s.method === 'password',
+      showSignupOtp: s.mode === 'signup' && s.method === 'otp',
+      showOtpVerify: s.mode === 'otp',
+      showForgot: s.mode === 'forgot',
+      showReset: s.mode === 'reset',
+      showFinish: s.mode === 'finish',
+      otpEmail: s.otpEmail,
+      d0: d[0], d1: d[1], d2: d[2], d3: d[3], d4: d[4], d5: d[5],
+      verifyLabel: s.busy ? 'VERIFYING…' : 'VERIFY CODE →',
+      resendDisabled: !!s.busy || s.resendLeft > 0,
+      resendLabel: s.resendLeft > 0 ? 'RESEND CODE (' + s.resendLeft + 'S)' : 'RESEND CODE',
+      needName: !(p && p.name),
+      needEmail: !(SA && SA.validEmail(p && p.email)),
+      needPhone: !/^\+[1-9]\d{7,14}$/.test((p && p.phone) || ''),
+      needTeam: !(p && p.team),
+      targetLabel: target.split(/[?#]/)[0],
+      signInGoogle: function () {
+        self.setState({ busy: true, err: '', infoMsg: '' });
+        SA.oauth(target).catch(fail);
+      },
+      goForgot: function () { self.setState({ mode: 'forgot', err: '', infoMsg: '' }); },
+      backToLogin: function () { self.setState({ mode: 'login', err: '', infoMsg: '' }); },
+      changeOtpEmail: function () { self.setState({ mode: s.otpSourceMode || 'login', method: 'otp', err: '', infoMsg: '' }); },
+      submitLoginPassword: async function (e) {
         e.preventDefault();
-        const values=Object.fromEntries(new FormData(e.target));
-        values.whatsapp_ok=values.whatsapp_ok==='on';
-        this.setState({busy:true,err:''});
-        try{
-          const result=await SA.api('/api/me',{method:'POST',body:values});
-          if(!SA.complete(result.profile)) throw new Error('Please complete your details.');
+        var f = e.target.elements;
+        self.setState({ busy: true, err: '', infoMsg: '' });
+        try {
+          await SA.signInWithPassword({ email: f.email.value, password: f.password.value });
+          await self.afterAuthSuccess();
+        } catch (err) { fail(err); }
+      },
+      submitLoginOtp: async function (e) {
+        e.preventDefault();
+        var email = e.target.elements.email.value;
+        self.setState({ busy: true, err: '', infoMsg: '' });
+        try {
+          var res = await SA.sendEmailOtp({ email: email, mode: 'login' });
+          self.setState({
+            busy: false, mode: 'otp', otpEmail: res.email, otpSourceMode: 'login', otpVerifyType: 'email',
+            otpDigits: ['', '', '', '', '', ''],
+            infoMsg: 'If an account exists for ' + res.email + ', a 6-digit code has been sent.'
+          });
+          self.startResendCountdown();
+        } catch (err) { fail(err); }
+      },
+      submitSignupPassword: async function (e) {
+        e.preventDefault();
+        var f = e.target.elements;
+        if (f.password.value !== f.confirmPassword.value) {
+          self.setState({ err: 'Passwords do not match.' });
+          return;
+        }
+        self.setState({ busy: true, err: '', infoMsg: '' });
+        try {
+          var res = await SA.signUpWithPassword({
+            name: f.name.value,
+            email: f.email.value,
+            password: f.password.value
+          });
+          if (!res.needsEmailConfirm) {
+            await self.afterAuthSuccess();
+            return;
+          }
+          self.setState({
+            busy: false, mode: 'otp', otpEmail: String(f.email.value).trim().toLowerCase(),
+            otpSourceMode: 'signup', otpVerifyType: 'signup',
+            otpDigits: ['', '', '', '', '', ''],
+            infoMsg: 'Confirmation code sent. Enter the 6-digit code or click the confirmation link in your email.'
+          });
+          self.startResendCountdown();
+        } catch (err) { fail(err); }
+      },
+      submitSignupOtp: async function (e) {
+        e.preventDefault();
+        var f = e.target.elements;
+        self.setState({ busy: true, err: '', infoMsg: '' });
+        try {
+          var res = await SA.sendEmailOtp({ email: f.email.value, mode: 'signup', name: f.name.value });
+          self.setState({
+            busy: false, mode: 'otp', otpEmail: res.email, otpSourceMode: 'signup', otpVerifyType: 'email',
+            otpDigits: ['', '', '', '', '', ''],
+            infoMsg: 'Verification code sent to ' + res.email + '.'
+          });
+          self.startResendCountdown();
+        } catch (err) { fail(err); }
+      },
+      onOtpInput: function (e) {
+        var idx = Number(e.target.getAttribute('data-otp'));
+        var val = String(e.target.value || '').replace(/\D/g, '').slice(-1);
+        var next = (self.state.otpDigits || ['', '', '', '', '', '']).slice();
+        next[idx] = val;
+        self.setState({ otpDigits: next, err: '' });
+        if (val && idx < 5) {
+          var nxt = e.target.parentElement.querySelector('[data-otp="' + (idx + 1) + '"]');
+          if (nxt) nxt.focus();
+        }
+      },
+      onOtpKeyDown: function (e) {
+        var idx = Number(e.target.getAttribute('data-otp'));
+        if (e.key === 'Backspace' && !e.target.value && idx > 0) {
+          var prev = e.target.parentElement.querySelector('[data-otp="' + (idx - 1) + '"]');
+          if (prev) prev.focus();
+        }
+      },
+      handleOtpPaste: function (e) {
+        var txt = (e.clipboardData && e.clipboardData.getData('text')) || '';
+        var digits = txt.replace(/\D/g, '').slice(0, 6);
+        if (!digits) return;
+        e.preventDefault();
+        var next = ['', '', '', '', '', ''];
+        for (var i = 0; i < digits.length; i++) next[i] = digits[i];
+        self.setState({ otpDigits: next, err: '' });
+      },
+      submitVerifyOtp: async function (e) {
+        e.preventDefault();
+        var token = (self.state.otpDigits || []).join('');
+        self.setState({ busy: true, err: '' });
+        try {
+          await SA.verifyEmailOtp({ email: self.state.otpEmail, token: token, type: self.state.otpVerifyType });
+          await self.afterAuthSuccess();
+        } catch (err) { fail(err); }
+      },
+      resendOtp: async function () {
+        if (self.state.resendLeft > 0) return;
+        self.setState({ busy: true, err: '' });
+        try {
+          await SA.sendEmailOtp({ email: self.state.otpEmail, mode: self.state.otpSourceMode });
+          self.setState({ busy: false, infoMsg: 'A new verification code has been sent.' });
+          self.startResendCountdown();
+        } catch (err) { fail(err); }
+      },
+      submitForgot: async function (e) {
+        e.preventDefault();
+        var email = e.target.elements.email.value;
+        self.setState({ busy: true, err: '', infoMsg: '' });
+        try {
+          await SA.resetPasswordForEmail(email);
+          self.setState({
+            busy: false,
+            infoMsg: 'If an account exists for that email, a password recovery link has been sent.'
+          });
+        } catch (err) { fail(err); }
+      },
+      submitReset: async function (e) {
+        e.preventDefault();
+        var f = e.target.elements;
+        if (f.password.value !== f.confirmPassword.value) {
+          self.setState({ err: 'Passwords do not match.' });
+          return;
+        }
+        self.setState({ busy: true, err: '', infoMsg: '' });
+        try {
+          await SA.updatePassword(f.password.value);
+          await self.afterAuthSuccess();
+        } catch (err) { fail(err); }
+      },
+      saveOnboarding: async function (e) {
+        e.preventDefault();
+        var values = Object.fromEntries(new FormData(e.target));
+        values.whatsapp_ok = values.whatsapp_ok === 'on';
+        self.setState({ busy: true, err: '' });
+        try {
+          var result = await SA.api('/api/me', { method: 'POST', body: values });
+          if (!SA.complete(result.profile)) throw new Error('Please complete your contact details.');
           location.replace(target);
-        }catch(error){fail(error);}
+        } catch (err) { fail(err); }
       }
     };
   }

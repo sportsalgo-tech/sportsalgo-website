@@ -125,6 +125,10 @@
     '/account.dc.html': '/account',
     '/watch': '/watch',
     '/watch.dc.html': '/watch',
+    '/live': '/live',
+    '/live.dc.html': '/live',
+    '/admin': '/admin/',
+    '/admin/': '/admin/',
   };
   var PROTECTED_ROUTES = {
     '/admin-v4': true,
@@ -322,8 +326,126 @@
       if (!sb) throw err('not_configured');
       const result = await sb.auth.exchangeCodeForSession(params.get('code'));
       if (result.error || !result.data.session) throw err('expired');
+      const authType = params.get('type') || hash.get('type');
+      if (authType === 'recovery') {
+        location.replace('/login?mode=reset');
+        return;
+      }
       location.replace(complete(await profile()) ? path : buildLoginUrl(path));
     })());
+  }
+  function validatePassword(pw) {
+    var s = String(pw || '');
+    if (s.length < 8) return 'Password must be at least 8 characters.';
+    if (!/[A-Za-z]/.test(s) || !/[0-9]/.test(s))
+      return 'Password must include at least one letter and one number.';
+    return null;
+  }
+  function mapAuthError(e, fallback) {
+    var msg = String((e && e.message) || '');
+    var low = msg.toLowerCase();
+    if (low.includes('rate limit') || low.includes('too many') || e?.status === 429)
+      return err('rate_limited', 'Too many requests. Please wait a minute before trying again.');
+    if (low.includes('expired'))
+      return err('otp_expired', 'This code has expired. Request a new code.');
+    if (low.includes('invalid login credentials'))
+      return err('invalid_credentials', 'Incorrect email or password.');
+    if (low.includes('token') && (low.includes('invalid') || low.includes('otp')))
+      return err('invalid_otp', 'Invalid verification code. Please check and try again.');
+    if (low.includes('email not confirmed'))
+      return err('email_not_confirmed', 'Please confirm your email address before signing in.');
+    if (low.includes('user already registered'))
+      return err('already_registered', 'An account with this email already exists. Try logging in.');
+    return err(e?.code || 'auth_error', msg || fallback || 'Authentication failed. Please try again.');
+  }
+  async function signUpWithPassword({ name, email, password }) {
+    if (!sb) throw err('not_configured', 'Sign-in is not configured.');
+    const cleanName = String(name || '').trim().slice(0, 80);
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    if (!cleanName) throw err('bad_name', 'Please enter your full name.');
+    if (!validEmail(cleanEmail)) throw err('bad_email', 'Please enter a valid email address.');
+    const pwErr = validatePassword(password);
+    if (pwErr) throw err('weak_password', pwErr);
+    const { data, error } = await sb.auth.signUp({
+      email: cleanEmail,
+      password: String(password),
+      options: {
+        data: { full_name: cleanName },
+        emailRedirectTo: location.origin + '/auth/callback',
+      },
+    });
+    if (error) throw mapAuthError(error, 'Could not create your account.');
+    return {
+      user: data.user,
+      session: data.session,
+      needsEmailConfirm: !data.session,
+    };
+  }
+  async function signInWithPassword({ email, password }) {
+    if (!sb) throw err('not_configured', 'Sign-in is not configured.');
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    if (!validEmail(cleanEmail)) throw err('bad_email', 'Please enter a valid email address.');
+    if (!password) throw err('bad_password', 'Please enter your password.');
+    const { data, error } = await sb.auth.signInWithPassword({
+      email: cleanEmail,
+      password: String(password),
+    });
+    if (error) throw mapAuthError(error, 'Incorrect email or password.');
+    return data;
+  }
+  async function sendEmailOtp({ email, mode, name }) {
+    if (!sb) throw err('not_configured', 'Sign-in is not configured.');
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    if (!validEmail(cleanEmail)) throw err('bad_email', 'Please enter a valid email address.');
+    const isSignup = mode === 'signup';
+    const cleanName = String(name || '').trim().slice(0, 80);
+    if (isSignup && !cleanName) throw err('bad_name', 'Please enter your full name.');
+    const { error } = await sb.auth.signInWithOtp({
+      email: cleanEmail,
+      options: {
+        shouldCreateUser: isSignup,
+        data: isSignup && cleanName ? { full_name: cleanName } : undefined,
+        emailRedirectTo: location.origin + '/auth/callback',
+      },
+    });
+    if (error) throw mapAuthError(error, 'Could not send verification code.');
+    return { sent: true, email: cleanEmail };
+  }
+  async function verifyEmailOtp({ email, token, type }) {
+    if (!sb) throw err('not_configured', 'Sign-in is not configured.');
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    const cleanToken = String(token || '').replace(/\D/g, '').slice(0, 6);
+    if (!validEmail(cleanEmail)) throw err('bad_email', 'Please enter a valid email address.');
+    if (cleanToken.length !== 6) throw err('bad_otp', 'Enter the 6-digit verification code.');
+    const { data, error } = await sb.auth.verifyOtp({
+      email: cleanEmail,
+      token: cleanToken,
+      type: type || 'email',
+    });
+    if (error) throw mapAuthError(error, 'Invalid or expired verification code.');
+    return data;
+  }
+  async function resetPasswordForEmail(email) {
+    if (!sb) throw err('not_configured', 'Sign-in is not configured.');
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    if (!validEmail(cleanEmail)) throw err('bad_email', 'Please enter a valid email address.');
+    const { error } = await sb.auth.resetPasswordForEmail(cleanEmail, {
+      redirectTo: location.origin + '/login?mode=reset',
+    });
+    if (error) throw mapAuthError(error, 'Could not send password recovery email.');
+    return { sent: true };
+  }
+  async function updatePassword(newPassword) {
+    if (!sb) throw err('not_configured', 'Sign-in is not configured.');
+    const pwErr = validatePassword(newPassword);
+    if (pwErr) throw err('weak_password', pwErr);
+    const { data, error } = await sb.auth.updateUser({ password: String(newPassword) });
+    if (error) throw mapAuthError(error, 'Could not update password.');
+    return data;
+  }
+  async function getAuthUser() {
+    const s = await getSession();
+    return s?.user || null;
   }
   function login() {
     location.assign(buildLoginUrl());
@@ -442,9 +564,17 @@
     logout: logout,
     profile: profile,
     getSession: getSession,
+    getAuthUser: getAuthUser,
     oauth,
     callback,
     complete,
+    validatePassword: validatePassword,
+    signUpWithPassword: signUpWithPassword,
+    signInWithPassword: signInWithPassword,
+    sendEmailOtp: sendEmailOtp,
+    verifyEmailOtp: verifyEmailOtp,
+    resetPasswordForEmail: resetPasswordForEmail,
+    updatePassword: updatePassword,
     validEmail: validEmail,
     requireAuth: requireAuth,
     sanitizeRedirect: sanitizeRedirect,
