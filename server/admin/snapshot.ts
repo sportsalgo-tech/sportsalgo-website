@@ -1,8 +1,8 @@
 import type { IncomingMessage, ServerResponse } from 'http';
-import { requireAdmin } from '../../server/auth/admin.js';
-import { Operations } from '../../server/integrations/operations.js';
-import { buildAdminSnapshot } from '../../server/services/operationsService.js';
-import { handleApiError, sendJson, setNoCacheJsonHeaders } from '../../server/http/apiHelpers.js';
+import { requireAdmin } from '../auth/admin.js';
+import { Operations } from '../integrations/operations.js';
+import { buildAdminSnapshot } from '../services/operationsService.js';
+import { handleApiError, sendJson, setNoCacheJsonHeaders } from '../http/apiHelpers.js';
 
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
   setNoCacheJsonHeaders(res);

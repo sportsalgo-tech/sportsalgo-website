@@ -1,13 +1,13 @@
 import type { IncomingMessage, ServerResponse } from 'http';
-import { requireAdmin } from '../../server/auth/admin.js';
-import { Operations } from '../../server/integrations/operations.js';
-import { updateEnquirySchema } from '../../server/validation/schemas.js';
+import { requireAdmin } from '../auth/admin.js';
+import { Operations } from '../integrations/operations.js';
+import { updateBookingSchema } from '../validation/schemas.js';
 import {
   handleApiError,
   readJsonBody,
   sendJson,
   setNoCacheJsonHeaders,
-} from '../../server/http/apiHelpers.js';
+} from '../http/apiHelpers.js';
 
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
   setNoCacheJsonHeaders(res);
@@ -19,10 +19,10 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
 
   try {
     if (req.method === 'GET') {
-      const enquiries = await client.getEnquiries();
+      const bookings = await client.getBookings();
       sendJson(res, 200, {
         success: true,
-        data: enquiries,
+        data: bookings,
         timestamp: new Date().toISOString(),
       });
       return;
@@ -30,7 +30,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
 
     if (req.method === 'PATCH') {
       const parsed = await readJsonBody(req);
-      const validation = updateEnquirySchema.safeParse(parsed);
+      const validation = updateBookingSchema.safeParse(parsed);
 
       if (!validation.success) {
         sendJson(res, 400, {
@@ -42,8 +42,8 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
         return;
       }
 
-      const { id, status, expectedStatus, internalNotes, operationId } = validation.data;
-      const updated = await client.updateEnquiry(id, {
+      const { ref, status, expectedStatus, internalNotes, operationId } = validation.data;
+      const updated = await client.updateBooking(ref, {
         status,
         expectedStatus,
         internalNotes,

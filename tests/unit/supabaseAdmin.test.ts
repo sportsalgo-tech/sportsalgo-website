@@ -1,9 +1,9 @@
 import { it, expect, vi, afterEach } from 'vitest';
 import { createRequire } from 'node:module';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import verify from '../../api/admin/auth/verify';
-import bookings from '../../api/admin/bookings';
-import health from '../../api/admin/health';
+import verify from '../../server/admin/auth-verify';
+import bookings from '../../server/admin/bookings';
+import health from '../../server/admin/health';
 
 const core = createRequire(import.meta.url)('../../server/v4/_lib/core.js');
 afterEach(() => { vi.restoreAllMocks(); });
