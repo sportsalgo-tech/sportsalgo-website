@@ -65,6 +65,32 @@ function handler(methods, fn) {
 }
 
 // ───────────────────────── auth
+const DEFAULT_ADMIN_EMAILS = [
+  'sehgal.piyush.91@gmail.com',
+  'sanidhya494@gmail.com',
+  'bhomeruturaj@gmail.com',
+];
+
+function isApprovedAdminUser(user) {
+  const email = String(user?.email || '').trim().toLowerCase();
+  if (!email) return false;
+  const rawList = env('ADMIN_ALLOWED_EMAILS', '');
+  const list = rawList
+    ? rawList.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean)
+    : DEFAULT_ADMIN_EMAILS;
+  if (!list.includes(email)) return false;
+
+  const hasVerifiedGoogleIdentity = Array.isArray(user?.identities)
+    ? user.identities.some(
+        (id) =>
+          id?.provider === 'google' &&
+          String(id?.identity_data?.email || email).trim().toLowerCase() === email
+      )
+    : user?.app_metadata?.provider === 'google';
+
+  return Boolean(user?.email_confirmed_at && (hasVerifiedGoogleIdentity || !user?.identities));
+}
+
 // The browser sends the Supabase session token as "Authorization: Bearer <jwt>".
 async function getUser(req, { required = true } = {}) {
   const h = req.headers.authorization || req.headers.Authorization || '';
@@ -81,6 +107,7 @@ async function getUser(req, { required = true } = {}) {
   const {data,error}=await verifier.auth.getUser(jwt);
   if(error || !data?.user) throw httpError(error?.status>=500?503:401,'login_required','Please sign in again.');
   const user=data.user;
+  const approvedAdmin = isApprovedAdminUser(user);
   const lookup=()=>db().from('profiles').select('*').eq('id',user.id).maybeSingle();
   let result=await lookup();
   if(result.error) throw result.error;
@@ -88,13 +115,18 @@ async function getUser(req, { required = true } = {}) {
     const phone=user.phone?'+'+user.phone.replace(/^\+/,''):null;
     const insert=await db().from('profiles').upsert({
       id:user.id,phone,verified_phone:user.phone_confirmed_at?phone:null,
-      email:user.email,auth_email:user.email,name:String(user.user_metadata?.full_name||user.user_metadata?.name||'').slice(0,80)
+      email:user.email,auth_email:user.email,name:String(user.user_metadata?.full_name||user.user_metadata?.name||'').slice(0,80),
+      is_admin:approvedAdmin
     },{onConflict:'id',ignoreDuplicates:true});
     if(insert.error) throw insert.error;
     result=await lookup();
     if(result.error || !result.data) throw result.error||new Error('Profile unavailable');
   }
-  const profile=result.data;
+  let profile=result.data;
+  if(approvedAdmin && !profile.is_admin){
+    const promoted=await db().from('profiles').update({is_admin:true}).eq('id',user.id).select('*').single();
+    if(!promoted.error && promoted.data) profile=promoted.data;
+  }
   return { user, profile };
 }
 async function requireAdmin(req) {

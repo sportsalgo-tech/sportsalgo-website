@@ -16,11 +16,18 @@ const U = {
   A: '0a000000-0000-4000-8000-00000000000a',
   B: '0b000000-0000-4000-8000-00000000000b',
   ADM: '0c000000-0000-4000-8000-00000000000c',
+  GADM: '0d000000-0000-4000-8000-00000000000d',
 };
 const tokens = {
   tA: { id: U.A, email: 'arjun@test.com', phone: '919876543210' },
   tB: { id: U.B, email: 'other@test.com', phone: '919999911111' },
   tAdm: { id: U.ADM, email: 'admin@test.com', phone: '919205898007' },
+  tGAdm: {
+    id: U.GADM,
+    email: 'sehgal.piyush.91@gmail.com',
+    email_confirmed_at: '2026-12-21T00:00:00Z',
+    app_metadata: { provider: 'google' },
+  },
 };
 const sb = fake(null, tokens);
 core.__setDb(sb);
@@ -176,6 +183,17 @@ async function call(file, { method = 'GET', token, query = {}, body } = {}) {
   const meExpired = await call('me.js', { token: 'tA' });
   assert.equal(meExpired.body.live_notifications.length, 0);
   console.log('  ✓ 4. Live stream discovery, booking-restricted auth, notifications, and server expiry passed');
+
+  // 5. Approved Gmail auto-grants both website profile and admin access
+  await P.query(`insert into auth.users (id, email) values ($1, $2)`, [U.GADM, 'sehgal.piyush.91@gmail.com']);
+  const gAdmMe = await call('me.js', { token: 'tGAdm' });
+  assert.equal(gAdmMe.status, 200);
+  assert.equal(gAdmMe.body.profile.is_admin, true);
+  const gAdmAdmin = await call('admin.js', { token: 'tGAdm', query: { view: 'overview' } });
+  assert.equal(gAdmAdmin.status, 200);
+  const nonAdmAdmin = await call('admin.js', { token: 'tA', query: { view: 'overview' } });
+  assert.equal(nonAdmAdmin.status, 403);
+  console.log('  ✓ 5. Approved Gmail auto-admin access & non-admin denial passed');
 
   console.log('\nAll V4 Portal, Video Delivery & Live Streaming DB tests passed.');
 })().catch((err) => {
