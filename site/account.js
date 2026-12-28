@@ -210,8 +210,10 @@
   }
   var _meInFlight = null;
   var _meCache = null;
+  var _meGen = 0;
 
   function clearMeCache() {
+    _meGen++;
     _meInFlight = null;
     _meCache = null;
   }
@@ -286,9 +288,12 @@
     if (!force && _meInFlight && _meInFlight.uid === uid) {
       return _meInFlight.promise;
     }
+    const gen = _meGen;
     const promise = api('/api/me')
       .then(function (data) {
-        _meCache = { uid: uid, data: data, expires: Date.now() + 15000 };
+        if (gen === _meGen) {
+          _meCache = { uid: uid, data: data, expires: Date.now() + 15000 };
+        }
         return data;
       })
       .finally(function () {
