@@ -4,7 +4,7 @@
   "outputDirectory": "site",
   "functions": {
     "api/**/*.ts": {
-      "includeFiles": "{server,src/types}/**/*"
+      "includeFiles": "{server,src/types,node_modules/@supabase,node_modules/iceberg-js}/**/*"
     }
   },
   "rewrites": [
