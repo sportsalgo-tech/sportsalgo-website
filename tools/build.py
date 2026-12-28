@@ -108,7 +108,7 @@ def page(name):
     deps = ['Nav', 'Footer'] + (['LogoWall'] if name == 'Main' else [])
     bundle = '{' + ','.join(f'"{n}":"{enc[n]}"' for n in [name] + deps) + '}'
     maps = ('<script src="maps.js" defer></script>\n' if name == 'Book' else '') + ('<script src="reel.js" defer></script>\n' if name == 'Main' else '')
-    acct = '<script src="vendor/supabase.js"></script>\n<script src="account.js"></script>\n'
+    acct = '<script src="vendor/supabase.js" defer></script>\n<script src="account.js" defer></script>\n'
     robots = '<meta name="robots" content="noindex">\n' if name in PRIVATE else ''
     return f'''<!doctype html>
 <html lang="en">
@@ -123,11 +123,11 @@ def page(name):
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="shortcut icon" href="favicon.ico">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script src="site-config.js"></script>
-<script src="social-config.js"></script>
+<script src="site-config.js" defer></script>
+<script src="social-config.js" defer></script>
 {acct}
 <script>window.__DC_PAGE="{name}";window.__DC_SRC={bundle};</script>
-{maps}<script src="support.js"></script>
+{maps}<script src="support.js" defer></script>
 </head>
 <body style="margin:0"></body>
 </html>

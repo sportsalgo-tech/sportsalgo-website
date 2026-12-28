@@ -210,6 +210,18 @@ details.sa-fold[open]>summary::after{content:'–'}
 <p class="sa-mono" style="padding: 40px 0">LOADING…</p>
 </sc-if>
 
+<sc-if value="{{isError}}" hint-placeholder-val="{{ false }}">
+<div class="sa-card" style="max-width: 640px; display: flex; flex-direction: column; gap: 14px">
+<div class="sa-mono" style="color: #C41E1E">ACCOUNT UNAVAILABLE</div>
+<h2 class="sa-h" style="font-size: 32px">Could not load <span class="sa-red">your account</span></h2>
+<p class="sa-err">{{loadError}}</p>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<button class="sa-b sa-b-red" type="button" onClick="{{retryLoad}}">RETRY →</button>
+<button class="sa-b sa-b-line" type="button" onClick="{{doLogout}}">LOG OUT</button>
+</div>
+</div>
+</sc-if>
+
 <sc-if value="{{isOff}}" hint-placeholder-val="{{ false }}">
 <div class="sa-card" style="max-width: 640px; display: flex; flex-direction: column; gap: 14px">
 <h2 class="sa-h" style="font-size: 34px">Accounts are <span class="sa-red">coming soon</span></h2>
@@ -529,11 +541,22 @@ class Component extends DCLogic {
       return;
     }
     window.addEventListener('hashchange', function () { self.route(); });
-    SA.requireAuth().then(function (res) {
-      if (!res || !res.profile) return;
-      self.setState({ phase: 'in', profile: res.profile });
+    SA.requireAuth({ returnError: true }).then(function (res) {
+      if (!res) return;
+      if (res.error || !res.profile) {
+        self.setState({ phase: 'error', loadError: res.error || 'Account unavailable. Please retry.' });
+        return;
+      }
+      var me = res.me || {};
+      self.setState({
+        phase: 'in',
+        profile: res.profile,
+        summary: me.summary || null,
+        activities: me.activities || [],
+        liveNotifs: me.live_notifications || [],
+      });
       self.route();
-      self.loadLists();
+      self.loadLists(true);
       self._liveTimer = setInterval(function () {
         if (!document.hidden) self.loadMe();
       }, 30000);
@@ -562,17 +585,22 @@ class Component extends DCLogic {
     if (tab === 'profile') this.fillProfile();
     window.scrollTo(0, 0);
   }
-  loadLists() {
+  loadLists(skipMe) {
     var self = this, SA = window.SA;
-    return Promise.all([SA.api('/api/bookings'), SA.api('/api/videos'), SA.api('/api/me')]).then(function (r) {
-      self.setState({
+    var reqs = [SA.api('/api/bookings'), SA.api('/api/videos')];
+    if (!skipMe) reqs.push(SA.api('/api/me'));
+    return Promise.all(reqs).then(function (r) {
+      var patch = {
         bookings: r[0].bookings || [],
         videos: r[1].videos || [],
-        profile: r[2].profile || self.state.profile,
-        summary: r[2].summary || null,
-        activities: r[2].activities || [],
-        liveNotifs: r[2].live_notifications || [],
-      });
+      };
+      if (r[2]) {
+        patch.profile = r[2].profile || self.state.profile;
+        patch.summary = r[2].summary || null;
+        patch.activities = r[2].activities || [];
+        patch.liveNotifs = r[2].live_notifications || [];
+      }
+      self.setState(patch);
       if (self.state.tab === 'profile') self.fillProfile();
     }, function (e) { if (e.code === 'login_required') window.location.replace(SA.buildLoginUrl()); else SA.toast(e.message); });
   }
@@ -808,7 +836,9 @@ class Component extends DCLogic {
       heroB: isIn ? 'Your matches' : 'SportsAlgo account',
       whoLine: [SA ? SA.prettyPhone(p.phone || '') : p.phone, p.auth_email || p.email].filter(Boolean).join(' · '),
       isIn: isIn, isAdmin: !!p.is_admin,
-      isLoading: st.phase === 'loading', isOff: st.phase === 'off', isOut: st.phase === 'out',
+      isLoading: st.phase === 'loading', isError: st.phase === 'error', loadError: st.loadError || '',
+      retryLoad: function () { window.location.reload(); },
+      isOff: st.phase === 'off', isOut: st.phase === 'out',
       showTabs: isIn,
       showBookings: isIn && !st.ref && st.tab === 'bookings',
       hasLiveNotifs: liveNotifs.length > 0,

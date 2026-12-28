@@ -265,6 +265,18 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 <div role="status" aria-live="polite" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: var(--subtle)">VERIFYING YOUR SESSION…</div>
 </section>
 </sc-if>
+<sc-if value="{{authError}}" hint-placeholder-val="{{ false }}">
+<section class="sa-grid" style="min-height: 60vh; display: flex; align-items: center; justify-content: center; padding: 64px 24px">
+<div style="max-width: 520px; width: 100%; padding: 28px; border-radius: 20px; border: 1px solid rgba(var(--ink),0.12); background-color: var(--card); display: flex; flex-direction: column; gap: 14px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #C41E1E">ACCOUNT UNAVAILABLE</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted)">{{authError}}</p>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<button type="button" onClick="{{retryAuth}}" style="min-height: 44px; padding: 0 20px; border-radius: 999px; border: 0; background-color: #C41E1E; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; cursor: pointer">RETRY →</button>
+<a href="Login.dc.html" style="min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(var(--ink),0.2); color: var(--fg); text-decoration: none; display: inline-flex; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em">SIGN IN</a>
+</div>
+</div>
+</section>
+</sc-if>
 <sc-if value="{{showForm}}" hint-placeholder-val="{{ true }}">
 <header class="sa-grid" style="border-bottom: 1px solid rgba(var(--ink),0.06)">
 <div style="max-width: 1240px; margin: 0 auto; padding: 80px 24px 56px; display: flex; flex-direction: column; gap: 28px">
@@ -644,9 +656,13 @@ class Component extends DCLogic {
       window.location.replace('/login?redirect=' + encodeURIComponent('/book' + (window.location.search || '') + (window.location.hash || '')));
       return;
     }
-    window.SA.requireAuth().then(function (res) {
-      if (!res || !res.profile) return;
-      self.setState({ authChecking: false, acct: res.profile, acctReady: true });
+    window.SA.requireAuth({ returnError: true }).then(function (res) {
+      if (!res) return;
+      if (res.error || !res.profile) {
+        self.setState({ authChecking: false, authError: res.error || 'Account unavailable. Please retry.' });
+        return;
+      }
+      self.setState({ authChecking: false, authError: '', acct: res.profile, acctReady: true });
       window.SA.prefill();
       try {
         const draft=JSON.parse(sessionStorage.getItem('sa-draft'));
@@ -753,7 +769,9 @@ class Component extends DCLogic {
         };
       }),
       authChecking: !!st.authChecking,
-      showForm: !st.authChecking && !st.done && !st.orgDone,
+      authError: st.authError || '',
+      retryAuth: function () { window.location.reload(); },
+      showForm: !st.authChecking && !st.authError && !st.done && !st.orgDone,
       isTeam: isTeam,
       isOrg: !isTeam,
       whoTabs: [['team', 'Team or player'], ['org', 'School, venue or academy']].map(function (w) {
