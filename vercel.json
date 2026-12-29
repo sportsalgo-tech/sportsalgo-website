@@ -45,6 +45,10 @@
       "destination": "/api/admin-console?route=auth/verify"
     },
     {
+      "source": "/api/admin/push/:sub(public-key|status|subscribe|test|dispatch)",
+      "destination": "/api/admin-console?route=push/:sub"
+    },
+    {
       "source": "/api/admin/:route(health|snapshot|dashboard|bookings|events|enquiries|videos|live)",
       "destination": "/api/admin-console?route=:route"
     },
