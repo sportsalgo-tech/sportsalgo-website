@@ -265,11 +265,23 @@
           var y = window.scrollY, vals = snapshot(mount);
           var ctx = { handlers: [] };
           // Elements marked data-sa-keep (e.g. the Google map) survive re-renders untouched.
-          var keep = {};
-          mount.querySelectorAll('[data-sa-keep][id]').forEach(function (n) { keep[n.id] = n; });
+          var keep = {}, keepScroll = {};
+          mount.querySelectorAll('[data-sa-keep][id]').forEach(function (n) {
+            keep[n.id] = n;
+            keepScroll[n.id] = { l: n.scrollLeft, t: n.scrollTop };
+          });
           mount.innerHTML = blobFix(renderNodes(page.tree.children, [inst.renderVals() || {}], ctx));
           restore(mount, vals);
-          Object.keys(keep).forEach(function (id) { var ph = document.getElementById(id); if (ph && ph !== keep[id]) ph.parentNode.replaceChild(keep[id], ph); });
+          Object.keys(keep).forEach(function (id) {
+            var ph = document.getElementById(id);
+            if (ph && ph !== keep[id]) {
+              ph.parentNode.replaceChild(keep[id], ph);
+              if (keepScroll[id]) {
+                keep[id].scrollLeft = keepScroll[id].l;
+                keep[id].scrollTop = keepScroll[id].t;
+              }
+            }
+          });
           mount.querySelectorAll('*').forEach(function (el) {
             Array.prototype.slice.call(el.attributes).forEach(function (a) {
               if (a.name.indexOf('data-ev-') === 0) {

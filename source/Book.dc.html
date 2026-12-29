@@ -329,7 +329,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 <input class="sa-field" type="date" required value="{{date}}" onChange="{{setDate}}" style="min-height: 50px; padding: 0 14px; border: 1px solid rgba(var(--ink),0.12); border-radius: 12px; background-color: var(--field); color: var(--fg); font-family: Inter, sans-serif; font-size: 15px">
 </label>
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted)">Kick-off time *
-<input class="sa-field" type="time" required value="{{time}}" onChange="{{setTime}}" style="min-height: 50px; padding: 0 14px; border: 1px solid rgba(var(--ink),0.12); border-radius: 12px; background-color: var(--field); color: var(--fg); font-family: Inter, sans-serif; font-size: 15px">
+<input class="sa-field" type="time" required value="{{time}}" onChange="{{setTime}}" style="min-height: 50px; padding: 0 14px; border: 1px solid rgba(var(--ink),0.12); border-radius: 12px; background-color: var(--field); color: var(--fg); font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 500; letter-spacing: 0.04em; color-scheme: dark light">
 </label>
 <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted)">
 <span id="hours-label">Hours of play *</span>
@@ -339,6 +339,13 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 <button class="sa-step" type="button" onClick="{{more}}" aria-label="One hour more" style="width: 44px; height: 42px; border: 1px solid transparent; border-radius: 10px; background: none; color: var(--fg); font-size: 20px; cursor: pointer">+</button>
 </div>
 </div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: var(--subtle)">QUICK PICK KICK-OFF SLOT</span>
+<span style="font-size: 12px; color: var(--subtle)">Red dot = Peak hours (6 PM – Midnight)</span>
+</div>
+<div id="sa-timeslot-rail" data-sa-keep="1" role="group" aria-label="Quick pick kick-off time" style="display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 8px; -webkit-overflow-scrolling: touch"></div>
 </div>
 <div style="{{rateNoteStyle}}" aria-live="polite">
 <span style="{{rateDotStyle}}"></span>
@@ -462,7 +469,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 <div style="padding: 14px; border-radius: 12px; background-color: rgba(196,30,30,0.1); border: 1px solid rgba(196,30,30,0.35); display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: var(--soft)">Advance after we confirm</span><span style="font-size: 18px; font-weight: 600">{{advanceLabel}}</span></div>
 <div style="padding: 14px; border-radius: 12px; background-color: rgba(var(--ink),0.03); border: 1px solid rgba(var(--ink),0.08); display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: var(--subtle)">Balance on delivery</span><span style="font-size: 18px; font-weight: 600">{{balanceLabel}}</span></div>
 </div>
-<p style="margin: 0; font-size: 13px; line-height: 1.6; color: var(--subtle)">Nothing is charged now. Off-peak is weekdays before 5pm; evenings and weekends are peak. Travel beyond Delhi NCR may add a small charge — we'll tell you first.</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: var(--subtle)">Nothing is charged now. Off-peak is weekdays before 6pm; weekday evenings 6pm to midnight and weekends are peak. Travel beyond Delhi NCR may add a small charge — we'll tell you first.</p>
 </div>
 <div style="padding: 22px 24px; border: 1px solid rgba(var(--ink),0.08); border-radius: 18px; display: flex; flex-direction: column; gap: 12px; font-size: 14px; color: var(--soft)">
 <div style="display: flex; gap: 10px"><span style="color: #C41E1E">—</span>Nothing upfront · 50% advance on confirmation</div>
@@ -602,7 +609,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; color: var(--subtle)">TOTAL COVERAGE</span>
 <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 52px; line-height: 1">{{orgHoursLabel}}</span>
 </div>
-<p style="margin: 0; font-size: 13px; line-height: 1.6; color: var(--subtle)">Coverage starts from ₹1,200 an hour off-peak, and racquet sports get 25% off. Multi-day events usually work out cheaper per match — your quote will show the exact price.</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: var(--subtle)">Coverage starts from ₹1,600 an hour, and racquet sports get 25% off. Multi-day events usually work out cheaper per match — your quote will show the exact price.</p>
 </div>
 <div style="padding: 22px 24px; border: 1px solid rgba(var(--ink),0.08); border-radius: 18px; display: flex; flex-direction: column; gap: 12px; font-size: 14px; color: var(--soft)">
 <div style="display: flex; gap: 10px"><span style="color: #C41E1E">—</span>A quote the same working day</div>
@@ -635,8 +642,56 @@ class Component extends DCLogic {
       orgType: 0, orgService: 1, orgSports: { 0: true }, rows: [{ id: 1, date: '', hours: 3 }], nextId: 2
     };
   }
+  initTimeSlotRail() {
+    if (typeof document === 'undefined') return;
+    var rail = document.getElementById('sa-timeslot-rail');
+    if (!rail || rail.getAttribute('data-sa-built') === '1') return;
+    rail.setAttribute('data-sa-built', '1');
+    var self = this;
+    var slots = [
+      ['06:00', '6:00 AM'], ['07:00', '7:00 AM'], ['08:00', '8:00 AM'], ['09:00', '9:00 AM'],
+      ['10:00', '10:00 AM'], ['12:00', '12:00 PM'], ['14:00', '2:00 PM'], ['16:00', '4:00 PM'],
+      ['17:00', '5:00 PM'], ['17:30', '5:30 PM'],
+      ['18:00', '6:00 PM'], ['18:30', '6:30 PM'], ['19:00', '7:00 PM'], ['19:30', '7:30 PM'],
+      ['20:00', '8:00 PM'], ['20:30', '8:30 PM'], ['21:00', '9:00 PM'], ['21:30', '9:30 PM'],
+      ['22:00', '10:00 PM'], ['22:30', '10:30 PM'], ['23:00', '11:00 PM']
+    ];
+    slots.forEach(function (slot) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('data-slot', slot[0]);
+      var hrSlot = parseInt(slot[0].split(':')[0], 10);
+      if (hrSlot >= 18) {
+        var dot = document.createElement('span');
+        dot.setAttribute('aria-hidden', 'true');
+        dot.style.cssText = 'width:6px;height:6px;border-radius:999px;background-color:#C41E1E;flex-shrink:0';
+        btn.appendChild(dot);
+      }
+      var lbl = document.createElement('span');
+      lbl.textContent = slot[1];
+      btn.appendChild(lbl);
+      btn.addEventListener('click', function () {
+        self.syncTimeSlotPills(slot[0]);
+        self.setState({ time: slot[0] });
+      });
+      rail.appendChild(btn);
+    });
+    this.syncTimeSlotPills(this.state && this.state.time);
+  }
+  syncTimeSlotPills(activeTime) {
+    if (typeof document === 'undefined') return;
+    var rail = document.getElementById('sa-timeslot-rail');
+    if (!rail) return;
+    var btns = rail.querySelectorAll('button[data-slot]');
+    btns.forEach(function (btn) {
+      var on = btn.getAttribute('data-slot') === activeTime;
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.style.cssText = 'flex-shrink:0;min-height:40px;padding:0 14px;border-radius:999px;display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0.06em;color:' + (on ? '#FFFFFF' : 'var(--soft)') + ';background-color:' + (on ? '#C41E1E' : 'var(--field)') + ';border:1px solid ' + (on ? '#C41E1E' : 'rgba(var(--ink),0.14)');
+    });
+  }
   componentDidMount() {
     var self = this;
+    this.initTimeSlotRail();
     if (typeof document !== 'undefined') { document.addEventListener('sa-place-change', function () { self.setState({ placeTick: Date.now() }); }); }
     try {
       var params = new URLSearchParams(window.location.search || '');
@@ -663,6 +718,7 @@ class Component extends DCLogic {
         return;
       }
       self.setState({ authChecking: false, authError: '', acct: res.profile, acctReady: true });
+      self.initTimeSlotRail();
       window.SA.prefill();
       try {
         const draft=JSON.parse(sessionStorage.getItem('sa-draft'));
@@ -713,8 +769,8 @@ class Component extends DCLogic {
       ['Badminton', true], ['Pickleball', true], ['Padel', true], ['Tennis', true], ['Other', false]
     ];
     var S = [
-      { name: 'Match Coverage', off: 1200, peak: 1600, price: 'from ₹1,200 / hour', tag: '' },
-      { name: 'Coverage + Highlights', off: 1500, peak: 2000, price: 'from ₹1,500 / hour', tag: 'MOST BOOKED' },
+      { name: 'Match Coverage', off: 1600, peak: 1600, price: '₹1,600 / hour', tag: '' },
+      { name: 'Coverage + Highlights', off: 1920, peak: 2400, price: 'from ₹1,920 / hour', tag: 'MOST BOOKED' },
       { name: 'Performance Pro', off: 0, peak: 0, price: '₹4,200 / match', tag: 'COMING SOON', disabled: true }
     ];
     var isTeam = st.who !== 'org';
@@ -727,14 +783,14 @@ class Component extends DCLogic {
       var d = new Date(st.date + 'T00:00:00');
       var day = d.getDay();
       var hr = parseInt(st.time.split(':')[0], 10);
-      offPeak = day >= 1 && day <= 5 && hr < 17;
+      offPeak = day >= 1 && day <= 5 && hr < 18;
     }
     var rate = offPeak ? s.off : s.peak;
     var eff = racquet ? rate * 0.75 : rate;
-    var total = eff * h;
+    var total = Math.round(eff * h);
     var rateNote = known
-      ? (offPeak ? 'Off-peak rate applies — weekdays before 5pm.' : 'Peak rate applies — weekday evenings from 5pm and weekends.')
-      : 'Off-peak (weekdays before 5pm) from ₹1,200 / hour · Peak (evenings and weekends) ₹1,600 / hour.';
+      ? (offPeak ? 'Off-peak rate applies — weekdays before 6pm.' : 'Peak rate applies — weekday evenings 6pm to midnight and weekends.')
+      : 'Match Coverage ₹1,600 / hour · Coverage + Highlights ₹1,920 / hour off-peak (weekdays before 6pm) · ₹2,400 / hour peak (6pm to midnight & weekends).';
 
     // org
     var OT = [['School', 'School name', 'e.g. Delhi Public School, Rohini'], ['Venue / turf', 'Venue name', 'e.g. Claygrounds Arena'], ['Academy or club', 'Academy or club name', 'e.g. First Touch Football Academy'], ['Tournament organiser', 'Organisation name', 'e.g. Gurugram Pro League']];
@@ -800,7 +856,7 @@ class Component extends DCLogic {
       date: st.date,
       time: st.time,
       setDate: function (e) { self.setState({ date: e.target.value }); },
-      setTime: function (e) { self.setState({ time: e.target.value }); },
+      setTime: function (e) { self.syncTimeSlotPills(e.target.value); self.setState({ time: e.target.value }); },
       rateNote: rateNote,
       rateNoteStyle: 'display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 12px; font-size: 13px; line-height: 1.5; color: var(--soft); border: 1px solid ' + (known && !offPeak ? 'rgba(196,30,30,0.4)' : 'rgba(var(--ink),0.1)') + '; background-color: ' + (known && !offPeak ? 'rgba(196,30,30,0.06)' : 'rgba(var(--ink),0.03)'),
       rateDotStyle: 'flex-shrink: 0; width: 8px; height: 8px; border-radius: 999px; background-color: ' + (known && !offPeak ? '#C41E1E' : 'var(--subtle)'),

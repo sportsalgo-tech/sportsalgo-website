@@ -139,47 +139,49 @@ export const AppLayout: React.FC = () => {
 
       {/* ================= MAIN CONTENT WRAPPER ================= */}
       <div className="flex flex-1 flex-col min-w-0 overflow-hidden">
-        <header className="flex h-16 items-center justify-between border-b border-white/10 px-4 md:px-8 bg-dark-bg/85 backdrop-blur-md sticky top-0 z-40">
-          <div className="flex items-center gap-3 md:hidden">
-            <svg viewBox="-640 -640 1280 1280" className="h-7 w-7" aria-hidden="true">
-              <g fill="none" stroke="#C41E1E" strokeWidth="90">
-                <path d="M -292.3 -124.1 A 317.5 317.5 0 1 0 -218.6 -230.3" />
-                <path d="M 391.0 -225.7 A 451.5 451.5 0 1 0 441.6 -93.9" />
-                <path d="M -209.8 546.6 A 585.5 585.5 0 1 0 -331.6 482.5" />
-              </g>
-            </svg>
-            <span className="font-heading text-lg font-bold tracking-wider text-white">
-              SPORTSALGO
-            </span>
-          </div>
-
-          <div className="hidden md:flex items-center gap-2.5">
-            <span className={clsx('h-2 w-2 rounded-full', syncStatus.dot)} />
-            <span className="font-mono text-xs uppercase tracking-wider text-typography-muted">
-              {syncStatus.text}
-            </span>
-          </div>
-
-          <div className="flex items-center gap-2">
-            {!isOnline && (
-              <span className="inline-flex md:hidden items-center gap-1 rounded-full bg-red-500/15 border border-red-500/30 px-2.5 py-1 font-mono text-[10px] text-red-300">
-                <WifiOff className="h-3 w-3" /> Offline
+        <header className="sticky top-0 z-40 border-b border-white/10 bg-dark-bg/90 backdrop-blur-md pt-[env(safe-area-inset-top,0px)] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-8">
+          <div className="flex h-16 items-center justify-between gap-2">
+            <div className="flex min-w-0 items-center gap-3 md:hidden">
+              <svg viewBox="-640 -640 1280 1280" className="h-7 w-7 shrink-0" aria-hidden="true">
+                <g fill="none" stroke="#C41E1E" strokeWidth="90">
+                  <path d="M -292.3 -124.1 A 317.5 317.5 0 1 0 -218.6 -230.3" />
+                  <path d="M 391.0 -225.7 A 451.5 451.5 0 1 0 441.6 -93.9" />
+                  <path d="M -209.8 546.6 A 585.5 585.5 0 1 0 -331.6 482.5" />
+                </g>
+              </svg>
+              <span className="truncate font-heading text-lg font-bold tracking-wider text-white">
+                SPORTSALGO
               </span>
-            )}
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="rounded-lg border border-white/10 p-2 text-typography-muted md:hidden"
-            >
-              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </button>
+            </div>
+
+            <div className="hidden md:flex items-center gap-2.5">
+              <span className={clsx('h-2 w-2 rounded-full', syncStatus.dot)} />
+              <span className="font-mono text-xs uppercase tracking-wider text-typography-muted">
+                {syncStatus.text}
+              </span>
+            </div>
+
+            <div className="flex shrink-0 items-center gap-2">
+              {!isOnline && (
+                <span className="inline-flex md:hidden items-center gap-1 rounded-full bg-red-500/15 border border-red-500/30 px-2.5 py-1 font-mono text-[10px] text-red-300">
+                  <WifiOff className="h-3 w-3" /> Offline
+                </span>
+              )}
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                className="rounded-lg border border-white/10 p-2 text-typography-muted md:hidden"
+              >
+                {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              </button>
+            </div>
           </div>
         </header>
 
         {/* Mobile Menu Drawer */}
         {mobileMenuOpen && (
-          <div className="fixed inset-0 top-16 z-50 flex flex-col bg-dark-bg p-6 md:hidden overflow-y-auto">
+          <div className="fixed inset-x-0 bottom-0 top-[calc(4rem+env(safe-area-inset-top,0px))] z-50 flex flex-col bg-dark-bg px-6 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] md:hidden overflow-y-auto">
             <nav className="flex-1 space-y-2">
               {navItems.map((item) => {
                 const Icon = item.icon;
@@ -205,7 +207,7 @@ export const AppLayout: React.FC = () => {
               })}
             </nav>
 
-            <div className="border-t border-white/10 pt-4 pb-safe space-y-3">
+            <div className="border-t border-white/10 pt-4 space-y-3">
               <div className="px-2">
                 <p className="text-xs font-semibold text-white">{user?.displayName}</p>
                 <p className="font-mono text-[11px] text-typography-subtle">{user?.email}</p>
@@ -222,73 +224,78 @@ export const AppLayout: React.FC = () => {
           </div>
         )}
 
-        <main className="flex-1 overflow-y-auto p-4 md:p-8 pb-24 md:pb-8">
+        <main className="flex-1 overflow-y-auto p-4 md:p-8 pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] md:pb-8">
           <Outlet />
         </main>
 
         {/* Mobile Bottom Navigation Dock */}
-        <nav className="fixed bottom-0 left-0 right-0 z-40 flex h-16 items-center justify-around border-t border-white/10 bg-dark-surface1/95 backdrop-blur-xl px-1 pb-safe md:hidden">
-          <NavLink
-            to="/"
-            end
-            className={({ isActive }) =>
-              clsx(
-                'flex flex-col items-center justify-center gap-1 px-2 text-[10px] font-mono tracking-wider',
-                isActive ? 'text-brand-red font-bold' : 'text-typography-subtle'
-              )
-            }
-          >
-            <LayoutDashboard className="h-5 w-5" />
-            <span>Home</span>
-          </NavLink>
-          <NavLink
-            to="/bookings"
-            className={({ isActive }) =>
-              clsx(
-                'flex flex-col items-center justify-center gap-1 px-2 text-[10px] font-mono tracking-wider',
-                isActive ? 'text-brand-red font-bold' : 'text-typography-subtle'
-              )
-            }
-          >
-            <CalendarCheck className="h-5 w-5" />
-            <span>Bookings</span>
-          </NavLink>
-          <NavLink
-            to="/calendar"
-            className={({ isActive }) =>
-              clsx(
-                'flex flex-col items-center justify-center gap-1 px-2 text-[10px] font-mono tracking-wider',
-                isActive ? 'text-brand-red font-bold' : 'text-typography-subtle'
-              )
-            }
-          >
-            <CalendarDays className="h-5 w-5" />
-            <span>Calendar</span>
-          </NavLink>
-          <NavLink
-            to="/events"
-            className={({ isActive }) =>
-              clsx(
-                'flex flex-col items-center justify-center gap-1 px-2 text-[10px] font-mono tracking-wider',
-                isActive ? 'text-brand-red font-bold' : 'text-typography-subtle'
-              )
-            }
-          >
-            <Building2 className="h-5 w-5" />
-            <span>Venues</span>
-          </NavLink>
-          <NavLink
-            to="/enquiries"
-            className={({ isActive }) =>
-              clsx(
-                'flex flex-col items-center justify-center gap-1 px-2 text-[10px] font-mono tracking-wider',
-                isActive ? 'text-brand-red font-bold' : 'text-typography-subtle'
-              )
-            }
-          >
-            <HelpCircle className="h-5 w-5" />
-            <span>Enquiries</span>
-          </NavLink>
+        <nav
+          aria-label="Mobile Navigation"
+          className="fixed bottom-0 left-0 right-0 z-40 border-t border-white/10 bg-dark-surface1/95 backdrop-blur-xl pl-[max(0.25rem,env(safe-area-inset-left))] pr-[max(0.25rem,env(safe-area-inset-right))] sm:px-3 pb-[env(safe-area-inset-bottom,0px)] md:hidden"
+        >
+          <div className="grid h-16 w-full grid-cols-5 items-center">
+            <NavLink
+              to="/"
+              end
+              className={({ isActive }) =>
+                clsx(
+                  'flex min-w-0 flex-col items-center justify-center gap-1 px-0.5 text-[9.5px] sm:text-[10px] font-mono tracking-tight sm:tracking-wider',
+                  isActive ? 'text-brand-red font-bold' : 'text-typography-subtle'
+                )
+              }
+            >
+              <LayoutDashboard className="h-5 w-5 shrink-0" />
+              <span className="max-w-full truncate">Home</span>
+            </NavLink>
+            <NavLink
+              to="/bookings"
+              className={({ isActive }) =>
+                clsx(
+                  'flex min-w-0 flex-col items-center justify-center gap-1 px-0.5 text-[9.5px] sm:text-[10px] font-mono tracking-tight sm:tracking-wider',
+                  isActive ? 'text-brand-red font-bold' : 'text-typography-subtle'
+                )
+              }
+            >
+              <CalendarCheck className="h-5 w-5 shrink-0" />
+              <span className="max-w-full truncate">Bookings</span>
+            </NavLink>
+            <NavLink
+              to="/calendar"
+              className={({ isActive }) =>
+                clsx(
+                  'flex min-w-0 flex-col items-center justify-center gap-1 px-0.5 text-[9.5px] sm:text-[10px] font-mono tracking-tight sm:tracking-wider',
+                  isActive ? 'text-brand-red font-bold' : 'text-typography-subtle'
+                )
+              }
+            >
+              <CalendarDays className="h-5 w-5 shrink-0" />
+              <span className="max-w-full truncate">Calendar</span>
+            </NavLink>
+            <NavLink
+              to="/events"
+              className={({ isActive }) =>
+                clsx(
+                  'flex min-w-0 flex-col items-center justify-center gap-1 px-0.5 text-[9.5px] sm:text-[10px] font-mono tracking-tight sm:tracking-wider',
+                  isActive ? 'text-brand-red font-bold' : 'text-typography-subtle'
+                )
+              }
+            >
+              <Building2 className="h-5 w-5 shrink-0" />
+              <span className="max-w-full truncate">Venues</span>
+            </NavLink>
+            <NavLink
+              to="/enquiries"
+              className={({ isActive }) =>
+                clsx(
+                  'flex min-w-0 flex-col items-center justify-center gap-1 px-0.5 text-[9.5px] sm:text-[10px] font-mono tracking-tight sm:tracking-wider',
+                  isActive ? 'text-brand-red font-bold' : 'text-typography-subtle'
+                )
+              }
+            >
+              <HelpCircle className="h-5 w-5 shrink-0" />
+              <span className="max-w-full truncate">Enquiries</span>
+            </NavLink>
+          </div>
         </nav>
       </div>
 
