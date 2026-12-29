@@ -5,6 +5,7 @@ import { Smartphone, Database, Shield, Phone, LogOut } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { useNetworkStatus } from '@/hooks/useNetworkStatus';
 import { apiClient } from '@/services/apiClient';
+import { PushNotificationsCard } from '@/components/settings/PushNotificationsCard';
 
 export const SettingsPage: React.FC = () => {
   const { user, logout, isConfigured, getIdToken } = useAuth();
@@ -44,6 +45,7 @@ export const SettingsPage: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <PushNotificationsCard />
         <div className="rounded-3xl border border-white/10 bg-dark-card/90 p-6 space-y-4">
           <div className="flex items-center gap-2.5 text-brand-red">
             <Shield className="h-5 w-5" />

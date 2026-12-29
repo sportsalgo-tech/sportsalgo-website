@@ -207,4 +207,55 @@ export const apiClient = {
       body: JSON.stringify(payload),
     });
   },
+
+  getPushPublicKey(token: string | null): Promise<{
+    enabled: boolean;
+    configured: boolean;
+    publicKey: string | null;
+  }> {
+    return requestJson('/push/public-key', token);
+  },
+
+  getPushStatus(
+    token: string | null,
+    endpoint?: string
+  ): Promise<{
+    enabled: boolean;
+    configured: boolean;
+    registered: boolean;
+    activeDeviceCount: number;
+    lastAcceptedAt: string | null;
+  }> {
+    const qs = endpoint ? `?endpoint=${encodeURIComponent(endpoint)}` : '';
+    return requestJson(`/push/status${qs}`, token);
+  },
+
+  subscribePush(
+    token: string | null,
+    payload: {
+      endpoint: string;
+      keys: { p256dh: string; auth: string };
+      expirationTime?: number | null;
+      deviceLabel?: string;
+    }
+  ): Promise<{ subscription: Record<string, unknown> }> {
+    return requestJson('/push/subscribe', token, {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  unsubscribePush(token: string | null, endpoint?: string): Promise<{ deactivated: boolean }> {
+    return requestJson('/push/subscribe', token, {
+      method: 'DELETE',
+      body: JSON.stringify(endpoint ? { endpoint } : {}),
+    });
+  },
+
+  sendTestPush(token: string | null, endpoint: string): Promise<{ accepted: boolean; statusCode: number }> {
+    return requestJson('/push/test', token, {
+      method: 'POST',
+      body: JSON.stringify({ endpoint }),
+    });
+  },
 };

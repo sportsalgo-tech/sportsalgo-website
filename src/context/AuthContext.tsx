@@ -83,6 +83,26 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return false;
   };
   const logout = async () => {
+    try {
+      const token = await getIdToken();
+      if (token && 'serviceWorker' in navigator && 'PushManager' in window) {
+        const reg = await navigator.serviceWorker.getRegistration('/admin/');
+        const sub = await reg?.pushManager.getSubscription();
+        if (sub?.endpoint) {
+          await fetch('/api/admin/push/subscribe', {
+            method: 'DELETE',
+            headers: {
+              Authorization: 'Bearer ' + token,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ endpoint: sub.endpoint }),
+          }).catch(() => {});
+          await sub.unsubscribe().catch(() => {});
+        }
+      }
+    } catch {
+      // Best-effort device cleanup on logout
+    }
     setUser(null);
     queryClient.clear();
     if (typeof window.SA?.logout === 'function') {

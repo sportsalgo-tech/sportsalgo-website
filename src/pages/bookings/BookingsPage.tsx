@@ -1,4 +1,5 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { ApiError } from '@/services/apiClient';
 import { useAdminSnapshot } from '@/hooks/useAdminSnapshot';
 import { BOOKING_STATUSES, BookingRecord, BookingStatus } from '@/types';
@@ -23,6 +24,7 @@ export const BookingsPage: React.FC = () => {
   const [selectedService, setSelectedService] = useState<string>('All');
   const [dateFilter, setDateFilter] = useState<string>('');
   const [searchQuery, setSearchQuery] = useState('');
+  const [searchParams, setSearchParams] = useSearchParams();
   const [selectedBooking, setSelectedBooking] = useState<BookingRecord | null>(null);
 
   const {
@@ -36,6 +38,17 @@ export const BookingsPage: React.FC = () => {
   } = useAdminSnapshot();
 
   const bookings = useMemo(() => snapshot?.bookings ?? [], [snapshot]);
+
+  useEffect(() => {
+    const refParam = searchParams.get('ref');
+    if (refParam && bookings.length) {
+      const match = bookings.find((b) => b.ref === refParam);
+      if (match) {
+        setSelectedBooking(match);
+        setSearchParams({}, { replace: true });
+      }
+    }
+  }, [bookings, searchParams, setSearchParams]);
 
   const sportsList = useMemo(() => {
     const set = new Set<string>();

@@ -99,6 +99,8 @@ function verifyOutputs() {
     'RAZORPAY_WEBHOOK_SECRET',
     'RESEND_API_KEY',
     'BUNNY_TOKEN_KEY',
+    'VAPID_PRIVATE_KEY',
+    'PUSH_DISPATCH_SECRET',
   ];
 
   const siteConfigText = fs.readFileSync(path.join(ROOT, 'site/site-config.js'), 'utf8');
@@ -125,7 +127,7 @@ function verifyOutputs() {
 
   const privateValues = [];
   const sensitive =
-    /^(SUPABASE_SECRET_KEY|SUPABASE_SERVICE_ROLE_KEY|BUNNY_TOKEN_KEY|RESEND_API_KEY|RAZORPAY_KEY_SECRET|RAZORPAY_WEBHOOK_SECRET|FIREBASE_PRIVATE_KEY|APPS_SCRIPT_ADMIN_SECRET)$/;
+    /^(SUPABASE_SECRET_KEY|SUPABASE_SERVICE_ROLE_KEY|BUNNY_TOKEN_KEY|RESEND_API_KEY|RAZORPAY_KEY_SECRET|RAZORPAY_WEBHOOK_SECRET|FIREBASE_PRIVATE_KEY|APPS_SCRIPT_ADMIN_SECRET|VAPID_PRIVATE_KEY|PUSH_DISPATCH_SECRET)$/;
   for (const name of ['.env', '.env.local']) {
     if (!fs.existsSync(name)) continue;
     for (const line of fs.readFileSync(name, 'utf8').split(/\r?\n/)) {

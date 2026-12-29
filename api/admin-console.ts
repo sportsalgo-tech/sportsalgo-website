@@ -8,6 +8,7 @@ import eventsHandler from '../server/admin/events.js';
 import enquiriesHandler from '../server/admin/enquiries.js';
 import videosHandler from '../server/admin/videos.js';
 import liveHandler from '../server/admin/live.js';
+import pushHandler from '../server/admin/push.js';
 import { sendJson, setNoCacheJsonHeaders } from '../server/http/apiHelpers.js';
 
 type RouteHandler = (req: IncomingMessage, res: ServerResponse) => Promise<void>;
@@ -22,6 +23,11 @@ const ROUTES: Record<string, RouteHandler> = {
   enquiries: enquiriesHandler,
   videos: videosHandler,
   live: liveHandler,
+  'push/public-key': pushHandler,
+  'push/status': pushHandler,
+  'push/subscribe': pushHandler,
+  'push/test': pushHandler,
+  'push/dispatch': pushHandler,
 };
 
 function resolveRoute(req: IncomingMessage): string | null {
@@ -29,9 +35,10 @@ function resolveRoute(req: IncomingMessage): string | null {
   const qRoute = url.searchParams.get('route');
   if (qRoute && Object.prototype.hasOwnProperty.call(ROUTES, qRoute)) return qRoute;
 
-  const match = /^\/api\/admin\/(health|auth\/verify|snapshot|dashboard|bookings|events|enquiries|videos|live)\/?$/.exec(
-    url.pathname
-  );
+  const match =
+    /^\/api\/admin\/(health|auth\/verify|snapshot|dashboard|bookings|events|enquiries|videos|live|push\/(?:public-key|status|subscribe|test|dispatch))\/?$/.exec(
+      url.pathname
+    );
   return match ? match[1] : null;
 }
 
