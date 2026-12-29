@@ -208,25 +208,55 @@
       throw err('session_error', 'Could not restore your session. Please retry.');
     return data.session;
   }
+  var _meInFlight = null;
+  var _meCache = null;
+  var _meGen = 0;
+
+  function clearMeCache() {
+    _meGen++;
+    _meInFlight = null;
+    _meCache = null;
+  }
+
   function api(path, opts) {
     if (!/^\/api\/[a-z-]+(?:\?|$)/.test(path)) throw err('invalid_path');
     opts = opts || {};
     if (!sb)
       return Promise.reject(err('not_configured', 'Accounts are not switched on yet.'));
+    var timeoutMs = Number(opts.timeoutMs) > 0 ? Number(opts.timeoutMs) : 12000;
     return (path === '/api/contact' ? Promise.resolve(null) : getSession())
       .then(function (session) {
         var headers = { 'Content-Type': 'application/json' };
         if (session) headers.Authorization = 'Bearer ' + session.access_token;
+        var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        var timer = ctrl
+          ? setTimeout(function () {
+              ctrl.abort();
+            }, timeoutMs)
+          : null;
         return fetch(path, {
           method: opts.method || 'GET',
           headers: headers,
           body: opts.body ? JSON.stringify(opts.body) : undefined,
-        });
+          signal: ctrl ? ctrl.signal : undefined,
+        })
+          .catch(function (fetchErr) {
+            if (fetchErr && fetchErr.name === 'AbortError') {
+              throw err('timeout', 'Request timed out. Please check your connection and try again.');
+            }
+            throw err('network_error', 'Network error. Please check your connection and try again.');
+          })
+          .finally(function () {
+            if (timer) clearTimeout(timer);
+          });
       })
       .then(function (r) {
-        return r.json().then(function (j) {
+        return r.json().catch(function () {
+          return {};
+        }).then(function (j) {
           if (!r.ok) {
             if (r.status === 401) {
+              clearMeCache();
               if (isProtectedRoute(location.pathname)) {
                 window.dispatchEvent(new Event('sa-reauth'));
                 location.replace(buildLoginUrl(getCurrentReturnPath()));
@@ -237,19 +267,51 @@
               j.message || 'Something went wrong. Please try again.'
             );
           }
+          if (path === '/api/me' && (opts.method || 'GET').toUpperCase() === 'POST') {
+            clearMeCache();
+          }
           return j;
         });
       });
   }
 
-  async function profile() {
-    if (!(await getSession())) return null;
-    return (await api('/api/me')).profile;
+  async function fetchMe(force) {
+    const session = await getSession();
+    if (!session) {
+      clearMeCache();
+      return null;
+    }
+    const uid = session.user && session.user.id;
+    if (!force && _meCache && _meCache.uid === uid && _meCache.expires > Date.now()) {
+      return _meCache.data;
+    }
+    if (!force && _meInFlight && _meInFlight.uid === uid) {
+      return _meInFlight.promise;
+    }
+    const gen = _meGen;
+    const promise = api('/api/me')
+      .then(function (data) {
+        if (gen === _meGen) {
+          _meCache = { uid: uid, data: data, expires: Date.now() + 15000 };
+        }
+        return data;
+      })
+      .finally(function () {
+        if (_meInFlight && _meInFlight.promise === promise) _meInFlight = null;
+      });
+    _meInFlight = { uid: uid, promise: promise };
+    return promise;
+  }
+
+  async function profile(force) {
+    const data = await fetchMe(force);
+    return data ? data.profile : null;
   }
   const complete = (p) =>
     p && p.name && validEmail(p.email) && /^\+[1-9]\d{7,14}$/.test(p.phone);
   async function logout(opts) {
     signingOut = true;
+    clearMeCache();
     sessionStorage.removeItem('sa-return');
     sessionStorage.removeItem('sa-draft');
     if (sb) {
@@ -265,11 +327,13 @@
     const session = await getSession().catch(() => null);
     if (session) {
       try {
-        const p = await profile();
-        if (complete(p)) return { session, profile: p };
+        const me = await fetchMe(!!opts.force);
+        const p = me && me.profile;
+        if (complete(p)) return { session, profile: p, me };
       } catch (e) {
-        toast('Account unavailable. Refresh to retry.');
-        return null;
+        const msg = (e && e.message) || 'Account unavailable. Refresh to retry.';
+        toast(msg);
+        return opts.returnError ? { error: msg } : null;
       }
     }
     if (opts.redirectOnUnauth !== false) location.replace(buildLoginUrl(opts.redirect));
@@ -281,6 +345,7 @@
     sb.auth.onAuthStateChange((event, session) => {
       const next = session?.user?.id || null;
       if (identity && identity !== next) {
+        clearMeCache();
         if (location.pathname === '/admin' || location.pathname.startsWith('/admin/') || isProtectedRoute() || location.pathname === '/login') {
           if (!next && !signingOut) window.dispatchEvent(new Event('sa-reauth'));
           document.body?.replaceChildren();
