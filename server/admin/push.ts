@@ -1,10 +1,17 @@
 import crypto from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { createRequire } from 'node:module';
+import 'web-push';
 import { requireAdmin, database } from '../auth/admin.js';
 import { readJsonBody, sendJson, setNoCacheJsonHeaders } from '../http/apiHelpers.js';
 
-const push = createRequire(import.meta.url)('../v4/_lib/push.js');
+let _pushModule: ReturnType<NodeRequire> | null = null;
+function getPush() {
+  if (!_pushModule) {
+    _pushModule = createRequire(import.meta.url)('../v4/_lib/push.js');
+  }
+  return _pushModule;
+}
 
 function timingSafeMatch(a: string, b: string): boolean {
   const x = Buffer.from(a, 'utf8');
@@ -36,7 +43,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
       if (!admin) return;
     }
     try {
-      const result = await push.dispatchDueEvents(database(), { limit: 10 });
+      const result = await getPush().dispatchDueEvents(database(), { limit: 10 });
       sendJson(res, 200, { success: true, data: result });
     } catch (err) {
       sendJson(res, 500, {
@@ -57,7 +64,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
         sendJson(res, 405, { success: false, error: 'Method Not Allowed' });
         return;
       }
-      const cfg = push.getPushConfig();
+      const cfg = getPush().getPushConfig();
       sendJson(res, 200, {
         success: true,
         data: { enabled: cfg.enabled, configured: cfg.configured, publicKey: cfg.publicKey },
@@ -71,7 +78,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
         return;
       }
       const endpoint = url.searchParams.get('endpoint') || '';
-      const status = await push.getDeviceStatus(db, admin.uid, endpoint);
+      const status = await getPush().getDeviceStatus(db, admin.uid, endpoint);
       sendJson(res, 200, { success: true, data: status });
       return;
     }
@@ -79,14 +86,14 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     if (subRoute === 'subscribe') {
       if (req.method === 'POST') {
         const body = (await readJsonBody(req)) as Record<string, unknown>;
-        const sub = await push.registerSubscription(db, admin.uid, body);
+        const sub = await getPush().registerSubscription(db, admin.uid, body);
         sendJson(res, 200, { success: true, data: { subscription: sub } });
         return;
       }
       if (req.method === 'DELETE') {
         const body = (await readJsonBody(req).catch(() => ({}))) as Record<string, unknown>;
         const endpoint = body?.endpoint ? String(body.endpoint) : url.searchParams.get('endpoint') || '';
-        const out = await push.deactivateSubscription(db, admin.uid, endpoint || null);
+        const out = await getPush().deactivateSubscription(db, admin.uid, endpoint || null);
         sendJson(res, 200, { success: true, data: out });
         return;
       }
@@ -100,7 +107,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
         return;
       }
       const body = (await readJsonBody(req)) as Record<string, unknown>;
-      const out = await push.sendTestNotification(db, admin.uid, String(body?.endpoint || ''));
+      const out = await getPush().sendTestNotification(db, admin.uid, String(body?.endpoint || ''));
       sendJson(res, 200, { success: true, data: out });
       return;
     }

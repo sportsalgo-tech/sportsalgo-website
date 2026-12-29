@@ -1,6 +1,12 @@
 'use strict';
 
-const webpush = require('web-push');
+let _webpush = null;
+function getWebPush() {
+  if (!_webpush) {
+    _webpush = require('web-push');
+  }
+  return _webpush;
+}
 
 const MAX_ATTEMPTS = 5;
 const TEST_COOLDOWN_MS = 15000;
@@ -110,7 +116,7 @@ async function sendWebPush(subscription, payloadObj, cfg) {
   if (_senderOverride) {
     return _senderOverride(subscription, payload, cfg);
   }
-  return webpush.sendNotification(
+  return getWebPush().sendNotification(
     {
       endpoint: subscription.endpoint,
       keys: { p256dh: subscription.p256dh, auth: subscription.auth },
