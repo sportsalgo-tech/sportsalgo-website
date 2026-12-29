@@ -152,10 +152,19 @@ module.exports = handler(['GET', 'POST'], async (req) => {
   delete b.internal_note;
 
   const profile = Object.assign({}, me.profile, { name, email, team: s(body.team, 80) || me.profile.team, whatsapp_ok: body.whatsapp_ok === true });
+  const dispatchTask = push.dispatchDueEvents(D, { limit: 5 }).catch((err) => {
+    console.warn('[push] booking dispatch warning:', err?.message || 'failed');
+  });
+  try {
+    const reqCtx = globalThis[Symbol.for('@vercel/request-context')]?.get?.();
+    if (reqCtx && typeof reqCtx.waitUntil === 'function') {
+      reqCtx.waitUntil(dispatchTask);
+    }
+  } catch {
+    // Non-Vercel runtime: bounded wait + durable outbox handles recovery
+  }
   const pushPromise = Promise.race([
-    push.dispatchDueEvents(D, { limit: 5 }).catch((err) => {
-      console.warn('[push] booking dispatch warning:', err?.message || 'failed');
-    }),
+    dispatchTask,
     new Promise((resolve) => setTimeout(resolve, 1500)),
   ]);
   await Promise.all([

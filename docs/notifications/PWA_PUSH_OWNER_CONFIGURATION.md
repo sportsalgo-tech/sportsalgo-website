@@ -17,7 +17,19 @@ Generate keys once (`npx web-push generate-vapid-keys`) and set in **Vercel → 
 - `VAPID_SUBJECT=mailto:admin@sportsalgo.in` (Server)
 - `PUSH_DISPATCH_SECRET=<random-secret>` (Server-only)
 
-## 3. Physical-Device Acceptance Checklist
+## 3. Operational Retry Scheduler & Hosting Limitations
+- **Immediate Post-Response Dispatch:** `POST /api/bookings` invokes `ctx.waitUntil(dispatchTask)` (when running on Vercel's `@vercel/request-context`) alongside a `1500ms` bounded `Promise.race` so customer response latency stays low while unfinished push requests continue after the HTTP response is sent.
+- **Durable Outbox Recovery:** Any event interrupted before completion keeps `status = 'processing'` with a 60-second `lease_expires_at`, and failed/rate-limited deliveries are scheduled with exponential backoff + jitter (`status = 'partial'`).
+- **Retry Endpoint (`POST /api/admin/push/dispatch`):**
+  - Protected by `Authorization: Bearer <PUSH_DISPATCH_SECRET>` (constant-time comparison; **never** pass `PUSH_DISPATCH_SECRET` in a URL query parameter) or an authenticated admin JWT.
+  - Because **Vercel Hobby** limits cron jobs to once per day and **Supabase Free** does not guarantee `pg_cron`/`pg_net` availability, configure an authenticated external scheduler (e.g., GitHub Actions scheduled workflow every 5–15 minutes or a trusted cron runner) to call:
+    ```bash
+    curl -X POST https://<your-preview-or-prod-host>/api/admin/push/dispatch \
+      -H "Authorization: Bearer $PUSH_DISPATCH_SECRET"
+    ```
+  - **Limitation:** Without an external 5–15 minute scheduler (or Vercel Pro cron), retries for transient `429`/`5xx` provider failures only run when the next booking arrives or when an admin manually invokes `/api/admin/push/dispatch`.
+
+## 4. Physical-Device Acceptance Checklist
 - [ ] **Scenario A (Single Admin — Android Chrome PWA):** Install `/admin/`, enable notifications in Settings, send test notification, lock phone, submit booking from another device, tap notification → opens `/admin/bookings?ref=SA-...`.
 - [ ] **Scenario B (3 Admins):** Register all 3 approved admin devices; submit 1 booking → verify 1 `notification_events` row, 3 `notification_deliveries` rows, and receipt on all 3 devices.
 - [ ] **Scenario C (Failure & Lifecycle):** Test permission denied, logout deactivation, revoked admin exclusion, and missing VAPID fallback.
