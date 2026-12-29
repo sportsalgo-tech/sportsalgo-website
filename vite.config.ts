@@ -157,6 +157,11 @@ function integratedDevPlugin(rootDir: string): Plugin {
             '/api/admin/enquiries': '/server/admin/enquiries.ts',
             '/api/admin/videos': '/server/admin/videos.ts',
             '/api/admin/live': '/server/admin/live.ts',
+            '/api/admin/push/public-key': '/server/admin/push.ts',
+            '/api/admin/push/status': '/server/admin/push.ts',
+            '/api/admin/push/subscribe': '/server/admin/push.ts',
+            '/api/admin/push/test': '/server/admin/push.ts',
+            '/api/admin/push/dispatch': '/server/admin/push.ts',
           };
 
           const target = routeMap[pathname];

@@ -3,6 +3,7 @@
 // GET  /api/bookings?ref=SA-…  → one booking with its payments, videos, and active live stream
 const C = require('./_lib/core');
 const { isStreamCurrentlyLive, validateLiveStreamUrl } = require('./_lib/media');
+const push = require('./_lib/push');
 const { handler, getUser, db, httpError, readJson, sendEmail, adminInbox, emails } = C;
 
 const s = (v, n) => String(v == null ? '' : v).trim().slice(0, n || 200);
@@ -151,9 +152,16 @@ module.exports = handler(['GET', 'POST'], async (req) => {
   delete b.internal_note;
 
   const profile = Object.assign({}, me.profile, { name, email, team: s(body.team, 80) || me.profile.team, whatsapp_ok: body.whatsapp_ok === true });
+  const pushPromise = Promise.race([
+    push.dispatchDueEvents(D, { limit: 5 }).catch((err) => {
+      console.warn('[push] booking dispatch warning:', err?.message || 'failed');
+    }),
+    new Promise((resolve) => setTimeout(resolve, 1500)),
+  ]);
   await Promise.all([
     sendEmail(adminInbox(), emails.adminNewBooking(b, profile)),
-    sendEmail(email, emails.bookingReceived(b, profile))
+    sendEmail(email, emails.bookingReceived(b, profile)),
+    pushPromise,
   ]);
   return { ref: b.ref, booking: b };
 });

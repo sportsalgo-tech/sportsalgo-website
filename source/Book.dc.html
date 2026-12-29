@@ -334,9 +334,9 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted)">
 <span id="hours-label">Hours of play *</span>
 <div role="group" aria-labelledby="hours-label" style="min-height: 50px; display: flex; align-items: center; justify-content: space-between; border: 1px solid rgba(var(--ink),0.12); border-radius: 12px; background-color: var(--field); padding: 0 4px">
-<button class="sa-step" type="button" onClick="{{less}}" aria-label="One hour less" style="width: 44px; height: 42px; border: 1px solid transparent; border-radius: 10px; background: none; color: var(--fg); font-size: 20px; cursor: pointer">−</button>
+<button class="sa-step" type="button" onClick="{{less}}" aria-label="Half an hour less" style="width: 44px; height: 42px; border: 1px solid transparent; border-radius: 10px; background: none; color: var(--fg); font-size: 20px; cursor: pointer">−</button>
 <span style="font-size: 15px; color: var(--fg)" aria-live="polite">{{hoursLabel}}</span>
-<button class="sa-step" type="button" onClick="{{more}}" aria-label="One hour more" style="width: 44px; height: 42px; border: 1px solid transparent; border-radius: 10px; background: none; color: var(--fg); font-size: 20px; cursor: pointer">+</button>
+<button class="sa-step" type="button" onClick="{{more}}" aria-label="Half an hour more" style="width: 44px; height: 42px; border: 1px solid transparent; border-radius: 10px; background: none; color: var(--fg); font-size: 20px; cursor: pointer">+</button>
 </div>
 </div>
 </div>
@@ -731,7 +731,7 @@ class Component extends DCLogic {
     }
     var rate = offPeak ? s.off : s.peak;
     var eff = racquet ? rate * 0.75 : rate;
-    var total = eff * h;
+    var total = Math.round(eff * h);
     var rateNote = known
       ? (offPeak ? 'Off-peak rate applies — weekdays before 5pm.' : 'Peak rate applies — weekday evenings from 5pm and weekends.')
       : 'Off-peak (weekdays before 5pm) from ₹1,200 / hour · Peak (evenings and weekends) ₹1,600 / hour.';
@@ -814,8 +814,8 @@ class Component extends DCLogic {
       totalLabel: fmt(total),
       advanceLabel: fmt(Math.round(total / 2)),
       balanceLabel: fmt(total - Math.round(total / 2)),
-      less: function () { self.setState({ hours: Math.max(1, h - 1) }); },
-      more: function () { self.setState({ hours: Math.min(8, h + 1) }); },
+      less: function () { self.setState({ hours: Math.max(1, Math.round((h - 0.5) * 10) / 10) }); },
+      more: function () { self.setState({ hours: Math.min(8, Math.round((h + 0.5) * 10) / 10) }); },
       submit: function (e) {
         if (e && e.preventDefault) { e.preventDefault(); }
         if (acct && !st.acct) { needAccount('team'); return; }
@@ -906,8 +906,8 @@ class Component extends DCLogic {
           moreLabel: 'More hours on day ' + (i + 1),
           removeLabel: 'Remove day ' + (i + 1),
           setDate: function (e) { updateRow(r.id, { date: e.target.value }); },
-          less: function () { updateRow(r.id, { hours: Math.max(1, r.hours - 1) }); },
-          more: function () { updateRow(r.id, { hours: Math.min(12, r.hours + 1) }); },
+          less: function () { updateRow(r.id, { hours: Math.max(1, Math.round((r.hours - 0.5) * 10) / 10) }); },
+          more: function () { updateRow(r.id, { hours: Math.min(12, Math.round((r.hours + 0.5) * 10) / 10) }); },
           remove: function () { if (st.rows.length > 1) { self.setState({ rows: st.rows.filter(function (x) { return x.id !== r.id; }) }); } }
         };
       }),

@@ -139,10 +139,10 @@ function validateLiveStreamUrl(provider, rawUrl) {
     return {
       ok: true,
       normalizedUrl: safeUrl,
-      embedUrl: safeUrl,
+      embedUrl: null,
       watchUrl: safeUrl,
       thumbnailUrl: null,
-      embedMode: 'xbotgo_frame_with_fallback',
+      embedMode: 'external_only',
     };
   }
 

@@ -94,8 +94,13 @@ module.exports = function fakeSupabase(connectionString, tokens) {
     from: (t) => new Builder(pool, t),
     async rpc(fn, args) {
       const keys = Object.keys(args);
+      const callExpr = `public.${q(fn)}(${keys.map((k, i) => q(k) + ' => $' + (i + 1)).join(', ')})`;
       try {
-        const r = await pool.query(`select public.${q(fn)}(${keys.map((k, i) => q(k) + ' => $' + (i + 1)).join(', ')}) as v`, keys.map((k) => args[k]));
+        if (fn === 'claim_due_notification_events') {
+          const r = await pool.query(`select * from ${callExpr}`, keys.map((k) => args[k]));
+          return { data: r.rows.map(fix), error: null };
+        }
+        const r = await pool.query(`select ${callExpr} as v`, keys.map((k) => args[k]));
         return { data: r.rows[0].v, error: null };
       } catch (e) { return { data: null, error: { code: e.code, message: e.message } }; }
     },
