@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Live · SportsAlgo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0D;--bg-rgb:10,10,13;--bg2:#0D0D11;--bg3:#08080B;--field:#111116;--card:#0F0F14;--fg:#FFFFFF;--ink:255,255,255;--muted:#B4B4BC;--subtle:#9A9AA3;--soft:#D6D6DC;--faint:#6F6F78;--faint2:#55555E;color-scheme:dark}
+[data-theme="light"]{--bg:#FFFFFF;--bg-rgb:255,255,255;--bg2:#F6F6F7;--bg3:#F1F1F3;--field:#F6F6F8;--card:#FAFAFB;--fg:#111111;--ink:17,17,17;--muted:#4A4A52;--subtle:#5C5C64;--soft:#2B2B31;--faint:#74747C;--faint2:#9A9AA2;color-scheme:light}
+html,body{background:var(--bg)}
+body{margin:0}
+a{color:var(--fg)}
+.sa-grid{background-image:linear-gradient(rgba(var(--ink),.035) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--ink),.035) 1px,transparent 1px);background-size:64px 64px}
+.sa-wrap{max-width:1240px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.sa-mono{font-family:'JetBrains Mono',monospace;letter-spacing:.16em;font-size:11px;color:var(--subtle)}
+.sa-h{margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;line-height:.95}
+.sa-red{color:#C41E1E}
+.sa-card{border:1px solid rgba(var(--ink),.1);border-radius:20px;background-color:var(--card);padding:24px;box-sizing:border-box;min-width:0}
+.sa-b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-decoration:none;cursor:pointer;box-sizing:border-box;white-space:nowrap;transition:background-color .2s,border-color .2s}
+.sa-b-red{border:0;background-color:#C41E1E;color:#FFFFFF}
+.sa-b-red:hover{background-color:#A81919;color:#FFFFFF}
+.sa-b-line{border:1px solid rgba(var(--ink),.22);background:none;color:var(--fg)}
+.sa-b-wa{border:1px solid #25D366;background:none;color:var(--fg)}
+.sa-b-sm{min-height:38px;padding:0 14px;font-size:10px}
+.sa-player{position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background-color:#000;border:1px solid rgba(var(--ink),.12)}
+.sa-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.sa-livepill{display:inline-flex;align-items:center;gap:7px;padding:4px 11px;border-radius:999px;background-color:rgba(196,30,30,.15);border:1px solid rgba(196,30,30,.45);color:#fff;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em}
+.sa-livepill i{width:7px;height:7px;border-radius:999px;background-color:#C41E1E}
+.sa-lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:18px}
+@media (max-width:640px){.sa-card{padding:18px}}
+/* ---- replay cinema ---- */
+.tv *{box-sizing:border-box}.tv [hidden]{display:none!important}
+.tv a:focus-visible,.tv button:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:8px}
+.tv-stage{position:relative;background:#050507;color:#fff;overflow:hidden;isolation:isolate}
+.tv-glow{position:absolute;inset:-12%;z-index:-1;background-size:cover;background-position:center;filter:blur(70px) saturate(1.35) brightness(.5);opacity:0;transition:opacity 1.2s}
+.tv-glow.on{opacity:1}
+.tv-stage::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,5,7,.25),rgba(5,5,7,.1) 55%,#050507)}
+.tv-in{max-width:1560px;margin:0 auto;padding:36px 40px 34px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:stretch}
+.tv-screen{position:relative;width:100%;max-width:calc((100svh - 240px)*16/9);min-width:min(100%,560px);justify-self:end;align-self:start;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+.tv-screen iframe,.tv-screen video,.tv-screen .ph{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;display:block}
+.tv-say{display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-width:0}
+.tv-now{display:flex;align-items:center;gap:9px;font:600 14px Inter,sans-serif;margin:0}
+.tv-now i{width:9px;height:9px;border-radius:9px;background:#E5383B;animation:tvb 1.6s ease-in-out infinite}
+@keyframes tvb{50%{opacity:.25}}
+.tv-say h1,.tv-say h2{margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;text-wrap:balance}
+.tv-say h1{font-size:26px;line-height:1;margin-bottom:auto;padding-bottom:26px}
+.tv-say h2{font-size:clamp(40px,4.2vw,68px);line-height:.92}
+.tv-say p{margin:0;font-size:15px;line-height:1.55;color:rgba(255,255,255,.76)}
+.tv-ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tv-ctl button,.tv-ctl a{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 18px;border-radius:99px;border:0;background:rgba(255,255,255,.14);color:#fff;font:600 14px Inter,sans-serif;text-decoration:none;cursor:pointer;transition:background-color .2s}
+.tv-ctl button:hover,.tv-ctl a:hover{background:rgba(255,255,255,.26);color:#fff}
+.tv-ctl .hot{background:#C41E1E}.tv-ctl .hot:hover{background:#A81919}
+.tv-strip{max-width:1560px;margin:0 auto;padding:0 40px 30px;display:flex;gap:10px;overflow-x:auto;scrollbar-width:none}
+.tv-strip button{flex:1 0 150px;min-width:0;padding:10px 0 0;border:0;border-top:3px solid rgba(255,255,255,.22);background:none;color:rgba(255,255,255,.66);font:500 13px/1.35 Inter,sans-serif;text-align:left;cursor:pointer;transition:color .2s,border-color .2s}
+.tv-strip button:hover{color:#fff;border-color:rgba(255,255,255,.55)}
+.tv-strip button[aria-current="true"]{color:#fff;font-weight:600;border-color:#C41E1E}
+.tv-rows{padding:64px 0 24px;display:flex;flex-direction:column;gap:60px}
+.tv-rh{max-width:1560px;margin:0 auto 18px;padding:0 40px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;width:100%}
+.tv-rh h2{margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(30px,3vw,42px);line-height:1}
+.tv-rh p{margin:6px 0 0;font-size:15px;line-height:1.5;color:var(--subtle)}
+.tv-ar{display:flex;gap:6px;flex:none}
+.tv-ar button{width:44px;height:44px;border-radius:99px;border:1px solid rgba(var(--ink),.2);background:none;color:var(--fg);cursor:pointer;display:grid;place-items:center}
+.tv-ar button:hover{border-color:rgba(var(--ink),.6)}
+.tv-row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:4px max(40px,calc((100vw - 1560px)/2 + 40px));scroll-padding-left:max(40px,calc((100vw - 1560px)/2 + 40px))}
+.tv-row::-webkit-scrollbar,.tv-strip::-webkit-scrollbar{display:none}
+.tv-c{flex:none;width:300px;scroll-snap-align:start;color:var(--fg);text-decoration:none}
+.tv-row.big .tv-c{width:min(440px,82vw)}
+.tv-p{position:relative;display:block;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#15151B}
+.tv-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.tv-p img.on{opacity:1}
+.tv-c b{display:block;margin-top:12px;font-size:16px;font-weight:600;line-height:1.3}
+.tv-row.big .tv-c b{font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:28px;line-height:1}
+.tv-c span.m{display:block;margin-top:5px;font-size:14px;line-height:1.4;color:var(--subtle)}
+.tv-p::after{content:"";position:absolute;inset:0;border-radius:8px;box-shadow:inset 0 0 0 0 #C41E1E;transition:box-shadow .2s}
+.tv-c:hover .tv-p::after,.tv-c[aria-current="true"] .tv-p::after{box-shadow:inset 0 0 0 3px #C41E1E}
+.tv-c[aria-current="true"] span.m::before{content:"Playing now · ";color:#E5383B;font-weight:600}
+.tv-end{max-width:1560px;margin:56px auto 0;padding:44px 40px 96px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.tv-end h2{margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(36px,4.4vw,62px);line-height:.95}
+.tv-end div{display:flex;flex-wrap:wrap;gap:10px}
+.sa-livepill{color:var(--fg)}
+@media (max-width:1050px){
+.tv-in{grid-template-columns:minmax(0,1fr);gap:22px;padding:0 0 24px}
+.tv-screen{max-width:none;border-radius:0;justify-self:stretch;min-width:0}
+.tv-say{padding:0 20px}.tv-say h1{padding-bottom:4px}
+.tv-strip{padding:0 20px 24px}
+.tv-rh,.tv-end{padding-left:20px;padding-right:20px}
+.tv-row{padding-left:20px;padding-right:20px;scroll-padding-left:20px}
+.tv-rows{padding-top:44px;gap:46px}
+}
+@media (max-width:640px){
+.tv-ar{display:none}.tv-c{width:240px}
+.tv-ctl{width:100%}.tv-ctl button,.tv-ctl a{flex:1 1 auto;justify-content:center;padding:0 14px}
+.tv-end{padding-top:20px;padding-bottom:64px}.tv-end div,.tv-end .sa-b{width:100%}
+}
+@media (prefers-reduced-motion:reduce){.tv *{transition:none!important;animation:none!important}}
+</style>
+</helmet>
+<div style="background-color: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif; min-height: 100vh">
+<dc-import name="Nav" active="live" hint-size="100%,76px"></dc-import>
+<main>
+<sc-if value="{{showTop}}" hint-placeholder-val="{{ false }}">
+<div class="sa-wrap" style="padding-top: 36px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 28px">
+
+<sc-if value="{{hasSelected}}" hint-placeholder-val="{{ false }}">
+<div class="sa-card" style="display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+<span class="sa-livepill"><i aria-hidden="true"></i>{{sel.statusLabel}}</span>
+<span class="sa-mono">{{sel.providerLabel}}</span>
+</div>
+<a class="sa-mono" href="Live.dc.html" style="text-decoration: none">ALL BROADCASTS →</a>
+</div>
+<div>
+<h2 class="sa-h" style="font-size: clamp(28px, 4vw, 44px)">{{sel.title}}</h2>
+<p style="margin: 8px 0 0; font-size: 14px; color: var(--muted)">{{sel.meta}}</p>
+</div>
+
+<sc-if value="{{sel.needLogin}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 24px; border-radius: 16px; border: 1px solid rgba(var(--ink),.12); display: flex; flex-direction: column; gap: 14px; align-items: flex-start">
+<p style="margin: 0; color: var(--muted)">Log in or create a free SportsAlgo account to watch this match live, right here on SportsAlgo.</p>
+<div style="display: flex; gap: 10px; flex-wrap: wrap"><button class="sa-b sa-b-red" type="button" onClick="{{doLogin}}">LOG IN →</button><button class="sa-b sa-b-line" type="button" onClick="{{doSignup}}">SIGN UP</button></div>
+</div>
+</sc-if>
+
+<sc-if value="{{sel.isRestricted}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 24px; border-radius: 16px; border: 1px solid rgba(196,30,30,.4); display: flex; flex-direction: column; gap: 10px">
+<strong style="font-size: 16px">This stream is private</strong>
+<p style="margin: 0; color: var(--muted)">Only the account that booked this match, or people who entered the league or venue's access code in My account, can watch it. Log in with that account, or add your access code under My account → Videos.</p>
+<a class="sa-b sa-b-line sa-b-sm" href="Account.dc.html#videos" style="align-self: flex-start">ENTER ACCESS CODE →</a>
+</div>
+</sc-if>
+
+<sc-if value="{{sel.isEnded}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 24px; border-radius: 16px; border: 1px solid rgba(var(--ink),.12)">
+<p style="margin: 0; color: var(--muted)">This live broadcast window has ended.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{sel.canPlay}}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{sel.hasEmbed}}" hint-placeholder-val="{{ false }}">
+<div class="sa-player">
+<iframe src="{{sel.embedUrl}}" title="{{sel.title}}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+</div>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+<span style="font-size: 13px; color: var(--subtle)">Publication window ends {{sel.endsLabel}}</span>
+<sc-if value="{{sel.noEmbed}}" hint-placeholder-val="{{ false }}">
+<span style="font-size: 13px; color: var(--muted)">The stream will appear here as soon as it starts. Keep this page open.</span>
+</sc-if>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{hasActive}}" hint-placeholder-val="{{ false }}">
+<div class="sa-mono">ACTIVE LIVE MATCHES</div>
+<div class="sa-lgrid">
+<sc-for list="{{active}}" as="a" hint-placeholder-count="2">
+<div class="sa-card" style="display: flex; flex-direction: column; gap: 14px; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<span class="sa-livepill"><i aria-hidden="true"></i>LIVE NOW</span>
+<span class="sa-mono">{{a.providerLabel}}</span>
+</div>
+<h3 class="sa-h" style="font-size: 28px">{{a.title}}</h3>
+<p style="margin: 0; font-size: 14px; color: var(--muted)">{{a.meta}}</p>
+</div>
+<button class="sa-b sa-b-red sa-b-sm" type="button" onClick="{{a.watch}}">WATCH LIVE →</button>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{hasScheduled}}" hint-placeholder-val="{{ false }}">
+<div class="sa-mono">SCHEDULED BROADCASTS</div>
+<div class="sa-lgrid">
+<sc-for list="{{scheduled}}" as="sc" hint-placeholder-count="2">
+<div class="sa-card" style="display: flex; flex-direction: column; gap: 8px">
+<span class="sa-mono">SCHEDULED · {{sc.startsLabel}}</span>
+<h3 class="sa-h" style="font-size: 24px">{{sc.title}}</h3>
+<p style="margin: 0; font-size: 14px; color: var(--muted)">{{sc.meta}}</p>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+</div>
+</sc-if>
+<div id="sa-tv" class="tv" data-sa-keep></div>
+
+</main>
+<dc-import name="Footer" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
+// The matches on this page, in rows. The first video is the one that starts playing.
+// To add a match, copy a line and change it:
+// [YouTube video ID, picture (0 = the video's cover, 1 to 3 = a frame from the video), title, details, length]
+const ROWS = [
+  { name: "The finals", line: "Trophies on the line, across every sport we film.", videos: [
+    ["iGi12cPjYz8", 2, "DHCBA Cup final", "Delhi High Court Bar Association football · 30 Jan 2026", "1:38:06"],
+    ["MFovmEW2fGw", 2, "SDFC vs Vista FC", "Vista Super Cup grand final · 2026", "56:00"],
+    ["L-eHRSdcuXQ", 3, "IIT Delhi GC basketball final", "General Championship · 17 Feb 2025", "1:12:21"],
+    ["WERg4JlwrQ0", 1, "WFL League final gameweek", "Women's football, Delhi · 2026", "3:14:16"],
+    ["Jpye0U-Mj_E", 2, "SLC vs IGIPESS", "IIT Delhi Sportech hockey final · 2025", "38:58"],
+    ["6Do68qv1DfE", 0, "Men's pickleball final", "The Ultimate Mixer · Highlights", "4:53"],
+    ["olGagVUsOnw", 3, "Air Force Squash finals", "Indian Air Force Championship · 2025", "49:39"],
+    ["csCocL8VOvw", 0, "Alumni Cup final", "General Raj's School · Dec 2026", "1:07:59"]
+  ] },
+  { name: "Women's football", line: "WFL League match days, streamed live from ClayGrounds, and the Women's Football League.", videos: [
+    ["_SHStpMnmbE", 0, "WFL League match day", "WFL x ClayGrounds · Delhi, 2026", "3:05:13"],
+    ["SbJlFVYjL9I", 2, "WFL final gameweek, part 1", "WFL x ClayGrounds · Delhi, 2026", "1:40:44"],
+    ["12tswN4n-lk", 3, "WFL League match day", "WFL x ClayGrounds · Delhi, 2026", "2:03:53"],
+    ["nCNesyeGjMA", 3, "WFL League match day", "WFL x ClayGrounds · Delhi, 2026", "2:28:06"],
+    ["VaASimVsllc", 0, "Team Heist vs Stronger Things", "Women's Football League, season 2", "23:49"],
+    ["ugqxKUQMjVg", 0, "Powerpuff Girls vs Sherlock Homies", "Women's Football League, season 2", "22:27"],
+    ["tsaLB-RpwIY", 0, "Cheeky Blinders vs Sherlock Homies", "Women's Football League, season 2", "22:04"]
+  ] },
+  { name: "Cups and community games", line: "Turflo, Rock8, DSOBS and PlayHaus pick-up games.", videos: [
+    ["136-csTAi8M", 0, "Turflo World Cup 2026", "Ryan International, Vasant Kunj · 19 Jul 2026", "46:01"],
+    ["gMfUf_6YWw4", 0, "Tata vs Oberoi", "DSOBS Football, The Den · 26 Jul 2026", "37:35"],
+    ["FoGsS6DVBkA", 0, "Turflo Community Match 14", "PlayHaus Metro Walk · 25 Jun 2026", "1:08:37"],
+    ["ufkTtbUOZyo", 0, "The Rock8 League, match 7", "Highlights · 15 Feb 2026", "4:55"],
+    ["mmieoQBOeqA", 0, "Kashmir vs Jaipur", "DSOBS Football, The Den · 26 Jul 2026", "39:46"],
+    ["2tUbFq-45Q8", 0, "Turflo Community Match 13", "PlayHaus Metro Walk · June 2026", "1:06:09"],
+    ["tNouEQDqccc", 0, "PlayHaus pick-up game", "3 July 2026", "1:00:29"]
+  ] },
+  { name: "Campus sport", line: "Hockey, basketball and football from IIT Delhi and Ashoka University.", videos: [
+    ["mFioP9vDMvc", 2, "IGIPESS vs IIT Delhi", "Sportech hockey semi-final · 2025", "1:07:27"],
+    ["dpJgdbVWnW0", 2, "BVP vs IIT Delhi B", "Sportech basketball · 2025", "57:02"],
+    ["B6XsCTJaBZs", 2, "SLC vs Hansraj", "Sportech hockey semi-final · 2025", "1:18:01"],
+    ["VigzbG0IEQQ", 0, "Ashoka University ABA 8.0", "Basketball, day 1 game 2", "16:07"],
+    ["N0CoSzuipRw", 1, "Law Faculty vs IIIT Delhi", "Sportech basketball · 2025", "50:59"],
+    ["ELVpn26wHlM", 3, "IIT Delhi Alumni vs IIT Kanpur", "Sportech hockey · 2025", "1:00:47"],
+    ["DaNEDyvzlVs", 1, "Ashoka Premier League 8.0, game 10", "19 Apr 2025", "20:46"]
+  ] },
+  { name: "Rackets and paddles", line: "Squash with the Indian Air Force, and pickleball from The Ultimate Mixer.", videos: [
+    ["6uGMyhUT158", 2, "Air Force International Squash", "Indian Air Force Championship · 2025", "4:43:18"],
+    ["cPf_AVPBVTw", 0, "Men's pickleball semi-final", "The Ultimate Mixer · Highlights", "4:15"],
+    ["IbLOddIcysI", 3, "Air Force International Squash", "Indian Air Force Championship · 2025", "1:47:48"],
+    ["wIby_wv9-Rs", 0, "The Ultimate Mixer", "Pickleball highlights · Oct 2024", "7:30"],
+    ["pqPdOKcWxxk", 0, "Air Force International Squash final", "Indian Air Force Championship · 2025", "1:14:07"]
+  ] },
+  { name: "The Bar Association Cup", line: "Delhi's lawyers in football boots, streamed live.", videos: [
+    ["Lhvu9E3yM9U", 1, "DHCBA Cup, semi-final 2", "Delhi High Court Bar Association · Jan 2026", "1:18:56"],
+    ["jgNfyBDSa0c", 2, "DHCBA Cup, semi-final 1", "Delhi High Court Bar Association · Jan 2026", "1:13:27"],
+    ["Lj1gWp77khQ", 1, "DHCBA Cup, day 11", "Gameweek 5 · 13 Dec 2025", "5:08:44"],
+    ["MIpDoBWpH4s", 3, "DHCBA Cup, round of 32", "Day 10 · 7 Dec 2025", "11:54:57"],
+    ["E07wm6yPfzg", 2, "DHCBA Cup, day 9", "Gameweek 3 · 30 Nov 2025", "3:20:25"],
+    ["MWABe2BlNYI", 3, "DHCBA Cup, day 8", "Gameweek 3 · 29 Nov 2025", "6:04:03"],
+    ["5w2bPrODvVE", 1, "DHCBA Cup, day 7", "Week 3 · 28 Nov 2025", "4:00:02"],
+    ["W0UoSvWBNKo", 2, "DHCBA Cup, day 6", "Stream 1 · 23 Nov 2025", "4:47:00"],
+    ["42B2sEdoxus", 3, "DHCBA Cup, day 5", "22 Nov 2025", "5:04:17"],
+    ["JU7RroVP8os", 3, "DHCBA Cup, day 4", "21 Nov 2025", "5:53:10"]
+  ] }
+];
+// Silent clips shown on the screen if YouTube cannot play (these files are already used on the home page).
+const CLIPS = ['reel/den-classic-jun-1.mp4', 'reel/mnf-jan-1.mp4', 'reel/den-classic-jun-2.mp4', 'reel/mnf-jan-2.mp4'];
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { loading: true, active: [], scheduled: [], selected: null, err: null, authenticated: false };
+  }
+  componentDidMount() {
+    var self = this;
+    this.cinema();
+    this.load();
+    this._timer = setInterval(function () {
+      if (!document.hidden) self.load();
+    }, 15000);
+  }
+  componentWillUnmount() {
+    if (this._timer) clearInterval(this._timer);
+  }
+  async load() {
+    var self = this, SA = window.SA;
+    var headers = {};
+    try {
+      if (SA && SA.getSession) {
+        var sess = await SA.getSession();
+        if (sess && sess.access_token) headers.Authorization = 'Bearer ' + sess.access_token;
+      }
+    } catch (e) {}
+    var params = new URLSearchParams(window.location.search);
+    var streamId = params.get('stream');
+    try {
+      var listRes = await fetch('/api/live', { headers: headers, cache: 'no-store' });
+      var listJson = await listRes.json();
+      if (!listRes.ok) throw new Error(listJson.message || 'Unable to load broadcasts.');
+      var sel = null;
+      if (streamId) {
+        var sRes = await fetch('/api/live?id=' + encodeURIComponent(streamId), { headers: headers, cache: 'no-store' });
+        if (sRes.ok) sel = (await sRes.json()).stream || null;
+      } else if (listJson.active && listJson.active.length === 1) {
+        sel = listJson.active[0];
+      }
+      self.apply({
+        loading: false,
+        err: null,
+        authenticated: !!listJson.authenticated,
+        active: listJson.active || [],
+        scheduled: listJson.scheduled || [],
+        selected: sel
+      });
+    } catch (e) {
+      self.apply({ loading: false, err: e.message || 'Unable to load broadcasts.' });
+    }
+  }
+  // Redraw only when something changed. Redrawing on every 15-second check would restart a playing video.
+  apply(next) {
+    var st = this.state;
+    var same = Object.keys(next).every(function (k) { return JSON.stringify(st[k]) === JSON.stringify(next[k]); });
+    if (!same) this.setState(next);
+    this.syncStage();
+  }
+  // A live match takes over the top of the page; the replay stops so two videos never play at once.
+  syncStage() {
+    if (!this._tv) return;
+    var live = this.state.active.length > 0 || !!this.state.selected;
+    if (live && !this._live && !this._chosen) this._tv.off();
+    if (!live && this._live) this._tv.on();
+    this._live = live;
+  }
+  cinema() {
+    var self = this, box = document.getElementById('sa-tv'); if (!box) return;
+    var cfg = window.SA_CONFIG || {}, channel = cfg.YOUTUBE_CHANNEL || 'https://www.youtube.com/@SportsAlgo';
+    var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
+    var secs = function (t) { return t.split(':').reduce(function (a, b) { return a * 60 + Number(b); }, 0); };
+    var V = [];
+    ROWS.forEach(function (r) { r.v = r.videos.map(function (a) { var v = { id: a[0], f: a[1], title: a[2], meta: a[3], len: a[4], n: V.length }; V.push(v); return v; }); });
+    var pic = function (v, f, big) { return 'https://i.ytimg.com/vi/' + v.id + '/' + (big ? 'maxres' : 'sd') + (f || 'default') + '.jpg'; };
+    var url = function (v) { return 'https://www.youtube.com/watch?v=' + v.id; };
+    var calm = matchMedia('(prefers-reduced-motion: reduce)').matches || !!(navigator.connection && navigator.connection.saveData);
+    // YouTube refuses to play in a page opened straight from a file.
+    var web = /^https?:$/.test(location.protocol) && location.origin !== 'null';
+    var arrow = function (d) { return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (d < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7') + '"></path></svg>'; };
+
+    box.innerHTML = '<section class="tv-stage" id="tv-stage" aria-label="Now playing"><div class="tv-glow" id="tv-glow"></div><div class="tv-in">' +
+      '<div class="tv-screen" id="tv-screen"></div><div class="tv-say"><h1>SportsAlgo Live</h1><div class="tv-now"><i></i><span id="tv-word">Replay</span></div><h2 id="tv-title"></h2><p id="tv-meta"></p><p id="tv-note" hidden></p><div class="tv-ctl" id="tv-ctl"></div></div></div>' +
+      '<div class="tv-strip" id="tv-strip" role="group" aria-label="Coming up"></div></section>' +
+      '<div class="tv-rows">' + ROWS.map(function (r, i) {
+        return '<section><div class="tv-rh"><div><h2>' + esc(r.name) + '</h2><p>' + esc(r.line) + '</p></div><div class="tv-ar"><button type="button" data-dir="-1" aria-label="Scroll back">' + arrow(-1) + '</button><button type="button" data-dir="1" aria-label="Scroll on">' + arrow(1) + '</button></div></div>' +
+          '<div class="tv-row' + (i ? '' : ' big') + '">' + r.v.map(function (v) {
+            return '<a class="tv-c" href="' + url(v) + '" target="_blank" rel="noopener noreferrer" data-n="' + v.n + '"><span class="tv-p"><img class="on" src="' + pic(v, v.f) + '" alt="" loading="lazy"></span><b>' + esc(v.title) + '</b><span class="m">' + esc(v.meta) + '</span></a>';
+          }).join('') + '</div></section>';
+      }).join('') + '</div>' +
+      '<section class="tv-end"><h2>Your match <span class="sa-red">could be next</span></h2><div><a class="sa-b sa-b-red" href="Book.dc.html">BOOK A MATCH →</a><a class="sa-b sa-b-line" href="' + esc(channel) + '" target="_blank" rel="noopener noreferrer">MORE ON YOUTUBE ↗</a></div></section>';
+    var $ = function (id) { return box.querySelector('#' + id); };
+
+    var cur = 0, frame = null, heard = false, started = false, muted = true, fails = 0, timer = 0, run = 0;
+    var send = function (o) { if (frame && frame.contentWindow) frame.contentWindow.postMessage(JSON.stringify(Object.assign({ id: 1, channel: 'widget' }, o)), '*'); };
+    var cmd = function (f, a) { send({ event: 'command', func: f, args: a || [] }); };
+    var controls = function (mode) {
+      var v = V[cur];
+      $('tv-ctl').innerHTML = (mode === 'yt' ? '<button type="button" class="hot" data-do="sound">' + (muted ? 'Turn sound on' : 'Turn sound off') + '</button><button type="button" data-do="start">From the start</button>'
+        : mode === 'wait' ? '<button type="button" class="hot" data-do="play">Play</button>'
+        : mode === 'slow' ? '<button type="button" class="hot" data-do="force">Show the player</button>'
+        : '<a class="hot" href="' + url(v) + '" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>') +
+        '<button type="button" data-do="next">Next match ' + arrow(1) + '</button>';
+    };
+    var words = function () {
+      var v = V[cur], g = $('tv-glow'); $('tv-title').textContent = v.title; $('tv-meta').textContent = v.meta + ' · ' + v.len;
+      $('tv-word').textContent = self._live ? 'Replay' : 'Nothing live, so here is a replay';
+      $('tv-note').hidden = true;
+      g.classList.remove('on'); setTimeout(function () { g.style.backgroundImage = 'url("' + pic(v, v.f) + '")'; g.classList.add('on'); }, 250);
+      var first = Math.max(0, cur), s = ''; for (var k = 0; k < 6; k++) { var w = V[(first + k) % V.length]; s += '<button type="button" data-n="' + w.n + '"' + (k ? '' : ' aria-current="true"') + '>' + esc(w.title) + '</button>'; }
+      $('tv-strip').innerHTML = s; $('tv-strip').scrollLeft = 0;
+      box.querySelectorAll('.tv-c').forEach(function (c) { if (+c.dataset.n === cur) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current'); });
+    };
+    // Backup: silent SportsAlgo clips, so the screen is never blank.
+    // slow = YouTube is still loading behind the clip and takes over the moment it plays.
+    var clips = function (slow) {
+      clearTimeout(timer); if (!slow) frame = null;
+      var i = cur % CLIPS.length, v = document.createElement('video');
+      v.muted = true; v.autoplay = !calm; v.playsInline = true; v.controls = calm; v.setAttribute('aria-label', 'Silent SportsAlgo match clip'); v.src = CLIPS[i];
+      v.onended = function () { i = (i + 1) % CLIPS.length; v.src = CLIPS[i]; v.play().catch(function () {}); };
+      if (!slow) $('tv-screen').innerHTML = ''; $('tv-screen').appendChild(v); if (!calm) v.play().catch(function () {});
+      $('tv-note').textContent = slow ? 'The match is still loading, so here is a silent SportsAlgo clip. It will switch over by itself.' : 'YouTube can\'t play here, so this is a silent SportsAlgo clip. The full match is one tap away.'; $('tv-note').hidden = false;
+      controls(slow ? 'slow' : 'clip');
+    };
+    var reveal = function () {
+      if (!frame) return; frame.style.opacity = 1; $('tv-note').hidden = true; controls('yt');
+      $('tv-screen').querySelectorAll('video,.ph').forEach(function (x) { x.remove(); });
+    };
+    var show = function (n, at) {
+      cur = (n + V.length) % V.length; var v = V[cur], me = ++run; heard = started = false; clearTimeout(timer); words();
+      if (!web) { clips(); return; }
+      // Start in the middle of the action, not on the title card
+      var from = at != null ? at : Math.floor(secs(v.len) * (v.f || 1) / 4);
+      frame = document.createElement('iframe'); frame.title = v.title; frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; frame.allowFullscreen = true; frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.src = 'https://www.youtube.com/embed/' + v.id + '?autoplay=1&mute=' + (muted ? 1 : 0) + '&start=' + from + '&enablejsapi=1&rel=0&playsinline=1&origin=' + encodeURIComponent(location.origin);
+      frame.onload = function () { var t = 0, ping = setInterval(function () { if (heard || me !== run || t++ > 240) { clearInterval(ping); return; } send({ event: 'listening' }); }, 250); };
+      frame.style.opacity = 0;   // the match picture shows until the video is really playing
+      $('tv-screen').innerHTML = '<img class="ph" src="' + pic(v, v.f) + '" alt="">'; $('tv-screen').appendChild(frame); controls('yt');
+      var wait = function () { timer = setTimeout(function () { if (me !== run || started) return; if (document.hidden) { wait(); return; } clips(true); }, 7000); }; wait();
+    };
+    var poster = function () { run++; clearTimeout(timer); frame = null; words(); $('tv-screen').innerHTML = '<img class="ph" src="' + pic(V[cur], V[cur].f, true) + '" alt="">'; controls('wait'); };
+    window.addEventListener('message', function (e) {
+      if (!frame || e.source !== frame.contentWindow || !/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin)) return;
+      var d; try { d = JSON.parse(e.data); } catch (x) { return; }
+      if (!heard) { heard = true; cmd('addEventListener', ['onStateChange']); cmd('addEventListener', ['onError']); }
+      var i = d.info, s = d.event === 'onStateChange' ? i : i && typeof i === 'object' ? i.playerState : null;
+      if (d.event === 'onError') { if (++fails > 3) clips(); else show(cur + 1); return; }
+      if (s === 1) { if (!started) reveal(); started = true; fails = 0; }
+      if (s === 0 && started) { show(cur + 1); return; }
+      if (i && typeof i === 'object' && typeof i.muted === 'boolean' && i.muted !== muted && started) { muted = i.muted; controls('yt'); }
+    });
+    box.addEventListener('click', function (e) {
+      var ar = e.target.closest('[data-dir]');
+      if (ar) { var row = ar.closest('section').querySelector('.tv-row'); row.scrollBy({ left: ar.dataset.dir * row.clientWidth * .8, behavior: calm ? 'auto' : 'smooth' }); return; }
+      var b = e.target.closest('[data-do]');
+      if (b) {
+        self._chosen = true; var what = b.dataset.do;
+        if (what === 'next') show(cur + 1); else if (what === 'play') show(cur); else if (what === 'force') { started = true; reveal(); cmd('playVideo'); } else if (what === 'start') { cmd('seekTo', [0, true]); cmd('playVideo'); }
+        else { muted = !muted; cmd(muted ? 'mute' : 'unMute'); if (!muted) cmd('setVolume', [100]); cmd('playVideo'); controls('yt'); }
+        var again = box.querySelector('#tv-ctl [data-do="' + what + '"]') || box.querySelector('#tv-ctl button'); if (again) again.focus({ preventScroll: true });
+        return;
+      }
+      var c = e.target.closest('[data-n]');
+      if (c && !(c.href && (!web || e.metaKey || e.ctrlKey || e.shiftKey))) {
+        e.preventDefault(); self._chosen = true; muted = false; show(+c.dataset.n);   // a click is allowed to start with sound
+        if (c.classList.contains('tv-c')) $('tv-stage').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+      }
+    });
+    // Pointing at a match flicks through moments from it
+    var flick = 0, on = null, stop = function () { clearInterval(flick); if (on) { var im = on.querySelectorAll('img'); im.forEach(function (m, k) { m.classList.toggle('on', !k); }); } on = null; };
+    box.addEventListener('pointerover', function (e) {
+      var c = e.target.closest('.tv-c'); if (c === on) return; stop(); if (!c || calm || e.pointerType === 'touch') return;
+      on = c; var p = c.querySelector('.tv-p'), v = V[+c.dataset.n], k = 0;
+      if (p.childElementCount === 1) [1, 2, 3].forEach(function (f) { if (f === v.f) return; var m = new Image(); m.alt = ''; m.onerror = function () { m.remove(); }; m.src = pic(v, f); p.appendChild(m); });
+      flick = setInterval(function () { var im = [].filter.call(p.querySelectorAll('img'), function (m) { return m.complete && m.naturalWidth; }); if (im.length < 2) return; k = (k + 1) % im.length; im.forEach(function (m, j) { m.classList.toggle('on', j === k); }); }, 750);
+    });
+    box.addEventListener('pointerleave', stop);
+    this._tv = { on: function () { $('tv-stage').hidden = false; calm ? poster() : show(cur); }, off: function () { run++; clearTimeout(timer); frame = null; $('tv-screen').innerHTML = ''; $('tv-stage').hidden = true; } };
+    calm ? poster() : show(0);
+  }
+  renderVals() {
+    var self = this, st = this.state;
+    // Viewers always watch on SportsAlgo; the upstream source (XbotGo → YouTube) is not advertised.
+    var provLabel = function () { return 'SPORTSALGO LIVE'; };
+    var metaOf = function (s) {
+      var teams = s.home_team && s.away_team ? s.home_team + ' vs ' + s.away_team : '';
+      return [teams, s.sport, s.competition, s.venue].filter(Boolean).join(' · ');
+    };
+    var sel = null;
+    if (st.selected) {
+      var x = st.selected;
+      sel = {
+        title: x.title,
+        meta: metaOf(x),
+        providerLabel: provLabel(x.provider),
+        statusLabel: x.access === 'ended' ? 'ENDED' : 'LIVE NOW',
+        needLogin: x.access === 'auth_required',
+        isRestricted: x.access === 'restricted',
+        isEnded: x.access === 'ended',
+        canPlay: x.access === 'granted',
+        hasEmbed: x.access === 'granted' && !!x.embed_url,
+        embedUrl: x.embed_url || '',
+        noEmbed: x.access === 'granted' && !x.embed_url,
+        endsLabel: x.ends_at ? new Date(x.ends_at).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) : ''
+      };
+    }
+    var active = (st.active || []).map(function (a) {
+      return {
+        title: a.title,
+        meta: metaOf(a),
+        providerLabel: provLabel(a.provider),
+        watch: function () {
+          var u = new URL(window.location.href);
+          u.searchParams.set('stream', a.id);
+          window.history.replaceState({}, '', u.toString());
+          self.setState({ selected: a });
+        }
+      };
+    });
+    var scheduled = (st.scheduled || []).map(function (s) {
+      return {
+        title: s.title,
+        meta: metaOf(s),
+        startsLabel: s.starts_at ? new Date(s.starts_at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : ''
+      };
+    });
+    return {
+      hasSelected: !!sel,
+      sel: sel || {},
+      hasActive: active.length > 0,
+      active: active,
+      hasScheduled: scheduled.length > 0,
+      scheduled: scheduled,
+      showTop: !!sel || active.length > 0 || scheduled.length > 0,
+      doSignup: function () {
+        window.location.href = '/login?mode=signup&redirect=' + encodeURIComponent('/live' + window.location.search);
+      },
+      doLogin: function () {
+        if (window.SA && window.SA.login) window.SA.login('/live' + window.location.search);
+        else window.location.href = '/login?redirect=' + encodeURIComponent('/live' + window.location.search);
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

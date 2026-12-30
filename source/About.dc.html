@@ -15,120 +15,396 @@
 [data-theme="light"]{--bg:#FFFFFF;--bg-rgb:255,255,255;--bg2:#F6F6F7;--bg3:#F1F1F3;--field:#F6F6F8;--card:#FAFAFB;--fg:#111111;--ink:17,17,17;--muted:#4A4A52;--subtle:#5C5C64;--soft:#2B2B31;--faint:#74747C;--faint2:#9A9AA2;color-scheme:light}
 [data-theme="light"] .sa-logo{filter:invert(1)}
 html,body{background:var(--bg)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0}
 a{color:var(--fg)}a:hover{color:var(--fg)}
-.sa-grid{background-image:linear-gradient(rgba(var(--ink),.035) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--ink),.035) 1px,transparent 1px);background-size:64px 64px}
-.sa-btn{transition:background-color .2s,border-color .2s}
-.sa-btn-red:hover{background-color:#A81919}
-.sa-btn-ghost:hover{border-color:rgba(var(--ink),.5)}
-</style>
-<style>
-/* ---- phones ---- */
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 img,video{max-width:100%}
-fieldset{min-width:0}
-.sa-only-sm{display:none!important}
-@media (max-width: 640px){
-[style*="padding: 112px 24px;"],[style$="padding: 112px 24px"]{padding:64px 24px!important}
-[style*="padding: 112px 24px 120px;"],[style$="padding: 112px 24px 120px"]{padding:64px 24px 72px!important}
-[style*="padding: 112px 24px 0;"],[style$="padding: 112px 24px 0"]{padding:64px 24px 0!important}
-[style*="padding: 96px 24px 80px;"],[style$="padding: 96px 24px 80px"]{padding:48px 24px 48px!important}
-[style*="padding: 96px 24px;"],[style$="padding: 96px 24px"]{padding:56px 24px!important}
-[style*="padding: 88px 24px 112px;"],[style$="padding: 88px 24px 112px"]{padding:40px 24px 64px!important}
-[style*="padding: 88px 24px;"],[style$="padding: 88px 24px"]{padding:48px 24px!important}
-[style*="padding: 56px 24px 112px;"],[style$="padding: 56px 24px 112px"]{padding:32px 24px 64px!important}
-[style*="padding: 80px 24px 56px;"],[style$="padding: 80px 24px 56px"]{padding:48px 24px 40px!important}
-[style*="padding: 72px 24px 32px;"],[style$="padding: 72px 24px 32px"]{padding:48px 24px 28px!important}
-[style*="padding: 40px 24px 40px;"],[style$="padding: 40px 24px 40px"]{padding:16px 24px 24px!important}
-[style*="padding: 48px 56px;"],[style$="padding: 48px 56px"]{padding:28px 22px!important}
-[style*="padding: 44px;"],[style$="padding: 44px"]{padding:24px!important}
-[style*="padding: 40px;"],[style$="padding: 40px"]{padding:22px!important}
-[style*="padding: 32px;"],[style$="padding: 32px"]{padding:22px!important}
-[style*="padding: 28px;"],[style$="padding: 28px"]{padding:22px!important}
-[style*="gap: 56px"]{gap:36px!important}
-[style*="gap: 48px"]{gap:28px!important}
-input,select,textarea{font-size:16px!important}
-input[type="date"],input[type="time"]{-webkit-appearance:none;appearance:none;min-height:48px;min-width:0;text-align:left}
-input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date-and-time-value{text-align:left}
-.sa-hide-sm{display:none!important}
-.sa-only-sm{display:flex!important}
-.sa-btns-sm{width:100%}
-.sa-btns-sm>a{flex:1 1 100%;text-align:center;justify-content:center;box-sizing:border-box;letter-spacing:.1em!important}
+.sa-btn{transition:background-color .2s,border-color .2s}
+.sa-btn-red:hover{background-color:#A81919!important}
+.sa-btn-ghost:hover{border-color:rgba(var(--ink),.5)!important}
+
+/* ---- about page ---- */
+.ab{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;overflow:hidden}
+.ab *{box-sizing:border-box}
+.ab h1,.ab h2,.ab h3,.ab p,.ab figure,.ab dl,.ab dd{margin:0}
+.ab h1,.ab h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;text-wrap:balance}
+.ab h1{font-size:clamp(48px,6.4vw,92px);line-height:.92}
+.ab h2{font-size:clamp(38px,4.8vw,64px);line-height:.98}
+.ab h3{font-size:18px;font-weight:600;line-height:1.3}
+.ab-mono{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--subtle)}
+.ab-red{color:#C41E1E}
+.ab-wrap{max-width:1240px;margin:0 auto;padding:104px 24px}
+.ab-band{background:var(--bg2);border-top:1px solid rgba(var(--ink),.06);border-bottom:1px solid rgba(var(--ink),.06)}
+.ab-lede{font-size:17px;line-height:1.6;color:var(--muted);max-width:560px}
+.ab-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 48px;margin-bottom:40px}
+.ab-head .ab-lede{max-width:440px;font-size:16px}
+.ab-btns{display:flex;flex-wrap:wrap;gap:12px}
+.ab-btns a{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-decoration:none;border-radius:999px;padding:16px 24px;border:1px solid transparent}
+.ab-btns .sa-btn-red{color:#fff;background-color:#C41E1E}
+.ab a:focus-visible,.ab button:focus-visible{outline:2px solid #C41E1E;outline-offset:3px}
+
+.ab-hero{position:relative;height:min(780px,calc(100svh - 76px));min-height:600px;background:#08080B;color:#fff;overflow:hidden}
+.ab-media{position:absolute;inset:0 0 auto;aspect-ratio:1280/552;min-height:480px}
+.ab-media img,.ab-media canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ab-media img{object-fit:cover;object-position:50% 0}
+.ab-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 52%,rgba(8,8,11,.72) 84%,#08080B 100%)}
+.ab-heroin{position:absolute;inset:0;max-width:1240px;margin:0 auto;padding:0 24px 48px;display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
+.ab-herotext{display:flex;flex-direction:column;gap:18px;max-width:680px}
+.ab-herotext .ab-lede{color:#D6D6DC}
+.ab-radar{flex:0 0 300px;background:rgba(8,8,11,.86);border:1px solid rgba(255,255,255,.16);border-radius:16px;overflow:hidden}
+.ab-radar canvas{display:block;width:100%;height:190px}
+.ab-radar div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;font-size:12px;color:#D6D6DC}
+.ab-key{display:inline-flex;align-items:center;gap:7px}
+.ab-key i{width:9px;height:9px;border-radius:99px;background:#fff;display:inline-block;flex:none}
+.ab-key i.r{background:#E5383B}
+.ab-note{font-size:13px;line-height:1.5;color:var(--subtle)}
+
+.ab-why{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px 72px;align-items:end}
+.ab .ab-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(var(--ink),.14);margin-top:56px}
+.ab-facts div{padding:24px 20px 0 0}
+.ab-facts dt{font-size:14px;line-height:1.45;color:var(--subtle);margin-top:6px}
+.ab-facts dd{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(44px,6vw,84px);line-height:.95}
+.ab-facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+
+.ab-lab{display:grid;grid-template-columns:minmax(0,1fr) 300px;border:1px solid rgba(var(--ink),.1);border-radius:20px;overflow:hidden;background:var(--bg)}
+.ab-tabs{grid-column:1/-1;display:flex;gap:4px;padding:10px;border-bottom:1px solid rgba(var(--ink),.08);overflow-x:auto;scrollbar-width:none}
+.ab-tabs button,.ab-who button{font:600 14px Inter,sans-serif;color:var(--muted);background:none;border:1px solid transparent;border-radius:99px;min-height:44px;padding:0 18px;cursor:pointer;white-space:nowrap;transition:background-color .2s,color .2s}
+.ab-tabs button:hover{color:var(--fg)}
+.ab-tabs button[aria-pressed="true"]{background:#C41E1E;color:#fff}
+.ab-pitch{position:relative;background:#0C100D;aspect-ratio:640/440}
+.ab-pitch canvas,.ab-pitch svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ab-pitch canvas{transition:opacity .35s}
+.ab-side{padding:28px;display:flex;flex-direction:column;gap:22px;border-left:1px solid rgba(var(--ink),.08)}
+.ab-side p{font-size:15px;line-height:1.6;color:var(--muted)}
+.ab-who{display:flex;flex-wrap:wrap;gap:8px}
+.ab-who button{border-color:rgba(var(--ink),.16);padding:0 14px;min-width:44px}
+.ab-who button[aria-pressed="true"]{border-color:#C41E1E;color:var(--fg);background:rgba(196,30,30,.14)}
+.ab-read{display:flex;flex-direction:column;gap:14px;margin-top:auto}
+.ab-read>div{display:grid;grid-template-columns:1fr auto;gap:6px;font-size:14px;color:var(--muted)}
+.ab-read b{color:var(--fg);font-weight:600;font-variant-numeric:tabular-nums}
+.ab-read span.t{grid-column:1/-1;height:4px;border-radius:4px;background:rgba(var(--ink),.1);overflow:hidden}
+.ab-read span.t i{display:block;height:100%;background:#C41E1E;border-radius:4px;transition:width .4s}
+.ab-sample{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;border:1px solid rgba(var(--ink),.2);border-radius:99px;padding:6px 12px;font-size:12px;font-weight:500;color:var(--muted)}
+
+.ab-bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:16px}
+.ab-card{border:1px solid rgba(var(--ink),.1);border-radius:20px;background:var(--bg);padding:24px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.ab-card p{font-size:14px;line-height:1.5;color:var(--subtle)}
+.ab-card svg{display:block;width:100%;height:auto;margin-top:14px;overflow:visible}
+.ab-card text,.ab-pitch text{font-family:Inter,sans-serif}
+.ab-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-top:12px}
+.ab-legend .o i{background:none;border:2px solid currentColor}
+.ab-legend .k i{background:var(--fg)}
+.c5{grid-column:span 5}.c7{grid-column:span 7}
+.ab-tip{position:fixed;z-index:70;pointer-events:none;background:#111116;color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:7px 10px;font:500 13px Inter,sans-serif;opacity:0;transition:opacity .12s;white-space:nowrap}
+.ab [data-tip]{cursor:default}
+.ab [data-tip]:hover{filter:brightness(1.25)}
+
+
+.ab-team{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:40px 72px;align-items:center}
+.ab-face{position:relative;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:#0C0C10;border:1px solid rgba(var(--ink),.1)}
+.ab-face svg,.ab-face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ab-bio{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.ab-bio .n{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(38px,4.4vw,58px);line-height:1;text-transform:uppercase}
+.ab-does{list-style:none;margin:8px 0 0;padding:0;width:100%;max-width:560px}
+.ab-does li{display:grid;grid-template-columns:160px 1fr;gap:16px;padding:16px 0;border-top:1px solid rgba(var(--ink),.12);font-size:15px;line-height:1.5;color:var(--muted)}
+.ab-does b{color:var(--fg);font-weight:600}
+
+.ab-end{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px 72px;align-items:center}
+.ab-end>div:first-child{display:flex;flex-direction:column;gap:22px}
+.ab-hq{font-size:15px;line-height:1.5}
+.ab-hq div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:16px 0;border-top:1px solid rgba(var(--ink),.12)}
+.ab-hq dt{color:var(--subtle)}
+.ab-hq a{overflow-wrap:anywhere}
+
+@media (max-width:900px){
+.ab-wrap{padding:64px 20px}
+.ab-hero{height:auto;min-height:0}
+.ab-media{position:relative;inset:auto;aspect-ratio:auto;min-height:0;height:min(62vw,420px)}
+.ab-heroin{position:relative;flex-direction:column;align-items:stretch;padding:20px 20px 40px;gap:28px}
+.ab-radar{flex:none;width:100%}
+.ab-why,.ab-lab,.ab-team,.ab-end{grid-template-columns:minmax(0,1fr)}
+.ab-side{border-left:0;border-top:1px solid rgba(var(--ink),.08);padding:22px}
+.c5,.c7{grid-column:1/-1}
+.ab-face{max-width:360px;width:100%}
 }
+@media (max-width:640px){
+.sa-hide-sm{display:none!important}
+.ab-tabs{flex-wrap:wrap}
+.ab-tabs button{flex:1 1 40%;padding:0 8px}
+.ab .ab-facts{margin-top:40px}
+.ab-facts div{padding-right:10px}
+.ab-facts dt{font-size:13px}
+.ab-card{padding:20px}
+.ab-card text{font-size:22px}
+.ab-btns a{flex:1 1 100%;text-align:center}
+.ab-does li,.ab-hq div{grid-template-columns:1fr;gap:4px}
+}
+@media (prefers-reduced-motion:reduce){.ab *{transition:none!important;animation:none!important}}
 </style>
 </helmet>
-<div style="background-color: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif">
+<div class="ab">
 <dc-import name="Nav" active="about" hint-size="100%,76px"></dc-import>
-<header class="sa-grid" style="border-bottom: 1px solid rgba(var(--ink),0.06)">
-<div style="max-width: 1240px; margin: 0 auto; padding: 96px 24px 80px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px">
-<div style="display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border: 1px solid rgba(var(--ink),0.12); border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.24em; color: var(--muted)"><span style="width: 7px; height: 7px; border-radius: 999px; background-color: #C41E1E"></span>ABOUT SPORTSALGO</div>
-<h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(min(10vw, 44px), 6.4vw, 88px); line-height: 0.95; text-transform: uppercase">An enthusiasts-only<br><span style="color: #C41E1E">team</span></h1>
-<p style="margin: 0; max-width: 620px; font-size: 17px; line-height: 1.6; color: var(--muted)">Technologists, athletes and coaches building the analytics layer Indian sport has been missing — at a price a district club can actually pay.</p>
+
+<header class="ab-hero">
+<div class="ab-media" id="ab-media">
+<img id="ab-photo" src="about/hero-turflo.jpg" alt="Turflo community match at PlayHaus Metro Walk, filmed by SportsAlgo, with each detected person outlined">
+<canvas id="ab-boxes" aria-hidden="true"></canvas>
+</div>
+<div class="ab-heroin">
+<div class="ab-herotext">
+<h1>An enthusiasts-only <span class="ab-red">team</span></h1>
+<p class="ab-lede">We film grassroots sport across Delhi NCR, then teach computers to see what a coach sees.</p>
+</div>
+<div class="ab-radar">
+<canvas id="ab-radar" role="img" aria-label="Top-down view of the players in the photo, seen from the camera position"></canvas>
+<div><span class="ab-key"><i class="r"></i>In bibs</span><span class="ab-key"><i></i>No bib</span><span>From above</span></div>
+</div>
 </div>
 </header>
-<section style="max-width: 1240px; margin: 0 auto; padding: 112px 24px; display: flex; flex-wrap: wrap; gap: 56px">
-<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-<div style="display: inline-flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.24em; color: var(--subtle)"><span style="width: 18px; height: 2px; background-color: #C41E1E"></span>WHY WE EXIST</div>
-<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(36px, 4.6vw, 60px); line-height: 1; text-transform: uppercase">Elite tools,<br>everyday teams</h2>
+
+<section class="ab-wrap">
+<div class="ab-why">
+<h2>The pros have analysts. Sunday league had a phone <span class="ab-red">against a kitbag.</span></h2>
+<p class="ab-lede">We bring the camera, film the whole match and send it back ready to learn from. You pay per match and buy no equipment.</p>
 </div>
-<div style="flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px; font-size: 17px; line-height: 1.7; color: var(--muted)">
-<p style="margin: 0">Professional clubs have had video analysts and data departments for decades. A Sunday league side, an academy or a district tournament has had a phone propped against a kitbag.</p>
-<p style="margin: 0; color: var(--fg)">SportsAlgo closes that gap.</p>
-<p style="margin: 0">We put dual 4K cameras on a raised mast at your ground and run the footage through our player-tracking AI, so you get the same kind of tactical breakdown top-flight teams rely on — paid per match, with no equipment to buy.</p>
-<p style="margin: 0">Based in Rohini, Delhi, our team includes former state athletes, machine-learning engineers and active grassroots coaches who know what real matchday football demands.</p>
+<dl class="ab-facts">
+<div><dt>matches and events covered since September 2025</dt><dd>125+</dd></div>
+<div><dt>venues, from school grounds to stadiums</dt><dd>~20</dd></div>
+<div><dt>sports filmed, football first</dt><dd>7</dd></div>
+</dl>
+</section>
+
+<section class="ab-band" id="data">
+<div class="ab-wrap">
+<div class="ab-head">
+<h2>One match,<br>read four ways</h2>
+<p class="ab-lede">Once players are tracked, the same game tells four different stories. Pick one.</p>
+</div>
+<div class="ab-lab">
+<div class="ab-tabs" id="ab-tabs" role="group" aria-label="Choose a view">
+<button type="button" data-v="heat" aria-pressed="true">Heat map</button>
+<button type="button" data-v="runs" aria-pressed="false">Movement</button>
+<button type="button" data-v="pass" aria-pressed="false">Passing</button>
+<button type="button" data-v="shape" aria-pressed="false">Team shape</button>
+</div>
+<div class="ab-pitch"><canvas id="ab-heat" aria-hidden="true"></canvas><svg id="ab-svg" viewBox="0 0 640 440" role="img" aria-label="Sample match data drawn on a seven-a-side pitch"></svg></div>
+<div class="ab-side">
+<span class="ab-sample">Sample data</span>
+<div style="display:flex;flex-direction:column;gap:8px"><h3 id="ab-t"></h3><p id="ab-d"></p></div>
+<div class="ab-who" id="ab-who" role="group" aria-label="Choose a player"></div>
+<div class="ab-read" id="ab-read" aria-live="polite"></div>
+</div>
+</div>
+
+<div class="ab-bento">
+<div class="ab-card c5"><h3>Shot map</h3><p>Where chances came from, and which ones went in.</p><svg id="ab-shots" viewBox="0 0 440 300" role="img" aria-label="Sample shot map: eleven shots, three goals"></svg>
+<div class="ab-legend"><span class="ab-key"><i class="r"></i>Goal</span><span class="ab-key o"><i></i>Saved</span><span>× Off target</span></div></div>
+<div class="ab-card c7"><h3>Momentum</h3><p>Who was on top, minute by minute.</p><svg id="ab-mom" viewBox="0 0 640 300" role="img" aria-label="Sample momentum chart over a fifty minute match"></svg>
+<div class="ab-legend"><span class="ab-key"><i class="r"></i>Home on top</span><span class="ab-key k"><i></i>Away on top</span></div></div>
+<div class="ab-card c7"><h3>Territory</h3><p>Share of play in each zone, attacking left to right.</p><svg id="ab-zones" viewBox="0 0 640 300" role="img" aria-label="Sample territory grid showing share of play by zone"></svg></div>
+<div class="ab-card c5"><h3>Work rate</h3><p>One midfielder, metres covered every five minutes.</p><svg id="ab-work" viewBox="0 0 440 300" role="img" aria-label="Sample bar chart of metres covered per five minutes"></svg></div>
+</div>
+<p class="ab-note" style="margin-top:20px">Every chart in this section uses sample data to show what a report can look like. The photo at the top is a real SportsAlgo match, with automatic player detection.</p>
 </div>
 </section>
-<section style="background-color: var(--bg2); border-top: 1px solid rgba(var(--ink),0.06); border-bottom: 1px solid rgba(var(--ink),0.06)">
-<div style="max-width: 1240px; margin: 0 auto; padding: 112px 24px; display: flex; flex-direction: column; gap: 48px">
-<div style="display: flex; flex-direction: column; gap: 14px">
-<div style="display: inline-flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.24em; color: var(--subtle)"><span style="width: 18px; height: 2px; background-color: #C41E1E"></span>THE TECHNOLOGY</div>
-<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(36px, 4.6vw, 60px); line-height: 1; text-transform: uppercase">What's under the hood</h2>
+
+<section class="ab-band" id="team">
+<div class="ab-wrap ab-team">
+<div class="ab-face" id="ab-face">
+<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Piyush Sehgal">
+<g fill="none" stroke="rgba(255,255,255,.13)" stroke-width="1.5"><path d="M0 250H400"></path><circle cx="200" cy="250" r="92"></circle><path d="M90 0V84H310V0M90 500V416H310V500"></path></g>
+<g transform="translate(200 250) scale(.3)" fill="none" stroke="#C41E1E" stroke-width="60"><path d="M -292.3 -124.1 A 317.5 317.5 0 1 0 -218.6 -230.3"></path><path d="M 391.0 -225.7 A 451.5 451.5 0 1 0 441.6 -93.9"></path><path d="M -209.8 546.6 A 585.5 585.5 0 1 0 -331.6 482.5"></path></g>
+<circle cx="200" cy="250" r="76" fill="#0C0C10"></circle>
+<text x="200" y="278" text-anchor="middle" fill="#fff" font-family="'Barlow Condensed',sans-serif" font-weight="800" font-size="80">PS</text>
+</svg>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 20px">
-<div style="padding: 32px; border: 1px solid rgba(var(--ink),0.08); border-radius: 20px; background-color: var(--bg); display: flex; flex-direction: column; gap: 14px">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #C41E1E">01</span>
-<h3 style="margin: 0; font-size: 20px; font-weight: 600">Dual 4K panoramic capture</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--subtle)">Two synchronised wide lenses give one continuous view of every player and both touchlines — no blind spots.</p>
-</div>
-<div style="padding: 32px; border: 1px solid rgba(var(--ink),0.08); border-radius: 20px; background-color: var(--bg); display: flex; flex-direction: column; gap: 14px">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #C41E1E">02</span>
-<h3 style="margin: 0; font-size: 20px; font-weight: 600">AI player tracking</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--subtle)">Every player is detected and followed through tackles and crowded boxes, keeping the same ID all match.</p>
-</div>
-<div style="padding: 32px; border: 1px solid rgba(var(--ink),0.08); border-radius: 20px; background-color: var(--bg); display: flex; flex-direction: column; gap: 14px">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #C41E1E">03</span>
-<h3 style="margin: 0; font-size: 20px; font-weight: 600">Heat maps &amp; team shape</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--subtle)">Positions are mapped onto the pitch to show heat maps, passing lanes and workload — built for coaching debriefs.</p>
-</div>
+<div class="ab-bio">
+<h2 class="n">Piyush Sehgal</h2>
+<p class="ab-lede" style="color:var(--fg)">Founder, SportsAlgo</p>
+<p class="ab-lede">Piyush started SportsAlgo to give everyday players the kind of coverage only professionals used to get. He still runs it from the touchline up.</p>
+<ul class="ab-does">
+<li><b>On match day</b><span>Runs coverage from set-up to the final file.</span></li>
+<li><b>With venues</b><span>Works directly with grounds, schools, leagues and academies.</span></li>
+<li><b>On the product</b><span>Sets the direction for our player-tracking technology.</span></li>
+</ul>
 </div>
 </div>
 </section>
-<section style="max-width: 1240px; margin: 0 auto; padding: 112px 24px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
-<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
-<div style="display: inline-flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.24em; color: var(--subtle)"><span style="width: 18px; height: 2px; background-color: #C41E1E"></span>TATTVA TECHNOLOGIES</div>
-<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(36px, 4.6vw, 60px); line-height: 1; text-transform: uppercase">Built by people who play</h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.7; color: var(--muted)">SportsAlgo is the sports technology venture of Tattva Technologies, based in Rohini, Delhi. Every feature we ship has been tested on real turf and argued over by someone who has stood on a touchline.</p>
-<p style="margin: 0; font-size: 16px; line-height: 1.7; color: var(--muted)">We work with academies, schools and independent tournaments across the National Capital Region.</p>
-<div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px">
-<a class="sa-btn sa-btn-red" href="Book.dc.html" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-decoration: none; color: #FFFFFF; background-color: #C41E1E; padding: 16px 24px; border-radius: 999px">BOOK A MATCH →</a>
-<a class="sa-btn sa-btn-ghost" href="Contact.dc.html" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-decoration: none; color: var(--fg); border: 1px solid rgba(var(--ink),0.22); padding: 15px 24px; border-radius: 999px">CONTACT US</a>
+
+<section class="ab-wrap ab-end">
+<div>
+<h2>Put your next match <span class="ab-red">on the map</span></h2>
+<div class="ab-btns">
+<a class="sa-btn sa-btn-red" href="Book.dc.html">BOOK A MATCH →</a>
+<a class="sa-btn sa-btn-ghost" href="Contact.dc.html" style="border-color:rgba(var(--ink),0.22)">CONTACT US</a>
 </div>
 </div>
-<div style="flex: 1 1 400px; min-width: 0; border: 1px solid rgba(var(--ink),0.08); border-radius: 20px; overflow: hidden">
-<div style="padding: 20px 24px; background-color: rgba(var(--ink),0.04); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: var(--subtle)">HEADQUARTERS &amp; FIELD COORDINATION</div>
-<div style="padding: 20px 24px; border-top: 1px solid rgba(var(--ink),0.06); display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: var(--subtle)">Operations base</span><span style="font-size: 15px">Rohini, Sector 9, Delhi 110085</span></div>
-<div style="padding: 20px 24px; border-top: 1px solid rgba(var(--ink),0.06); display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: var(--subtle)">Office hours</span><span style="font-size: 15px">Mon–Fri, 10:00–18:00 · coordinators work matchday weekends</span></div>
-<div style="padding: 20px 24px; border-top: 1px solid rgba(var(--ink),0.06); display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: var(--subtle)">Email</span><a href="mailto:sportsalgo.in@gmail.com" style="font-size: 15px; color: var(--fg)">sportsalgo.in@gmail.com</a></div>
-<div style="padding: 20px 24px; border-top: 1px solid rgba(var(--ink),0.06); display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: var(--subtle)">Your footage</span><span style="font-size: 15px; line-height: 1.5">Stored privately and never sold or used without your permission.</span></div>
-</div>
+<dl class="ab-hq">
+<div><dt>Base</dt><dd>Rohini, Sector 9, Delhi 110085</dd></div>
+<div><dt>Office hours</dt><dd>Mon–Fri, 10:00–18:00. Coordinators work matchday weekends.</dd></div>
+<div><dt>Email</dt><dd><a href="mailto:sportsalgo.in@gmail.com">sportsalgo.in@gmail.com</a></dd></div>
+<div><dt>Your footage</dt><dd>Stored privately. Never sold or used without your permission.</dd></div>
+</dl>
 </section>
+<div class="ab-tip" id="ab-tip" role="status"></div>
 <dc-import name="Footer" hint-size="100%,420px"></dc-import>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2730}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4600}}'>
+// Set to e.g. 'about/piyush.jpg' (portrait, 4:5) to replace the initials tile.
+const PIYUSH_PHOTO = '';
+// People detected in about/hero-turflo.jpg (1280 x 552): [in a bib?, x, y, width, height]
+const PEOPLE = [[1,736,235,69,226],[0,484,161,72,126],[1,1013,124,42,98],[1,127,112,53,113],[1,948,121,38,85],[0,686,109,30,77],[1,169,231,64,213],[0,886,121,40,101],[0,978,115,27,86],[1,793,114,34,92]];
+const HORIZON = 33, CAM_H = 3.3, FOCAL = 950; // estimated from the photo
+
 class Component extends DCLogic {
-  renderVals() {
-    return {};
+  renderVals() { return {}; }
+  componentDidMount() {
+    const $ = id => document.getElementById(id);
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.hero($, calm); this.lab($); this.charts($);
+    if (PIYUSH_PHOTO) $('ab-face').innerHTML = '<img src="' + PIYUSH_PHOTO + '" alt="Piyush Sehgal, founder of SportsAlgo">';
+    const tip = $('ab-tip'), root = document.querySelector('.ab');
+    root.addEventListener('pointermove', e => {
+      const t = e.target.closest && e.target.closest('[data-tip]');
+      if (!t) { tip.style.opacity = 0; return; }
+      tip.textContent = t.getAttribute('data-tip'); tip.style.opacity = 1;
+      const w = tip.offsetWidth;
+      tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, e.clientX - w / 2)) + 'px';
+      tip.style.top = (e.clientY - 46) + 'px';
+    });
+    root.addEventListener('pointerleave', () => { tip.style.opacity = 0; });
+  }
+
+  hero($, calm) {
+    const cv = $('ab-boxes'), rd = $('ab-radar');
+    const fit = c => {
+      const d = Math.min(devicePixelRatio || 1, 2), w = c.clientWidth, h = c.clientHeight;
+      c.width = Math.round(w * d); c.height = Math.round(h * d);
+      const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); return [g, w, h];
+    };
+    const order = PEOPLE.slice().sort((a, b) => a[1] - b[1]);
+    // k runs from 0 to 1: people are picked out one by one, left to right
+    const draw = k => {
+      const [g, w, h] = fit(cv), z = Math.max(w / 1280, h / 552), ox = (w - 1280 * z) / 2;
+      const [r, rw, rh] = fit(rd), cx = rw / 2 - 10, by = rh - 14, m = (rh - 30) / 23;
+      r.strokeStyle = 'rgba(255,255,255,.18)'; r.fillStyle = 'rgba(255,255,255,.65)'; r.lineWidth = 1; r.font = '11px Inter,sans-serif';
+      [5, 10, 15, 20].forEach(d => { r.beginPath(); r.arc(cx, by, d * m, Math.PI * 1.19, Math.PI * 1.81); r.stroke(); r.fillText(d + ' m', cx + d * m * .83 + 5, by - d * m * .56 + 4); });
+      const e = 640 / FOCAL * 20 * m * .84; r.beginPath(); r.moveTo(cx - e, by - 20 * m * .84); r.lineTo(cx, by); r.lineTo(cx + e, by - 20 * m * .84); r.stroke();
+      order.forEach((p, i) => {
+        const f = Math.max(0, Math.min(1, k * (order.length + 3) / 4 - i / 4)); if (!f) return;
+        const c = p[0] ? '#E5383B' : '#FFFFFF', pad = (1 - f) * 16 + 3, x = ox + p[1] * z - pad, y = p[2] * z - pad, bw = p[3] * z + pad * 2, bh = p[4] * z + pad * 2, L = Math.min(bw, bh) * .32;
+        g.globalAlpha = r.globalAlpha = f; g.strokeStyle = c; g.lineWidth = 2.5; g.beginPath();
+        [[x, y, 1, 1], [x + bw, y, -1, 1], [x, y + bh, 1, -1], [x + bw, y + bh, -1, -1]].forEach(q => { g.moveTo(q[0] + q[2] * L, q[1]); g.lineTo(q[0], q[1]); g.lineTo(q[0], q[1] + q[3] * L); });
+        g.stroke();
+        const Z = FOCAL * CAM_H / (p[2] + p[4] - HORIZON), X = (p[1] + p[3] / 2 - 640) * Z / FOCAL;
+        r.fillStyle = c; r.beginPath(); r.arc(cx + X * m, by - Z * m, 5, 0, 7); r.fill();
+        g.globalAlpha = r.globalAlpha = 1;
+      });
+    };
+    let k = calm ? 1 : 0;
+    draw(k);
+    if (!calm) { const t0 = performance.now(), step = t => { if (!cv.isConnected) return; k = Math.max(0, Math.min(1, (t - t0 - 300) / 2200)); draw(k); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
+    addEventListener('resize', () => { if (cv.isConnected) draw(k); });
+  }
+
+  lab($) {
+    // Pitch is 60 x 40 m, drawn at 10 px per metre with a 20 px margin.
+    const P = [
+      { n: 1, r: 'Goalkeeper', x: 5, y: 20, s: [2.2, 4.5] }, { n: 3, r: 'Left back', x: 19, y: 10, s: [8, 4.5] }, { n: 4, r: 'Right back', x: 18, y: 30, s: [7, 4.5] },
+      { n: 7, r: 'Left wing', x: 36, y: 7.5, s: [10, 4] }, { n: 8, r: 'Midfielder', x: 32, y: 20, s: [10, 7] }, { n: 11, r: 'Right wing', x: 38, y: 32, s: [9.5, 4] }, { n: 9, r: 'Striker', x: 47, y: 19, s: [6.5, 6.5] }];
+    const rng = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+    const cl = (v, a, b) => Math.max(a, Math.min(b, v));
+    P.forEach(p => {
+      const R = rng(p.n * 977 + 5), N = () => Math.sqrt(-2 * Math.log(R() + 1e-9)) * Math.cos(6.2832 * R());
+      let x = p.x, y = p.y, tx = x, ty = y, vx = 0, vy = 0; p.w = [];
+      for (let i = 0; i < 3000; i++) {
+        if (i % 9 === 0) { tx = cl(p.x + N() * p.s[0], 1, 59); ty = cl(p.y + N() * p.s[1], 1, 39); }
+        vx = vx * .8 + (tx - x) * .05; vy = vy * .8 + (ty - y) * .05; x = cl(x + vx, .5, 59.5); y = cl(y + vy, .5, 39.5); p.w.push([x, y]);
+      }
+    });
+    const svg = $('ab-svg'), cv = $('ab-heat'), X = v => 20 + v * 10, Y = v => 20 + v * 10;
+    const lines = '<g fill="none" stroke="rgba(255,255,255,.34)" stroke-width="1.5"><rect x="20" y="20" width="600" height="400" rx="2"/><path d="M320 20V420M20 130H110V310H20M620 130H530V310H620"/><circle cx="320" cy="220" r="60"/><path d="M20 190H10V250H20M620 190H630V250H620"/></g>';
+    const ramp = [[0, [90, 12, 16, 0]], [.14, [96, 14, 18, 120]], [.42, [196, 30, 30, 215]], [.72, [240, 104, 62, 240]], [1, [255, 232, 198, 255]]];
+    const col = v => { let i = 1; while (i < ramp.length - 1 && v > ramp[i][0]) i++; const a = ramp[i - 1], b = ramp[i], f = cl((v - a[0]) / (b[0] - a[0]), 0, 1); return a[1].map((c, k) => c + (b[1][k] - c) * f); };
+    const heat = p => {
+      const W = 320, H = 220, D = new Float32Array(W * H), rad = 13;
+      p.w.forEach(q => { const cx = Math.round(X(q[0]) / 2), cy = Math.round(Y(q[1]) / 2); for (let j = -rad; j <= rad; j++) for (let i = -rad; i <= rad; i++) { const a = cx + i, b = cy + j; if (a > 9 && a < 310 && b > 9 && b < 210) D[b * W + a] += Math.exp(-(i * i + j * j) / 46); } });
+      const mx = D.reduce((a, b) => Math.max(a, b), 0); cv.width = W; cv.height = H; const g = cv.getContext('2d'), im = g.createImageData(W, H);
+      for (let i = 0; i < D.length; i++) { const c = col(Math.pow(D[i] / mx, .8)); im.data.set(c, i * 4); }
+      g.putImageData(im, 0, 0);
+    };
+    const dot = (p, r, fill, ink) => '<circle cx="' + X(p.x) + '" cy="' + Y(p.y) + '" r="' + r + '" fill="' + fill + '" stroke="#0C100D" stroke-width="2"/><text x="' + X(p.x) + '" y="' + (Y(p.y) + 5) + '" text-anchor="middle" font-size="14" font-weight="700" fill="' + ink + '">' + p.n + '</text>';
+    const E = [[1, 3, 9], [1, 4, 12], [3, 8, 14], [4, 8, 17], [3, 7, 11], [4, 11, 13], [8, 7, 15], [8, 11, 19], [8, 9, 12], [7, 9, 7], [11, 9, 10], [3, 4, 6]];
+    const by = n => P.find(p => p.n === n);
+    const opp = [[55, 20], [45, 11], [44, 20.5], [45, 30], [35, 13], [34, 27], [25, 20]].map((q, i) => ({ x: q[0], y: q[1], n: [1, 2, 5, 6, 10, 14, 17][i] }));
+    const hull = a => { a = a.map(p => [p.x, p.y]).sort((p, q) => p[0] - q[0] || p[1] - q[1]); const c = (o, p, q) => (p[0] - o[0]) * (q[1] - o[1]) - (p[1] - o[1]) * (q[0] - o[0]); const h = s => { const r = []; s.forEach(p => { while (r.length > 1 && c(r[r.length - 2], r[r.length - 1], p) <= 0) r.pop(); r.push(p); }); r.pop(); return r; }; return h(a).concat(h(a.slice().reverse())); };
+    const area = h => Math.abs(h.reduce((s, p, i) => { const q = h[(i + 1) % h.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
+    const bar = (l, v, pct) => '<div><span>' + l + '</span><b>' + v + '</b>' + (pct == null ? '' : '<span class="t"><i style="width:' + pct + '%"></i></span>') + '</div>';
+    const S = { v: 'heat', n: 8 };
+    const text = {
+      heat: ['Where a player spends the match', 'The brighter the turf, the longer they stood on it. Pick a shirt number to compare roles.'],
+      runs: ['How a player moves', 'Two minutes of running from one player. Red marks the fastest stretches.'],
+      pass: ['Who finds whom', 'A thicker line means more passes between two players. The gaps matter as much as the lines.'],
+      shape: ['How the team holds together', 'Average positions, joined up. A tight outline is compact, a stretched one leaves room to play through.']
+    };
+    const draw = () => {
+      const p = by(S.n), solo = S.v === 'heat' || S.v === 'runs'; let o = '', read = '';
+      cv.style.opacity = S.v === 'heat' ? 1 : 0;
+      $('ab-t').textContent = text[S.v][0]; $('ab-d').textContent = text[S.v][1];
+      $('ab-who').style.display = solo ? '' : 'none';
+      if (S.v === 'heat') {
+        heat(p); const t = [0, 0, 0]; p.w.forEach(q => t[Math.min(2, Math.floor(q[0] / 20))]++); const c = t.map(x => Math.round(x / p.w.length * 100)); c[1] = 100 - c[0] - c[2];
+        read = bar('Defensive third', c[0] + '%', c[0]) + bar('Middle third', c[1] + '%', c[1]) + bar('Attacking third', c[2] + '%', c[2]);
+      } else if (S.v === 'runs') {
+        const w = p.w.slice(400, 520), sp = w.map((q, i) => i ? Math.hypot(q[0] - w[i - 1][0], q[1] - w[i - 1][1]) : 0), cut = sp.slice().sort((a, b) => b - a)[Math.floor(sp.length * .22)];
+        const dist = Math.round(sp.reduce((a, b) => a + b, 0)); let fast = 0;
+        for (let i = 1; i < w.length; i++) { const f = sp[i] > cut; if (f) fast += sp[i]; o += '<path d="M' + X(w[i - 1][0]).toFixed(1) + ' ' + Y(w[i - 1][1]).toFixed(1) + 'L' + X(w[i][0]).toFixed(1) + ' ' + Y(w[i][1]).toFixed(1) + '" stroke="' + (f ? '#E5383B' : 'rgba(255,255,255,.62)') + '" stroke-width="' + (f ? 4 : 2) + '" stroke-linecap="round"/>'; }
+        const z = w[w.length - 1]; o += dot({ x: z[0], y: z[1], n: p.n }, 14, '#C41E1E', '#fff');
+        read = bar('Distance in two minutes', dist + ' m') + bar('Covered at top pace', Math.round(fast) + ' m', Math.round(fast / dist * 100));
+      } else if (S.v === 'pass') {
+        const tot = {}; E.forEach(e => { tot[e[0]] = (tot[e[0]] || 0) + e[2]; tot[e[1]] = (tot[e[1]] || 0) + e[2]; });
+        E.forEach(e => { const a = by(e[0]), b = by(e[1]), t = ' data-tip="' + e[0] + ' and ' + e[1] + ': ' + e[2] + ' passes"'; const d = 'M' + X(a.x) + ' ' + Y(a.y) + 'L' + X(b.x) + ' ' + Y(b.y); o += '<path d="' + d + '" stroke="' + (e[2] >= 15 ? '#E5383B' : 'rgba(255,255,255,.5)') + '" stroke-width="' + (e[2] * .5) + '" stroke-linecap="round"/><path' + t + ' d="' + d + '" stroke="transparent" stroke-width="20"/>'; });
+        P.forEach(q => { o += dot(q, 11 + tot[q.n] * .13, '#fff', '#111'); });
+        const all = E.reduce((s, e) => s + e[2], 0), top = E.slice().sort((a, b) => b[2] - a[2]).slice(0, 3);
+        read = top.map(e => bar('Between ' + e[0] + ' and ' + e[1], e[2], Math.round(e[2] / 20 * 100))).join('') + bar('All passes', all);
+      } else {
+        const a = hull(P.slice(1)), b = hull(opp.slice(1)), d = h => 'M' + h.map(q => X(q[0]) + ' ' + Y(q[1])).join('L') + 'Z';
+        o = '<path d="' + d(b) + '" fill="rgba(255,255,255,.1)" stroke="#fff" stroke-width="2" stroke-dasharray="6 5"/><path d="' + d(a) + '" fill="rgba(196,30,30,.3)" stroke="#E5383B" stroke-width="2"/>';
+        opp.forEach(q => { o += dot(q, 12, '#fff', '#111'); }); P.forEach(q => { o += dot(q, 14, '#C41E1E', '#fff'); });
+        const A = Math.round(area(a)), B = Math.round(area(b)), mx = Math.max(A, B);
+        read = bar('<span class="ab-key"><i class="r"></i>Home covers</span>', A + ' m²', Math.round(A / mx * 100)) + bar('<span class="ab-key"><i style="background:var(--fg)"></i>Away covers</span>', B + ' m²', Math.round(B / mx * 100));
+      }
+      svg.innerHTML = lines + o; $('ab-read').innerHTML = read;
+      document.querySelectorAll('#ab-tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === S.v));
+      document.querySelectorAll('#ab-who button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === S.n));
+    };
+    $('ab-who').innerHTML = P.filter(p => p.n !== 1).map(p => '<button type="button" data-n="' + p.n + '" aria-label="Number ' + p.n + ', ' + p.r + '" title="' + p.r + '">' + p.n + '</button>').join('');
+    $('ab-tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.v = b.dataset.v; draw(); } });
+    $('ab-who').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.n = +b.dataset.n; draw(); } });
+    draw();
+  }
+
+  charts($) {
+    const line = 'stroke="rgba(var(--ink),.24)" stroke-width="1.5" fill="none"', tx = 'fill="var(--subtle)" font-size="13"';
+    // Shots: x, y, 2 goal / 1 saved / 0 off target
+    const sh = [[196, 78, 2], [262, 60, 2], [232, 112, 2], [150, 120, 1], [288, 132, 1], [214, 168, 1], [322, 92, 1], [108, 84, 0], [176, 206, 0], [300, 196, 0], [348, 150, 0]];
+    $('ab-shots').innerHTML = '<g ' + line + '><path d="M10 290V20H430V290"/><path d="M110 20V130H330V20M165 20V8H275V20"/></g>' + sh.map(s => {
+      const t = ' data-tip="' + ['Off target', 'Saved', 'Goal'][s[2]] + '"', hit = '<circle' + t + ' cx="' + s[0] + '" cy="' + s[1] + '" r="16" fill="transparent"/>';
+      return (s[2] === 2 ? '<path d="M' + s[0] + ' ' + s[1] + 'L220 14" stroke="#C41E1E" stroke-width="2" opacity=".55"/><circle cx="' + s[0] + '" cy="' + s[1] + '" r="9" fill="#C41E1E" stroke="var(--bg)" stroke-width="2"/>' : s[2] ? '<circle cx="' + s[0] + '" cy="' + s[1] + '" r="7" fill="none" stroke="var(--fg)" stroke-width="2"/>' : '<path d="M' + (s[0] - 5) + ' ' + (s[1] - 5) + 'l10 10m0 -10l-10 10" stroke="var(--subtle)" stroke-width="2"/>') + hit;
+    }).join('');
+    const mo = [2, 5, 9, 12, 8, 3, -3, -7, -10, -6, -1, 4, 9, 14, 17, 12, 6, 2, -2, -4, -9, -13, -11, -7, -4, 1, 3, -2, -8, -14, -16, -10, -5, 2, 7, 11, 8, 4, -1, 3, 10, 15, 19, 16, 9, 5, 1, -4, 3, 8];
+    let g = '<path d="M0 140H640" ' + line + '/><path d="M320 14V266" ' + line + ' stroke-dasharray="3 5"/><text x="328" y="24" ' + tx + '>Half time</text>';
+    mo.forEach((v, i) => { const h = Math.abs(v) * 6, x = i * 12.8 + 1; g += '<rect x="' + x + '" y="' + (v > 0 ? 140 - h : 140) + '" width="10.8" height="' + h + '" rx="2" fill="' + (v > 0 ? '#C41E1E' : 'var(--fg)') + '"/><rect data-tip="Minute ' + (i + 1) + ': ' + (v > 0 ? 'home' : 'away') + ' on top" x="' + (x - 1) + '" y="14" width="12.8" height="252" fill="transparent"/>'; });
+    [0, 10, 20, 30, 40, 50].forEach(m => { g += '<text x="' + m * 12.8 + '" y="292" text-anchor="' + (m === 0 ? 'start' : m === 50 ? 'end' : 'middle') + '" ' + tx + '>' + m + (m === 50 ? ' min' : '') + '</text>'; });
+    $('ab-mom').innerHTML = g;
+    const Z = [[1, 3, 5, 8, 6, 2], [2, 5, 9, 11, 7, 4], [2, 4, 8, 10, 8, 5]]; // sums to 100
+    g = ''; Z.forEach((r, j) => r.forEach((v, i) => { const x = i * 107, y = j * 101; g += '<g data-tip="' + v + '% of play"><rect x="' + x + '" y="' + y + '" width="105" height="98" rx="6" fill="rgba(var(--ink),.05)"/><rect x="' + x + '" y="' + y + '" width="105" height="98" rx="6" fill="#C41E1E" opacity="' + (v / 11).toFixed(2) + '"/><text x="' + (x + 52.5) + '" y="' + (y + 56) + '" text-anchor="middle" font-size="19" font-weight="600" fill="' + (v > 6 ? '#fff' : 'var(--fg)') + '">' + v + '%</text></g>'; }));
+    $('ab-zones').innerHTML = g;
+    const W = [512, 548, 531, 476, 439, 502, 587, 521, 468, 455]; g = '<path d="M0 262H440" ' + line + '/>';
+    W.forEach((v, i) => { const h = v * .38, x = i * 44 + 5, t = v === 587; g += '<g data-tip="' + (i * 5) + ' to ' + (i * 5 + 5) + ' min: ' + v + ' m"><rect x="' + (x - 5) + '" y="20" width="44" height="242" fill="transparent"/><path d="M' + x + ' 262V' + (266 - h) + 'q0 -4 4 -4h26q4 0 4 4V262Z" fill="' + (t ? '#C41E1E' : 'rgba(var(--ink),.3)') + '"/></g>' + (t ? '<text x="' + (x + 17) + '" y="' + (254 - h) + '" text-anchor="middle" font-size="15" font-weight="600" fill="var(--fg)">' + v + ' m</text>' : ''); });
+    [0, 10, 20, 30, 40, 50].forEach(m => { g += '<text x="' + m * 8.8 + '" y="290" text-anchor="' + (m === 0 ? 'start' : m === 50 ? 'end' : 'middle') + '" ' + tx + '>' + m + (m === 50 ? ' min' : '') + '</text>'; });
+    $('ab-work').innerHTML = g;
   }
 }
 </script>
