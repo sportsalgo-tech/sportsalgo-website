@@ -86,6 +86,10 @@ export const apiClient = {
       status?: BookingStatus;
       expectedStatus?: BookingStatus;
       internalNotes?: string;
+      totalAmount?: number;
+      advanceAmount?: number;
+      adminNote?: string;
+      sendConfirmationEmail?: boolean;
       operationId?: string;
     }
   ): Promise<BookingRecord> {

@@ -42,11 +42,25 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
         return;
       }
 
-      const { ref, status, expectedStatus, internalNotes, operationId } = validation.data;
+      const {
+        ref,
+        status,
+        expectedStatus,
+        internalNotes,
+        totalAmount,
+        advanceAmount,
+        adminNote,
+        sendConfirmationEmail,
+        operationId,
+      } = validation.data;
       const updated = await client.updateBooking(ref, {
         status,
         expectedStatus,
         internalNotes,
+        totalAmount,
+        advanceAmount,
+        adminNote,
+        sendConfirmationEmail,
         operationId,
       });
 

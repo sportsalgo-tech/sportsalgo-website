@@ -70,6 +70,13 @@ export interface BookingRecord {
   notes: string; // Column S
   internalNotes: string; // Column T
   duplicateRef?: boolean; // True if another row shares the exact same Ref
+  rawStatus?: string;
+  totalAmount?: number | null;
+  advanceAmount?: number | null;
+  amountPaid?: number;
+  adminNote?: string;
+  emailSent?: boolean;
+  emailError?: string;
 }
 
 /**
