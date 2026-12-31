@@ -157,7 +157,7 @@ a{color:var(--fg)}
 </label>
 <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 12px; line-height: 1.5; color: var(--muted)">
 <input type="checkbox" name="terms" required style="width: 18px; height: 18px; margin-top: 2px; accent-color: #C41E1E">
-<span>I agree to the SportsAlgo <a href="About.dc.html" target="_blank" rel="noopener">Terms of Service</a> and <a href="Contact.dc.html" target="_blank" rel="noopener">Privacy Policy</a>.</span>
+<span>I agree to the SportsAlgo <a href="Terms.dc.html" target="_blank" rel="noopener">Terms of Service</a> and <a href="Privacy.dc.html" target="_blank" rel="noopener">Privacy Policy</a>.</span>
 </label>
 <button class="sa-b sa-b-red" type="submit" disabled="{{busy}}">{{submitLabel}}</button>
 </form>
@@ -174,14 +174,14 @@ a{color:var(--fg)}
 </label>
 <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 12px; line-height: 1.5; color: var(--muted)">
 <input type="checkbox" name="terms" required style="width: 18px; height: 18px; margin-top: 2px; accent-color: #C41E1E">
-<span>I agree to the SportsAlgo <a href="About.dc.html" target="_blank" rel="noopener">Terms of Service</a> and <a href="Contact.dc.html" target="_blank" rel="noopener">Privacy Policy</a>.</span>
+<span>I agree to the SportsAlgo <a href="Terms.dc.html" target="_blank" rel="noopener">Terms of Service</a> and <a href="Privacy.dc.html" target="_blank" rel="noopener">Privacy Policy</a>.</span>
 </label>
 <button class="sa-b sa-b-red" type="submit" disabled="{{busy}}">{{submitLabel}}</button>
 </form>
 </sc-if>
 
 <div style="font-size: 11px; color: var(--subtle); line-height: 1.5; text-align: center">
-By continuing, you acknowledge our <a href="About.dc.html">Terms of Service</a> and <a href="Contact.dc.html">Privacy Policy</a>.
+By continuing, you acknowledge our <a href="Terms.dc.html" target="_blank" rel="noopener">Terms of Service</a> and <a href="Privacy.dc.html" target="_blank" rel="noopener">Privacy Policy</a>.
 </div>
 </sc-if>
 
@@ -189,13 +189,13 @@ By continuing, you acknowledge our <a href="About.dc.html">Terms of Service</a> 
 <sc-if value="{{showOtpVerify}}" hint-placeholder-val="{{ false }}">
 <form onSubmit="{{submitVerifyOtp}}" style="display: grid; gap: 16px">
 <p style="margin: 0; font-size: 14px; color: var(--muted)">Enter the 6-digit code sent to <strong style="color: var(--fg)">{{otpEmail}}</strong>.</p>
-<div class="sa-otp-row" onPaste="{{handleOtpPaste}}">
-<input class="sa-otp-box" data-otp="0" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1" value="{{d0}}" onInput="{{onOtpInput}}" onKeyDown="{{onOtpKeyDown}}">
-<input class="sa-otp-box" data-otp="1" inputmode="numeric" maxlength="1" aria-label="Digit 2" value="{{d1}}" onInput="{{onOtpInput}}" onKeyDown="{{onOtpKeyDown}}">
-<input class="sa-otp-box" data-otp="2" inputmode="numeric" maxlength="1" aria-label="Digit 3" value="{{d2}}" onInput="{{onOtpInput}}" onKeyDown="{{onOtpKeyDown}}">
-<input class="sa-otp-box" data-otp="3" inputmode="numeric" maxlength="1" aria-label="Digit 4" value="{{d3}}" onInput="{{onOtpInput}}" onKeyDown="{{onOtpKeyDown}}">
-<input class="sa-otp-box" data-otp="4" inputmode="numeric" maxlength="1" aria-label="Digit 5" value="{{d4}}" onInput="{{onOtpInput}}" onKeyDown="{{onOtpKeyDown}}">
-<input class="sa-otp-box" data-otp="5" inputmode="numeric" maxlength="1" aria-label="Digit 6" value="{{d5}}" onInput="{{onOtpInput}}" onKeyDown="{{onOtpKeyDown}}">
+<div id="sa-otp-row" class="sa-otp-row" onPaste="{{handleOtpPaste}}">
+<input class="sa-otp-box" data-otp="0" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1" value="{{d0}}" onInput="{{onOtpInput}}" onKeyDown="{{onOtpKeyDown}}">
+<input class="sa-otp-box" data-otp="1" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 2" value="{{d1}}" onInput="{{onOtpInput}}" onKeyDown="{{onOtpKeyDown}}">
+<input class="sa-otp-box" data-otp="2" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 3" value="{{d2}}" onInput="{{onOtpInput}}" onKeyDown="{{onOtpKeyDown}}">
+<input class="sa-otp-box" data-otp="3" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 4" value="{{d3}}" onInput="{{onOtpInput}}" onKeyDown="{{onOtpKeyDown}}">
+<input class="sa-otp-box" data-otp="4" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 5" value="{{d4}}" onInput="{{onOtpInput}}" onKeyDown="{{onOtpKeyDown}}">
+<input class="sa-otp-box" data-otp="5" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 6" value="{{d5}}" onInput="{{onOtpInput}}" onKeyDown="{{onOtpKeyDown}}">
 </div>
 <button class="sa-b sa-b-red" type="submit" disabled="{{busy}}">{{verifyLabel}}</button>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 12px">
@@ -468,20 +468,77 @@ class Component extends DCLogic {
       },
       onOtpInput: function (e) {
         var idx = Number(e.target.getAttribute('data-otp'));
-        var val = String(e.target.value || '').replace(/\D/g, '').slice(-1);
+        var raw = String(e.target.value || '').replace(/\D/g, '');
         var next = (self.state.otpDigits || ['', '', '', '', '', '']).slice();
-        next[idx] = val;
-        self.setState({ otpDigits: next, err: '' });
-        if (val && idx < 5) {
-          var nxt = e.target.parentElement.querySelector('[data-otp="' + (idx + 1) + '"]');
-          if (nxt) nxt.focus();
+        if (raw.length > 1) {
+          for (var i = 0; i < raw.length && idx + i < 6; i++) {
+            next[idx + i] = raw[i];
+            var box = document.querySelector('#sa-otp-row [data-otp="' + (idx + i) + '"]');
+            if (box) box.value = raw[i];
+          }
+        } else {
+          next[idx] = raw;
+          e.target.value = raw;
+        }
+        var hadErr = !!self.state.err;
+        if (hadErr) {
+          self.setState({ otpDigits: next, err: '' });
+        } else {
+          self.state.otpDigits = next;
+        }
+        var targetIdx = Math.min(5, idx + (raw.length > 1 ? raw.length : (raw ? 1 : 0)));
+        if (raw && idx < 5) {
+          var moveFocus = function () {
+            var nxt = document.querySelector('#sa-otp-row [data-otp="' + targetIdx + '"]');
+            if (nxt) { nxt.focus(); if (nxt.select) nxt.select(); }
+          };
+          if (hadErr) setTimeout(moveFocus, 0); else moveFocus();
         }
       },
       onOtpKeyDown: function (e) {
         var idx = Number(e.target.getAttribute('data-otp'));
-        if (e.key === 'Backspace' && !e.target.value && idx > 0) {
-          var prev = e.target.parentElement.querySelector('[data-otp="' + (idx - 1) + '"]');
-          if (prev) prev.focus();
+        if (/^[0-9]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          e.preventDefault();
+          var next = (self.state.otpDigits || ['', '', '', '', '', '']).slice();
+          next[idx] = e.key;
+          e.target.value = e.key;
+          var hadErr = !!self.state.err;
+          if (hadErr) {
+            self.setState({ otpDigits: next, err: '' });
+          } else {
+            self.state.otpDigits = next;
+          }
+          if (idx < 5) {
+            var moveNext = function () {
+              var nxt = document.querySelector('#sa-otp-row [data-otp="' + (idx + 1) + '"]');
+              if (nxt) { nxt.focus(); if (nxt.select) nxt.select(); }
+            };
+            if (hadErr) setTimeout(moveNext, 0); else moveNext();
+          }
+          return;
+        }
+        if (e.key === 'Backspace') {
+          e.preventDefault();
+          var nextBs = (self.state.otpDigits || ['', '', '', '', '', '']).slice();
+          if (e.target.value) {
+            nextBs[idx] = '';
+            e.target.value = '';
+          } else if (idx > 0) {
+            nextBs[idx - 1] = '';
+            var prev = document.querySelector('#sa-otp-row [data-otp="' + (idx - 1) + '"]');
+            if (prev) { prev.value = ''; prev.focus(); }
+          }
+          self.state.otpDigits = nextBs;
+          return;
+        }
+        if (e.key === 'ArrowLeft' && idx > 0) {
+          e.preventDefault();
+          var left = document.querySelector('#sa-otp-row [data-otp="' + (idx - 1) + '"]');
+          if (left) left.focus();
+        } else if (e.key === 'ArrowRight' && idx < 5) {
+          e.preventDefault();
+          var right = document.querySelector('#sa-otp-row [data-otp="' + (idx + 1) + '"]');
+          if (right) right.focus();
         }
       },
       handleOtpPaste: function (e) {
@@ -490,8 +547,19 @@ class Component extends DCLogic {
         if (!digits) return;
         e.preventDefault();
         var next = ['', '', '', '', '', ''];
-        for (var i = 0; i < digits.length; i++) next[i] = digits[i];
-        self.setState({ otpDigits: next, err: '' });
+        for (var i = 0; i < 6; i++) {
+          next[i] = digits[i] || '';
+          var box = document.querySelector('#sa-otp-row [data-otp="' + i + '"]');
+          if (box) box.value = next[i];
+        }
+        if (self.state.err) {
+          self.setState({ otpDigits: next, err: '' });
+        } else {
+          self.state.otpDigits = next;
+        }
+        var focusIdx = Math.min(5, digits.length);
+        var target = document.querySelector('#sa-otp-row [data-otp="' + focusIdx + '"]');
+        if (target) target.focus();
       },
       submitVerifyOtp: async function (e) {
         e.preventDefault();

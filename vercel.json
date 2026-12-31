@@ -33,6 +33,10 @@
       "destination": "/api/public?route=contact"
     },
     {
+      "source": "/api/pricing",
+      "destination": "/api/public?route=pricing"
+    },
+    {
       "source": "/api/pay",
       "destination": "/api/payments?route=pay"
     },
@@ -49,7 +53,7 @@
       "destination": "/api/admin-console?route=push/:sub"
     },
     {
-      "source": "/api/admin/:route(health|snapshot|dashboard|bookings|events|enquiries|videos|live)",
+      "source": "/api/admin/:route(health|snapshot|dashboard|bookings|events|enquiries|videos|live|email-templates|pricing)",
       "destination": "/api/admin-console?route=:route"
     },
     {
@@ -95,6 +99,22 @@
     {
       "source": "/connect",
       "destination": "/Connect.dc.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/Privacy.dc.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/Terms.dc.html"
+    },
+    {
+      "source": "/refund",
+      "destination": "/Refund.dc.html"
+    },
+    {
+      "source": "/service-policy",
+      "destination": "/ServicePolicy.dc.html"
     },
     {
       "source": "/login",

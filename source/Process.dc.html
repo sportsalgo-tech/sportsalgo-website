@@ -77,12 +77,12 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 36px; text-transform: uppercase; line-height: 1">Pick a service</h2>
 <p style="margin: 0; font-size: 16px; line-height: 1.65; color: var(--muted)">Choose Match Coverage, Coverage + Highlights or Performance Pro. If you're not sure, most teams start with Highlights and move up once the coach wants tactical numbers.</p>
-<p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--subtle)">Tournaments and season-long deals are quoted separately — send us the fixture list.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--subtle)">Tournaments and season-long deals are quoted separately. Send us the fixture list.</p>
 </div>
 </div>
 <div style="flex: 1 1 400px; min-width: 0; padding: 28px; border: 1px solid rgba(var(--ink),0.08); border-radius: 20px; background-color: rgba(var(--ink),0.025); display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; justify-content: space-between; padding: 16px 18px; border: 1px solid rgba(var(--ink),0.1); border-radius: 12px; font-size: 14px"><span>Match Coverage</span><span style="color: var(--subtle)">₹1,600 / hr</span></div>
-<div style="display: flex; justify-content: space-between; padding: 16px 18px; border: 1px solid #C41E1E; border-radius: 12px; font-size: 14px; background-color: rgba(196,30,30,0.08)"><span>Coverage + Highlights</span><span style="color: var(--soft)">from ₹1,920 / hr</span></div>
+<div style="display: flex; justify-content: space-between; padding: 16px 18px; border: 1px solid rgba(var(--ink),0.1); border-radius: 12px; font-size: 14px"><span>Match Coverage</span><span style="color: var(--subtle)" data-sa-price="coverageOff" data-sa-price-suffix=" / hr">₹1,600 / hr</span></div>
+<div style="display: flex; justify-content: space-between; padding: 16px 18px; border: 1px solid #C41E1E; border-radius: 12px; font-size: 14px; background-color: rgba(196,30,30,0.08)"><span>Coverage + Highlights</span><span style="color: var(--soft)">from <span data-sa-price="highlightsOff">₹1,920</span> / hr</span></div>
 <div style="display: flex; justify-content: space-between; padding: 16px 18px; border: 1px solid rgba(var(--ink),0.1); border-radius: 12px; font-size: 14px"><span>Performance Pro</span><span style="color: var(--subtle)">Coming soon</span></div>
 </div>
 </div>
@@ -92,7 +92,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 36px; text-transform: uppercase; line-height: 1">Book &amp; pay the advance</h2>
 <p style="margin: 0; font-size: 16px; line-height: 1.65; color: var(--muted)">Fill the booking form with your date, time and ground. You get a confirmation email with a reference number straight away.</p>
-<p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--subtle)">We check coordinator availability, then email the UPI ID, QR code and bank details for the 50% advance. Pay it, reply with the transaction reference (UTR), and the slot is yours — with a calendar invite and your coordinator's number. We hold the slot for 24 hours.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--subtle)">We check coordinator availability, then email the UPI ID, QR code and bank details for the 50% advance. Pay it, reply with the transaction reference (UTR), and the slot is yours, with a calendar invite and your coordinator's number. We hold the slot for 24 hours.</p>
 </div>
 </div>
 <div style="flex: 1 1 400px; min-width: 0; padding: 28px; border: 1px solid rgba(var(--ink),0.08); border-radius: 20px; background-color: rgba(var(--ink),0.025); display: flex; flex-direction: column; gap: 14px">
@@ -127,7 +127,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 88px; line-height: 0.8; color: #C41E1E">04</span>
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 36px; text-transform: uppercase; line-height: 1">Delivery &amp; AI processing</h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.65; color: var(--muted)">We run the footage through our tracking and analytics pipeline and email you a private streaming link and download — usually within 48 hours of the final whistle.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.65; color: var(--muted)">We run the footage through our tracking and analytics pipeline and email you a private streaming link and download, usually within 48 hours of the final whistle.</p>
 <p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--subtle)">Highlights and reports come in the same delivery. The balance is due once you have the footage.</p>
 </div>
 </div>
@@ -148,7 +148,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 <div style="padding: 44px; border: 1px solid rgba(196,30,30,0.5); border-radius: 24px; background-color: rgba(196,30,30,0.07); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 28px">
 <div style="display: flex; flex-direction: column; gap: 8px">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: var(--muted)">PRICING FROM</div>
-<div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 56px; line-height: 1">₹1,600 <span style="font-size: 24px; color: var(--muted)">/ hour</span></div>
+<div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 56px; line-height: 1"><span data-sa-price="coverageOff">₹1,600</span> <span style="font-size: 24px; color: var(--muted)">/ hour</span></div>
 <div style="font-size: 14px; color: var(--muted)">Peak hours 6pm to midnight &amp; weekends · 25% off racquet sports · nothing upfront</div>
 </div>
 <a class="sa-btn sa-btn-red" href="Book.dc.html" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-decoration: none; color: #FFFFFF; background-color: #C41E1E; padding: 18px 28px; border-radius: 999px">START A BOOKING →</a>

@@ -42,6 +42,10 @@ export const BookingDetailModal: React.FC<BookingDetailModalProps> = ({
 
   const [draftStatus, setDraftStatus] = useState<BookingStatus>('New');
   const [draftNotes, setDraftNotes] = useState('');
+  const [draftTotal, setDraftTotal] = useState('');
+  const [draftAdvance, setDraftAdvance] = useState('');
+  const [advanceTouched, setAdvanceTouched] = useState(false);
+  const [draftAdminNote, setDraftAdminNote] = useState('');
   const [confirmCancelOpen, setConfirmCancelOpen] = useState(false);
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(
     null
@@ -51,6 +55,13 @@ export const BookingDetailModal: React.FC<BookingDetailModalProps> = ({
     if (booking) {
       setDraftStatus(booking.status);
       setDraftNotes(booking.internalNotes || '');
+      const initialTotal = booking.totalAmount ?? booking.estTotal ?? 0;
+      const initialAdvance =
+        booking.advanceAmount ?? (initialTotal > 0 ? Math.round(initialTotal / 2) : 0);
+      setDraftTotal(initialTotal > 0 ? String(initialTotal) : '');
+      setDraftAdvance(initialTotal > 0 ? String(initialAdvance) : '');
+      setAdvanceTouched(false);
+      setDraftAdminNote(booking.adminNote || '');
       setFeedback(null);
       setConfirmCancelOpen(false);
     }
@@ -59,19 +70,35 @@ export const BookingDetailModal: React.FC<BookingDetailModalProps> = ({
   const updateMutation = useMutation({
     mutationFn: async (payload: {
       ref: string;
-      status: BookingStatus;
+      status?: BookingStatus;
       expectedStatus: BookingStatus;
       internalNotes: string;
+      totalAmount?: number;
+      advanceAmount?: number;
+      adminNote?: string;
+      sendConfirmationEmail?: boolean;
       operationId: string;
     }) => {
       const token = await getIdToken();
       return apiClient.updateBooking(token, payload);
     },
     onSuccess: (updated) => {
-      setFeedback({
-        type: 'success',
-        message: `Verified in Supabase: ${updated.ref} updated to "${updated.status}".`,
-      });
+      if (updated.emailSent === true) {
+        setFeedback({
+          type: 'success',
+          message: `Quote saved (₹${(updated.totalAmount ?? updated.estTotal).toLocaleString('en-IN')}) and confirmation email sent to ${updated.email || 'customer'}.`,
+        });
+      } else if (updated.emailSent === false) {
+        setFeedback({
+          type: 'error',
+          message: `Quote saved in Supabase, but email failed: ${updated.emailError || 'Check Resend domain/API key.'}`,
+        });
+      } else {
+        setFeedback({
+          type: 'success',
+          message: `Verified in Supabase: ${updated.ref} updated to "${updated.status}".`,
+        });
+      }
       setConfirmCancelOpen(false);
       queryClient.invalidateQueries({ queryKey: ADMIN_SNAPSHOT_QUERY_KEY });
       onUpdated?.(updated);
@@ -91,6 +118,13 @@ export const BookingDetailModal: React.FC<BookingDetailModalProps> = ({
   const hasChanges =
     draftStatus !== booking.status || draftNotes !== (booking.internalNotes || '');
 
+  const isPaid = (booking.amountPaid || 0) > 0;
+  const canQuote =
+    !isPaid &&
+    (!booking.rawStatus ||
+      booking.rawStatus === 'requested' ||
+      booking.rawStatus === 'awaiting_advance');
+
   const handleSave = () => {
     if (!isOnline || booking.duplicateRef) return;
     if (draftStatus === 'Cancelled' && booking.status !== 'Cancelled') {
@@ -102,6 +136,34 @@ export const BookingDetailModal: React.FC<BookingDetailModalProps> = ({
       status: draftStatus,
       expectedStatus: booking.status,
       internalNotes: draftNotes,
+      operationId: createOperationId(),
+    });
+  };
+
+  const handleConfirmQuote = () => {
+    if (!isOnline || booking.duplicateRef || !canQuote) return;
+    const total = Math.round(Number(draftTotal.replace(/[^0-9]/g, '')));
+    if (!Number.isFinite(total) || total < 1) {
+      setFeedback({ type: 'error', message: 'Enter a valid Final Total in rupees (at least ₹1).' });
+      return;
+    }
+    const rawAdv = draftAdvance.replace(/[^0-9]/g, '');
+    const advance = rawAdv === '' ? Math.round(total / 2) : Math.round(Number(rawAdv));
+    if (!Number.isFinite(advance) || advance < 0 || advance > total) {
+      setFeedback({
+        type: 'error',
+        message: 'Advance amount cannot be negative or greater than the Final Total.',
+      });
+      return;
+    }
+    updateMutation.mutate({
+      ref: booking.ref,
+      expectedStatus: booking.status,
+      internalNotes: draftNotes,
+      totalAmount: total,
+      advanceAmount: advance,
+      adminNote: draftAdminNote,
+      sendConfirmationEmail: true,
       operationId: createOperationId(),
     });
   };
@@ -284,6 +346,118 @@ export const BookingDetailModal: React.FC<BookingDetailModalProps> = ({
           </div>
 
           <div className="mt-5 rounded-2xl border border-white/10 bg-white/[0.02] p-4 space-y-4">
+            <div className="border-b border-white/10 pb-4 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="block font-mono text-[10px] uppercase tracking-wider text-typography-subtle">
+                  Final Quote &amp; Customer Confirmation Email
+                </span>
+                {isPaid && (
+                  <span className="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 font-mono text-[10px] text-emerald-300">
+                    Paid ₹{(booking.amountPaid || 0).toLocaleString('en-IN')} · Locked
+                  </span>
+                )}
+              </div>
+
+              {canQuote ? (
+                <>
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <div>
+                      <label
+                        htmlFor="booking-final-total"
+                        className="block font-mono text-[10px] uppercase tracking-wider text-typography-faint mb-1"
+                      >
+                        Final Total (₹)
+                      </label>
+                      <input
+                        id="booking-final-total"
+                        type="number"
+                        min={1}
+                        step={1}
+                        disabled={!isOnline || updateMutation.isPending}
+                        value={draftTotal}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setDraftTotal(val);
+                          if (!advanceTouched) {
+                            const num = Math.round(Number(val));
+                            setDraftAdvance(num > 0 ? String(Math.round(num / 2)) : '');
+                          }
+                        }}
+                        placeholder={String(booking.estTotal || 0)}
+                        className="w-full rounded-xl border border-white/10 bg-dark-field px-3.5 py-2 font-mono text-xs text-white placeholder-typography-faint focus:border-brand-red focus:outline-none disabled:opacity-50"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        htmlFor="booking-final-advance"
+                        className="block font-mono text-[10px] uppercase tracking-wider text-typography-faint mb-1"
+                      >
+                        Advance (₹) · Auto 50%
+                      </label>
+                      <input
+                        id="booking-final-advance"
+                        type="number"
+                        min={0}
+                        step={1}
+                        disabled={!isOnline || updateMutation.isPending}
+                        value={draftAdvance}
+                        onChange={(e) => {
+                          setAdvanceTouched(true);
+                          setDraftAdvance(e.target.value);
+                        }}
+                        placeholder="50% of total"
+                        className="w-full rounded-xl border border-white/10 bg-dark-field px-3.5 py-2 font-mono text-xs text-white placeholder-typography-faint focus:border-brand-red focus:outline-none disabled:opacity-50"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="booking-customer-note"
+                      className="block font-mono text-[10px] uppercase tracking-wider text-typography-faint mb-1"
+                    >
+                      Note to Customer (optional, included in email)
+                    </label>
+                    <input
+                      id="booking-customer-note"
+                      type="text"
+                      maxLength={600}
+                      disabled={!isOnline || updateMutation.isPending}
+                      value={draftAdminNote}
+                      onChange={(e) => setDraftAdminNote(e.target.value)}
+                      placeholder="e.g. Partner ground discount applied. Please arrive 15 minutes early."
+                      className="w-full rounded-xl border border-white/10 bg-dark-field px-3.5 py-2 text-xs text-white placeholder-typography-faint focus:border-brand-red focus:outline-none disabled:opacity-50"
+                    />
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <span className="font-mono text-[11px] text-typography-faint">
+                      Saves quote, confirms slot &amp; sends Resend payment link email.
+                    </span>
+                    <button
+                      type="button"
+                      disabled={
+                        !isOnline ||
+                        Boolean(booking.duplicateRef) ||
+                        updateMutation.isPending
+                      }
+                      onClick={handleConfirmQuote}
+                      className="inline-flex items-center gap-2 rounded-xl bg-brand-red px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-white hover:bg-brand-redHover transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                    >
+                      <Mail className="h-3.5 w-3.5" />
+                      {updateMutation.isPending ? 'Sending...' : 'Confirm & Email Customer'}
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <p className="font-mono text-xs text-typography-muted">
+                  {isPaid
+                    ? 'Advance or full payment has already been recorded. Price changes are locked.'
+                    : `Booking is currently "${booking.status}". Use the full portal for post-confirmation actions.`}
+                </p>
+              )}
+            </div>
+
             <div>
               <label className="block font-mono text-[10px] uppercase tracking-wider text-typography-subtle mb-2">
                 Update Booking Status

@@ -86,6 +86,10 @@ export const apiClient = {
       status?: BookingStatus;
       expectedStatus?: BookingStatus;
       internalNotes?: string;
+      totalAmount?: number;
+      advanceAmount?: number;
+      adminNote?: string;
+      sendConfirmationEmail?: boolean;
       operationId?: string;
     }
   ): Promise<BookingRecord> {
@@ -258,4 +262,86 @@ export const apiClient = {
       body: JSON.stringify({ endpoint }),
     });
   },
+
+  getEmailTemplates(token: string | null): Promise<{ templates: EmailTemplateItem[] }> {
+    return requestJson('/email-templates', token);
+  },
+
+  updateEmailTemplate(
+    token: string | null,
+    payload: {
+      key: string;
+      reset?: boolean;
+      subjectTemplate?: string;
+      eyebrow?: string;
+      titleTemplate?: string;
+      leadTemplate?: string;
+      ctaLabel?: string;
+    }
+  ): Promise<{ template: EmailTemplateItem }> {
+    return requestJson('/email-templates', token, {
+      method: 'PATCH',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  sendTestEmailTemplate(
+    token: string | null,
+    key: string
+  ): Promise<{ sent: boolean; recipient: string }> {
+    return requestJson('/email-templates', token, {
+      method: 'POST',
+      body: JSON.stringify({ key }),
+    });
+  },
+
+  getPricing(token: string | null): Promise<PricingConfig> {
+    return requestJson<PricingConfig>('/pricing', token);
+  },
+
+  updatePricing(
+    token: string | null,
+    payload: Omit<PricingConfig, 'updatedAt' | 'updatedBy'>
+  ): Promise<PricingConfig> {
+    return requestJson<PricingConfig>('/pricing', token, {
+      method: 'PATCH',
+      body: JSON.stringify(payload),
+    });
+  },
 };
+
+export interface PricingConfig {
+  coverageOff: number;
+  coveragePeak: number;
+  highlightsOff: number;
+  highlightsPeak: number;
+  completeOff: number;
+  completePeak: number;
+  partnerDiscountPct: number;
+  updatedAt: string | null;
+  updatedBy: string | null;
+}
+
+export interface EmailTemplateItem {
+  key: string;
+  audience: 'customer' | 'admin';
+  name: string;
+  description: string;
+  variables: string[];
+  customized: boolean;
+  updatedAt: string | null;
+  subjectTemplate: string;
+  eyebrow: string;
+  titleTemplate: string;
+  leadTemplate: string;
+  ctaLabel: string;
+  defaults: {
+    subjectTemplate: string;
+    eyebrow: string;
+    titleTemplate: string;
+    leadTemplate: string;
+    ctaLabel: string;
+  };
+  previewSubject: string;
+  previewHtml: string;
+}

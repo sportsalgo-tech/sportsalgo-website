@@ -53,6 +53,11 @@ a{color:var(--fg)}a:hover{color:var(--fg)}
 .sa-confirm-social-btn,.sa-confirm-social-arrow{transition:none!important;transform:none!important}
 }
 .sa-step:hover{border-color:rgba(var(--ink),.4)}
+.sa-svc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sa-partner-backdrop{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.68);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px}
+.sa-partner-modal{width:100%;max-width:420px;border-radius:22px;border:1px solid rgba(196,30,30,.55);background-color:var(--card);color:var(--fg);padding:28px;box-sizing:border-box;box-shadow:0 24px 64px rgba(0,0,0,.55);display:flex;flex-direction:column;gap:16px;text-align:left}
+@media (max-width:1024px){.sa-svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.sa-svc-grid{grid-template-columns:1fr}}
 .sa-mbar{display:none}
 .sa-mbar{transition:opacity .2s,transform .2s}
 .sa-mbar.sa-mbar-off{opacity:0;transform:translateY(16px);pointer-events:none}
@@ -118,7 +123,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 <h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(36px, 4.4vw, 56px); line-height: 0.96; text-transform: uppercase">Booking Request <span style="color: #C41E1E">Received!</span></h1>
 <p style="margin: 0; font-size: 16px; line-height: 1.55; color: var(--fg); font-weight: 500">Our team will connect with you shortly.</p>
 <sc-if value="{{viaWa}}" hint-placeholder-val="{{ true }}">
-<p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted)">This is a booking request (not yet confirmed or paid). We've opened WhatsApp with your details filled in — tap send if needed. Once we verify coordinator availability, we'll share UPI, QR and bank details for the {{advanceLabel}} advance.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted)">This is a booking request (not yet confirmed or paid). We've opened WhatsApp with your details filled in. Tap send if needed. Once we verify coordinator availability, we'll share UPI, QR and bank details for the {{advanceLabel}} advance.</p>
 </sc-if>
 <sc-if value="{{viaAccount}}" hint-placeholder-val="{{ false }}">
 <p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted)">We've emailed you and the SportsAlgo team. Once we verify coordinator availability, you'll receive an email with a link to pay the {{advanceLabel}} advance online. Track status anytime in your account.</p>
@@ -198,7 +203,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 <h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(36px, 4.4vw, 56px); line-height: 0.96; text-transform: uppercase">Booking Request <span style="color: #C41E1E">Received!</span></h1>
 <p style="margin: 0; font-size: 16px; line-height: 1.55; color: var(--fg); font-weight: 500">Our team will connect with you shortly.</p>
 <sc-if value="{{viaWa}}" hint-placeholder-val="{{ true }}">
-<p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted)">This is a quote request (not yet confirmed or paid). We've opened WhatsApp with your {{orgDatesLabel}} ({{orgHoursLabel}} of coverage) filled in — we'll reply with a priced quote the same working day.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted)">This is a quote request (not yet confirmed or paid). We've opened WhatsApp with your {{orgDatesLabel}} ({{orgHoursLabel}} of coverage) filled in. We'll reply with a priced quote the same working day.</p>
 </sc-if>
 <sc-if value="{{viaAccount}}" hint-placeholder-val="{{ false }}">
 <p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted)">We've emailed you and the SportsAlgo team with your {{orgDatesLabel}} ({{orgHoursLabel}} of coverage). We'll send a priced quote by email the same working day with a link to pay the advance online.</p>
@@ -288,7 +293,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 </sc-if>
 <sc-if value="{{isOrg}}" hint-placeholder-val="{{ false }}">
 <h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(44px, 6vw, 84px); line-height: 0.95; text-transform: uppercase">Book event <span style="color: #C41E1E">coverage</span></h1>
-<p style="margin: 0; max-width: 560px; font-size: 16px; line-height: 1.6; color: var(--muted)">For schools, venues, academies and tournament organisers. Tell us your dates and how many hours each day — we'll send a priced quote the same working day.</p>
+<p style="margin: 0; max-width: 560px; font-size: 16px; line-height: 1.6; color: var(--muted)">For schools, venues, academies and tournament organisers. Tell us your dates and how many hours each day, and we'll send a priced quote the same working day.</p>
 </sc-if>
 </div>
 <div class="sa-who" role="group" aria-label="Who is booking?" style="align-self: flex-start; display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 1px solid rgba(var(--ink),0.12); border-radius: 999px; background-color: rgba(var(--ink),0.03)">
@@ -300,20 +305,21 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 </header>
 <sc-if value="{{isTeam}}" hint-placeholder-val="{{ true }}">
 <a class="sa-mbar" href="#sa-summary" aria-label="See your booking summary"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.16em; color: var(--subtle)">{{totalCaption}}</span><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 28px; line-height: 1; color: var(--fg)">{{totalLabel}}</span></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #FFFFFF; background-color: #C41E1E; padding: 0 16px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 999px">SUMMARY ↓</span></a>
-<section style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 112px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
-<form onSubmit="{{submit}}" style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 36px">
+<section style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 112px; display: flex; flex-direction: column; gap: 36px">
 <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 14px">
 <legend style="padding: 0; margin-bottom: 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: var(--subtle)">01 · SERVICE</legend>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 12px">
-<sc-for list="{{services}}" as="s" hint-placeholder-count="3">
+<div class="sa-svc-grid">
+<sc-for list="{{services}}" as="s" hint-placeholder-count="4">
 <button class="sa-opt" type="button" onClick="{{s.pick}}" aria-pressed="{{s.pressed}}" disabled="{{s.disabled}}" style="{{s.style}}">
 <span style="font-size: 15px; font-weight: 600; color: var(--fg)">{{s.name}}</span>
-<span style="font-size: 13px; color: var(--muted)">{{s.price}}</span>
+<sc-if value="{{s.price}}" hint-placeholder-val="{{ true }}"><span style="font-size: 13px; color: var(--muted)">{{s.price}}</span></sc-if>
 <span style="{{s.tagStyle}}">{{s.tag}}</span>
 </button>
 </sc-for>
 </div>
 </fieldset>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<form onSubmit="{{submit}}" style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 36px">
 <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 14px">
 <legend style="padding: 0; margin-bottom: 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: var(--subtle)">02 · SPORT</legend>
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
@@ -441,7 +447,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 <div style="display: flex; flex-direction: column; gap: 18px; padding-top: 8px; border-top: 1px solid rgba(var(--ink),0.08)">
 <label style="display: flex; align-items: flex-start; gap: 12px; font-size: 13px; line-height: 1.6; color: var(--muted); padding-top: 18px; cursor: pointer">
 <input type="checkbox" required style="width: 20px; height: 20px; margin-top: 1px; flex-shrink: 0; accent-color: #C41E1E">
-<span>I accept the <a href="#terms" style="color: var(--fg)">terms</a>, <a href="#service" style="color: var(--fg)">service policy</a> and <a href="#refund" style="color: var(--fg)">refund policy</a>, agree to my details being processed as set out in the <a href="#privacy" style="color: var(--fg)">privacy policy</a>, and confirm I have the right to have this match filmed. *</span>
+<span>I accept the <a href="Terms.dc.html" target="_blank" rel="noopener" style="color: var(--fg)">terms</a>, <a href="ServicePolicy.dc.html" target="_blank" rel="noopener" style="color: var(--fg)">service policy</a> and <a href="Refund.dc.html" target="_blank" rel="noopener" style="color: var(--fg)">refund policy</a>, agree to my details being processed as set out in the <a href="Privacy.dc.html" target="_blank" rel="noopener" style="color: var(--fg)">privacy policy</a>, and confirm I have the right to have this match filmed. *</span>
 </label>
 <button class="sa-btn sa-btn-red sa-mbar-stop" type="submit" style="align-self: flex-start; min-height: 56px; padding: 0 32px; border: 0; border-radius: 999px; background-color: #C41E1E; color: #FFFFFF; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.14em; cursor: pointer" disabled="{{sending}}" data-send="team">{{sendLabel}}</button>
 <sc-if value="{{err}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; font-size: 14px; line-height: 1.6; color: #E5484D">{{err}}</p></sc-if>
@@ -459,6 +465,9 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 <sc-if value="{{racquet}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: var(--subtle)">Racquet sports</span><span style="color: #C41E1E; font-weight: 600">−25%</span></div>
 </sc-if>
+<sc-if value="{{partnerGround}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: var(--subtle)">Partner ground ({{partnerGroundName}})</span><span style="color: #C41E1E; font-weight: 600">−10%</span></div>
+</sc-if>
 <div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: var(--subtle)">Ground</span><span style="text-align: right">{{groundName}}</span></div>
 </div>
 <div style="padding-top: 18px; border-top: 1px solid rgba(var(--ink),0.08); display: flex; flex-direction: column; gap: 6px">
@@ -469,7 +478,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 <div style="padding: 14px; border-radius: 12px; background-color: rgba(196,30,30,0.1); border: 1px solid rgba(196,30,30,0.35); display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: var(--soft)">Advance after we confirm</span><span style="font-size: 18px; font-weight: 600">{{advanceLabel}}</span></div>
 <div style="padding: 14px; border-radius: 12px; background-color: rgba(var(--ink),0.03); border: 1px solid rgba(var(--ink),0.08); display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: var(--subtle)">Balance on delivery</span><span style="font-size: 18px; font-weight: 600">{{balanceLabel}}</span></div>
 </div>
-<p style="margin: 0; font-size: 13px; line-height: 1.6; color: var(--subtle)">Nothing is charged now. Off-peak is weekdays before 6pm; weekday evenings 6pm to midnight and weekends are peak. Travel beyond Delhi NCR may add a small charge — we'll tell you first.</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: var(--subtle)">Nothing is charged now. Off-peak is weekdays before 6pm; weekday evenings 6pm to midnight and weekends are peak. Travel beyond Delhi NCR may add a small charge, and we'll tell you first.</p>
 </div>
 <div style="padding: 22px 24px; border: 1px solid rgba(var(--ink),0.08); border-radius: 18px; display: flex; flex-direction: column; gap: 12px; font-size: 14px; color: var(--soft)">
 <div style="display: flex; gap: 10px"><span style="color: #C41E1E">—</span>Nothing upfront · 50% advance on confirmation</div>
@@ -478,6 +487,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 </div>
 <p style="margin: 0; font-size: 13px; color: var(--subtle)">Need it sorted faster? <a href="{{waGeneral}}" target="_blank" rel="noopener" style="color: var(--fg)">WhatsApp us</a> or call <a href="{{phoneHref}}" style="color: var(--fg)">{{phoneDisplay}}</a>.</p>
 </aside>
+</div>
 </section>
 </sc-if>
 <sc-if value="{{isOrg}}" hint-placeholder-val="{{ false }}">
@@ -589,7 +599,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 <div style="display: flex; flex-direction: column; gap: 18px; padding-top: 8px; border-top: 1px solid rgba(var(--ink),0.08)">
 <label style="display: flex; align-items: flex-start; gap: 12px; font-size: 13px; line-height: 1.6; color: var(--muted); padding-top: 18px; cursor: pointer">
 <input type="checkbox" required style="width: 20px; height: 20px; margin-top: 1px; flex-shrink: 0; accent-color: #C41E1E">
-<span>I accept the <a href="#terms" style="color: var(--fg)">terms</a> and <a href="#privacy" style="color: var(--fg)">privacy policy</a>, and confirm we have permission to film at this event (including consent for any students filmed). *</span>
+<span>I accept the <a href="Terms.dc.html" target="_blank" rel="noopener" style="color: var(--fg)">terms</a> and <a href="Privacy.dc.html" target="_blank" rel="noopener" style="color: var(--fg)">privacy policy</a>, and confirm we have permission to film at this event (including consent for any students filmed). *</span>
 </label>
 <button class="sa-btn sa-btn-red" type="submit" style="align-self: flex-start; min-height: 56px; padding: 0 32px; border: 0; border-radius: 999px; background-color: #C41E1E; color: #FFFFFF; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.14em; cursor: pointer" disabled="{{sending}}" data-send="org">{{quoteLabel}}</button>
 <sc-if value="{{err}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; font-size: 14px; line-height: 1.6; color: #E5484D">{{err}}</p></sc-if>
@@ -609,7 +619,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; color: var(--subtle)">TOTAL COVERAGE</span>
 <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 52px; line-height: 1">{{orgHoursLabel}}</span>
 </div>
-<p style="margin: 0; font-size: 13px; line-height: 1.6; color: var(--subtle)">Coverage starts from ₹1,600 an hour, and racquet sports get 25% off. Multi-day events usually work out cheaper per match — your quote will show the exact price.</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: var(--subtle)">Coverage starts from <span data-sa-price="coverageOff">₹1,600</span> an hour, and racquet sports get 25% off. Multi-day events usually work out cheaper per match. Your quote will show the exact price.</p>
 </div>
 <div style="padding: 22px 24px; border: 1px solid rgba(var(--ink),0.08); border-radius: 18px; display: flex; flex-direction: column; gap: 12px; font-size: 14px; color: var(--soft)">
 <div style="display: flex; gap: 10px"><span style="color: #C41E1E">—</span>A quote the same working day</div>
@@ -630,6 +640,16 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 </sc-if>
 </sc-if>
 <dc-import name="Footer" hide-community="{{hideFooterCommunity}}" hint-size="100%,420px"></dc-import>
+<sc-if value="{{partnerModalOpen}}" hint-placeholder-val="{{ false }}">
+<div class="sa-partner-backdrop" role="dialog" aria-modal="true" aria-labelledby="sa-partner-title">
+<div class="sa-partner-modal">
+<span style="align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.16em;color:#FFFFFF;background-color:#C41E1E;padding:5px 10px;border-radius:999px">PARTNER GROUND · 10% OFF</span>
+<h2 id="sa-partner-title" style="margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:36px;line-height:1;text-transform:uppercase;color:var(--fg)">Congratulations!</h2>
+<p style="margin:0;font-size:15px;line-height:1.6;color:var(--muted)">You selected <strong style="color:var(--fg)">{{partnerModalGround}}</strong>, one of our partnered ground locations. An extra <strong style="color:var(--fg)">10% discount</strong> has been applied directly to your booking pricing.</p>
+<button type="button" onClick="{{closePartnerModal}}" class="sa-btn sa-btn-red" style="width:100%;min-height:46px;border:0;border-radius:999px;background-color:#C41E1E;color:#FFFFFF;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.14em;cursor:pointer">GOT IT →</button>
+</div>
+</div>
+</sc-if>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2450}}'>
@@ -692,17 +712,44 @@ class Component extends DCLogic {
   componentDidMount() {
     var self = this;
     this.initTimeSlotRail();
-    if (typeof document !== 'undefined') { document.addEventListener('sa-place-change', function () { self.setState({ placeTick: Date.now() }); }); }
+    if (typeof window !== 'undefined') {
+      if (window.SA_PRICING) this.setState({ pricing: window.SA_PRICING });
+      window.addEventListener('sa:pricing-loaded', function (ev) {
+        if (ev && ev.detail) self.setState({ pricing: ev.detail });
+      });
+      if (window.SA && window.SA.getPricing) {
+        window.SA.getPricing().then(function (p) {
+          if (p) self.setState({ pricing: p });
+        });
+      }
+    }
+    if (typeof document !== 'undefined') {
+      document.addEventListener('sa-place-change', function () {
+        var pinObj = (typeof window !== 'undefined' && window.SA_SELECTED_PLACE) || null;
+        var typed = (document.getElementById('sa-ground-input') && document.getElementById('sa-ground-input').value) || '';
+        var matched = self.matchPartnerGroundName ? self.matchPartnerGroundName(pinObj, typed) : null;
+        if (matched && self._lastPartnerPopup !== matched) {
+          self._lastPartnerPopup = matched;
+          self.setState({ placeTick: Date.now(), partnerModalOpen: true, partnerModalGround: matched });
+        } else if (!matched) {
+          self._lastPartnerPopup = null;
+          self.setState({ placeTick: Date.now(), partnerModalOpen: false, partnerModalGround: '' });
+        } else {
+          self.setState({ placeTick: Date.now() });
+        }
+      });
+    }
     try {
       var params = new URLSearchParams(window.location.search || '');
       var patch = {};
       var svc = (params.get('service') || '').toLowerCase();
       if (svc === '0' || svc === 'match-coverage' || svc === 'coverage') patch.service = 0;
       else if (svc === '1' || svc === 'coverage-highlights' || svc === 'highlights') patch.service = 1;
+      else if (svc === '2' || svc === 'complete' || svc === 'livestream') patch.service = 2;
       var who = (params.get('who') || '').toLowerCase();
       if (who === 'org' || who === 'team') patch.who = who;
       var sp = (params.get('sport') || '').toLowerCase();
-      var sportSlugs = ['football', 'cricket', 'hockey', 'basketball', 'volleyball', 'badminton', 'pickleball', 'padel', 'tennis', 'other'];
+      var sportSlugs = ['football', 'hockey', 'basketball', 'volleyball', 'badminton', 'pickleball', 'padel', 'tennis', 'other'];
       var spIdx = sportSlugs.indexOf(sp);
       if (spIdx !== -1) patch.sport = spIdx;
       if (Object.keys(patch).length) this.setState(patch);
@@ -741,6 +788,34 @@ class Component extends DCLogic {
       });
     });
   }
+  matchPartnerGroundName(pinObj, txt) {
+    var PARTNER_GROUNDS = [
+      { label: 'GD Goenka, Vasant Kunj', lat: 28.5285, lng: 77.1563, r: 0.35, tokens: [['gd goenka', 'vasant kunj'], ['g.d. goenka', 'vasant kunj']] },
+      { label: 'Deep Public School, Vasant Kunj', lat: 28.51172, lng: 77.16348, r: 0.35, tokens: [['deep public', 'vasant kunj']] },
+      { label: 'Emerald Hills, Sector 65 Gurugram', lat: 28.403858, lng: 77.069199, r: 0.45, tokens: [['emerald hills', '65'], ['emerald hills', 'gurugram'], ['emerald hills', 'gurgaon']] },
+      { label: 'Suraj Bhan DAV Public School, Vasant Vihar', lat: 28.5598, lng: 77.1553, r: 0.35, tokens: [['suraj bhan', 'vasant vihar'], ['sbdav', 'vasant vihar'], ['dav', 'vasant vihar']] },
+      { label: 'Guru Nanak Public School, Rajouri Garden', lat: 28.650715, lng: 77.12434, r: 0.35, tokens: [['guru nanak', 'rajouri garden'], ['gnps', 'rajouri garden']] }
+    ];
+    if (pinObj && Number(pinObj.lat) && Number(pinObj.lng)) {
+      var la1 = Number(pinObj.lat), ln1 = Number(pinObj.lng);
+      var rad = function (v) { return (v * Math.PI) / 180; };
+      for (var gi = 0; gi < PARTNER_GROUNDS.length; gi++) {
+        var pg = PARTNER_GROUNDS[gi];
+        var dLa = rad(pg.lat - la1), dLn = rad(pg.lng - ln1);
+        var a = Math.sin(dLa / 2) * Math.sin(dLa / 2) + Math.cos(rad(la1)) * Math.cos(rad(pg.lat)) * Math.sin(dLn / 2) * Math.sin(dLn / 2);
+        if (6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) <= pg.r) return pg.label;
+      }
+    }
+    var hay = [pinObj && pinObj.name, pinObj && pinObj.address, txt].filter(Boolean).join(' ').toLowerCase();
+    if (!hay) return null;
+    for (var gj = 0; gj < PARTNER_GROUNDS.length; gj++) {
+      var pg2 = PARTNER_GROUNDS[gj];
+      for (var tk = 0; tk < pg2.tokens.length; tk++) {
+        if (pg2.tokens[tk].every(function (t) { return hay.indexOf(t) !== -1; })) return pg2.label;
+      }
+    }
+    return null;
+  }
   renderVals() {
     var self = this, st = this.state;
     var cfg = (typeof window !== 'undefined' && window.SA_CONFIG) || {};
@@ -765,36 +840,87 @@ class Component extends DCLogic {
       return show ? "font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #FFFFFF; background-color: #C41E1E; padding: 2px 6px; border-radius: 999px" : 'display: none';
     };
     var SP = [
-      ['Football', false], ['Cricket', false], ['Hockey', false], ['Basketball', false], ['Volleyball', false],
+      ['Football', false], ['Hockey', false], ['Basketball', false], ['Volleyball', false],
       ['Badminton', true], ['Pickleball', true], ['Padel', true], ['Tennis', true], ['Other', false]
     ];
+    var pr = st.pricing || (typeof window !== 'undefined' && window.SA_PRICING) || {
+      coverageOff: 1600,
+      coveragePeak: 1600,
+      highlightsOff: 1920,
+      highlightsPeak: 2400,
+      completeOff: 4000,
+      completePeak: 4000,
+      partnerDiscountPct: 10,
+    };
+    var fmtInr = function (n) { return '₹' + Math.round(Number(n) || 0).toLocaleString('en-IN'); };
     var S = [
-      { name: 'Match Coverage', off: 1600, peak: 1600, price: '₹1,600 / hour', tag: '' },
-      { name: 'Coverage + Highlights', off: 1920, peak: 2400, price: 'from ₹1,920 / hour', tag: 'MOST BOOKED' },
-      { name: 'Performance Pro', off: 0, peak: 0, price: '₹4,200 / match', tag: 'COMING SOON', disabled: true }
+      { name: 'Match Coverage', off: pr.coverageOff, peak: pr.coveragePeak, price: fmtInr(pr.coverageOff) + ' / hour', tag: '' },
+      { name: 'Coverage + Highlights', off: pr.highlightsOff, peak: pr.highlightsPeak, price: 'from ' + fmtInr(pr.highlightsOff) + ' / hour', tag: 'MOST BOOKED' },
+      { name: 'Coverage + Highlights + Livestream', off: pr.completeOff, peak: pr.completePeak, price: fmtInr(pr.completeOff) + ' / hour', tag: 'COMPLETE PACKAGE' },
+      { name: 'Performance Pro', off: 0, peak: 0, price: '', tag: 'COMING SOON', disabled: true }
     ];
     var isTeam = st.who !== 'org';
 
-    // team pricing
+    // team pricing (30-minute slot calculation: 00:00–18:00 off-peak on weekdays, 18:00–24:00 & weekends peak;
+    // bookings starting in peak hours that cross midnight stay at peak rate)
     var s = S[st.service], h = st.hours, racquet = SP[st.sport][1];
+    var steps = Math.max(2, Math.round(h * 2));
     var known = !!(st.date && st.time);
-    var offPeak = true;
+    var offBlocks = 0, peakBlocks = 0, crossMidnightPeak = false;
+    var rawTotal = 0;
     if (known) {
       var d = new Date(st.date + 'T00:00:00');
-      var day = d.getDay();
-      var hr = parseInt(st.time.split(':')[0], 10);
-      offPeak = day >= 1 && day <= 5 && hr < 18;
+      var baseDay = d.getDay();
+      var tParts = st.time.split(':');
+      var startMin = (parseInt(tParts[0], 10) || 0) * 60 + (parseInt(tParts[1], 10) || 0);
+      var startedPeak = (baseDay === 0 || baseDay === 6) || startMin >= 1080;
+      for (var bi = 0; bi < steps; bi++) {
+        var bMin = startMin + bi * 30;
+        var dayOff = Math.floor(bMin / 1440);
+        var modMin = bMin % 1440;
+        var bDay = (baseDay + dayOff) % 7;
+        var isWknd = bDay === 0 || bDay === 6;
+        var isMidCont = dayOff > 0 && startedPeak;
+        var isBlkPeak = isWknd || modMin >= 1080 || isMidCont;
+        if (isMidCont) crossMidnightPeak = true;
+        if (isBlkPeak) {
+          peakBlocks++;
+          rawTotal += s.peak * 0.5;
+        } else {
+          offBlocks++;
+          rawTotal += s.off * 0.5;
+        }
+      }
+    } else {
+      offBlocks = steps;
+      rawTotal = s.off * h;
     }
-    var rate = offPeak ? s.off : s.peak;
-    var eff = racquet ? rate * 0.75 : rate;
-    var total = Math.round(eff * h);
-    var rateNote = known
-      ? (offPeak ? 'Off-peak rate applies — weekdays before 6pm.' : 'Peak rate applies — weekday evenings 6pm to midnight and weekends.')
-      : 'Match Coverage ₹1,600 / hour · Coverage + Highlights ₹1,920 / hour off-peak (weekdays before 6pm) · ₹2,400 / hour peak (6pm to midnight & weekends).';
+    var selectedPin = (typeof window !== 'undefined' && window.SA_SELECTED_PLACE) || null;
+    var typedGround = (typeof document !== 'undefined' && document.getElementById('sa-ground-input') && document.getElementById('sa-ground-input').value) || '';
+    var partnerGroundName = this.matchPartnerGroundName(selectedPin, typedGround);
+    var partnerGround = !!partnerGroundName;
+
+    var offPeak = peakBlocks === 0;
+    var allPeak = known && offBlocks === 0;
+    var isMixed = known && offBlocks > 0 && peakBlocks > 0;
+    var rate = allPeak ? s.peak : s.off;
+    var discounted = racquet ? rawTotal * 0.75 : rawTotal;
+    var partnerDiscount = Number.isFinite(Number(pr.partnerDiscountPct)) ? Number(pr.partnerDiscountPct) : 10;
+    if (partnerGround) discounted *= (1 - partnerDiscount / 100);
+    var total = Math.round(discounted);
+    var rateNote = !known
+      ? 'Match Coverage ' + fmtInr(pr.coverageOff) + ' / hour · Coverage + Highlights ' + fmtInr(pr.highlightsOff) + ' / hour off-peak (00:00–18:00) · ' + fmtInr(pr.highlightsPeak) + ' / hour peak (18:00–24:00 & weekends) · Complete Package ' + fmtInr(pr.completeOff) + ' / hour.'
+      : isMixed
+        ? 'Split rate applies: ' + (offBlocks / 2) + 'h off-peak (00:00–18:00) + ' + (peakBlocks / 2) + 'h peak (18:00–24:00).'
+        : offPeak
+          ? 'Off-peak rate applies (weekdays 00:00 to 18:00).'
+          : crossMidnightPeak
+            ? 'Peak rate applies (18:00 to 24:00, and continues at peak rate past midnight).'
+            : 'Peak rate applies (weekday evenings 18:00 to 24:00 and weekends).';
 
     // org
     var OT = [['School', 'School name', 'e.g. Delhi Public School, Rohini'], ['Venue / turf', 'Venue name', 'e.g. Claygrounds Arena'], ['Academy or club', 'Academy or club name', 'e.g. First Touch Football Academy'], ['Tournament organiser', 'Organisation name', 'e.g. Gurugram Pro League']];
-    var OS = ['Match coverage', 'Coverage + highlights', 'Performance Pro (waitlist)', 'Not sure — advise me'];
+    var OS = ['Match coverage', 'Coverage + highlights', 'Coverage + highlights + livestream', 'Performance Pro (waitlist)', 'Not sure, advise me'];
     var totalHours = st.rows.reduce(function (a, r) { return a + r.hours; }, 0);
     var picked = SP.filter(function (x, i) { return st.orgSports[i]; }).map(function (x) { return x[0]; });
     var updateRow = function (id, patch) {
@@ -844,8 +970,8 @@ class Component extends DCLogic {
           name: it.name, price: it.price, tag: it.tag,
           pressed: on ? 'true' : 'false',
           disabled: it.disabled ? true : false,
-          tagStyle: it.tag ? "font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: " + (it.disabled ? 'var(--subtle)' : '#FFFFFF') + '; align-self: flex-start; padding: 4px 8px; border-radius: 999px; background-color: ' + (it.disabled ? 'rgba(var(--ink),0.06)' : '#C41E1E') : 'display: none',
-          style: 'cursor: pointer; text-align: left; font-family: Inter, sans-serif; min-height: 104px; padding: 18px; display: flex; flex-direction: column; gap: 6px; border-radius: 14px; border: 1px solid ' + (on ? '#C41E1E' : 'rgba(var(--ink),0.12)') + '; background-color: ' + (on ? 'rgba(196,30,30,0.1)' : 'var(--field)') + (it.disabled ? '; opacity: 0.55; cursor: not-allowed' : ''),
+          tagStyle: it.tag ? "font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: #FFFFFF; align-self: flex-start; padding: 4px 8px; border-radius: 999px; background-color: #C41E1E" : 'display: none',
+          style: 'cursor: pointer; text-align: left; font-family: Inter, sans-serif; min-height: 104px; padding: 18px; display: flex; flex-direction: column; gap: 6px; border-radius: 14px; border: 1px solid ' + (on ? '#C41E1E' : 'rgba(var(--ink),0.12)') + '; background-color: ' + (on ? 'rgba(196,30,30,0.1)' : 'var(--field)') + (it.disabled ? '; opacity: 0.72; cursor: not-allowed' : ''),
           pick: function () { if (!it.disabled) { self.setState({ service: i }); } }
         };
       }),
@@ -864,8 +990,15 @@ class Component extends DCLogic {
       serviceName: s.name,
       sportName: SP[st.sport][0],
       racquet: racquet,
+      partnerGround: partnerGround,
+      partnerGroundName: partnerGroundName || '',
+      partnerModalOpen: !!st.partnerModalOpen,
+      partnerModalGround: st.partnerModalGround || partnerGroundName || '',
+      closePartnerModal: function () { self.setState({ partnerModalOpen: false }); },
       hoursLabel: h + (h === 1 ? ' hour' : ' hours'),
-      rateLabel: fmt(rate) + ' / hour · ' + (known ? (offPeak ? 'off-peak' : 'peak') : 'off-peak'),
+      rateLabel: isMixed && s.off !== s.peak
+        ? fmt(s.off) + '–' + fmt(s.peak) + ' / hr · split'
+        : fmt(rate) + ' / hour · ' + (known ? (offPeak ? 'off-peak' : 'peak') : 'off-peak'),
       totalCaption: known ? 'ESTIMATED TOTAL' : 'ESTIMATED TOTAL · FROM',
       totalLabel: fmt(total),
       advanceLabel: fmt(Math.round(total / 2)),
@@ -1012,14 +1145,14 @@ class Component extends DCLogic {
       viaAccount: st.via === 'account',
       introText: acct
         ? 'Takes about a minute. Booking needs a free SportsAlgo account: log in or create one in 30 seconds, then track the booking, pay online and watch your videos.'
-        : 'Takes about a minute. No account needed — we confirm the slot, then email you the payment details.',
+        : 'Takes about a minute. No account needed. We confirm the slot, then email you the payment details.',
       acctOff: !acct,
       acctOut: !!acct && !!st.acctReady && !st.acct,
       acctIn: !!acct && !!st.acct,
       acctName: (st.acct && st.acct.name) || 'Your account',
       acctPhone: st.acct ? window.SA.prettyPhone(st.acct.phone || '') : '',
       acctEmail: (st.acct && st.acct.email) || 'add an email in your account',
-      waOkLabel: acct ? 'My number is on WhatsApp: send updates there too' : 'This number is on WhatsApp — send updates there too',
+      waOkLabel: acct ? 'My number is on WhatsApp: send updates there too' : 'This number is on WhatsApp: send updates there too',
       doLogin: function () { signIn(); },
       doRegister: function () { signIn(); },
       doLogout: function () { window.SA.logout().then(function () { self.setState({ acct: null }); }); },

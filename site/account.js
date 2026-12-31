@@ -657,5 +657,49 @@
     prettyPhone: prettyPhone,
     STATUS: STATUS,
     payableOf: payableOf,
+    getPricing: loadPublicPricing,
   };
+
+  var _saPricingPromise = null;
+  function formatInrPlain(n) {
+    return '₹' + Math.round(Number(n) || 0).toLocaleString('en-IN');
+  }
+  function applyDomPricing(p) {
+    if (!p || typeof document === 'undefined') return;
+    var els = document.querySelectorAll('[data-sa-price]');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      var key = el.getAttribute('data-sa-price');
+      if (!key || !(key in p)) continue;
+      if (key === 'partnerDiscountPct') {
+        el.textContent = String(p[key]) + '%';
+      } else {
+        var suffix = el.getAttribute('data-sa-price-suffix') || '';
+        el.textContent = formatInrPlain(p[key]) + suffix;
+      }
+    }
+  }
+  function loadPublicPricing() {
+    if (_saPricingPromise) return _saPricingPromise;
+    _saPricingPromise = fetch('/api/public?route=pricing', { credentials: 'omit' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !d.pricing) return null;
+        window.SA_PRICING = d.pricing;
+        applyDomPricing(d.pricing);
+        try {
+          window.dispatchEvent(new CustomEvent('sa:pricing-loaded', { detail: d.pricing }));
+        } catch (e) {}
+        return d.pricing;
+      })
+      .catch(function () { return null; });
+    return _saPricingPromise;
+  }
+  if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', loadPublicPricing);
+    } else {
+      loadPublicPricing();
+    }
+  }
 })();

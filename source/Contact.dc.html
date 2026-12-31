@@ -164,7 +164,7 @@ class Component extends DCLogic {
       err: this.state.err || null,
       sendLabel: this.state.sending ? 'SENDING…' : 'SEND MESSAGE →',
       sentTitle: this.state.via === 'email' ? 'Message sent' : 'Almost there',
-      sentText: this.state.via === 'email' ? "Thanks, it's with the SportsAlgo team. We reply by email or phone on weekdays, 10am–6pm. In a hurry? WhatsApp us too." : "We've opened WhatsApp with your message filled in — just tap send. We reply on weekdays, 10am–6pm.",
+      sentText: this.state.via === 'email' ? "Thanks, it's with the SportsAlgo team. We reply by email or phone on weekdays, 10am–6pm. In a hurry? WhatsApp us too." : "We've opened WhatsApp with your message filled in. Just tap send. We reply on weekdays, 10am–6pm.",
       waAgainLabel: this.state.via === 'email' ? 'WHATSAPP US' : 'OPEN WHATSAPP AGAIN',
       messageHint: hints[this.state.topic],
       topics: topics.map(function (label, i) {

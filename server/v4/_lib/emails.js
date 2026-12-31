@@ -8,6 +8,7 @@
  */
 'use strict';
 
+const { interpolate } = require('./emailTemplates');
 const RED = '#C41E1E';
 const INK = '#111111';
 
@@ -167,7 +168,78 @@ function textOf(o) {
   lines.push('', '—', 'SportsAlgo · Tattva Technologies', cfg().site, cfg().phone);
   return lines.join('\n');
 }
-function out(o) { return { subject: o.subject, html: layout(o), text: textOf(o) }; }
+function out(o, key, vars) {
+  return {
+    subject: o.subject,
+    html: layout(o),
+    text: textOf(o),
+    _templateKey: key || null,
+    _vars: vars || {},
+    _rawSpec: o,
+  };
+}
+function renderWithOverride(mail, override) {
+  if (!override || !mail || !mail._rawSpec) return mail;
+  const o = Object.assign({}, mail._rawSpec);
+  const v = mail._vars || {};
+  if (override.subject_template) o.subject = interpolate(override.subject_template, v);
+  if (override.eyebrow !== undefined && override.eyebrow !== null && override.eyebrow !== '') {
+    o.eyebrow = interpolate(override.eyebrow, v);
+  }
+  if (override.title_template) {
+    const tText = interpolate(override.title_template, v);
+    const parts = tText.split(/\r?\n/);
+    o.titleHtml = parts.length > 1 ? title(parts[0], parts.slice(1).join(' ')) : esc(tText);
+  }
+  if (override.lead_template) {
+    const lText = interpolate(override.lead_template, v, esc).replace(/\r?\n/g, '<br>');
+    o.lead = o.audience === 'admin' && o.lead && o.lead.indexOf('border-left:3px') !== -1 ? note(lText) : para(lText);
+  }
+  if (override.cta_label && Array.isArray(o.cta) && o.cta[1]) {
+    o.cta = [interpolate(override.cta_label, v), o.cta[1]];
+  }
+  return { subject: o.subject, html: layout(o), text: textOf(o), _templateKey: mail._templateKey, _vars: v, _rawSpec: o };
+}
+function buildSamplePreview(key, override) {
+  const sampleBooking = {
+    ref: 'SA-3112-4092',
+    kind: 'team',
+    service: 'Coverage + Highlights',
+    sport: 'Football',
+    match_date: '2026-12-31',
+    kickoff: '19:30',
+    hours: 1.5,
+    ground: 'GD Goenka, Vasant Kunj',
+    estimated_total: 3240,
+    total_amount: 3240,
+    advance_amount: 1620,
+    amount_paid: 1620,
+    status: 'awaiting_advance',
+    details: { contact: { name: 'Aarav Sharma', email: 'aarav@example.com', phone: '+91 98765 43210' } },
+  };
+  const sampleProfile = { name: 'Aarav Sharma', email: 'aarav@example.com', phone: '+91 98765 43210' };
+  const samplePay = { amount: 1620, purpose: 'advance', razorpay_payment_id: 'pay_Sample12345', paid_at: new Date().toISOString() };
+  const sampleVideo = { id: 'vid-sample', title: 'Full Match Recording — SA-3112-4092', kind: 'full_match', published_at: new Date().toISOString() };
+  const sampleEvent = { name: 'Delhi Winter Cup 2026', venue: 'Ambedkar Stadium', starts_at: '2026-12-31' };
+  const sampleMsg = { topic: 'Tournament quote', name: 'Aarav Sharma', email: 'aarav@example.com', phone: '+91 98765 43210', body: 'Looking for 4-match weekend coverage in Gurugram.', created_at: new Date().toISOString() };
+
+  let mail;
+  switch (key) {
+    case 'bookingReceived': mail = exports.bookingReceived(sampleBooking, sampleProfile); break;
+    case 'bookingConfirmed': mail = exports.bookingConfirmed(sampleBooking); break;
+    case 'paymentReceipt': mail = exports.paymentReceipt(samplePay, sampleBooking, null); break;
+    case 'balanceDue': mail = exports.balanceDue(sampleBooking, true); break;
+    case 'paymentReminder': mail = exports.paymentReminder(sampleBooking); break;
+    case 'videoReady': mail = exports.videoReady(sampleVideo, sampleBooking, null); break;
+    case 'codeRedeemed': mail = exports.codeRedeemed(sampleEvent, 3); break;
+    case 'bookingCancelled': mail = exports.bookingCancelled(sampleBooking, 'Ground unavailable due to rain.'); break;
+    case 'adminNewBooking': mail = exports.adminNewBooking(sampleBooking, sampleProfile); break;
+    case 'adminPaymentReceived': mail = exports.adminPaymentReceived(samplePay, sampleBooking, sampleProfile, null); break;
+    case 'adminNewMessage': mail = exports.adminNewMessage(sampleMsg); break;
+    default: return null;
+  }
+  return override ? renderWithOverride(mail, override) : mail;
+}
 const title = (a, b) => esc(a) + (b ? '<br><span style="color:' + RED + ';">' + esc(b) + '</span>' : '');
 
 // ───────────────────────── booking details shared by several emails
@@ -235,7 +307,10 @@ exports.bookingReceived = function (b, p) {
       isEvent ? 'We will send a priced quote within one working day.' : 'We will confirm the slot and email a payment link for the 50% advance.'
     ]
   };
-  return out(o);
+  return out(o, 'bookingReceived', {
+    ref: b.ref, name: p.name, service: b.service, date: niceDate(b.match_date),
+    ground: b.ground, hours: b.hours, amount: inr(b.estimated_total || 0),
+  });
 };
 
 exports.bookingConfirmed = function (b) {
@@ -268,7 +343,11 @@ exports.bookingConfirmed = function (b) {
       b.admin_note ? 'Note from SportsAlgo: ' + b.admin_note : ''
     ]
   };
-  return out(o);
+  return out(o, 'bookingConfirmed', {
+    ref: b.ref, name: (b.details && b.details.contact && b.details.contact.name) || 'Player',
+    service: b.service, date: niceDate(b.match_date), ground: b.ground,
+    hours: b.hours, amount: inr(due),
+  });
 };
 
 exports.paymentReceipt = function (pay, b, video) {
@@ -303,7 +382,11 @@ exports.paymentReceipt = function (pay, b, video) {
       'Date: ' + niceDateTime(pay.paid_at)
     ]
   };
-  return out(o);
+  return out(o, 'paymentReceipt', {
+    ref: b ? b.ref : '', name: (b && b.details && b.details.contact && b.details.contact.name) || '',
+    service: b ? b.service : (video && video.title) || '', amount: inr(pay.amount),
+    purpose: PURPOSE[pay.purpose] || pay.purpose, payment_id: pay.razorpay_payment_id,
+  });
 };
 
 exports.balanceDue = function (b, hasVideo) {
@@ -321,7 +404,10 @@ exports.balanceDue = function (b, hasVideo) {
     sections: [section('01', 'Payment', rows(moneyRows(b), true))],
     textLines: ['Reference: ' + b.ref, 'Balance due: ' + inr(due)]
   };
-  return out(o);
+  return out(o, 'balanceDue', {
+    ref: b.ref, name: (b.details && b.details.contact && b.details.contact.name) || '',
+    service: b.service, date: niceDate(b.match_date), ground: b.ground, amount: inr(due),
+  });
 };
 
 exports.paymentReminder = function (b) {
@@ -341,7 +427,10 @@ exports.paymentReminder = function (b) {
     after: para('<span style="font-size:12px; color:#999999;">Already paid? Thank you. Please ignore this email; it can take a few minutes to show.</span>'),
     textLines: ['Reference: ' + b.ref, 'Due: ' + inr(due)]
   };
-  return out(o);
+  return out(o, 'paymentReminder', {
+    ref: b.ref, name: (b.details && b.details.contact && b.details.contact.name) || '',
+    service: b.service, date: niceDate(b.match_date), ground: b.ground, amount: inr(due),
+  });
 };
 
 exports.videoReady = function (video, b, event) {
@@ -361,7 +450,10 @@ exports.videoReady = function (video, b, event) {
     ]))],
     textLines: ['Video: ' + video.title]
   };
-  return out(o);
+  return out(o, 'videoReady', {
+    ref: b ? b.ref : '', name: (b && b.details && b.details.contact && b.details.contact.name) || '',
+    video_title: video.title, date: b ? niceDate(b.match_date) : '', ground: b ? b.ground : '',
+  });
 };
 
 exports.codeRedeemed = function (event, videoCount) {
@@ -382,7 +474,9 @@ exports.codeRedeemed = function (event, videoCount) {
     ]))],
     textLines: ['Event: ' + event.name]
   };
-  return out(o);
+  return out(o, 'codeRedeemed', {
+    name: '', event_name: event.name, video_count: String(videoCount || 0),
+  });
 };
 
 exports.bookingCancelled = function (b, reason) {
@@ -398,7 +492,10 @@ exports.bookingCancelled = function (b, reason) {
     sections: [section('01', 'Booking', rows(bookingRows(b)))],
     textLines: ['Reference: ' + b.ref, reason ? 'Reason: ' + reason : '']
   };
-  return out(o);
+  return out(o, 'bookingCancelled', {
+    ref: b.ref, name: (b.details && b.details.contact && b.details.contact.name) || '',
+    service: b.service, date: niceDate(b.match_date), ground: b.ground, reason: reason || '',
+  });
 };
 
 // ───────────────────────── emails to SportsAlgo (admin)
@@ -432,7 +529,11 @@ exports.adminNewBooking = function (b, p) {
       d.notes ? 'Notes: ' + d.notes : ''
     ]
   };
-  return out(o);
+  return out(o, 'adminNewBooking', {
+    ref: b.ref, name: p.name, email: p.email, phone: p.phone,
+    service: b.service, date: niceDate(b.match_date), ground: b.ground,
+    amount: inr(b.estimated_total || 0),
+  });
 };
 
 exports.adminPaymentReceived = function (pay, b, p, video) {
@@ -454,7 +555,10 @@ exports.adminPaymentReceived = function (pay, b, p, video) {
     ].filter(Boolean), true))],
     textLines: ['Amount: ' + inr(pay.amount), 'Customer: ' + (p.name || '') + ' ' + (p.phone || ''), 'Payment ID: ' + pay.razorpay_payment_id]
   };
-  return out(o);
+  return out(o, 'adminPaymentReceived', {
+    ref: b ? b.ref : '', name: p.name, phone: p.phone, amount: inr(pay.amount),
+    purpose: b ? (PURPOSE[pay.purpose] || pay.purpose) : 'Video', payment_id: pay.razorpay_payment_id,
+  });
 };
 
 exports.adminNewMessage = function (m) {
@@ -469,7 +573,11 @@ exports.adminNewMessage = function (m) {
     sections: [section('01', 'From', rows([['Name', m.name], ['Email', m.email], ['Phone', m.phone]]))],
     textLines: ['From: ' + (m.name || '') + ' ' + (m.email || '') + ' ' + (m.phone || ''), '', m.body || '']
   };
-  return out(o);
+  return out(o, 'adminNewMessage', {
+    name: m.name, email: m.email, phone: m.phone, topic: m.topic || 'General', message: m.body || '',
+  });
 };
 
+exports.renderWithOverride = renderWithOverride;
+exports.buildSamplePreview = buildSamplePreview;
 exports._internals = { esc, inr, niceDate, layout };

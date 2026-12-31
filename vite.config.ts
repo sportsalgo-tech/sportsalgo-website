@@ -18,6 +18,10 @@ const PUBLIC_REWRITES: Record<string, string> = {
   '/watch': 'Watch.dc.html',
   '/live': 'Live.dc.html',
   '/connect': 'Connect.dc.html',
+  '/privacy': 'Privacy.dc.html',
+  '/terms': 'Terms.dc.html',
+  '/refund': 'Refund.dc.html',
+  '/service-policy': 'ServicePolicy.dc.html',
   '/auth/callback':'callback.html',
   '/login': 'Login.dc.html',
   '/admin-v4': 'Admin.dc.html',
@@ -142,10 +146,19 @@ function integratedDevPlugin(rootDir: string): Plugin {
         // 1. Handle Protected Admin API routes
         if (pathname.startsWith('/api/')) {
           syncServerEnvFromFiles(mode, rootDir);
-          if(/^\/api\/(admin|bookings|contact|live|me|pay|pay-verify|razorpay-webhook|redeem|videos)$/.test(pathname)){
+          if(/^\/api\/(admin|bookings|contact|live|me|pay|pay-verify|razorpay-webhook|redeem|videos|pricing)$/.test(pathname)){
             const handler=createRequire(import.meta.url)(path.join(rootDir,'server/v4',pathname.slice(5)+'.js'));
             Object.assign(req,{query:Object.fromEntries(new URL(req.url,'http://localhost').searchParams)});
             return handler(req,res);
+          }
+          if (pathname === '/api/public') {
+            const urlObj = new URL(req.url, 'http://localhost');
+            const route = urlObj.searchParams.get('route');
+            if (route && /^(live|contact|pricing)$/.test(route)) {
+              const handler = createRequire(import.meta.url)(path.join(rootDir, 'server/v4', route + '.js'));
+              Object.assign(req, { query: Object.fromEntries(urlObj.searchParams) });
+              return handler(req, res);
+            }
           }
           const routeMap: Record<string, string> = {
             '/api/admin/health': '/server/admin/health.ts',
@@ -162,6 +175,8 @@ function integratedDevPlugin(rootDir: string): Plugin {
             '/api/admin/push/subscribe': '/server/admin/push.ts',
             '/api/admin/push/test': '/server/admin/push.ts',
             '/api/admin/push/dispatch': '/server/admin/push.ts',
+            '/api/admin/email-templates': '/server/admin/email-templates.ts',
+            '/api/admin/pricing': '/server/admin/pricing.ts',
           };
 
           const target = routeMap[pathname];
