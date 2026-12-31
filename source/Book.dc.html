@@ -782,22 +782,54 @@ class Component extends DCLogic {
     ];
     var isTeam = st.who !== 'org';
 
-    // team pricing
+    // team pricing (30-minute slot calculation: 00:00–18:00 off-peak on weekdays, 18:00–24:00 & weekends peak;
+    // bookings starting in peak hours that cross midnight stay at peak rate)
     var s = S[st.service], h = st.hours, racquet = SP[st.sport][1];
+    var steps = Math.max(2, Math.round(h * 2));
     var known = !!(st.date && st.time);
-    var offPeak = true;
+    var offBlocks = 0, peakBlocks = 0, crossMidnightPeak = false;
+    var rawTotal = 0;
     if (known) {
       var d = new Date(st.date + 'T00:00:00');
-      var day = d.getDay();
-      var hr = parseInt(st.time.split(':')[0], 10);
-      offPeak = day >= 1 && day <= 5 && hr < 18;
+      var baseDay = d.getDay();
+      var tParts = st.time.split(':');
+      var startMin = (parseInt(tParts[0], 10) || 0) * 60 + (parseInt(tParts[1], 10) || 0);
+      var startedPeak = (baseDay === 0 || baseDay === 6) || startMin >= 1080;
+      for (var bi = 0; bi < steps; bi++) {
+        var bMin = startMin + bi * 30;
+        var dayOff = Math.floor(bMin / 1440);
+        var modMin = bMin % 1440;
+        var bDay = (baseDay + dayOff) % 7;
+        var isWknd = bDay === 0 || bDay === 6;
+        var isMidCont = dayOff > 0 && startedPeak;
+        var isBlkPeak = isWknd || modMin >= 1080 || isMidCont;
+        if (isMidCont) crossMidnightPeak = true;
+        if (isBlkPeak) {
+          peakBlocks++;
+          rawTotal += s.peak * 0.5;
+        } else {
+          offBlocks++;
+          rawTotal += s.off * 0.5;
+        }
+      }
+    } else {
+      offBlocks = steps;
+      rawTotal = s.off * h;
     }
-    var rate = offPeak ? s.off : s.peak;
-    var eff = racquet ? rate * 0.75 : rate;
-    var total = Math.round(eff * h);
-    var rateNote = known
-      ? (offPeak ? 'Off-peak rate applies (weekdays before 6pm).' : 'Peak rate applies (weekday evenings 6pm to midnight and weekends).')
-      : 'Match Coverage ₹1,600 / hour · Coverage + Highlights ₹1,920 / hour off-peak (weekdays before 6pm) · ₹2,400 / hour peak (6pm to midnight & weekends).';
+    var offPeak = peakBlocks === 0;
+    var allPeak = known && offBlocks === 0;
+    var isMixed = known && offBlocks > 0 && peakBlocks > 0;
+    var rate = allPeak ? s.peak : s.off;
+    var total = Math.round(racquet ? rawTotal * 0.75 : rawTotal);
+    var rateNote = !known
+      ? 'Match Coverage ₹1,600 / hour · Coverage + Highlights ₹1,920 / hour off-peak (00:00–18:00) · ₹2,400 / hour peak (18:00–24:00 & weekends) · Complete Package ₹4,000 / hour.'
+      : isMixed
+        ? 'Split rate applies: ' + (offBlocks / 2) + 'h off-peak (00:00–18:00) + ' + (peakBlocks / 2) + 'h peak (18:00–24:00).'
+        : offPeak
+          ? 'Off-peak rate applies (weekdays 00:00 to 18:00).'
+          : crossMidnightPeak
+            ? 'Peak rate applies (18:00 to 24:00, and continues at peak rate past midnight).'
+            : 'Peak rate applies (weekday evenings 18:00 to 24:00 and weekends).';
 
     // org
     var OT = [['School', 'School name', 'e.g. Delhi Public School, Rohini'], ['Venue / turf', 'Venue name', 'e.g. Claygrounds Arena'], ['Academy or club', 'Academy or club name', 'e.g. First Touch Football Academy'], ['Tournament organiser', 'Organisation name', 'e.g. Gurugram Pro League']];
@@ -872,7 +904,9 @@ class Component extends DCLogic {
       sportName: SP[st.sport][0],
       racquet: racquet,
       hoursLabel: h + (h === 1 ? ' hour' : ' hours'),
-      rateLabel: fmt(rate) + ' / hour · ' + (known ? (offPeak ? 'off-peak' : 'peak') : 'off-peak'),
+      rateLabel: isMixed && s.off !== s.peak
+        ? fmt(s.off) + '–' + fmt(s.peak) + ' / hr · split'
+        : fmt(rate) + ' / hour · ' + (known ? (offPeak ? 'off-peak' : 'peak') : 'off-peak'),
       totalCaption: known ? 'ESTIMATED TOTAL' : 'ESTIMATED TOTAL · FROM',
       totalLabel: fmt(total),
       advanceLabel: fmt(Math.round(total / 2)),
