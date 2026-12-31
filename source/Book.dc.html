@@ -54,6 +54,8 @@ a{color:var(--fg)}a:hover{color:var(--fg)}
 }
 .sa-step:hover{border-color:rgba(var(--ink),.4)}
 .sa-svc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sa-partner-backdrop{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.68);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px}
+.sa-partner-modal{width:100%;max-width:420px;border-radius:22px;border:1px solid rgba(196,30,30,.55);background-color:var(--card);color:var(--fg);padding:28px;box-sizing:border-box;box-shadow:0 24px 64px rgba(0,0,0,.55);display:flex;flex-direction:column;gap:16px;text-align:left}
 @media (max-width:1024px){.sa-svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.sa-svc-grid{grid-template-columns:1fr}}
 .sa-mbar{display:none}
@@ -638,6 +640,16 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 </sc-if>
 </sc-if>
 <dc-import name="Footer" hide-community="{{hideFooterCommunity}}" hint-size="100%,420px"></dc-import>
+<sc-if value="{{partnerModalOpen}}" hint-placeholder-val="{{ false }}">
+<div class="sa-partner-backdrop" role="dialog" aria-modal="true" aria-labelledby="sa-partner-title">
+<div class="sa-partner-modal">
+<span style="align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.16em;color:#FFFFFF;background-color:#C41E1E;padding:5px 10px;border-radius:999px">PARTNER GROUND · 10% OFF</span>
+<h2 id="sa-partner-title" style="margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:36px;line-height:1;text-transform:uppercase;color:var(--fg)">Congratulations!</h2>
+<p style="margin:0;font-size:15px;line-height:1.6;color:var(--muted)">You selected <strong style="color:var(--fg)">{{partnerModalGround}}</strong>, one of our partnered ground locations. An extra <strong style="color:var(--fg)">10% discount</strong> has been applied directly to your booking pricing.</p>
+<button type="button" onClick="{{closePartnerModal}}" class="sa-btn sa-btn-red" style="width:100%;min-height:46px;border:0;border-radius:999px;background-color:#C41E1E;color:#FFFFFF;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.14em;cursor:pointer">GOT IT →</button>
+</div>
+</div>
+</sc-if>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2450}}'>
@@ -700,7 +712,22 @@ class Component extends DCLogic {
   componentDidMount() {
     var self = this;
     this.initTimeSlotRail();
-    if (typeof document !== 'undefined') { document.addEventListener('sa-place-change', function () { self.setState({ placeTick: Date.now() }); }); }
+    if (typeof document !== 'undefined') {
+      document.addEventListener('sa-place-change', function () {
+        var pinObj = (typeof window !== 'undefined' && window.SA_SELECTED_PLACE) || null;
+        var typed = (document.getElementById('sa-ground-input') && document.getElementById('sa-ground-input').value) || '';
+        var matched = self.matchPartnerGroundName ? self.matchPartnerGroundName(pinObj, typed) : null;
+        if (matched && self._lastPartnerPopup !== matched) {
+          self._lastPartnerPopup = matched;
+          self.setState({ placeTick: Date.now(), partnerModalOpen: true, partnerModalGround: matched });
+        } else if (!matched) {
+          self._lastPartnerPopup = null;
+          self.setState({ placeTick: Date.now(), partnerModalOpen: false, partnerModalGround: '' });
+        } else {
+          self.setState({ placeTick: Date.now() });
+        }
+      });
+    }
     try {
       var params = new URLSearchParams(window.location.search || '');
       var patch = {};
@@ -749,6 +776,34 @@ class Component extends DCLogic {
         sessionStorage.setItem('sa-draft',JSON.stringify({owner:res.profile.id,expires:Date.now()+900000,fields,state}));
       });
     });
+  }
+  matchPartnerGroundName(pinObj, txt) {
+    var PARTNER_GROUNDS = [
+      { label: 'GD Goenka, Vasant Kunj', lat: 28.5285, lng: 77.1563, r: 0.35, tokens: [['gd goenka', 'vasant kunj'], ['g.d. goenka', 'vasant kunj']] },
+      { label: 'Deep Public School, Vasant Kunj', lat: 28.51172, lng: 77.16348, r: 0.35, tokens: [['deep public', 'vasant kunj']] },
+      { label: 'Emerald Hills, Sector 65 Gurugram', lat: 28.403858, lng: 77.069199, r: 0.45, tokens: [['emerald hills', '65'], ['emerald hills', 'gurugram'], ['emerald hills', 'gurgaon']] },
+      { label: 'Suraj Bhan DAV Public School, Vasant Vihar', lat: 28.5598, lng: 77.1553, r: 0.35, tokens: [['suraj bhan', 'vasant vihar'], ['sbdav', 'vasant vihar'], ['dav', 'vasant vihar']] },
+      { label: 'Guru Nanak Public School, Rajouri Garden', lat: 28.650715, lng: 77.12434, r: 0.35, tokens: [['guru nanak', 'rajouri garden'], ['gnps', 'rajouri garden']] }
+    ];
+    if (pinObj && Number(pinObj.lat) && Number(pinObj.lng)) {
+      var la1 = Number(pinObj.lat), ln1 = Number(pinObj.lng);
+      var rad = function (v) { return (v * Math.PI) / 180; };
+      for (var gi = 0; gi < PARTNER_GROUNDS.length; gi++) {
+        var pg = PARTNER_GROUNDS[gi];
+        var dLa = rad(pg.lat - la1), dLn = rad(pg.lng - ln1);
+        var a = Math.sin(dLa / 2) * Math.sin(dLa / 2) + Math.cos(rad(la1)) * Math.cos(rad(pg.lat)) * Math.sin(dLn / 2) * Math.sin(dLn / 2);
+        if (6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) <= pg.r) return pg.label;
+      }
+    }
+    var hay = [pinObj && pinObj.name, pinObj && pinObj.address, txt].filter(Boolean).join(' ').toLowerCase();
+    if (!hay) return null;
+    for (var gj = 0; gj < PARTNER_GROUNDS.length; gj++) {
+      var pg2 = PARTNER_GROUNDS[gj];
+      for (var tk = 0; tk < pg2.tokens.length; tk++) {
+        if (pg2.tokens[tk].every(function (t) { return hay.indexOf(t) !== -1; })) return pg2.label;
+      }
+    }
+    return null;
   }
   renderVals() {
     var self = this, st = this.state;
@@ -819,39 +874,9 @@ class Component extends DCLogic {
       offBlocks = steps;
       rawTotal = s.off * h;
     }
-    var PARTNER_GROUNDS = [
-      { label: 'GD Goenka, Vasant Kunj', lat: 28.5285, lng: 77.1563, r: 0.35, tokens: [['gd goenka', 'vasant kunj'], ['g.d. goenka', 'vasant kunj']] },
-      { label: 'Deep Public School, Vasant Kunj', lat: 28.51172, lng: 77.16348, r: 0.35, tokens: [['deep public', 'vasant kunj']] },
-      { label: 'Emerald Hills, Sector 65 Gurugram', lat: 28.403858, lng: 77.069199, r: 0.45, tokens: [['emerald hills', '65'], ['emerald hills', 'gurugram'], ['emerald hills', 'gurgaon']] },
-      { label: 'Suraj Bhan DAV Public School, Vasant Vihar', lat: 28.5598, lng: 77.1553, r: 0.35, tokens: [['suraj bhan', 'vasant vihar'], ['sbdav', 'vasant vihar'], ['dav', 'vasant vihar']] },
-      { label: 'Guru Nanak Public School, Rajouri Garden', lat: 28.650715, lng: 77.12434, r: 0.35, tokens: [['guru nanak', 'rajouri garden'], ['gnps', 'rajouri garden']] }
-    ];
-    var haversineKm = function (la1, ln1, la2, ln2) {
-      var rad = function (v) { return (v * Math.PI) / 180; };
-      var dLa = rad(la2 - la1), dLn = rad(ln2 - ln1);
-      var a = Math.sin(dLa / 2) * Math.sin(dLa / 2) + Math.cos(rad(la1)) * Math.cos(rad(la2)) * Math.sin(dLn / 2) * Math.sin(dLn / 2);
-      return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-    };
-    var matchPartnerGround = function (pinObj, txt) {
-      if (pinObj && Number(pinObj.lat) && Number(pinObj.lng)) {
-        for (var gi = 0; gi < PARTNER_GROUNDS.length; gi++) {
-          var pg = PARTNER_GROUNDS[gi];
-          if (haversineKm(Number(pinObj.lat), Number(pinObj.lng), pg.lat, pg.lng) <= pg.r) return pg.label;
-        }
-      }
-      var hay = [pinObj && pinObj.name, pinObj && pinObj.address, txt].filter(Boolean).join(' ').toLowerCase();
-      if (!hay) return null;
-      for (var gj = 0; gj < PARTNER_GROUNDS.length; gj++) {
-        var pg2 = PARTNER_GROUNDS[gj];
-        for (var tk = 0; tk < pg2.tokens.length; tk++) {
-          if (pg2.tokens[tk].every(function (t) { return hay.indexOf(t) !== -1; })) return pg2.label;
-        }
-      }
-      return null;
-    };
     var selectedPin = (typeof window !== 'undefined' && window.SA_SELECTED_PLACE) || null;
     var typedGround = (typeof document !== 'undefined' && document.getElementById('sa-ground-input') && document.getElementById('sa-ground-input').value) || '';
-    var partnerGroundName = matchPartnerGround(selectedPin, typedGround);
+    var partnerGroundName = this.matchPartnerGroundName(selectedPin, typedGround);
     var partnerGround = !!partnerGroundName;
 
     var offPeak = peakBlocks === 0;
@@ -945,6 +970,9 @@ class Component extends DCLogic {
       racquet: racquet,
       partnerGround: partnerGround,
       partnerGroundName: partnerGroundName || '',
+      partnerModalOpen: !!st.partnerModalOpen,
+      partnerModalGround: st.partnerModalGround || partnerGroundName || '',
+      closePartnerModal: function () { self.setState({ partnerModalOpen: false }); },
       hoursLabel: h + (h === 1 ? ' hour' : ' hours'),
       rateLabel: isMixed && s.off !== s.peak
         ? fmt(s.off) + '–' + fmt(s.peak) + ' / hr · split'

@@ -96,6 +96,9 @@
     if (!p || typeof p.lat !== 'number' || typeof p.lng !== 'number') {
       if (card) { card.removeAttribute('data-active'); }
       setStatus('Search above or tap on the map to pin the ground.');
+      if (typeof document !== 'undefined' && typeof CustomEvent === 'function') {
+        document.dispatchEvent(new CustomEvent('sa-place-change', { detail: null }));
+      }
       return;
     }
 
@@ -123,6 +126,9 @@
       summary += ' — ' + p.address;
     }
     setStatus('Pinned: ' + summary);
+    if (typeof document !== 'undefined' && typeof CustomEvent === 'function') {
+      document.dispatchEvent(new CustomEvent('sa-place-change', { detail: p }));
+    }
   }
 
   function loadGoogleMapsApi(apiKey) {
