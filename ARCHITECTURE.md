@@ -7,6 +7,10 @@
 
 ## 1. The complete system at a glance
 
+![SportsAlgo system architecture, including the Razorpay payment flow](docs/diagrams/system-architecture.svg)
+
+*Full-size image: [docs/diagrams/system-architecture.svg](docs/diagrams/system-architecture.svg). Band 4 at the bottom is the Razorpay payment flow, step by step. The Mermaid version below shows the same system as text.*
+
 ```mermaid
 flowchart TB
     %% ---------- Users ----------
@@ -214,6 +218,10 @@ flowchart TB
 ---
 
 ## 6. Data model (simplified ER diagram)
+
+![SportsAlgo Supabase database: 18 tables, relationships, triggers and security](docs/diagrams/supabase-database.svg)
+
+*Full-size image: [docs/diagrams/supabase-database.svg](docs/diagrams/supabase-database.svg). It shows every table with its main columns, the foreign keys, the triggers that run inside the database, and how `bookings.status` moves.*
 
 ```mermaid
 erDiagram

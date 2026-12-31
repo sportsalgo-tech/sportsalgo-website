@@ -2,7 +2,7 @@
 
 > **Status (31 Dec 2026):** the Razorpay integration is **fully written and tested in code**. Nothing in the code needs to change to turn it on. What's left is **account setup (KYC), keys, a webhook and testing**. Once these are done, customers can pay advances, balances and video purchases online on sportsalgo.in.
 >
-> Related: [workflow.md §11](workflow.md#11-payment-flow) · [DEPLOYMENT_READINESS.md](DEPLOYMENT_READINESS.md)
+> Related: [workflow.md §11](workflow.md#11-payment-flow) · [DEPLOYMENT_READINESS.md](DEPLOYMENT_READINESS.md) · [system architecture image](docs/diagrams/system-architecture.svg) (band 4 is the Razorpay flow) · [database image](docs/diagrams/supabase-database.svg)
 
 ---
 

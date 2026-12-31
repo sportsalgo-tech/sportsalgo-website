@@ -1,0 +1,672 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1759" viewBox="0 0 1800 1759" role="img" aria-label="SportsAlgo Supabase database: 18 tables, relationships, triggers and security">
+<title>SportsAlgo Supabase database (18 tables, triggers, security)</title>
+<defs>
+  <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+    <path d="M64 0H0V64" fill="none" stroke="rgba(255,255,255,0.035)" stroke-width="1"/>
+  </pattern>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0 0L10 5L0 10z" fill="#B4B4BC"/>
+  </marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0 0L10 5L0 10z" fill="#C41E1E"/>
+  </marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0 0L10 5L0 10z" fill="#3395FF"/>
+  </marker>
+<marker id="fk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B4B4BC"/></marker>
+</defs>
+<rect width="1800" height="1759" fill="#0A0A0D"/><rect width="1800" height="1759" fill="url(#grid)"/>
+<g transform="translate(78,62) scale(0.04219)" fill="none" stroke="#C41E1E" stroke-width="81"><path d="M -292.3 -124.1 A 317.5 317.5 0 1 0 -218.6 -230.3"/><path d="M 391.0 -225.7 A 451.5 451.5 0 1 0 441.6 -93.9"/><path d="M -209.8 546.6 A 585.5 585.5 0 1 0 -331.6 482.5"/></g>
+<text x="118" y="66" font-family="'Barlow Condensed', 'Arial Narrow', 'Segoe UI', Arial, sans-serif" font-size="36" font-weight="800" fill="#FFFFFF" text-anchor="start" letter-spacing="0.5">SPORTSALGO · SUPABASE DATABASE</text>
+<text x="120" y="92" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#9A9AA3" text-anchor="start">Postgres “public” schema  ·  18 tables + Supabase auth.users  ·  row-level security on, server-only access  ·  from supabase/updated_schema.sql (31 Dec 2026)</text>
+<rect x="120" y="116" width="86.0" height="24" rx="12" fill="rgba(255,255,255,0.02)" stroke="#A78BFA" stroke-width="1"/>
+<circle cx="133" cy="128" r="4" fill="#A78BFA"/>
+<text x="143" y="132" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#D6D6DC" text-anchor="start">Identity</text>
+<rect x="216.0" y="116" width="86.0" height="24" rx="12" fill="rgba(255,255,255,0.02)" stroke="#C41E1E" stroke-width="1"/>
+<circle cx="229.0" cy="128" r="4" fill="#C41E1E"/>
+<text x="239.0" y="132" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#D6D6DC" text-anchor="start">Bookings</text>
+<rect x="312.0" y="116" width="163.0" height="24" rx="12" fill="rgba(255,255,255,0.02)" stroke="#3395FF" stroke-width="1"/>
+<circle cx="325.0" cy="128" r="4" fill="#3395FF"/>
+<text x="335.0" y="132" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#D6D6DC" text-anchor="start">Payments (Razorpay)</text>
+<rect x="485.0" y="116" width="135.0" height="24" rx="12" fill="rgba(255,255,255,0.02)" stroke="#F59E0B" stroke-width="1"/>
+<circle cx="498.0" cy="128" r="4" fill="#F59E0B"/>
+<text x="508.0" y="132" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#D6D6DC" text-anchor="start">Events &amp; videos</text>
+<rect x="630.0" y="116" width="58.0" height="24" rx="12" fill="rgba(255,255,255,0.02)" stroke="#22C55E" stroke-width="1"/>
+<circle cx="643.0" cy="128" r="4" fill="#22C55E"/>
+<text x="653.0" y="132" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#D6D6DC" text-anchor="start">Live</text>
+<rect x="698.0" y="116" width="100.0" height="24" rx="12" fill="rgba(255,255,255,0.02)" stroke="#22D3EE" stroke-width="1"/>
+<circle cx="711.0" cy="128" r="4" fill="#22D3EE"/>
+<text x="721.0" y="132" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#D6D6DC" text-anchor="start">Admin push</text>
+<rect x="808.0" y="116" width="142.0" height="24" rx="12" fill="rgba(255,255,255,0.02)" stroke="#9A9AA3" stroke-width="1"/>
+<circle cx="821.0" cy="128" r="4" fill="#9A9AA3"/>
+<text x="831.0" y="132" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#D6D6DC" text-anchor="start">Admin &amp; settings</text>
+<rect x="960.0" y="116" width="121.0" height="24" rx="12" fill="rgba(255,255,255,0.02)" stroke="#3ECF8E" stroke-width="1"/>
+<circle cx="973.0" cy="128" r="4" fill="#3ECF8E"/>
+<text x="983.0" y="132" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#D6D6DC" text-anchor="start">Supabase Auth</text>
+<text x="120" y="172" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9" font-weight="700" fill="#FACC15" text-anchor="start">PK</text>
+<text x="142" y="172" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#B4B4BC" text-anchor="start">primary key</text>
+<text x="240" y="172" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9" font-weight="700" fill="#22D3EE" text-anchor="start">UQ</text>
+<text x="262" y="172" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#B4B4BC" text-anchor="start">unique</text>
+<text x="330" y="172" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9" font-weight="700" fill="#B4B4BC" text-anchor="start">FK</text>
+<text x="352" y="172" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#B4B4BC" text-anchor="start">foreign key — line points to the table it references</text>
+<circle cx="724" cy="168" r="3.6" fill="#A78BFA"/>
+<text x="734" y="172" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#B4B4BC" text-anchor="start">user_id / created_by → profiles (lines left out to keep it readable)</text>
+<text x="120" y="196" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#6F6F78" text-anchor="start">Money columns are whole rupees (int ₹). Razorpay is sent amount × 100 (paise). updated_at is stamped by a trigger on 8 tables. Some columns are combined on one line (a · b).</text>
+<path d="M40 447.5 C14 447.5 14 256 38 256" fill="none" stroke="#3ECF8E" stroke-width="1.6" opacity="0.75" marker-end="url(#fk)"/>
+<circle cx="40" cy="447.5" r="3" fill="#3ECF8E"/>
+<path d="M400 320.5 C340 320.5 430 417 372 417" fill="none" stroke="#A78BFA" stroke-width="1.6" opacity="0.75" marker-end="url(#fk)"/>
+<circle cx="400" cy="320.5" r="3" fill="#A78BFA"/>
+<path d="M400 753.5 C374 753.5 374 256 398 256" fill="none" stroke="#C41E1E" stroke-width="1.6" opacity="0.75" marker-end="url(#fk)"/>
+<circle cx="400" cy="753.5" r="3" fill="#C41E1E"/>
+<path d="M750 770.5 C810 770.5 720 739 778 739" fill="none" stroke="#F59E0B" stroke-width="1.6" opacity="0.75" marker-end="url(#fk)"/>
+<circle cx="750" cy="770.5" r="3" fill="#F59E0B"/>
+<path d="M750 965.5 C810 965.5 720 739 778 739" fill="none" stroke="#F59E0B" stroke-width="1.6" opacity="0.75" marker-end="url(#fk)"/>
+<circle cx="750" cy="965.5" r="3" fill="#F59E0B"/>
+<path d="M400 999.5 C374 999.5 374 689 398 689" fill="none" stroke="#3395FF" stroke-width="1.6" opacity="0.75" marker-end="url(#fk)"/>
+<circle cx="400" cy="999.5" r="3" fill="#3395FF"/>
+<path d="M780 354.5 C720 354.5 810 256 752 256" fill="none" stroke="#C41E1E" stroke-width="1.6" opacity="0.75" marker-end="url(#fk)"/>
+<circle cx="780" cy="354.5" r="3" fill="#C41E1E"/>
+<path d="M780 481.5 C754 481.5 754 256 778 256" fill="none" stroke="#F59E0B" stroke-width="1.6" opacity="0.75" marker-end="url(#fk)"/>
+<circle cx="780" cy="481.5" r="3" fill="#F59E0B"/>
+<path d="M780 625.5 C754 625.5 754 256 778 256" fill="none" stroke="#F59E0B" stroke-width="1.6" opacity="0.75" marker-end="url(#fk)"/>
+<circle cx="780" cy="625.5" r="3" fill="#F59E0B"/>
+<path d="M780 803.5 C720 803.5 810 256 752 256" fill="none" stroke="#C41E1E" stroke-width="1.6" opacity="0.75" marker-end="url(#fk)"/>
+<circle cx="780" cy="803.5" r="3" fill="#C41E1E"/>
+<path d="M780 820.5 C754 820.5 754 256 778 256" fill="none" stroke="#F59E0B" stroke-width="1.6" opacity="0.75" marker-end="url(#fk)"/>
+<circle cx="780" cy="820.5" r="3" fill="#F59E0B"/>
+<path d="M780 1083.5 C754 1083.5 754 739 778 739" fill="none" stroke="#F59E0B" stroke-width="1.6" opacity="0.75" marker-end="url(#fk)"/>
+<circle cx="780" cy="1083.5" r="3" fill="#F59E0B"/>
+<path d="M780 1117.5 C720 1117.5 810 256 752 256" fill="none" stroke="#C41E1E" stroke-width="1.6" opacity="0.75" marker-end="url(#fk)"/>
+<circle cx="780" cy="1117.5" r="3" fill="#C41E1E"/>
+<path d="M1140 303.5 C1080 303.5 1170 256 1112 256" fill="none" stroke="#F59E0B" stroke-width="1.6" opacity="0.75" marker-end="url(#fk)"/>
+<circle cx="1140" cy="303.5" r="3" fill="#F59E0B"/>
+<path d="M1140 320.5 C1080 320.5 810 256 752 256" fill="none" stroke="#C41E1E" stroke-width="1.6" opacity="0.75" marker-end="url(#fk)"/>
+<circle cx="1140" cy="320.5" r="3" fill="#C41E1E"/>
+<path d="M1140 549.5 C1114 549.5 1114 256 1138 256" fill="none" stroke="#22C55E" stroke-width="1.6" opacity="0.75" marker-end="url(#fk)"/>
+<circle cx="1140" cy="549.5" r="3" fill="#22C55E"/>
+<path d="M1140 744.5 C1080 744.5 810 256 752 256" fill="none" stroke="#C41E1E" stroke-width="1.6" opacity="0.75" marker-end="url(#fk)"/>
+<circle cx="1140" cy="744.5" r="3" fill="#C41E1E"/>
+<path d="M1140 973.5 C1114 973.5 1114 697 1138 697" fill="none" stroke="#22D3EE" stroke-width="1.6" opacity="0.75" marker-end="url(#fk)"/>
+<circle cx="1140" cy="973.5" r="3" fill="#22D3EE"/>
+<path d="M1140 990.5 C1114 990.5 1114 1121 1138 1121" fill="none" stroke="#22D3EE" stroke-width="1.6" opacity="0.75" marker-end="url(#fk)"/>
+<circle cx="1140" cy="990.5" r="3" fill="#22D3EE"/>
+<rect x="40" y="236" width="330" height="135" rx="10" fill="#0F0F14" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+<path d="M40 246 a10 10 0 0 1 10 -10 h310 a10 10 0 0 1 10 10 v30 h-330 z" fill="#3ECF8E" opacity="0.18"/>
+<rect x="40" y="274" width="330" height="2" fill="#3ECF8E"/>
+<text x="52" y="255" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="start">auth.users</text>
+<text x="52" y="269" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="start">managed by Supabase Auth</text>
+<text x="74" y="289" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="start">id</text>
+<text x="360" y="289" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid</text>
+<text x="50" y="289" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#FACC15" text-anchor="start">PK</text>
+<rect x="41" y="293" width="328" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="74" y="306" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">email</text>
+<text x="360" y="306" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">text</text>
+<text x="74" y="323" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">phone</text>
+<text x="360" y="323" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">text</text>
+<rect x="41" y="327" width="328" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="74" y="340" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">email_confirmed_at</text>
+<text x="360" y="340" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">timestamptz</text>
+<text x="74" y="357" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">raw_user_meta_data</text>
+<text x="360" y="357" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">jsonb (name)</text>
+<rect x="40" y="397" width="330" height="254" rx="10" fill="#0F0F14" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+<path d="M40 407 a10 10 0 0 1 10 -10 h310 a10 10 0 0 1 10 10 v30 h-330 z" fill="#A78BFA" opacity="0.18"/>
+<rect x="40" y="435" width="330" height="2" fill="#A78BFA"/>
+<text x="52" y="416" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="start">profiles</text>
+<text x="52" y="430" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="start">one row per signed-up person</text>
+<text x="74" y="450" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="start">id</text>
+<text x="360" y="450" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid</text>
+<text x="50" y="450" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#FACC15" text-anchor="start">PK</text>
+<rect x="41" y="454" width="328" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="74" y="467" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">name</text>
+<text x="360" y="467" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">text</text>
+<text x="74" y="484" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">email · auth_email</text>
+<text x="360" y="484" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">text</text>
+<rect x="41" y="488" width="328" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="74" y="501" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">phone · verified_phone</text>
+<text x="360" y="501" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">text</text>
+<text x="74" y="518" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">team · city</text>
+<text x="360" y="518" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">text</text>
+<rect x="41" y="522" width="328" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="74" y="535" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">preferred_sport</text>
+<text x="360" y="535" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">text</text>
+<text x="74" y="552" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">club_or_academy</text>
+<text x="360" y="552" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">text</text>
+<rect x="41" y="556" width="328" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="74" y="569" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">customer_type</text>
+<text x="360" y="569" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">text</text>
+<text x="74" y="586" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">avatar_url</text>
+<text x="360" y="586" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">text</text>
+<rect x="41" y="590" width="328" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="74" y="603" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">whatsapp_ok</text>
+<text x="360" y="603" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">bool = false</text>
+<text x="74" y="620" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">is_admin</text>
+<text x="360" y="620" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">bool = false</text>
+<rect x="41" y="624" width="328" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="74" y="637" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">created_at · updated_at</text>
+<text x="360" y="637" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">timestamptz</text>
+<rect x="400" y="236" width="350" height="407" rx="10" fill="#0F0F14" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+<path d="M400 246 a10 10 0 0 1 10 -10 h330 a10 10 0 0 1 10 10 v30 h-350 z" fill="#C41E1E" opacity="0.18"/>
+<rect x="400" y="274" width="350" height="2" fill="#C41E1E"/>
+<text x="412" y="255" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="start">bookings</text>
+<text x="412" y="269" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="start">team match or event quote</text>
+<text x="434" y="289" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="start">id</text>
+<text x="740" y="289" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid</text>
+<text x="410" y="289" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#FACC15" text-anchor="start">PK</text>
+<rect x="401" y="293" width="348" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="434" y="306" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">ref</text>
+<text x="740" y="306" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">SA-DDMM-NNNN</text>
+<text x="410" y="306" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#22D3EE" text-anchor="start">UQ</text>
+<text x="434" y="323" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">user_id</text>
+<text x="740" y="323" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid</text>
+<text x="410" y="323" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#B4B4BC" text-anchor="start">FK</text>
+<rect x="401" y="327" width="348" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="434" y="340" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">kind</text>
+<text x="740" y="340" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">team | event</text>
+<text x="434" y="357" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">status</text>
+<text x="740" y="357" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">6 states ↓</text>
+<rect x="401" y="361" width="348" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="434" y="374" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">follow_up</text>
+<text x="740" y="374" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">text = 'New'</text>
+<text x="434" y="391" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">service · sport</text>
+<text x="740" y="391" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">text</text>
+<rect x="401" y="395" width="348" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="434" y="408" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">match_date</text>
+<text x="740" y="408" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">date</text>
+<text x="434" y="425" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">kickoff</text>
+<text x="740" y="425" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">text</text>
+<rect x="401" y="429" width="348" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="434" y="442" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">hours</text>
+<text x="740" y="442" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">numeric</text>
+<text x="434" y="459" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">ground · map_pin</text>
+<text x="740" y="459" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">text</text>
+<rect x="401" y="463" width="348" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="434" y="476" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">details</text>
+<text x="740" y="476" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">jsonb</text>
+<text x="434" y="493" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">estimated_total</text>
+<text x="740" y="493" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">int ₹</text>
+<rect x="401" y="497" width="348" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="434" y="510" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">total_amount</text>
+<text x="740" y="510" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">int ₹</text>
+<text x="434" y="527" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">advance_amount</text>
+<text x="740" y="527" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">int ₹</text>
+<rect x="401" y="531" width="348" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="434" y="544" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">amount_paid</text>
+<text x="740" y="544" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">int ₹ = 0</text>
+<text x="434" y="561" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">admin_note · internal_note</text>
+<text x="740" y="561" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">text</text>
+<rect x="401" y="565" width="348" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="434" y="578" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">coordinator_name / phone</text>
+<text x="740" y="578" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">text</text>
+<text x="434" y="595" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">request_id</text>
+<text x="740" y="595" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid  UQ(user_id, request_id)</text>
+<rect x="401" y="599" width="348" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="434" y="612" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">confirmed_at · completed_at</text>
+<text x="740" y="612" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">timestamptz</text>
+<text x="434" y="629" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">created_at · updated_at</text>
+<text x="740" y="629" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">timestamptz</text>
+<rect x="400" y="669" width="350" height="220" rx="10" fill="#0F0F14" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+<path d="M400 679 a10 10 0 0 1 10 -10 h330 a10 10 0 0 1 10 10 v30 h-350 z" fill="#3395FF" opacity="0.18"/>
+<rect x="400" y="707" width="350" height="2" fill="#3395FF"/>
+<text x="412" y="688" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="start">payments</text>
+<text x="412" y="702" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="start">one row per payment attempt</text>
+<text x="434" y="722" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="start">id</text>
+<text x="740" y="722" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid</text>
+<text x="410" y="722" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#FACC15" text-anchor="start">PK</text>
+<rect x="401" y="726" width="348" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="434" y="739" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">user_id</text>
+<text x="740" y="739" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid</text>
+<circle cx="417" cy="735.5" r="3.6" fill="#A78BFA"/>
+<text x="434" y="756" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">booking_id</text>
+<text x="740" y="756" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid</text>
+<text x="410" y="756" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#B4B4BC" text-anchor="start">FK</text>
+<rect x="401" y="760" width="348" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="434" y="773" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">video_id</text>
+<text x="740" y="773" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid</text>
+<text x="410" y="773" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#B4B4BC" text-anchor="start">FK</text>
+<text x="434" y="790" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">purpose</text>
+<text x="740" y="790" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">advance|balance|full|video</text>
+<rect x="401" y="794" width="348" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="434" y="807" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">amount</text>
+<text x="740" y="807" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">int ₹</text>
+<text x="434" y="824" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">status</text>
+<text x="740" y="824" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">created | paid | failed</text>
+<rect x="401" y="828" width="348" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="434" y="841" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">razorpay_order_id</text>
+<text x="740" y="841" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">text</text>
+<text x="410" y="841" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#22D3EE" text-anchor="start">UQ</text>
+<text x="434" y="858" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">razorpay_payment_id</text>
+<text x="740" y="858" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">text (manual-… for cash)</text>
+<text x="410" y="858" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#22D3EE" text-anchor="start">UQ</text>
+<rect x="401" y="862" width="348" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="434" y="875" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">created_at · paid_at</text>
+<text x="740" y="875" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">timestamptz</text>
+<rect x="400" y="915" width="350" height="118" rx="10" fill="#0F0F14" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+<path d="M400 925 a10 10 0 0 1 10 -10 h330 a10 10 0 0 1 10 10 v30 h-350 z" fill="#3395FF" opacity="0.18"/>
+<rect x="400" y="953" width="350" height="2" fill="#3395FF"/>
+<text x="412" y="934" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="start">video_purchases</text>
+<text x="412" y="948" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="start">paid unlocks of event videos</text>
+<text x="434" y="968" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="start">video_id</text>
+<text x="740" y="968" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid</text>
+<text x="410" y="968" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#FACC15" text-anchor="start">PK</text>
+<rect x="401" y="972" width="348" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="434" y="985" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="start">user_id</text>
+<text x="740" y="985" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid</text>
+<text x="410" y="985" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#FACC15" text-anchor="start">PK</text>
+<circle cx="426" cy="981.5" r="3.6" fill="#A78BFA"/>
+<text x="434" y="1002" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">payment_id</text>
+<text x="740" y="1002" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid</text>
+<text x="410" y="1002" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#B4B4BC" text-anchor="start">FK</text>
+<rect x="401" y="1006" width="348" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="434" y="1019" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">created_at</text>
+<text x="740" y="1019" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">timestamptz</text>
+<rect x="780" y="236" width="330" height="152" rx="10" fill="#0F0F14" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+<path d="M780 246 a10 10 0 0 1 10 -10 h310 a10 10 0 0 1 10 10 v30 h-330 z" fill="#F59E0B" opacity="0.18"/>
+<rect x="780" y="274" width="330" height="2" fill="#F59E0B"/>
+<text x="792" y="255" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="start">events</text>
+<text x="792" y="269" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="start">tournaments / event coverage</text>
+<text x="814" y="289" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="start">id</text>
+<text x="1100" y="289" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid</text>
+<text x="790" y="289" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#FACC15" text-anchor="start">PK</text>
+<rect x="781" y="293" width="328" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="814" y="306" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">name</text>
+<text x="1100" y="306" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">text</text>
+<text x="814" y="323" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">organiser · venue</text>
+<text x="1100" y="323" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">text</text>
+<rect x="781" y="327" width="328" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="814" y="340" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">event_date</text>
+<text x="1100" y="340" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">date</text>
+<text x="814" y="357" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">booking_id</text>
+<text x="1100" y="357" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid</text>
+<text x="790" y="357" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#B4B4BC" text-anchor="start">FK</text>
+<rect x="781" y="361" width="328" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="814" y="374" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">created_at</text>
+<text x="1100" y="374" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">timestamptz</text>
+<rect x="780" y="414" width="330" height="135" rx="10" fill="#0F0F14" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+<path d="M780 424 a10 10 0 0 1 10 -10 h310 a10 10 0 0 1 10 10 v30 h-330 z" fill="#F59E0B" opacity="0.18"/>
+<rect x="780" y="452" width="330" height="2" fill="#F59E0B"/>
+<text x="792" y="433" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="start">access_codes</text>
+<text x="792" y="447" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="start">codes that join an event</text>
+<text x="814" y="467" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="start">code</text>
+<text x="1100" y="467" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">text (upper-case)</text>
+<text x="790" y="467" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#FACC15" text-anchor="start">PK</text>
+<rect x="781" y="471" width="328" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="814" y="484" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">event_id</text>
+<text x="1100" y="484" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid</text>
+<text x="790" y="484" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#B4B4BC" text-anchor="start">FK</text>
+<text x="814" y="501" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">max_uses · uses</text>
+<text x="1100" y="501" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">int</text>
+<rect x="781" y="505" width="328" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="814" y="518" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">expires_at</text>
+<text x="1100" y="518" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">timestamptz</text>
+<text x="814" y="535" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">active</text>
+<text x="1100" y="535" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">bool = true</text>
+<rect x="780" y="575" width="330" height="118" rx="10" fill="#0F0F14" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+<path d="M780 585 a10 10 0 0 1 10 -10 h310 a10 10 0 0 1 10 10 v30 h-330 z" fill="#F59E0B" opacity="0.18"/>
+<rect x="780" y="613" width="330" height="2" fill="#F59E0B"/>
+<text x="792" y="594" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="start">event_members</text>
+<text x="792" y="608" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="start">who can see an event</text>
+<text x="814" y="628" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="start">event_id</text>
+<text x="1100" y="628" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid</text>
+<text x="790" y="628" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#FACC15" text-anchor="start">PK</text>
+<rect x="781" y="632" width="328" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="814" y="645" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="start">user_id</text>
+<text x="1100" y="645" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid</text>
+<text x="790" y="645" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#FACC15" text-anchor="start">PK</text>
+<circle cx="806" cy="641.5" r="3.6" fill="#A78BFA"/>
+<text x="814" y="662" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">via_code</text>
+<text x="1100" y="662" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">text</text>
+<rect x="781" y="666" width="328" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="814" y="679" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">granted_at</text>
+<text x="1100" y="679" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">timestamptz</text>
+<rect x="780" y="719" width="330" height="271" rx="10" fill="#0F0F14" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+<path d="M780 729 a10 10 0 0 1 10 -10 h310 a10 10 0 0 1 10 10 v30 h-330 z" fill="#F59E0B" opacity="0.18"/>
+<rect x="780" y="757" width="330" height="2" fill="#F59E0B"/>
+<text x="792" y="738" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="start">videos</text>
+<text x="792" y="752" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="start">match files, highlights, analysis</text>
+<text x="814" y="772" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="start">id</text>
+<text x="1100" y="772" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid</text>
+<text x="790" y="772" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#FACC15" text-anchor="start">PK</text>
+<rect x="781" y="776" width="328" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="814" y="789" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">title</text>
+<text x="1100" y="789" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">text</text>
+<text x="814" y="806" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">booking_id</text>
+<text x="1100" y="806" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid</text>
+<text x="790" y="806" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#B4B4BC" text-anchor="start">FK</text>
+<rect x="781" y="810" width="328" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="814" y="823" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">event_id</text>
+<text x="1100" y="823" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid</text>
+<text x="790" y="823" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#B4B4BC" text-anchor="start">FK</text>
+<text x="814" y="840" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">provider</text>
+<text x="1100" y="840" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">youtube | bunny</text>
+<rect x="781" y="844" width="328" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="814" y="857" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">full_ref · teaser_youtube_id</text>
+<text x="1100" y="857" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">text</text>
+<text x="814" y="874" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">price</text>
+<text x="1100" y="874" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">int ₹ (event videos)</text>
+<rect x="781" y="878" width="328" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="814" y="891" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">content_type</text>
+<text x="1100" y="891" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">7 kinds</text>
+<text x="814" y="908" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">delivery_status</text>
+<text x="1100" y="908" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">draft|published|revoked</text>
+<rect x="781" y="912" width="328" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="814" y="925" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">published</text>
+<text x="1100" y="925" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">bool</text>
+<text x="814" y="942" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">recorded_on · duration_label</text>
+<text x="1100" y="942" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">date · text</text>
+<rect x="781" y="946" width="328" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="814" y="959" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">created_by</text>
+<text x="1100" y="959" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid</text>
+<circle cx="797" cy="955.5" r="3.6" fill="#A78BFA"/>
+<text x="814" y="976" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">check</text>
+<text x="1100" y="976" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">booking_id or event_id set</text>
+<rect x="780" y="1016" width="330" height="169" rx="10" fill="#0F0F14" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+<path d="M780 1026 a10 10 0 0 1 10 -10 h310 a10 10 0 0 1 10 10 v30 h-330 z" fill="#F59E0B" opacity="0.18"/>
+<rect x="780" y="1054" width="330" height="2" fill="#F59E0B"/>
+<text x="792" y="1035" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="start">video_entitlements</text>
+<text x="792" y="1049" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="start">admin-granted access</text>
+<text x="814" y="1069" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="start">id</text>
+<text x="1100" y="1069" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid</text>
+<text x="790" y="1069" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#FACC15" text-anchor="start">PK</text>
+<rect x="781" y="1073" width="328" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="814" y="1086" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">video_id</text>
+<text x="1100" y="1086" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid</text>
+<text x="790" y="1086" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#B4B4BC" text-anchor="start">FK</text>
+<text x="814" y="1103" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">user_id</text>
+<text x="1100" y="1103" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid</text>
+<circle cx="797" cy="1099.5" r="3.6" fill="#A78BFA"/>
+<rect x="781" y="1107" width="328" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="814" y="1120" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">booking_id</text>
+<text x="1100" y="1120" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid</text>
+<text x="790" y="1120" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#B4B4BC" text-anchor="start">FK</text>
+<text x="814" y="1137" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">granted_by</text>
+<text x="1100" y="1137" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid</text>
+<circle cx="797" cy="1133.5" r="3.6" fill="#A78BFA"/>
+<rect x="781" y="1141" width="328" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="814" y="1154" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">revoked_at</text>
+<text x="1100" y="1154" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">timestamptz</text>
+<text x="814" y="1171" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">unique</text>
+<text x="1100" y="1171" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">(video_id, user_id)</text>
+<rect x="1140" y="236" width="330" height="220" rx="10" fill="#0F0F14" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+<path d="M1140 246 a10 10 0 0 1 10 -10 h310 a10 10 0 0 1 10 10 v30 h-330 z" fill="#22C55E" opacity="0.18"/>
+<rect x="1140" y="274" width="330" height="2" fill="#22C55E"/>
+<text x="1152" y="255" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="start">live_streams</text>
+<text x="1152" y="269" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="start">scheduled / live matches</text>
+<text x="1174" y="289" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="start">id</text>
+<text x="1460" y="289" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid</text>
+<text x="1150" y="289" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#FACC15" text-anchor="start">PK</text>
+<rect x="1141" y="293" width="328" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="1174" y="306" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">event_id</text>
+<text x="1460" y="306" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid</text>
+<text x="1150" y="306" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#B4B4BC" text-anchor="start">FK</text>
+<text x="1174" y="323" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">booking_id</text>
+<text x="1460" y="323" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid</text>
+<text x="1150" y="323" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#B4B4BC" text-anchor="start">FK</text>
+<rect x="1141" y="327" width="328" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="1174" y="340" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">title · teams · sport</text>
+<text x="1460" y="340" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">text</text>
+<text x="1174" y="357" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">provider</text>
+<text x="1460" y="357" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">xbotgo|youtube_live|pixellot|other</text>
+<rect x="1141" y="361" width="328" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="1174" y="374" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">playback_url</text>
+<text x="1460" y="374" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">text</text>
+<text x="1174" y="391" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">visibility</text>
+<text x="1460" y="391" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">authenticated_all | booking_…</text>
+<rect x="1141" y="395" width="328" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="1174" y="408" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">status</text>
+<text x="1460" y="408" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">draft|scheduled|live|ended|…</text>
+<text x="1174" y="425" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">starts_at &lt; ends_at</text>
+<text x="1460" y="425" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">timestamptz</text>
+<rect x="1141" y="429" width="328" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="1174" y="442" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">created_by</text>
+<text x="1460" y="442" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid</text>
+<circle cx="1157" cy="438.5" r="3.6" fill="#A78BFA"/>
+<rect x="1140" y="482" width="330" height="169" rx="10" fill="#0F0F14" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+<path d="M1140 492 a10 10 0 0 1 10 -10 h310 a10 10 0 0 1 10 10 v30 h-330 z" fill="#22C55E" opacity="0.18"/>
+<rect x="1140" y="520" width="330" height="2" fill="#22C55E"/>
+<text x="1152" y="501" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="start">live_notifications</text>
+<text x="1152" y="515" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="start">“your game is live” notices</text>
+<text x="1174" y="535" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="start">id</text>
+<text x="1460" y="535" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid</text>
+<text x="1150" y="535" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#FACC15" text-anchor="start">PK</text>
+<rect x="1141" y="539" width="328" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="1174" y="552" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">stream_id</text>
+<text x="1460" y="552" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid</text>
+<text x="1150" y="552" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#B4B4BC" text-anchor="start">FK</text>
+<text x="1174" y="569" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">booking_id</text>
+<text x="1460" y="569" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid → bookings</text>
+<rect x="1141" y="573" width="328" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="1174" y="586" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">user_id</text>
+<text x="1460" y="586" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid</text>
+<circle cx="1157" cy="582.5" r="3.6" fill="#A78BFA"/>
+<text x="1174" y="603" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">message · active</text>
+<text x="1460" y="603" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">text · bool</text>
+<rect x="1141" y="607" width="328" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="1174" y="620" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">delivery_channel</text>
+<text x="1460" y="620" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">'in_app'</text>
+<text x="1174" y="637" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">unique</text>
+<text x="1460" y="637" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">(stream_id, user_id)</text>
+<rect x="1140" y="1101" width="330" height="152" rx="10" fill="#0F0F14" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+<path d="M1140 1111 a10 10 0 0 1 10 -10 h310 a10 10 0 0 1 10 10 v30 h-330 z" fill="#22D3EE" opacity="0.18"/>
+<rect x="1140" y="1139" width="330" height="2" fill="#22D3EE"/>
+<text x="1152" y="1120" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="start">admin_push_subscriptions</text>
+<text x="1152" y="1134" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="start">admin devices for Web Push</text>
+<text x="1174" y="1154" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="start">id</text>
+<text x="1460" y="1154" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid</text>
+<text x="1150" y="1154" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#FACC15" text-anchor="start">PK</text>
+<rect x="1141" y="1158" width="328" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="1174" y="1171" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">user_id</text>
+<text x="1460" y="1171" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid</text>
+<circle cx="1157" cy="1167.5" r="3.6" fill="#A78BFA"/>
+<text x="1174" y="1188" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">endpoint</text>
+<text x="1460" y="1188" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">text</text>
+<text x="1150" y="1188" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#22D3EE" text-anchor="start">UQ</text>
+<rect x="1141" y="1192" width="328" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="1174" y="1205" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">p256dh · auth</text>
+<text x="1460" y="1205" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">text (keys)</text>
+<text x="1174" y="1222" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">device_label · active</text>
+<text x="1460" y="1222" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">text · bool</text>
+<rect x="1141" y="1226" width="328" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="1174" y="1239" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">expires_at · last_accepted_at</text>
+<text x="1460" y="1239" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">timestamptz</text>
+<rect x="1140" y="677" width="330" height="203" rx="10" fill="#0F0F14" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+<path d="M1140 687 a10 10 0 0 1 10 -10 h310 a10 10 0 0 1 10 10 v30 h-330 z" fill="#22D3EE" opacity="0.18"/>
+<rect x="1140" y="715" width="330" height="2" fill="#22D3EE"/>
+<text x="1152" y="696" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="start">notification_events</text>
+<text x="1152" y="710" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="start">outbox: one per new booking</text>
+<text x="1174" y="730" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="start">id</text>
+<text x="1460" y="730" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid</text>
+<text x="1150" y="730" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#FACC15" text-anchor="start">PK</text>
+<rect x="1141" y="734" width="328" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="1174" y="747" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">booking_id</text>
+<text x="1460" y="747" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid</text>
+<text x="1150" y="747" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#B4B4BC" text-anchor="start">FK</text>
+<text x="1174" y="764" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">event_type</text>
+<text x="1460" y="764" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">'BOOKING_CREATED'</text>
+<rect x="1141" y="768" width="328" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="1174" y="781" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">event_key</text>
+<text x="1460" y="781" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">text</text>
+<text x="1150" y="781" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#22D3EE" text-anchor="start">UQ</text>
+<text x="1174" y="798" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">payload</text>
+<text x="1460" y="798" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">jsonb {ref, url}</text>
+<rect x="1141" y="802" width="328" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="1174" y="815" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">status</text>
+<text x="1460" y="815" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">pending|processing|completed|…</text>
+<text x="1174" y="832" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">attempts</text>
+<text x="1460" y="832" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">int 0–10</text>
+<rect x="1141" y="836" width="328" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="1174" y="849" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">next_retry_at · lease_expires_at</text>
+<text x="1460" y="849" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">timestamptz</text>
+<text x="1174" y="866" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">claim_token · last_error</text>
+<text x="1460" y="866" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid · text</text>
+<rect x="1140" y="906" width="330" height="169" rx="10" fill="#0F0F14" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+<path d="M1140 916 a10 10 0 0 1 10 -10 h310 a10 10 0 0 1 10 10 v30 h-330 z" fill="#22D3EE" opacity="0.18"/>
+<rect x="1140" y="944" width="330" height="2" fill="#22D3EE"/>
+<text x="1152" y="925" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="start">notification_deliveries</text>
+<text x="1152" y="939" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="start">one push per event × device</text>
+<text x="1174" y="959" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="start">id</text>
+<text x="1460" y="959" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid</text>
+<text x="1150" y="959" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#FACC15" text-anchor="start">PK</text>
+<rect x="1141" y="963" width="328" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="1174" y="976" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">event_id</text>
+<text x="1460" y="976" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid</text>
+<text x="1150" y="976" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#B4B4BC" text-anchor="start">FK</text>
+<text x="1174" y="993" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">subscription_id</text>
+<text x="1460" y="993" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid</text>
+<text x="1150" y="993" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#B4B4BC" text-anchor="start">FK</text>
+<rect x="1141" y="997" width="328" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="1174" y="1010" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">channel</text>
+<text x="1460" y="1010" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">'web_push'</text>
+<text x="1174" y="1027" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">status</text>
+<text x="1460" y="1027" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">pending|sent|retry|failed|…</text>
+<rect x="1141" y="1031" width="328" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="1174" y="1044" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">attempts · provider_status</text>
+<text x="1460" y="1044" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">int</text>
+<text x="1174" y="1061" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">unique</text>
+<text x="1460" y="1061" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">(event_id, subscription_id)</text>
+<rect x="40" y="677" width="330" height="169" rx="10" fill="#0F0F14" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+<path d="M40 687 a10 10 0 0 1 10 -10 h310 a10 10 0 0 1 10 10 v30 h-330 z" fill="#9A9AA3" opacity="0.18"/>
+<rect x="40" y="715" width="330" height="2" fill="#9A9AA3"/>
+<text x="52" y="696" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="start">messages</text>
+<text x="52" y="710" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="start">Contact-form enquiries</text>
+<text x="74" y="730" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="start">id</text>
+<text x="360" y="730" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid</text>
+<text x="50" y="730" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#FACC15" text-anchor="start">PK</text>
+<rect x="41" y="734" width="328" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="74" y="747" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">user_id</text>
+<text x="360" y="747" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid (optional)</text>
+<circle cx="57" cy="743.5" r="3.6" fill="#A78BFA"/>
+<text x="74" y="764" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">topic · name</text>
+<text x="360" y="764" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">text</text>
+<rect x="41" y="768" width="328" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="74" y="781" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">email · phone</text>
+<text x="360" y="781" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">text</text>
+<text x="74" y="798" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">body</text>
+<text x="360" y="798" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">text</text>
+<rect x="41" y="802" width="328" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="74" y="815" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">follow_up</text>
+<text x="360" y="815" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">text = 'New'</text>
+<text x="74" y="832" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">internal_note</text>
+<text x="360" y="832" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">text</text>
+<rect x="1500" y="236" width="260" height="152" rx="10" fill="#0F0F14" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+<path d="M1500 246 a10 10 0 0 1 10 -10 h240 a10 10 0 0 1 10 10 v30 h-260 z" fill="#9A9AA3" opacity="0.18"/>
+<rect x="1500" y="274" width="260" height="2" fill="#9A9AA3"/>
+<text x="1512" y="255" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="start">admin_audit_logs</text>
+<text x="1512" y="269" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="start">who changed what (Admin PWA)</text>
+<text x="1534" y="289" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="start">id</text>
+<text x="1750" y="289" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid</text>
+<text x="1510" y="289" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#FACC15" text-anchor="start">PK</text>
+<rect x="1501" y="293" width="258" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="1534" y="306" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">admin_id · admin_email</text>
+<text x="1750" y="306" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid · text</text>
+<circle cx="1517" cy="302.5" r="3.6" fill="#A78BFA"/>
+<text x="1534" y="323" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">action</text>
+<text x="1750" y="323" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">text</text>
+<rect x="1501" y="327" width="258" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="1534" y="340" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">entity_type · entity_id</text>
+<text x="1750" y="340" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">text</text>
+<text x="1534" y="357" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">booking_id</text>
+<text x="1750" y="357" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid → bookings</text>
+<rect x="1501" y="361" width="258" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="1534" y="374" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">details</text>
+<text x="1750" y="374" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">jsonb</text>
+<rect x="1500" y="414" width="260" height="152" rx="10" fill="#0F0F14" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+<path d="M1500 424 a10 10 0 0 1 10 -10 h240 a10 10 0 0 1 10 10 v30 h-260 z" fill="#9A9AA3" opacity="0.18"/>
+<rect x="1500" y="452" width="260" height="2" fill="#9A9AA3"/>
+<text x="1512" y="433" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="start">email_templates</text>
+<text x="1512" y="447" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="start">admin wording overrides</text>
+<text x="1534" y="467" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="start">key</text>
+<text x="1750" y="467" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">text (11 emails)</text>
+<text x="1510" y="467" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#FACC15" text-anchor="start">PK</text>
+<rect x="1501" y="471" width="258" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="1534" y="484" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">subject_template</text>
+<text x="1750" y="484" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">text</text>
+<text x="1534" y="501" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">eyebrow</text>
+<text x="1750" y="501" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">text</text>
+<rect x="1501" y="505" width="258" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="1534" y="518" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">title_template · lead_template</text>
+<text x="1750" y="518" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">text</text>
+<text x="1534" y="535" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">cta_label</text>
+<text x="1750" y="535" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">text</text>
+<rect x="1501" y="539" width="258" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="1534" y="552" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">updated_by</text>
+<text x="1750" y="552" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid</text>
+<circle cx="1517" cy="548.5" r="3.6" fill="#A78BFA"/>
+<rect x="1500" y="592" width="260" height="152" rx="10" fill="#0F0F14" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+<path d="M1500 602 a10 10 0 0 1 10 -10 h240 a10 10 0 0 1 10 10 v30 h-260 z" fill="#9A9AA3" opacity="0.18"/>
+<rect x="1500" y="630" width="260" height="2" fill="#9A9AA3"/>
+<text x="1512" y="611" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="start">pricing_settings</text>
+<text x="1512" y="625" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="start">single row: id = ‘default’</text>
+<text x="1534" y="645" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="start">id</text>
+<text x="1750" y="645" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">'default' only</text>
+<text x="1510" y="645" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.5" font-weight="700" fill="#FACC15" text-anchor="start">PK</text>
+<rect x="1501" y="649" width="258" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="1534" y="662" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">coverage_off / _peak</text>
+<text x="1750" y="662" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">₹1600 / 1600</text>
+<text x="1534" y="679" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">highlights_off / _peak</text>
+<text x="1750" y="679" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">₹1920 / 2400</text>
+<rect x="1501" y="683" width="258" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="1534" y="696" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">complete_off / _peak</text>
+<text x="1750" y="696" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">₹4000 / 4000</text>
+<text x="1534" y="713" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">partner_discount_pct</text>
+<text x="1750" y="713" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">10  (0–90)</text>
+<rect x="1501" y="717" width="258" height="17" fill="rgba(255,255,255,0.02)"/>
+<text x="1534" y="730" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#D6D6DC" text-anchor="start">updated_by</text>
+<text x="1750" y="730" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#9A9AA3" text-anchor="end">uuid</text>
+<circle cx="1517" cy="726.5" r="3.6" fill="#A78BFA"/>
+<rect x="40" y="1292" width="18" height="2" fill="#C41E1E"/><text x="66" y="1297" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#9A9AA3" text-anchor="start" letter-spacing="2.4">WHAT RUNS INSIDE THE DATABASE</text>
+<rect x="40" y="1313" width="580" height="82" rx="12" fill="#0F0F14" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+<text x="54" y="1335" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="start">handle_new_user()</text>
+<text x="606" y="1335" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10" font-weight="400" fill="#9A9AA3" text-anchor="end">after insert / identity change on auth.users</text>
+<text x="54" y="1359" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#B4B4BC" text-anchor="start">Creates or updates the profiles row (name, email, verified phone). Sets is_admin = true only for the</text>
+<text x="54" y="1377" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#B4B4BC" text-anchor="start">hard-coded admin emails, and only once the email is confirmed. Never removes is_admin.</text>
+<rect x="40" y="1405" width="580" height="82" rx="12" fill="#0F0F14" stroke="#3395FF" stroke-width="1.3"/>
+<text x="54" y="1427" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="700" fill="#3395FF" text-anchor="start">apply_receipt()</text>
+<text x="606" y="1427" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10" font-weight="400" fill="#9A9AA3" text-anchor="end">after insert / update of status on payments</text>
+<text x="54" y="1451" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#B4B4BC" text-anchor="start">Payment becomes “paid” → amount_paid += amount; awaiting_advance → booked once the advance is</text>
+<text x="54" y="1469" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#B4B4BC" text-anchor="start">covered; awaiting_balance → completed when fully paid. Video → video_purchases. Overpay → refused.</text>
+<rect x="40" y="1497" width="580" height="82" rx="12" fill="#0F0F14" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+<text x="54" y="1519" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="start">enqueue_booking_created_notification()</text>
+<text x="606" y="1519" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10" font-weight="400" fill="#9A9AA3" text-anchor="end">after insert on bookings</text>
+<text x="54" y="1543" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#B4B4BC" text-anchor="start">Writes one BOOKING_CREATED row to notification_events (event_key is unique, so never twice).</text>
+<text x="54" y="1561" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#B4B4BC" text-anchor="start">The API then pushes it to every active admin_push_subscriptions device → notification_deliveries.</text>
+<rect x="640" y="1313" width="580" height="82" rx="12" fill="#0F0F14" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+<text x="654" y="1335" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="start">redeem_code(code, user)</text>
+<text x="1206" y="1335" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10" font-weight="400" fill="#9A9AA3" text-anchor="end">called by /api/redeem</text>
+<text x="654" y="1359" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#B4B4BC" text-anchor="start">Locks the access code; checks active, not expired, uses &lt; max_uses; adds event_members; uses += 1.</text>
+<text x="654" y="1377" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#B4B4BC" text-anchor="start">Redeeming again as an existing member just returns the event.</text>
+<rect x="640" y="1405" width="580" height="82" rx="12" fill="#0F0F14" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+<text x="654" y="1427" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="start">claim_due_notification_events(n, lease)</text>
+<text x="1206" y="1427" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10" font-weight="400" fill="#9A9AA3" text-anchor="end">called by the push dispatcher</text>
+<text x="654" y="1451" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#B4B4BC" text-anchor="start">Picks due outbox rows with FOR UPDATE SKIP LOCKED, a lease and a claim token, so two workers</text>
+<text x="654" y="1469" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#B4B4BC" text-anchor="start">never send the same push twice.</text>
+<rect x="640" y="1497" width="560" height="82" rx="12" fill="#0F0F14" stroke="#C41E1E" stroke-width="1.3"/>
+<text x="654" y="1519" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="start">Security model</text>
+<text x="1186" y="1519" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10" font-weight="400" fill="#C41E1E" text-anchor="end">all 18 tables</text>
+<text x="654" y="1543" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#B4B4BC" text-anchor="start">RLS enabled · every grant revoked from anon + authenticated · only the</text>
+<text x="654" y="1561" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#B4B4BC" text-anchor="start">service role (Vercel functions) reads or writes. Browsers only use Supabase Auth.</text>
+<rect x="40" y="1614" width="18" height="2" fill="#C41E1E"/><text x="66" y="1619" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#9A9AA3" text-anchor="start" letter-spacing="2.4">BOOKINGS.STATUS — HOW A BOOKING MOVES</text>
+<rect x="40" y="1637" width="250" height="58" rx="29" fill="#0F0F14" stroke="#D6D6DC" stroke-width="1.4"/>
+<text x="165.0" y="1662" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">requested</text>
+<text x="165.0" y="1681" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#9A9AA3" text-anchor="middle">customer books</text>
+<path d="M294 1666 H328" fill="none" stroke="#B4B4BC" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="332" y="1637" width="250" height="58" rx="29" fill="#0F0F14" stroke="#C41E1E" stroke-width="1.4"/>
+<text x="457.0" y="1662" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">awaiting_advance</text>
+<text x="457.0" y="1681" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#9A9AA3" text-anchor="middle">admin sends price</text>
+<path d="M586 1666 H620" fill="none" stroke="#B4B4BC" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="624" y="1637" width="250" height="58" rx="29" fill="#0F0F14" stroke="#3395FF" stroke-width="1.4"/>
+<text x="749.0" y="1662" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">booked</text>
+<text x="749.0" y="1681" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#9A9AA3" text-anchor="middle">advance paid*</text>
+<path d="M878 1666 H912" fill="none" stroke="#B4B4BC" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="916" y="1637" width="250" height="58" rx="29" fill="#0F0F14" stroke="#C41E1E" stroke-width="1.4"/>
+<text x="1041.0" y="1662" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">awaiting_balance</text>
+<text x="1041.0" y="1681" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#9A9AA3" text-anchor="middle">admin marks played</text>
+<path d="M1170 1666 H1204" fill="none" stroke="#B4B4BC" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="1208" y="1637" width="250" height="58" rx="29" fill="#0F0F14" stroke="#3395FF" stroke-width="1.4"/>
+<text x="1333.0" y="1662" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">completed</text>
+<text x="1333.0" y="1681" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#9A9AA3" text-anchor="middle">paid in full*</text>
+<rect x="1500" y="1637" width="200" height="58" rx="29" fill="#0F0F14" stroke="rgba(255,255,255,0.2)" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="1600" y="1662" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" font-weight="700" fill="#B4B4BC" text-anchor="middle">cancelled</text>
+<text x="1600" y="1681" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#9A9AA3" text-anchor="middle">admin cancels</text>
+<text x="40" y="1723" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#6F6F78" text-anchor="start">* set automatically by apply_receipt when a payment is marked paid (Razorpay or cash recorded in /admin-v4).  If a booked match is already fully paid, “mark played” goes straight to completed.</text>
+<text x="40" y="1745" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#6F6F78" text-anchor="start">Source: supabase/updated_schema.sql · server/v4/admin.js · server/v4/_lib/core.js</text>
+</svg>
