@@ -160,8 +160,13 @@ async function sendEmail(to, mail) {
         subject: finalMail.subject, html: finalMail.html, text: finalMail.text
       })
     });
-    if (!r.ok) console.error('email failed', r.status);
-    return { ok: r.ok };
+    if (!r.ok) {
+      let errMsg = `Resend error (${r.status})`;
+      try { const j = await r.json(); if (j && j.message) errMsg = j.message; } catch {}
+      console.error('email failed', r.status, errMsg);
+      return { ok: false, status: r.status, error: errMsg };
+    }
+    return { ok: true };
   } catch (e) { console.error('email error'); return { ok: false }; }
 }
 const adminInbox = () => env('ADMIN_EMAILS', 'sportsalgo.in@gmail.com').split(',').map((s) => s.trim()).filter(Boolean);

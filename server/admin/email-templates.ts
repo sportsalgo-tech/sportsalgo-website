@@ -172,6 +172,13 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
         });
         return;
       }
+      if (!result?.ok) {
+        sendJson(res, 502, {
+          success: false,
+          error: result?.error || 'Resend rejected the email request.',
+        });
+        return;
+      }
       sendJson(res, 200, {
         success: true,
         data: { sent: Boolean(result?.ok), recipient: admin.email },

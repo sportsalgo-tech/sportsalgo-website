@@ -384,8 +384,11 @@ export const EmailTemplatesPage: React.FC = () => {
                 <div className="overflow-hidden rounded-xl border border-white/10 bg-[#F0F0F0]">
                   <iframe
                     title={`Preview: ${current.name}`}
-                    sandbox=""
-                    srcDoc={current.previewHtml}
+                    sandbox="allow-same-origin"
+                    srcDoc={current.previewHtml.replace(
+                      /https?:\/\/[^"']+\/email\/logo-on-dark\.png/g,
+                      `${window.location.origin}/email/logo-on-dark.png`
+                    )}
                     className="h-[540px] w-full border-0"
                   />
                 </div>
