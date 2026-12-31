@@ -53,6 +53,9 @@ a{color:var(--fg)}a:hover{color:var(--fg)}
 .sa-confirm-social-btn,.sa-confirm-social-arrow{transition:none!important;transform:none!important}
 }
 .sa-step:hover{border-color:rgba(var(--ink),.4)}
+.sa-svc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:1024px){.sa-svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.sa-svc-grid{grid-template-columns:1fr}}
 .sa-mbar{display:none}
 .sa-mbar{transition:opacity .2s,transform .2s}
 .sa-mbar.sa-mbar-off{opacity:0;transform:translateY(16px);pointer-events:none}
@@ -300,15 +303,15 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 </header>
 <sc-if value="{{isTeam}}" hint-placeholder-val="{{ true }}">
 <a class="sa-mbar" href="#sa-summary" aria-label="See your booking summary"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.16em; color: var(--subtle)">{{totalCaption}}</span><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 28px; line-height: 1; color: var(--fg)">{{totalLabel}}</span></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #FFFFFF; background-color: #C41E1E; padding: 0 16px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 999px">SUMMARY ↓</span></a>
-<section style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 112px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
-<form onSubmit="{{submit}}" style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 36px">
+<section style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 112px; display: flex; flex-direction: column; gap: 40px">
+<form onSubmit="{{submit}}" style="width: 100%; min-width: 0; display: flex; flex-direction: column; gap: 36px">
 <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 14px">
 <legend style="padding: 0; margin-bottom: 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: var(--subtle)">01 · SERVICE</legend>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 12px">
-<sc-for list="{{services}}" as="s" hint-placeholder-count="3">
+<div class="sa-svc-grid">
+<sc-for list="{{services}}" as="s" hint-placeholder-count="4">
 <button class="sa-opt" type="button" onClick="{{s.pick}}" aria-pressed="{{s.pressed}}" disabled="{{s.disabled}}" style="{{s.style}}">
 <span style="font-size: 15px; font-weight: 600; color: var(--fg)">{{s.name}}</span>
-<span style="font-size: 13px; color: var(--muted)">{{s.price}}</span>
+<sc-if value="{{s.price}}" hint-placeholder-val="{{ true }}"><span style="font-size: 13px; color: var(--muted)">{{s.price}}</span></sc-if>
 <span style="{{s.tagStyle}}">{{s.tag}}</span>
 </button>
 </sc-for>
@@ -448,7 +451,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 <p style="margin: 0; font-size: 13px; line-height: 1.6; color: var(--subtle)">{{teamPayNote}}</p>
 </div>
 </form>
-<aside id="sa-summary" style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px; scroll-margin-top: 16px">
+<aside id="sa-summary" style="width: 100%; min-width: 0; display: flex; flex-direction: column; gap: 16px; scroll-margin-top: 16px">
 <div style="padding: 28px; border: 1px solid rgba(var(--ink),0.1); border-radius: 22px; background-color: var(--card); display: flex; flex-direction: column; gap: 18px">
 <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 26px; text-transform: uppercase">Your booking</div>
 <div style="display: flex; flex-direction: column; gap: 12px; font-size: 14px">
@@ -699,10 +702,11 @@ class Component extends DCLogic {
       var svc = (params.get('service') || '').toLowerCase();
       if (svc === '0' || svc === 'match-coverage' || svc === 'coverage') patch.service = 0;
       else if (svc === '1' || svc === 'coverage-highlights' || svc === 'highlights') patch.service = 1;
+      else if (svc === '2' || svc === 'complete' || svc === 'livestream') patch.service = 2;
       var who = (params.get('who') || '').toLowerCase();
       if (who === 'org' || who === 'team') patch.who = who;
       var sp = (params.get('sport') || '').toLowerCase();
-      var sportSlugs = ['football', 'cricket', 'hockey', 'basketball', 'volleyball', 'badminton', 'pickleball', 'padel', 'tennis', 'other'];
+      var sportSlugs = ['football', 'hockey', 'basketball', 'volleyball', 'badminton', 'pickleball', 'padel', 'tennis', 'other'];
       var spIdx = sportSlugs.indexOf(sp);
       if (spIdx !== -1) patch.sport = spIdx;
       if (Object.keys(patch).length) this.setState(patch);
@@ -765,13 +769,14 @@ class Component extends DCLogic {
       return show ? "font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #FFFFFF; background-color: #C41E1E; padding: 2px 6px; border-radius: 999px" : 'display: none';
     };
     var SP = [
-      ['Football', false], ['Cricket', false], ['Hockey', false], ['Basketball', false], ['Volleyball', false],
+      ['Football', false], ['Hockey', false], ['Basketball', false], ['Volleyball', false],
       ['Badminton', true], ['Pickleball', true], ['Padel', true], ['Tennis', true], ['Other', false]
     ];
     var S = [
       { name: 'Match Coverage', off: 1600, peak: 1600, price: '₹1,600 / hour', tag: '' },
       { name: 'Coverage + Highlights', off: 1920, peak: 2400, price: 'from ₹1,920 / hour', tag: 'MOST BOOKED' },
-      { name: 'Performance Pro', off: 0, peak: 0, price: '₹4,200 / match', tag: 'COMING SOON', disabled: true }
+      { name: 'Coverage + Highlights + Livestream', off: 4000, peak: 4000, price: '₹4,000 / hour', tag: 'COMPLETE PACKAGE' },
+      { name: 'Performance Pro', off: 0, peak: 0, price: '', tag: 'COMING SOON', disabled: true }
     ];
     var isTeam = st.who !== 'org';
 
@@ -794,7 +799,7 @@ class Component extends DCLogic {
 
     // org
     var OT = [['School', 'School name', 'e.g. Delhi Public School, Rohini'], ['Venue / turf', 'Venue name', 'e.g. Claygrounds Arena'], ['Academy or club', 'Academy or club name', 'e.g. First Touch Football Academy'], ['Tournament organiser', 'Organisation name', 'e.g. Gurugram Pro League']];
-    var OS = ['Match coverage', 'Coverage + highlights', 'Performance Pro (waitlist)', 'Not sure, advise me'];
+    var OS = ['Match coverage', 'Coverage + highlights', 'Coverage + highlights + livestream', 'Performance Pro (waitlist)', 'Not sure, advise me'];
     var totalHours = st.rows.reduce(function (a, r) { return a + r.hours; }, 0);
     var picked = SP.filter(function (x, i) { return st.orgSports[i]; }).map(function (x) { return x[0]; });
     var updateRow = function (id, patch) {
@@ -844,8 +849,8 @@ class Component extends DCLogic {
           name: it.name, price: it.price, tag: it.tag,
           pressed: on ? 'true' : 'false',
           disabled: it.disabled ? true : false,
-          tagStyle: it.tag ? "font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: " + (it.disabled ? 'var(--subtle)' : '#FFFFFF') + '; align-self: flex-start; padding: 4px 8px; border-radius: 999px; background-color: ' + (it.disabled ? 'rgba(var(--ink),0.06)' : '#C41E1E') : 'display: none',
-          style: 'cursor: pointer; text-align: left; font-family: Inter, sans-serif; min-height: 104px; padding: 18px; display: flex; flex-direction: column; gap: 6px; border-radius: 14px; border: 1px solid ' + (on ? '#C41E1E' : 'rgba(var(--ink),0.12)') + '; background-color: ' + (on ? 'rgba(196,30,30,0.1)' : 'var(--field)') + (it.disabled ? '; opacity: 0.55; cursor: not-allowed' : ''),
+          tagStyle: it.tag ? "font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: #FFFFFF; align-self: flex-start; padding: 4px 8px; border-radius: 999px; background-color: #C41E1E" : 'display: none',
+          style: 'cursor: pointer; text-align: left; font-family: Inter, sans-serif; min-height: 104px; padding: 18px; display: flex; flex-direction: column; gap: 6px; border-radius: 14px; border: 1px solid ' + (on ? '#C41E1E' : 'rgba(var(--ink),0.12)') + '; background-color: ' + (on ? 'rgba(196,30,30,0.1)' : 'var(--field)') + (it.disabled ? '; opacity: 0.72; cursor: not-allowed' : ''),
           pick: function () { if (!it.disabled) { self.setState({ service: i }); } }
         };
       }),
