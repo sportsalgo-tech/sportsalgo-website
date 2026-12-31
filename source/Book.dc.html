@@ -447,7 +447,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 <div style="display: flex; flex-direction: column; gap: 18px; padding-top: 8px; border-top: 1px solid rgba(var(--ink),0.08)">
 <label style="display: flex; align-items: flex-start; gap: 12px; font-size: 13px; line-height: 1.6; color: var(--muted); padding-top: 18px; cursor: pointer">
 <input type="checkbox" required style="width: 20px; height: 20px; margin-top: 1px; flex-shrink: 0; accent-color: #C41E1E">
-<span>I accept the <a href="#terms" style="color: var(--fg)">terms</a>, <a href="#service" style="color: var(--fg)">service policy</a> and <a href="#refund" style="color: var(--fg)">refund policy</a>, agree to my details being processed as set out in the <a href="#privacy" style="color: var(--fg)">privacy policy</a>, and confirm I have the right to have this match filmed. *</span>
+<span>I accept the <a href="Terms.dc.html" target="_blank" rel="noopener" style="color: var(--fg)">terms</a>, <a href="ServicePolicy.dc.html" target="_blank" rel="noopener" style="color: var(--fg)">service policy</a> and <a href="Refund.dc.html" target="_blank" rel="noopener" style="color: var(--fg)">refund policy</a>, agree to my details being processed as set out in the <a href="Privacy.dc.html" target="_blank" rel="noopener" style="color: var(--fg)">privacy policy</a>, and confirm I have the right to have this match filmed. *</span>
 </label>
 <button class="sa-btn sa-btn-red sa-mbar-stop" type="submit" style="align-self: flex-start; min-height: 56px; padding: 0 32px; border: 0; border-radius: 999px; background-color: #C41E1E; color: #FFFFFF; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.14em; cursor: pointer" disabled="{{sending}}" data-send="team">{{sendLabel}}</button>
 <sc-if value="{{err}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; font-size: 14px; line-height: 1.6; color: #E5484D">{{err}}</p></sc-if>
@@ -599,7 +599,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 <div style="display: flex; flex-direction: column; gap: 18px; padding-top: 8px; border-top: 1px solid rgba(var(--ink),0.08)">
 <label style="display: flex; align-items: flex-start; gap: 12px; font-size: 13px; line-height: 1.6; color: var(--muted); padding-top: 18px; cursor: pointer">
 <input type="checkbox" required style="width: 20px; height: 20px; margin-top: 1px; flex-shrink: 0; accent-color: #C41E1E">
-<span>I accept the <a href="#terms" style="color: var(--fg)">terms</a> and <a href="#privacy" style="color: var(--fg)">privacy policy</a>, and confirm we have permission to film at this event (including consent for any students filmed). *</span>
+<span>I accept the <a href="Terms.dc.html" target="_blank" rel="noopener" style="color: var(--fg)">terms</a> and <a href="Privacy.dc.html" target="_blank" rel="noopener" style="color: var(--fg)">privacy policy</a>, and confirm we have permission to film at this event (including consent for any students filmed). *</span>
 </label>
 <button class="sa-btn sa-btn-red" type="submit" style="align-self: flex-start; min-height: 56px; padding: 0 32px; border: 0; border-radius: 999px; background-color: #C41E1E; color: #FFFFFF; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.14em; cursor: pointer" disabled="{{sending}}" data-send="org">{{quoteLabel}}</button>
 <sc-if value="{{err}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; font-size: 14px; line-height: 1.6; color: #E5484D">{{err}}</p></sc-if>

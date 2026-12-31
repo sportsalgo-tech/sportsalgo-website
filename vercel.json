@@ -97,6 +97,22 @@
       "destination": "/Connect.dc.html"
     },
     {
+      "source": "/privacy",
+      "destination": "/Privacy.dc.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/Terms.dc.html"
+    },
+    {
+      "source": "/refund",
+      "destination": "/Refund.dc.html"
+    },
+    {
+      "source": "/service-policy",
+      "destination": "/ServicePolicy.dc.html"
+    },
+    {
       "source": "/login",
       "destination": "/Login.dc.html"
     },
