@@ -258,4 +258,60 @@ export const apiClient = {
       body: JSON.stringify({ endpoint }),
     });
   },
+
+  getEmailTemplates(token: string | null): Promise<{ templates: EmailTemplateItem[] }> {
+    return requestJson('/email-templates', token);
+  },
+
+  updateEmailTemplate(
+    token: string | null,
+    payload: {
+      key: string;
+      reset?: boolean;
+      subjectTemplate?: string;
+      eyebrow?: string;
+      titleTemplate?: string;
+      leadTemplate?: string;
+      ctaLabel?: string;
+    }
+  ): Promise<{ template: EmailTemplateItem }> {
+    return requestJson('/email-templates', token, {
+      method: 'PATCH',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  sendTestEmailTemplate(
+    token: string | null,
+    key: string
+  ): Promise<{ sent: boolean; recipient: string }> {
+    return requestJson('/email-templates', token, {
+      method: 'POST',
+      body: JSON.stringify({ key }),
+    });
+  },
 };
+
+export interface EmailTemplateItem {
+  key: string;
+  audience: 'customer' | 'admin';
+  name: string;
+  description: string;
+  variables: string[];
+  customized: boolean;
+  updatedAt: string | null;
+  subjectTemplate: string;
+  eyebrow: string;
+  titleTemplate: string;
+  leadTemplate: string;
+  ctaLabel: string;
+  defaults: {
+    subjectTemplate: string;
+    eyebrow: string;
+    titleTemplate: string;
+    leadTemplate: string;
+    ctaLabel: string;
+  };
+  previewSubject: string;
+  previewHtml: string;
+}

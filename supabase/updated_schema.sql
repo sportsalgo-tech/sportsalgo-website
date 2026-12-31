@@ -669,7 +669,8 @@ grant select, insert, update, delete on
   public.admin_audit_logs,
   public.admin_push_subscriptions,
   public.notification_events,
-  public.notification_deliveries
+  public.notification_deliveries,
+  public.email_templates
   to service_role;
 
 revoke all on function
@@ -684,5 +685,20 @@ grant execute on function
   public.redeem_code(text, uuid),
   public.claim_due_notification_events(integer, integer)
   to service_role;
+
+create table if not exists public.email_templates (
+  key               text primary key,
+  subject_template  text not null,
+  eyebrow           text not null default '',
+  title_template    text not null,
+  lead_template     text not null,
+  cta_label         text not null default '',
+  updated_by        uuid references public.profiles(id) on delete set null,
+  updated_at        timestamptz not null default now()
+);
+
+alter table public.email_templates enable row level security;
+
+revoke all on table public.email_templates from public, anon, authenticated;
 
 commit;

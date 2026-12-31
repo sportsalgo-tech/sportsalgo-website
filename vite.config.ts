@@ -18,6 +18,10 @@ const PUBLIC_REWRITES: Record<string, string> = {
   '/watch': 'Watch.dc.html',
   '/live': 'Live.dc.html',
   '/connect': 'Connect.dc.html',
+  '/privacy': 'Privacy.dc.html',
+  '/terms': 'Terms.dc.html',
+  '/refund': 'Refund.dc.html',
+  '/service-policy': 'ServicePolicy.dc.html',
   '/auth/callback':'callback.html',
   '/login': 'Login.dc.html',
   '/admin-v4': 'Admin.dc.html',
@@ -162,6 +166,7 @@ function integratedDevPlugin(rootDir: string): Plugin {
             '/api/admin/push/subscribe': '/server/admin/push.ts',
             '/api/admin/push/test': '/server/admin/push.ts',
             '/api/admin/push/dispatch': '/server/admin/push.ts',
+            '/api/admin/email-templates': '/server/admin/email-templates.ts',
           };
 
           const target = routeMap[pathname];

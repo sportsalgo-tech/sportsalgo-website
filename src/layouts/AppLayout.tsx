@@ -8,6 +8,7 @@ import {
   CalendarDays,
   CreditCard,
   Settings,
+  Mail,
   Video,
   Radio,
   LogOut,
@@ -42,6 +43,7 @@ export const AppLayout: React.FC = () => {
     { name: 'School & Venue', path: '/events', icon: Building2 },
     { name: 'Enquiries', path: '/enquiries', icon: HelpCircle },
     { name: 'Payments', path: '/payments', icon: CreditCard },
+    { name: 'Email Templates', path: '/email-templates', icon: Mail },
     { name: 'Settings', path: '/settings', icon: Settings },
   ];
 

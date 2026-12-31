@@ -13,6 +13,7 @@ import { EnquiriesPage } from '@/pages/enquiries/EnquiriesPage';
 import { CalendarPage } from '@/pages/calendar/CalendarPage';
 import { PaymentsPage } from '@/pages/payments/PaymentsPage';
 import { SettingsPage } from '@/pages/settings/SettingsPage';
+import { EmailTemplatesPage } from '@/pages/settings/EmailTemplatesPage';
 import { VideosPage } from '@/pages/videos/VideosPage';
 import { LiveStreamsPage } from '@/pages/live/LiveStreamsPage';
 
@@ -61,6 +62,7 @@ export const AppRoutes: React.FC = () => {
         <Route path="/events" element={<EventsPage />} />
         <Route path="/enquiries" element={<EnquiriesPage />} />
         <Route path="/payments" element={<PaymentsPage />} />
+        <Route path="/email-templates" element={<EmailTemplatesPage />} />
         <Route path="/settings" element={<SettingsPage />} />
       </Route>
 

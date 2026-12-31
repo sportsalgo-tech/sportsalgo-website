@@ -6,6 +6,7 @@
 const crypto = require('crypto');
 const { createClient } = require('@supabase/supabase-js');
 const emails = require('./emails');
+const emailTemplates = require('./emailTemplates');
 
 // ───────────────────────── config
 function env(name, fallback) {
@@ -141,6 +142,13 @@ async function sendEmail(to, mail) {
   const recipients = (Array.isArray(to) ? to : [to]).filter(Boolean);
   if (!recipients.length) return { skipped: 'no_recipient' };
   if (!key) { console.log('[email skipped: RESEND_API_KEY not set]'); return { skipped: 'not_configured' }; }
+  let finalMail = mail;
+  if (mail && mail._templateKey) {
+    try {
+      const ov = await emailTemplates.getOverrideForKey(db(), mail._templateKey);
+      if (ov) finalMail = emails.renderWithOverride(mail, ov);
+    } catch {}
+  }
   try {
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
@@ -149,7 +157,7 @@ async function sendEmail(to, mail) {
         from: env('EMAIL_FROM', 'SportsAlgo Bookings <booking@sportsalgo.in>'),
         to: recipients,
         reply_to: env('EMAIL_REPLY_TO', 'sportsalgo.in@gmail.com'),
-        subject: mail.subject, html: mail.html, text: mail.text
+        subject: finalMail.subject, html: finalMail.html, text: finalMail.text
       })
     });
     if (!r.ok) console.error('email failed', r.status);
