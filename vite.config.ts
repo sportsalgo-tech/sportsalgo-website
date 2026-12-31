@@ -152,9 +152,13 @@ function integratedDevPlugin(rootDir: string): Plugin {
             return handler(req,res);
           }
           if (pathname === '/api/public') {
-            const mod = await server.ssrLoadModule('/api/public.js');
-            Object.assign(req, { query: Object.fromEntries(new URL(req.url, 'http://localhost').searchParams) });
-            return mod.default(req, res);
+            const urlObj = new URL(req.url, 'http://localhost');
+            const route = urlObj.searchParams.get('route');
+            if (route && /^(live|contact|pricing)$/.test(route)) {
+              const handler = createRequire(import.meta.url)(path.join(rootDir, 'server/v4', route + '.js'));
+              Object.assign(req, { query: Object.fromEntries(urlObj.searchParams) });
+              return handler(req, res);
+            }
           }
           const routeMap: Record<string, string> = {
             '/api/admin/health': '/server/admin/health.ts',
