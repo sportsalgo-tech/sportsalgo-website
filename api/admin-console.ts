@@ -10,6 +10,7 @@ import videosHandler from '../server/admin/videos.js';
 import liveHandler from '../server/admin/live.js';
 import pushHandler from '../server/admin/push.js';
 import emailTemplatesHandler from '../server/admin/email-templates.js';
+import pricingHandler from '../server/admin/pricing.js';
 import { sendJson, setNoCacheJsonHeaders } from '../server/http/apiHelpers.js';
 
 type RouteHandler = (req: IncomingMessage, res: ServerResponse) => Promise<void>;
@@ -25,6 +26,7 @@ const ROUTES: Record<string, RouteHandler> = {
   videos: videosHandler,
   live: liveHandler,
   'email-templates': emailTemplatesHandler,
+  pricing: pricingHandler,
   'push/public-key': pushHandler,
   'push/status': pushHandler,
   'push/subscribe': pushHandler,
@@ -38,7 +40,7 @@ function resolveRoute(req: IncomingMessage): string | null {
   if (qRoute && Object.prototype.hasOwnProperty.call(ROUTES, qRoute)) return qRoute;
 
   const match =
-    /^\/api\/admin\/(health|auth\/verify|snapshot|dashboard|bookings|events|enquiries|videos|live|email-templates|push\/(?:public-key|status|subscribe|test|dispatch))\/?$/.exec(
+    /^\/api\/admin\/(health|auth\/verify|snapshot|dashboard|bookings|events|enquiries|videos|live|email-templates|pricing|push\/(?:public-key|status|subscribe|test|dispatch))\/?$/.exec(
       url.pathname
     );
   return match ? match[1] : null;

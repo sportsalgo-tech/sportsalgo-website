@@ -146,10 +146,15 @@ function integratedDevPlugin(rootDir: string): Plugin {
         // 1. Handle Protected Admin API routes
         if (pathname.startsWith('/api/')) {
           syncServerEnvFromFiles(mode, rootDir);
-          if(/^\/api\/(admin|bookings|contact|live|me|pay|pay-verify|razorpay-webhook|redeem|videos)$/.test(pathname)){
+          if(/^\/api\/(admin|bookings|contact|live|me|pay|pay-verify|razorpay-webhook|redeem|videos|pricing)$/.test(pathname)){
             const handler=createRequire(import.meta.url)(path.join(rootDir,'server/v4',pathname.slice(5)+'.js'));
             Object.assign(req,{query:Object.fromEntries(new URL(req.url,'http://localhost').searchParams)});
             return handler(req,res);
+          }
+          if (pathname === '/api/public') {
+            const mod = await server.ssrLoadModule('/api/public.js');
+            Object.assign(req, { query: Object.fromEntries(new URL(req.url, 'http://localhost').searchParams) });
+            return mod.default(req, res);
           }
           const routeMap: Record<string, string> = {
             '/api/admin/health': '/server/admin/health.ts',
@@ -167,6 +172,7 @@ function integratedDevPlugin(rootDir: string): Plugin {
             '/api/admin/push/test': '/server/admin/push.ts',
             '/api/admin/push/dispatch': '/server/admin/push.ts',
             '/api/admin/email-templates': '/server/admin/email-templates.ts',
+            '/api/admin/pricing': '/server/admin/pricing.ts',
           };
 
           const target = routeMap[pathname];

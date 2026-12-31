@@ -619,7 +619,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; color: var(--subtle)">TOTAL COVERAGE</span>
 <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 52px; line-height: 1">{{orgHoursLabel}}</span>
 </div>
-<p style="margin: 0; font-size: 13px; line-height: 1.6; color: var(--subtle)">Coverage starts from ₹1,600 an hour, and racquet sports get 25% off. Multi-day events usually work out cheaper per match. Your quote will show the exact price.</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: var(--subtle)">Coverage starts from <span data-sa-price="coverageOff">₹1,600</span> an hour, and racquet sports get 25% off. Multi-day events usually work out cheaper per match. Your quote will show the exact price.</p>
 </div>
 <div style="padding: 22px 24px; border: 1px solid rgba(var(--ink),0.08); border-radius: 18px; display: flex; flex-direction: column; gap: 12px; font-size: 14px; color: var(--soft)">
 <div style="display: flex; gap: 10px"><span style="color: #C41E1E">—</span>A quote the same working day</div>
@@ -712,6 +712,17 @@ class Component extends DCLogic {
   componentDidMount() {
     var self = this;
     this.initTimeSlotRail();
+    if (typeof window !== 'undefined') {
+      if (window.SA_PRICING) this.setState({ pricing: window.SA_PRICING });
+      window.addEventListener('sa:pricing-loaded', function (ev) {
+        if (ev && ev.detail) self.setState({ pricing: ev.detail });
+      });
+      if (window.SA && window.SA.getPricing) {
+        window.SA.getPricing().then(function (p) {
+          if (p) self.setState({ pricing: p });
+        });
+      }
+    }
     if (typeof document !== 'undefined') {
       document.addEventListener('sa-place-change', function () {
         var pinObj = (typeof window !== 'undefined' && window.SA_SELECTED_PLACE) || null;
@@ -832,10 +843,20 @@ class Component extends DCLogic {
       ['Football', false], ['Hockey', false], ['Basketball', false], ['Volleyball', false],
       ['Badminton', true], ['Pickleball', true], ['Padel', true], ['Tennis', true], ['Other', false]
     ];
+    var pr = st.pricing || (typeof window !== 'undefined' && window.SA_PRICING) || {
+      coverageOff: 1600,
+      coveragePeak: 1600,
+      highlightsOff: 1920,
+      highlightsPeak: 2400,
+      completeOff: 4000,
+      completePeak: 4000,
+      partnerDiscountPct: 10,
+    };
+    var fmtInr = function (n) { return '₹' + Math.round(Number(n) || 0).toLocaleString('en-IN'); };
     var S = [
-      { name: 'Match Coverage', off: 1600, peak: 1600, price: '₹1,600 / hour', tag: '' },
-      { name: 'Coverage + Highlights', off: 1920, peak: 2400, price: 'from ₹1,920 / hour', tag: 'MOST BOOKED' },
-      { name: 'Coverage + Highlights + Livestream', off: 4000, peak: 4000, price: '₹4,000 / hour', tag: 'COMPLETE PACKAGE' },
+      { name: 'Match Coverage', off: pr.coverageOff, peak: pr.coveragePeak, price: fmtInr(pr.coverageOff) + ' / hour', tag: '' },
+      { name: 'Coverage + Highlights', off: pr.highlightsOff, peak: pr.highlightsPeak, price: 'from ' + fmtInr(pr.highlightsOff) + ' / hour', tag: 'MOST BOOKED' },
+      { name: 'Coverage + Highlights + Livestream', off: pr.completeOff, peak: pr.completePeak, price: fmtInr(pr.completeOff) + ' / hour', tag: 'COMPLETE PACKAGE' },
       { name: 'Performance Pro', off: 0, peak: 0, price: '', tag: 'COMING SOON', disabled: true }
     ];
     var isTeam = st.who !== 'org';
@@ -884,10 +905,11 @@ class Component extends DCLogic {
     var isMixed = known && offBlocks > 0 && peakBlocks > 0;
     var rate = allPeak ? s.peak : s.off;
     var discounted = racquet ? rawTotal * 0.75 : rawTotal;
-    if (partnerGround) discounted *= 0.9;
+    var partnerDiscount = Number.isFinite(Number(pr.partnerDiscountPct)) ? Number(pr.partnerDiscountPct) : 10;
+    if (partnerGround) discounted *= (1 - partnerDiscount / 100);
     var total = Math.round(discounted);
     var rateNote = !known
-      ? 'Match Coverage ₹1,600 / hour · Coverage + Highlights ₹1,920 / hour off-peak (00:00–18:00) · ₹2,400 / hour peak (18:00–24:00 & weekends) · Complete Package ₹4,000 / hour.'
+      ? 'Match Coverage ' + fmtInr(pr.coverageOff) + ' / hour · Coverage + Highlights ' + fmtInr(pr.highlightsOff) + ' / hour off-peak (00:00–18:00) · ' + fmtInr(pr.highlightsPeak) + ' / hour peak (18:00–24:00 & weekends) · Complete Package ' + fmtInr(pr.completeOff) + ' / hour.'
       : isMixed
         ? 'Split rate applies: ' + (offBlocks / 2) + 'h off-peak (00:00–18:00) + ' + (peakBlocks / 2) + 'h peak (18:00–24:00).'
         : offPeak

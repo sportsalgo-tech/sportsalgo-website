@@ -1,13 +1,14 @@
 import live from '../server/v4/live.js';
 import contact from '../server/v4/contact.js';
+import pricing from '../server/v4/pricing.js';
 
-const handlers = { live, contact };
+const handlers = { live, contact, pricing };
 
 function resolveRoute(req) {
   const qRoute = req.query && req.query.route;
   if (qRoute && Object.prototype.hasOwnProperty.call(handlers, qRoute)) return qRoute;
   const pathname = new URL(req.url || '/', 'http://localhost').pathname;
-  const match = /^\/api\/(live|contact)\/?$/.exec(pathname);
+  const match = /^\/api\/(live|contact|pricing)\/?$/.exec(pathname);
   return match ? match[1] : null;
 }
 

@@ -6,6 +6,78 @@ const SERVICES = {
   'Coverage + Highlights + Livestream': { off: 4000, peak: 4000 },
 };
 
+const DEFAULT_PRICING = {
+  coverageOff: 1600,
+  coveragePeak: 1600,
+  highlightsOff: 1920,
+  highlightsPeak: 2400,
+  completeOff: 4000,
+  completePeak: 4000,
+  partnerDiscountPct: 10,
+  updatedAt: null,
+  updatedBy: null,
+};
+
+let _cachedPricing = null;
+let _cachedAt = 0;
+const CACHE_TTL_MS = 30 * 1000;
+
+function normalizePricingRow(row) {
+  if (!row) return { ...DEFAULT_PRICING };
+  const num = (v, fb) => {
+    const n = Math.round(Number(v));
+    return Number.isFinite(n) && n >= 100 ? n : fb;
+  };
+  const disc = Math.round(Number(row.partner_discount_pct ?? row.partnerDiscountPct));
+  return {
+    coverageOff: num(row.coverage_off ?? row.coverageOff, DEFAULT_PRICING.coverageOff),
+    coveragePeak: num(row.coverage_peak ?? row.coveragePeak, DEFAULT_PRICING.coveragePeak),
+    highlightsOff: num(row.highlights_off ?? row.highlightsOff, DEFAULT_PRICING.highlightsOff),
+    highlightsPeak: num(row.highlights_peak ?? row.highlightsPeak, DEFAULT_PRICING.highlightsPeak),
+    completeOff: num(row.complete_off ?? row.completeOff, DEFAULT_PRICING.completeOff),
+    completePeak: num(row.complete_peak ?? row.completePeak, DEFAULT_PRICING.completePeak),
+    partnerDiscountPct: Number.isFinite(disc) && disc >= 0 && disc <= 90 ? disc : DEFAULT_PRICING.partnerDiscountPct,
+    updatedAt: row.updated_at || row.updatedAt || null,
+    updatedBy: row.updated_by || row.updatedBy || null,
+  };
+}
+
+function buildServicesMap(config) {
+  const cfg = normalizePricingRow(config);
+  return {
+    'Match Coverage': { off: cfg.coverageOff, peak: cfg.coveragePeak },
+    'Coverage + Highlights': { off: cfg.highlightsOff, peak: cfg.highlightsPeak },
+    'Coverage + Highlights + Livestream': { off: cfg.completeOff, peak: cfg.completePeak },
+  };
+}
+
+function invalidatePricingCache() {
+  _cachedPricing = null;
+  _cachedAt = 0;
+}
+
+async function getActivePricing(dbClient, opts = {}) {
+  const force = Boolean(opts && opts.forceRefresh);
+  if (!force && _cachedPricing && Date.now() - _cachedAt < CACHE_TTL_MS) {
+    return _cachedPricing;
+  }
+  try {
+    if (!dbClient) return { ...DEFAULT_PRICING };
+    const { data, error } = await dbClient
+      .from('pricing_settings')
+      .select('*')
+      .eq('id', 'default')
+      .maybeSingle();
+    if (error || !data) return { ...DEFAULT_PRICING };
+    const normalized = normalizePricingRow(data);
+    _cachedPricing = normalized;
+    _cachedAt = Date.now();
+    return normalized;
+  } catch {
+    return { ...DEFAULT_PRICING };
+  }
+}
+
 const PARTNER_GROUNDS = [
   {
     id: 'gd-goenka-vk',
@@ -89,8 +161,10 @@ function matchPartnerGround(place, groundText) {
   return null;
 }
 
-function calculateTeamEstimate({ service, sport, date, kickoff, hours, place, ground }) {
-  const svc = SERVICES[service];
+function calculateTeamEstimate({ service, sport, date, kickoff, hours, place, ground, pricing }) {
+  const cfg = pricing ? normalizePricingRow(pricing) : DEFAULT_PRICING;
+  const servicesMap = pricing ? buildServicesMap(cfg) : SERVICES;
+  const svc = servicesMap[service];
   if (!svc) return null;
   const h = Math.min(24, Math.max(0.5, Number(hours) || 1));
   const steps = Math.max(1, Math.round(h * 2));
@@ -118,7 +192,7 @@ function calculateTeamEstimate({ service, sport, date, kickoff, hours, place, gr
   if (isRacquet) raw *= 0.75;
 
   const partner = matchPartnerGround(place, ground);
-  if (partner) raw *= 0.9;
+  if (partner) raw *= 1 - cfg.partnerDiscountPct / 100;
 
   return {
     total: Math.round(raw),
@@ -129,8 +203,13 @@ function calculateTeamEstimate({ service, sport, date, kickoff, hours, place, gr
 
 module.exports = {
   SERVICES,
+  DEFAULT_PRICING,
   PARTNER_GROUNDS,
   haversineKm,
   matchPartnerGround,
+  normalizePricingRow,
+  buildServicesMap,
+  invalidatePricingCache,
+  getActivePricing,
   calculateTeamEstimate,
 };

@@ -4,7 +4,7 @@
 const C = require('./_lib/core');
 const { isStreamCurrentlyLive, validateLiveStreamUrl } = require('./_lib/media');
 const push = require('./_lib/push');
-const { calculateTeamEstimate } = require('./_lib/pricing');
+const { calculateTeamEstimate, getActivePricing } = require('./_lib/pricing');
 const { handler, getUser, db, httpError, readJson, sendEmail, adminInbox, emails } = C;
 
 const s = (v, n) => String(v == null ? '' : v).trim().slice(0, n || 200);
@@ -116,6 +116,7 @@ module.exports = handler(['GET', 'POST'], async (req) => {
     const hoursNum = Math.min(24, Math.max(0.5, Number(body.hours) || 1));
     const matchDateStr = isDate(body.date) ? body.date : null;
     const kickoffStr = s(body.kickoff, 10);
+    const activePricing = await getActivePricing(db());
     const serverEst = calculateTeamEstimate({
       service: s(body.service, 60),
       sport: s(body.sport, 60),
@@ -124,6 +125,7 @@ module.exports = handler(['GET', 'POST'], async (req) => {
       hours: hoursNum,
       place: placeObj,
       ground: groundStr,
+      pricing: activePricing,
     });
     row = {
       kind, service: s(body.service, 60), sport: s(body.sport, 60),

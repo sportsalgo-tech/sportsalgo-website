@@ -294,7 +294,33 @@ export const apiClient = {
       body: JSON.stringify({ key }),
     });
   },
+
+  getPricing(token: string | null): Promise<PricingConfig> {
+    return requestJson<PricingConfig>('/pricing', token);
+  },
+
+  updatePricing(
+    token: string | null,
+    payload: Omit<PricingConfig, 'updatedAt' | 'updatedBy'>
+  ): Promise<PricingConfig> {
+    return requestJson<PricingConfig>('/pricing', token, {
+      method: 'PATCH',
+      body: JSON.stringify(payload),
+    });
+  },
 };
+
+export interface PricingConfig {
+  coverageOff: number;
+  coveragePeak: number;
+  highlightsOff: number;
+  highlightsPeak: number;
+  completeOff: number;
+  completePeak: number;
+  partnerDiscountPct: number;
+  updatedAt: string | null;
+  updatedBy: string | null;
+}
 
 export interface EmailTemplateItem {
   key: string;

@@ -9,6 +9,7 @@ import {
   CreditCard,
   Settings,
   Mail,
+  IndianRupee,
   Video,
   Radio,
   LogOut,
@@ -43,6 +44,7 @@ export const AppLayout: React.FC = () => {
     { name: 'School & Venue', path: '/events', icon: Building2 },
     { name: 'Enquiries', path: '/enquiries', icon: HelpCircle },
     { name: 'Payments', path: '/payments', icon: CreditCard },
+    { name: 'Pricing', path: '/pricing', icon: IndianRupee },
     { name: 'Email Templates', path: '/email-templates', icon: Mail },
     { name: 'Settings', path: '/settings', icon: Settings },
   ];

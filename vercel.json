@@ -33,6 +33,10 @@
       "destination": "/api/public?route=contact"
     },
     {
+      "source": "/api/pricing",
+      "destination": "/api/public?route=pricing"
+    },
+    {
       "source": "/api/pay",
       "destination": "/api/payments?route=pay"
     },
@@ -49,7 +53,7 @@
       "destination": "/api/admin-console?route=push/:sub"
     },
     {
-      "source": "/api/admin/:route(health|snapshot|dashboard|bookings|events|enquiries|videos|live|email-templates)",
+      "source": "/api/admin/:route(health|snapshot|dashboard|bookings|events|enquiries|videos|live|email-templates|pricing)",
       "destination": "/api/admin-console?route=:route"
     },
     {

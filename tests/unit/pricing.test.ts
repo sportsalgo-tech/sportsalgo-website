@@ -65,4 +65,38 @@ describe('Team Pricing & 5 Partner Grounds 10% Discount', () => {
     });
     expect(otherEst.total).toBe(1600);
   });
+
+  it('uses dynamic pricing overrides for all 6 rates and custom partner discount', () => {
+    const customPricing = {
+      coverageOff: 1800,
+      coveragePeak: 2200,
+      highlightsOff: 2500,
+      highlightsPeak: 3000,
+      completeOff: 4500,
+      completePeak: 5000,
+      partnerDiscountPct: 20,
+    };
+    const offRes = calculateTeamEstimate({
+      service: 'Match Coverage',
+      sport: 'Football',
+      date: '2026-12-31', // Thursday 10:00 (Non-Peak)
+      kickoff: '10:00',
+      hours: 1,
+      pricing: customPricing,
+    });
+    expect(offRes.total).toBe(1800);
+
+    const peakRes = calculateTeamEstimate({
+      service: 'Coverage + Highlights + Livestream',
+      sport: 'Football',
+      date: '2026-12-31', // Thursday 19:00 (Peak)
+      kickoff: '19:00',
+      hours: 1,
+      place: { name: 'GD Goenka Public School', address: 'Vasant Kunj', lat: 28.5285, lng: 77.1563 },
+      ground: 'GD Goenka, Vasant Kunj',
+      pricing: customPricing,
+    });
+    // 5000 * (1 - 20/100) = 4000
+    expect(peakRes.total).toBe(4000);
+  });
 });
