@@ -463,6 +463,9 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 <sc-if value="{{racquet}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: var(--subtle)">Racquet sports</span><span style="color: #C41E1E; font-weight: 600">−25%</span></div>
 </sc-if>
+<sc-if value="{{partnerGround}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: var(--subtle)">Partner ground ({{partnerGroundName}})</span><span style="color: #C41E1E; font-weight: 600">−10%</span></div>
+</sc-if>
 <div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: var(--subtle)">Ground</span><span style="text-align: right">{{groundName}}</span></div>
 </div>
 <div style="padding-top: 18px; border-top: 1px solid rgba(var(--ink),0.08); display: flex; flex-direction: column; gap: 6px">
@@ -816,11 +819,48 @@ class Component extends DCLogic {
       offBlocks = steps;
       rawTotal = s.off * h;
     }
+    var PARTNER_GROUNDS = [
+      { label: 'GD Goenka, Vasant Kunj', lat: 28.5285, lng: 77.1563, r: 0.35, tokens: [['gd goenka', 'vasant kunj'], ['g.d. goenka', 'vasant kunj']] },
+      { label: 'Deep Public School, Vasant Kunj', lat: 28.51172, lng: 77.16348, r: 0.35, tokens: [['deep public', 'vasant kunj']] },
+      { label: 'Emerald Hills, Sector 65 Gurugram', lat: 28.403858, lng: 77.069199, r: 0.45, tokens: [['emerald hills', '65'], ['emerald hills', 'gurugram'], ['emerald hills', 'gurgaon']] },
+      { label: 'Suraj Bhan DAV Public School, Vasant Vihar', lat: 28.5598, lng: 77.1553, r: 0.35, tokens: [['suraj bhan', 'vasant vihar'], ['sbdav', 'vasant vihar'], ['dav', 'vasant vihar']] },
+      { label: 'Guru Nanak Public School, Rajouri Garden', lat: 28.650715, lng: 77.12434, r: 0.35, tokens: [['guru nanak', 'rajouri garden'], ['gnps', 'rajouri garden']] }
+    ];
+    var haversineKm = function (la1, ln1, la2, ln2) {
+      var rad = function (v) { return (v * Math.PI) / 180; };
+      var dLa = rad(la2 - la1), dLn = rad(ln2 - ln1);
+      var a = Math.sin(dLa / 2) * Math.sin(dLa / 2) + Math.cos(rad(la1)) * Math.cos(rad(la2)) * Math.sin(dLn / 2) * Math.sin(dLn / 2);
+      return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    };
+    var matchPartnerGround = function (pinObj, txt) {
+      if (pinObj && Number(pinObj.lat) && Number(pinObj.lng)) {
+        for (var gi = 0; gi < PARTNER_GROUNDS.length; gi++) {
+          var pg = PARTNER_GROUNDS[gi];
+          if (haversineKm(Number(pinObj.lat), Number(pinObj.lng), pg.lat, pg.lng) <= pg.r) return pg.label;
+        }
+      }
+      var hay = [pinObj && pinObj.name, pinObj && pinObj.address, txt].filter(Boolean).join(' ').toLowerCase();
+      if (!hay) return null;
+      for (var gj = 0; gj < PARTNER_GROUNDS.length; gj++) {
+        var pg2 = PARTNER_GROUNDS[gj];
+        for (var tk = 0; tk < pg2.tokens.length; tk++) {
+          if (pg2.tokens[tk].every(function (t) { return hay.indexOf(t) !== -1; })) return pg2.label;
+        }
+      }
+      return null;
+    };
+    var selectedPin = (typeof window !== 'undefined' && window.SA_SELECTED_PLACE) || null;
+    var typedGround = (typeof document !== 'undefined' && document.getElementById('sa-ground-input') && document.getElementById('sa-ground-input').value) || '';
+    var partnerGroundName = matchPartnerGround(selectedPin, typedGround);
+    var partnerGround = !!partnerGroundName;
+
     var offPeak = peakBlocks === 0;
     var allPeak = known && offBlocks === 0;
     var isMixed = known && offBlocks > 0 && peakBlocks > 0;
     var rate = allPeak ? s.peak : s.off;
-    var total = Math.round(racquet ? rawTotal * 0.75 : rawTotal);
+    var discounted = racquet ? rawTotal * 0.75 : rawTotal;
+    if (partnerGround) discounted *= 0.9;
+    var total = Math.round(discounted);
     var rateNote = !known
       ? 'Match Coverage ₹1,600 / hour · Coverage + Highlights ₹1,920 / hour off-peak (00:00–18:00) · ₹2,400 / hour peak (18:00–24:00 & weekends) · Complete Package ₹4,000 / hour.'
       : isMixed
@@ -903,6 +943,8 @@ class Component extends DCLogic {
       serviceName: s.name,
       sportName: SP[st.sport][0],
       racquet: racquet,
+      partnerGround: partnerGround,
+      partnerGroundName: partnerGroundName || '',
       hoursLabel: h + (h === 1 ? ' hour' : ' hours'),
       rateLabel: isMixed && s.off !== s.peak
         ? fmt(s.off) + '–' + fmt(s.peak) + ' / hr · split'

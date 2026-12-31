@@ -4,6 +4,7 @@
 const C = require('./_lib/core');
 const { isStreamCurrentlyLive, validateLiveStreamUrl } = require('./_lib/media');
 const push = require('./_lib/push');
+const { calculateTeamEstimate } = require('./_lib/pricing');
 const { handler, getUser, db, httpError, readJson, sendEmail, adminInbox, emails } = C;
 
 const s = (v, n) => String(v == null ? '' : v).trim().slice(0, n || 200);
@@ -108,12 +109,28 @@ module.exports = handler(['GET', 'POST'], async (req) => {
 
   let row;
   if (kind === 'team') {
+    const placeObj = body.place && typeof body.place === 'object'
+      ? { name: s(body.place.name, 200), address: s(body.place.address, 300), lat: Number(body.place.lat) || null, lng: Number(body.place.lng) || null }
+      : null;
+    const groundStr = s(body.ground, 200);
+    const hoursNum = Math.min(24, Math.max(0.5, Number(body.hours) || 1));
+    const matchDateStr = isDate(body.date) ? body.date : null;
+    const kickoffStr = s(body.kickoff, 10);
+    const serverEst = calculateTeamEstimate({
+      service: s(body.service, 60),
+      sport: s(body.sport, 60),
+      date: matchDateStr,
+      kickoff: kickoffStr,
+      hours: hoursNum,
+      place: placeObj,
+      ground: groundStr,
+    });
     row = {
       kind, service: s(body.service, 60), sport: s(body.sport, 60),
-      match_date: isDate(body.date) ? body.date : null, kickoff: s(body.kickoff, 10),
-      hours: Math.min(24, Math.max(0.5, Number(body.hours) || 1)), ground: s(body.ground, 200), map_pin: s(body.mapPin, 300) || null,
-      estimated_total: int(body.estimatedTotal),
-      details: { rate: s(body.rate, 20), notes: s(body.notes, 2000), place: body.place && typeof body.place === 'object' ? { name: s(body.place.name, 200), address: s(body.place.address, 300), lat: Number(body.place.lat) || null, lng: Number(body.place.lng) || null } : null }
+      match_date: matchDateStr, kickoff: kickoffStr,
+      hours: hoursNum, ground: groundStr, map_pin: s(body.mapPin, 300) || null,
+      estimated_total: serverEst ? serverEst.total : int(body.estimatedTotal),
+      details: { rate: s(body.rate, 20), partnerGround: serverEst?.partnerGround || null, notes: s(body.notes, 2000), place: placeObj }
     };
     if (!row.match_date) throw httpError(400, 'date_required', 'Please pick a match date.');
   } else {
