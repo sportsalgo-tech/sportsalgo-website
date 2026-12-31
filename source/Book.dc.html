@@ -303,8 +303,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 </header>
 <sc-if value="{{isTeam}}" hint-placeholder-val="{{ true }}">
 <a class="sa-mbar" href="#sa-summary" aria-label="See your booking summary"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.16em; color: var(--subtle)">{{totalCaption}}</span><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 28px; line-height: 1; color: var(--fg)">{{totalLabel}}</span></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #FFFFFF; background-color: #C41E1E; padding: 0 16px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 999px">SUMMARY ↓</span></a>
-<section style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 112px; display: flex; flex-direction: column; gap: 40px">
-<form onSubmit="{{submit}}" style="width: 100%; min-width: 0; display: flex; flex-direction: column; gap: 36px">
+<section style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 112px; display: flex; flex-direction: column; gap: 36px">
 <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 14px">
 <legend style="padding: 0; margin-bottom: 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: var(--subtle)">01 · SERVICE</legend>
 <div class="sa-svc-grid">
@@ -317,6 +316,8 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 </sc-for>
 </div>
 </fieldset>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<form onSubmit="{{submit}}" style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 36px">
 <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 14px">
 <legend style="padding: 0; margin-bottom: 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: var(--subtle)">02 · SPORT</legend>
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
@@ -451,7 +452,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 <p style="margin: 0; font-size: 13px; line-height: 1.6; color: var(--subtle)">{{teamPayNote}}</p>
 </div>
 </form>
-<aside id="sa-summary" style="width: 100%; min-width: 0; display: flex; flex-direction: column; gap: 16px; scroll-margin-top: 16px">
+<aside id="sa-summary" style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px; scroll-margin-top: 16px">
 <div style="padding: 28px; border: 1px solid rgba(var(--ink),0.1); border-radius: 22px; background-color: var(--card); display: flex; flex-direction: column; gap: 18px">
 <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 26px; text-transform: uppercase">Your booking</div>
 <div style="display: flex; flex-direction: column; gap: 12px; font-size: 14px">
@@ -481,6 +482,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 </div>
 <p style="margin: 0; font-size: 13px; color: var(--subtle)">Need it sorted faster? <a href="{{waGeneral}}" target="_blank" rel="noopener" style="color: var(--fg)">WhatsApp us</a> or call <a href="{{phoneHref}}" style="color: var(--fg)">{{phoneDisplay}}</a>.</p>
 </aside>
+</div>
 </section>
 </sc-if>
 <sc-if value="{{isOrg}}" hint-placeholder-val="{{ false }}">
