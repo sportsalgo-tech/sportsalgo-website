@@ -208,29 +208,6 @@ img,video{max-width:100%}
 </div>
 </section>
 
-<section class="ab-band" id="team">
-<div class="ab-wrap ab-team">
-<div class="ab-face" id="ab-face">
-<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Piyush Sehgal">
-<g fill="none" stroke="rgba(255,255,255,.13)" stroke-width="1.5"><path d="M0 250H400"></path><circle cx="200" cy="250" r="92"></circle><path d="M90 0V84H310V0M90 500V416H310V500"></path></g>
-<g transform="translate(200 250) scale(.3)" fill="none" stroke="#C41E1E" stroke-width="60"><path d="M -292.3 -124.1 A 317.5 317.5 0 1 0 -218.6 -230.3"></path><path d="M 391.0 -225.7 A 451.5 451.5 0 1 0 441.6 -93.9"></path><path d="M -209.8 546.6 A 585.5 585.5 0 1 0 -331.6 482.5"></path></g>
-<circle cx="200" cy="250" r="76" fill="#0C0C10"></circle>
-<text x="200" y="278" text-anchor="middle" fill="#fff" font-family="'Barlow Condensed',sans-serif" font-weight="800" font-size="80">PS</text>
-</svg>
-</div>
-<div class="ab-bio">
-<h2 class="n">Piyush Sehgal</h2>
-<p class="ab-lede" style="color:var(--fg)">Founder, SportsAlgo</p>
-<p class="ab-lede">Piyush started SportsAlgo to give everyday players the kind of coverage only professionals used to get. He still runs it from the touchline up.</p>
-<ul class="ab-does">
-<li><b>On match day</b><span>Runs coverage from set-up to the final file.</span></li>
-<li><b>With venues</b><span>Works directly with grounds, schools, leagues and academies.</span></li>
-<li><b>On the product</b><span>Sets the direction for our player-tracking technology.</span></li>
-</ul>
-</div>
-</div>
-</section>
-
 <section class="ab-wrap ab-end">
 <div>
 <h2>Put your next match <span class="ab-red">on the map</span></h2>
@@ -251,8 +228,6 @@ img,video{max-width:100%}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4600}}'>
-// Set to e.g. 'about/piyush.jpg' (portrait, 4:5) to replace the initials tile.
-const PIYUSH_PHOTO = '';
 // People detected in about/hero-turflo.jpg (1280 x 552): [in a bib?, x, y, width, height]
 const PEOPLE = [[1,736,235,69,226],[0,484,161,72,126],[1,1013,124,42,98],[1,127,112,53,113],[1,948,121,38,85],[0,686,109,30,77],[1,169,231,64,213],[0,886,121,40,101],[0,978,115,27,86],[1,793,114,34,92]];
 const HORIZON = 33, CAM_H = 3.3, FOCAL = 950; // estimated from the photo
@@ -263,7 +238,6 @@ class Component extends DCLogic {
     const $ = id => document.getElementById(id);
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.hero($, calm); this.lab($); this.charts($);
-    if (PIYUSH_PHOTO) $('ab-face').innerHTML = '<img src="' + PIYUSH_PHOTO + '" alt="Piyush Sehgal, founder of SportsAlgo">';
     const tip = $('ab-tip'), root = document.querySelector('.ab');
     root.addEventListener('pointermove', e => {
       const t = e.target.closest && e.target.closest('[data-tip]');

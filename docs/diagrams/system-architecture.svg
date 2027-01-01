@@ -1,0 +1,300 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1790" viewBox="0 0 1800 1790" role="img" aria-label="SportsAlgo system architecture with the Razorpay payment flow">
+<title>SportsAlgo system architecture (with Razorpay payment flow)</title>
+<defs>
+  <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+    <path d="M64 0H0V64" fill="none" stroke="rgba(255,255,255,0.035)" stroke-width="1"/>
+  </pattern>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0 0L10 5L0 10z" fill="#B4B4BC"/>
+  </marker>
+  <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0 0L10 5L0 10z" fill="#C41E1E"/>
+  </marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0 0L10 5L0 10z" fill="#3395FF"/>
+  </marker>
+
+</defs>
+<rect width="1800" height="1790" fill="#0A0A0D"/><rect width="1800" height="1790" fill="url(#grid)"/>
+<g transform="translate(78,62) scale(0.04219)" fill="none" stroke="#C41E1E" stroke-width="81"><path d="M -292.3 -124.1 A 317.5 317.5 0 1 0 -218.6 -230.3"/><path d="M 391.0 -225.7 A 451.5 451.5 0 1 0 441.6 -93.9"/><path d="M -209.8 546.6 A 585.5 585.5 0 1 0 -331.6 482.5"/></g>
+<text x="118" y="66" font-family="'Barlow Condensed', 'Arial Narrow', 'Segoe UI', Arial, sans-serif" font-size="36" font-weight="800" fill="#FFFFFF" text-anchor="start" letter-spacing="0.5">SPORTSALGO · SYSTEM ARCHITECTURE</text>
+<text x="120" y="92" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#9A9AA3" text-anchor="start">sportsalgo.in  ·  Vercel (static site + 6 serverless functions)  ·  Supabase (Auth + Postgres)  ·  Razorpay  ·  Resend  —  as built, 31 Dec 2026</text>
+<path d="M1340 50 H1380" fill="none" stroke="#B4B4BC" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="1390" y="54" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11.5" font-weight="400" fill="#B4B4BC" text-anchor="start">request / data</text>
+<path d="M1340 74 H1380" fill="none" stroke="#3395FF" stroke-width="2" marker-end="url(#ahb)"/>
+<text x="1390" y="78" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11.5" font-weight="400" fill="#3395FF" text-anchor="start">money path (Razorpay)</text>
+<path d="M1570 50 H1610" fill="none" stroke="#3395FF" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#ahb)"/>
+<text x="1620" y="54" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11.5" font-weight="400" fill="#3395FF" text-anchor="start">webhook</text>
+<path d="M1570 74 H1610" fill="none" stroke="#B4B4BC" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#ah)"/>
+<text x="1620" y="78" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11.5" font-weight="400" fill="#B4B4BC" text-anchor="start">direct sign-in</text>
+<rect x="50" y="123" width="18" height="2" fill="#C41E1E"/><text x="76" y="128" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#9A9AA3" text-anchor="start" letter-spacing="2.4">1 · PEOPLE &amp; DEVICES</text>
+<rect x="50" y="150" width="400" height="118" rx="14" fill="#0F0F14" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+<text x="68" y="176" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="start">Customer</text>
+<text x="436" y="176" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.5" font-weight="400" fill="#9A9AA3" text-anchor="end" letter-spacing="1.4">BROWSER / PHONE</text>
+<text x="68" y="198" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">Home · Services · Process · About · FAQ · Contact</text>
+<text x="68" y="216" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">Book a match · My Account · Watch · Live</text>
+<text x="68" y="234" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">Sign in: Google · email + password · 6-digit code</text>
+<rect x="470" y="150" width="400" height="118" rx="14" fill="#0F0F14" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+<text x="488" y="176" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="start">Admin · Admin PWA</text>
+<text x="856" y="176" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.5" font-weight="400" fill="#9A9AA3" text-anchor="end" letter-spacing="1.4">/ADMIN/  INSTALLABLE</text>
+<text x="488" y="198" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">Quotes · New / Contacted · cancel a request</text>
+<text x="488" y="216" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">Videos · live streams · pricing · email wording</text>
+<text x="488" y="234" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">Push alert on every new booking</text>
+<rect x="890" y="150" width="400" height="118" rx="14" fill="#0F0F14" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+<text x="908" y="176" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="start">Admin · full portal</text>
+<text x="1276" y="176" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.5" font-weight="400" fill="#9A9AA3" text-anchor="end" letter-spacing="1.4">/ADMIN-V4</text>
+<text x="908" y="198" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">Record cash / UPI · mark played · reminders</text>
+<text x="908" y="216" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">Cancel paid bookings · events · access codes</text>
+<text x="908" y="234" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">Same look as the public site (light / dark)</text>
+<path d="M250 268 V316" fill="none" stroke="#B4B4BC" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M670 268 V316" fill="none" stroke="#B4B4BC" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M1090 268 V316" fill="none" stroke="#B4B4BC" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="262" y="298" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#6F6F78" text-anchor="start" letter-spacing="1">HTTPS</text>
+<path d="M380 150 V138 H1336 V230 H1348" fill="none" stroke="#3395FF" stroke-width="2" marker-end="url(#ahb)"/>
+<text x="760" y="133" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#3395FF" text-anchor="start">Razorpay Checkout popup runs in the customer’s browser (step 4)</text>
+<path d="M50 215 H26 V1040 H58" fill="none" stroke="#B4B4BC" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#ah)"/>
+<text x="20" y="640" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" fill="#6F6F78" letter-spacing="1" transform="rotate(-90 20 640)" text-anchor="middle">SIGN-IN GOES STRAIGHT TO SUPABASE AUTH (PKCE)</text>
+<rect x="40" y="316" width="1260" height="548" rx="20" fill="rgba(255,255,255,0.012)" stroke="rgba(255,255,255,0.16)" stroke-width="1" stroke-dasharray="7 6"/>
+<rect x="60" y="339" width="18" height="2" fill="#C41E1E"/><text x="86" y="344" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#9A9AA3" text-anchor="start" letter-spacing="2.4">2 · VERCEL — SPORTSALGO.IN  (CDN + NODE SERVERLESS)</text>
+<rect x="60" y="360" width="394" height="130" rx="14" fill="#0F0F14" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+<text x="78" y="386" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="start">Public website</text>
+<text x="440" y="386" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.5" font-weight="400" fill="#9A9AA3" text-anchor="end" letter-spacing="1.4">STATIC · SITE/</text>
+<text x="78" y="408" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">17 pages (*.dc.html) + Nav / Footer / LogoWall</text>
+<text x="78" y="426" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">support.js renders pages · light / dark theme</text>
+<text x="78" y="444" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">account.js: Supabase Auth + Razorpay Checkout</text>
+<text x="78" y="462" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">site-config.js: public keys only (build time)</text>
+<rect x="473" y="360" width="394" height="130" rx="14" fill="#0F0F14" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+<text x="491" y="386" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="start">Admin PWA</text>
+<text x="853" y="386" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.5" font-weight="400" fill="#9A9AA3" text-anchor="end" letter-spacing="1.4">STATIC · SITE/ADMIN/</text>
+<text x="491" y="408" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">React + TypeScript + Vite + Tailwind</text>
+<text x="491" y="426" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">React Query · sw.js service worker · manifest</text>
+<text x="491" y="444" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">Calls /api/admin/* with the Supabase JWT</text>
+<text x="491" y="462" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">Subscribes to Web Push (VAPID public key)</text>
+<rect x="886" y="360" width="394" height="130" rx="14" fill="#0F0F14" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+<text x="904" y="386" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="start">vercel.json routing</text>
+<text x="1266" y="386" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.5" font-weight="400" fill="#9A9AA3" text-anchor="end" letter-spacing="1.4">REWRITES</text>
+<text x="904" y="408" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">/book → /Book.dc.html  (clean URLs)</text>
+<text x="904" y="426" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">/api/me|bookings|videos|redeem → customer</text>
+<text x="904" y="444" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">/api/pay · /api/pay-verify → payments</text>
+<text x="904" y="462" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">/api/admin/* → admin-console</text>
+<path d="M640 490 V524" fill="none" stroke="#B4B4BC" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="628" y="506" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#6F6F78" text-anchor="end">fetch() + Bearer &lt;Supabase JWT&gt;</text>
+<rect x="60" y="515" width="18" height="2" fill="#C41E1E"/><text x="86" y="520" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10" font-weight="400" fill="#9A9AA3" text-anchor="start" letter-spacing="2.4">SERVERLESS FUNCTIONS  (API/)</text>
+<rect x="60" y="532" width="193" height="172" rx="14" fill="#0F0F14" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+<text x="78" y="558" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="start">public.js</text>
+<text x="239" y="558" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.5" font-weight="400" fill="#9A9AA3" text-anchor="end" letter-spacing="1.4">OPEN</text>
+<text x="78" y="580" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#B4B4BC" text-anchor="start">/api/live</text>
+<text x="78" y="597" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#B4B4BC" text-anchor="start">/api/contact</text>
+<text x="78" y="614" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#B4B4BC" text-anchor="start">/api/pricing</text>
+<text x="78" y="631" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#9A9AA3" text-anchor="start">no sign-in needed</text>
+<rect x="265" y="532" width="193" height="172" rx="14" fill="#0F0F14" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+<text x="283" y="558" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="start">customer.js</text>
+<text x="444" y="558" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.5" font-weight="400" fill="#9A9AA3" text-anchor="end" letter-spacing="1.4">JWT</text>
+<text x="283" y="580" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#B4B4BC" text-anchor="start">/api/me</text>
+<text x="283" y="597" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#B4B4BC" text-anchor="start">/api/bookings</text>
+<text x="283" y="614" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#B4B4BC" text-anchor="start">/api/videos</text>
+<text x="283" y="631" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#B4B4BC" text-anchor="start">/api/redeem</text>
+<text x="283" y="648" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#9A9AA3" text-anchor="start">signed-in customer</text>
+<rect x="470" y="532" width="193" height="172" rx="14" fill="#0F0F14" stroke="#3395FF" stroke-width="1.4"/>
+<rect x="470" y="546" width="3" height="144" rx="1.5" fill="#3395FF"/>
+<text x="488" y="558" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="start">payments.js</text>
+<text x="649" y="558" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.5" font-weight="400" fill="#3395FF" text-anchor="end" letter-spacing="1.4">JWT</text>
+<text x="488" y="580" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#B4B4BC" text-anchor="start">/api/pay</text>
+<text x="488" y="597" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#B4B4BC" text-anchor="start">/api/pay-verify</text>
+<text x="488" y="614" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#9A9AA3" text-anchor="start">price → order</text>
+<text x="488" y="631" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#9A9AA3" text-anchor="start">→ verify signature</text>
+<rect x="675" y="532" width="193" height="172" rx="14" fill="#0F0F14" stroke="#3395FF" stroke-width="1.4"/>
+<rect x="675" y="546" width="3" height="144" rx="1.5" fill="#3395FF"/>
+<text x="693" y="558" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="start">razorpay-webhook</text>
+<text x="693" y="580" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#B4B4BC" text-anchor="start">/api/razorpay-</text>
+<text x="693" y="597" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#B4B4BC" text-anchor="start">  webhook</text>
+<text x="693" y="614" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#9A9AA3" text-anchor="start">HMAC of raw body</text>
+<text x="693" y="631" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#9A9AA3" text-anchor="start">called by Razorpay</text>
+<rect x="880" y="532" width="193" height="172" rx="14" fill="#0F0F14" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+<text x="898" y="558" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="start">admin.js</text>
+<text x="1059" y="558" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.5" font-weight="400" fill="#9A9AA3" text-anchor="end" letter-spacing="1.4">LEGACY</text>
+<text x="898" y="580" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#B4B4BC" text-anchor="start">/api/admin</text>
+<text x="898" y="597" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#B4B4BC" text-anchor="start">confirm · remind</text>
+<text x="898" y="614" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#B4B4BC" text-anchor="start">mark_played · cancel</text>
+<text x="898" y="631" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#B4B4BC" text-anchor="start">record_payment</text>
+<text x="898" y="648" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#B4B4BC" text-anchor="start">videos·events·codes</text>
+<rect x="1085" y="532" width="193" height="172" rx="14" fill="#0F0F14" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+<text x="1103" y="558" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="start">admin-console.ts</text>
+<text x="1264" y="558" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.5" font-weight="400" fill="#9A9AA3" text-anchor="end" letter-spacing="1.4">PWA</text>
+<text x="1103" y="580" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#B4B4BC" text-anchor="start">/api/admin/*</text>
+<text x="1103" y="597" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#B4B4BC" text-anchor="start">snapshot·dashboard</text>
+<text x="1103" y="614" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#B4B4BC" text-anchor="start">bookings·enquiries</text>
+<text x="1103" y="631" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#B4B4BC" text-anchor="start">videos·live·events</text>
+<text x="1103" y="648" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#B4B4BC" text-anchor="start">pricing·templates</text>
+<text x="1103" y="665" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#B4B4BC" text-anchor="start">push/* auth/verify</text>
+<rect x="60" y="720" width="700" height="128" rx="14" fill="#0F0F14" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+<text x="78" y="746" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="start">server/v4/_lib  —  shared by the .js functions</text>
+<text x="78" y="768" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">core.js — db() service-role client · getUser() · admin allow-list check</text>
+<text x="78" y="786" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#3395FF" text-anchor="start">core.js — razorpayCreateOrder · signature checks · markPaid() · afterPaid()</text>
+<text x="78" y="804" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">pricing.js — payable() + estimate (peak / off-peak · racquet · partner grounds)</text>
+<text x="78" y="822" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">emails.js + emailTemplates.js — 11 Resend emails, admin-editable wording</text>
+<rect x="772" y="720" width="508" height="128" rx="14" fill="#0F0F14" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+<text x="790" y="746" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="start">server/admin + src/integrations  (TypeScript)</text>
+<text x="790" y="768" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">Admin auth: Supabase JWT + is_admin + allow-list</text>
+<text x="790" y="786" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">operations.ts: quote rules · lifecycle · optimistic lock</text>
+<text x="790" y="804" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">Zod validation · web-push dispatch (VAPID)</text>
+<text x="790" y="822" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">Powers the Admin PWA’s /api/admin/* screens</text>
+<path d="M670 864 V912" fill="none" stroke="#B4B4BC" stroke-width="2" marker-end="url(#ah)"/>
+<text x="684" y="894" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#6F6F78" text-anchor="start">service-role key — server only, never in the browser</text>
+<rect x="40" y="912" width="1260" height="246" rx="20" fill="rgba(255,255,255,0.012)" stroke="rgba(62,207,142,0.45)" stroke-width="1" stroke-dasharray="7 6"/>
+<rect x="60" y="935" width="18" height="2" fill="#3ECF8E"/><text x="86" y="940" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#9A9AA3" text-anchor="start" letter-spacing="2.4">3 · SUPABASE  (MANAGED POSTGRES + AUTH)</text>
+<rect x="60" y="956" width="360" height="190" rx="14" fill="#0F0F14" stroke="#3ECF8E" stroke-width="1.4"/>
+<rect x="60" y="970" width="3" height="162" rx="1.5" fill="#3ECF8E"/>
+<text x="78" y="982" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="start">Supabase Auth</text>
+<text x="406" y="982" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.5" font-weight="400" fill="#3ECF8E" text-anchor="end" letter-spacing="1.4">AUTH.USERS</text>
+<text x="78" y="1004" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">Google OAuth · email + password</text>
+<text x="78" y="1022" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">6-digit email code · password reset</text>
+<text x="78" y="1040" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">PKCE flow · session key “sa-auth”</text>
+<text x="78" y="1058" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">Login emails via Supabase SMTP</text>
+<text x="78" y="1076" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9A9AA3" text-anchor="start">Every API call checks this JWT</text>
+<rect x="432" y="956" width="430" height="190" rx="14" fill="#0F0F14" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+<text x="450" y="982" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="start">Postgres · 18 tables</text>
+<text x="848" y="982" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.5" font-weight="400" fill="#9A9AA3" text-anchor="end" letter-spacing="1.4">PUBLIC SCHEMA</text>
+<text x="450" y="1004" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">profiles · bookings · payments · messages</text>
+<text x="450" y="1021" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">events · access_codes · event_members</text>
+<text x="450" y="1038" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">videos · video_entitlements · video_purchases</text>
+<text x="450" y="1055" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">live_streams · live_notifications</text>
+<text x="450" y="1072" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">push subs · notification events / deliveries</text>
+<text x="450" y="1089" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">email_templates · pricing_settings · audit logs</text>
+<text x="450" y="1106" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#C41E1E" text-anchor="start">RLS on · anon + authenticated revoked</text>
+<rect x="874" y="956" width="406" height="190" rx="14" fill="#0F0F14" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+<text x="892" y="982" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="start">Triggers &amp; functions</text>
+<text x="1266" y="982" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.5" font-weight="400" fill="#9A9AA3" text-anchor="end" letter-spacing="1.4">IN THE DATABASE</text>
+<text x="892" y="1004" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">handle_new_user → profile + admin flag</text>
+<text x="892" y="1022" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#3395FF" text-anchor="start">apply_receipt → settles a paid payment</text>
+<text x="892" y="1040" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">enqueue_booking_created → push outbox</text>
+<text x="892" y="1058" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">redeem_code → join an event by code</text>
+<text x="892" y="1076" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">claim_due_notification_events (lease)</text>
+<text x="892" y="1094" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">touch_updated_at → updated_at stamps</text>
+<rect x="1350" y="123" width="18" height="2" fill="#C41E1E"/><text x="1376" y="128" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#9A9AA3" text-anchor="start" letter-spacing="2.4">EXTERNAL SERVICES</text>
+<rect x="1350" y="150" width="410" height="196" rx="14" fill="#0F0F14" stroke="#3395FF" stroke-width="1.4"/>
+<rect x="1350" y="164" width="3" height="168" rx="1.5" fill="#3395FF"/>
+<text x="1368" y="176" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="start">Razorpay</text>
+<text x="1746" y="176" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.5" font-weight="400" fill="#3395FF" text-anchor="end" letter-spacing="1.4">PAYMENTS</text>
+<text x="1368" y="198" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" font-weight="400" fill="#B4B4BC" text-anchor="start">Orders API   POST /v1/orders</text>
+<text x="1368" y="216" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" font-weight="400" fill="#B4B4BC" text-anchor="start">Checkout.js  UPI · cards · netbanking</text>
+<text x="1368" y="234" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" font-weight="400" fill="#B4B4BC" text-anchor="start">Payments API GET /v1/payments/{id}</text>
+<text x="1368" y="252" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" font-weight="400" fill="#B4B4BC" text-anchor="start">Webhooks → /api/razorpay-webhook</text>
+<text x="1368" y="270" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" font-weight="400" fill="#B4B4BC" text-anchor="start">order.paid · payment.captured · .failed</text>
+<text x="1368" y="288" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" font-weight="400" fill="#9A9AA3" text-anchor="start">Env: RAZORPAY_KEY_ID · _KEY_SECRET</text>
+<text x="1368" y="306" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" font-weight="400" fill="#9A9AA3" text-anchor="start">     RAZORPAY_WEBHOOK_SECRET</text>
+<rect x="1350" y="362" width="410" height="112" rx="14" fill="#0F0F14" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+<text x="1368" y="388" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="start">Resend</text>
+<text x="1746" y="388" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.5" font-weight="400" fill="#9A9AA3" text-anchor="end" letter-spacing="1.4">EMAIL</text>
+<text x="1368" y="410" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">Booking · quote · payment · video emails</text>
+<text x="1368" y="428" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">From bookings@sportsalgo.in (EMAIL_FROM)</text>
+<text x="1368" y="446" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9A9AA3" text-anchor="start">No automatic retry if a send fails</text>
+<rect x="1350" y="490" width="410" height="94" rx="14" fill="#0F0F14" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+<text x="1368" y="516" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="start">Google</text>
+<text x="1746" y="516" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.5" font-weight="400" fill="#9A9AA3" text-anchor="end" letter-spacing="1.4">MAPS + SIGN-IN</text>
+<text x="1368" y="538" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">OAuth sign-in (through Supabase Auth)</text>
+<text x="1368" y="556" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">Maps JS + Places on the Book page</text>
+<rect x="1350" y="600" width="410" height="94" rx="14" fill="#0F0F14" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+<text x="1368" y="626" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="start">Video hosting</text>
+<text x="1746" y="626" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.5" font-weight="400" fill="#9A9AA3" text-anchor="end" letter-spacing="1.4">VIDEOS</text>
+<text x="1368" y="648" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">YouTube (default) · Bunny Stream</text>
+<text x="1368" y="666" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">Bunny: signed embed link, valid 4 h</text>
+<rect x="1350" y="710" width="410" height="94" rx="14" fill="#0F0F14" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+<text x="1368" y="736" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="start">Live stream sources</text>
+<text x="1746" y="736" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.5" font-weight="400" fill="#9A9AA3" text-anchor="end" letter-spacing="1.4">LIVE</text>
+<text x="1368" y="758" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">XbotGo · YouTube Live · Pixellot · other</text>
+<text x="1368" y="776" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">Stored as playback URLs only</text>
+<rect x="1350" y="820" width="410" height="94" rx="14" fill="#0F0F14" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+<text x="1368" y="846" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="start">Web Push services</text>
+<text x="1746" y="846" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.5" font-weight="400" fill="#9A9AA3" text-anchor="end" letter-spacing="1.4">PUSH</text>
+<text x="1368" y="868" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">Browser push (VAPID) to admin devices</text>
+<text x="1368" y="886" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">Sent at booking time (1.5 s cap), no cron</text>
+<rect x="1350" y="930" width="410" height="76" rx="14" fill="#0F0F14" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+<text x="1368" y="956" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="start">WhatsApp</text>
+<text x="1746" y="956" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.5" font-weight="400" fill="#9A9AA3" text-anchor="end" letter-spacing="1.4">LINKS</text>
+<text x="1368" y="978" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BC" text-anchor="start">wa.me chat links only — no API</text>
+<path d="M1280 600 H1336 V250 H1348" fill="none" stroke="#3395FF" stroke-width="2" marker-end="url(#ahb)"/>
+<path d="M1350 300 H1312 V512 H772 V530" fill="none" stroke="#3395FF" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#ahb)"/>
+<text x="1060" y="507" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#3395FF" text-anchor="middle">webhook (server → server)</text>
+<path d="M1280 784 H1324 V420 H1348" fill="none" stroke="#B4B4BC" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M1324 650 H1348" fill="none" stroke="#B4B4BC" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M1324 760 H1348" fill="none" stroke="#B4B4BC" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M1324 870 H1348" fill="none" stroke="#B4B4BC" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M1324 784 V870" stroke="#B4B4BC" stroke-width="1.6" fill="none"/>
+<rect x="40" y="1190" width="1720" height="560" rx="20" fill="rgba(51,149,255,0.035)" stroke="rgba(51,149,255,0.55)" stroke-width="1"/>
+<rect x="60" y="1217" width="18" height="2" fill="#3395FF"/><text x="86" y="1222" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#3395FF" text-anchor="start" letter-spacing="2.4">4 · RAZORPAY PAYMENT FLOW  —  BUILT IN, SWITCHED ON BY ADDING THE KEYS</text>
+<text x="1740" y="1222" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#9A9AA3" text-anchor="end">The amount is always worked out on the server  ·  ₹ × 100 = paise  ·  INR only</text>
+<rect x="60" y="1244" width="393" height="158" rx="14" fill="#0F0F14" stroke="rgba(51,149,255,0.45)" stroke-width="1.2"/>
+<circle cx="86" cy="1270" r="13" fill="#3395FF"/><text x="86" y="1274.5" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="108" y="1275" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="start">Customer taps Pay</text>
+<text x="108" y="1294" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10" font-weight="400" fill="#3395FF" text-anchor="start" letter-spacing="1.2">BROWSER · ACCOUNT.JS</text>
+<text x="80" y="1320" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="400" fill="#B4B4BC" text-anchor="start">My Account → booking → Pay advance / balance / full</text>
+<text x="80" y="1339" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="400" fill="#B4B4BC" text-anchor="start">or Watch → buy a locked event video</text>
+<text x="80" y="1358" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="400" fill="#3395FF" text-anchor="start">POST /api/pay  { ref, purpose }  + Bearer JWT</text>
+<path d="M455 1323 H486" fill="none" stroke="#3395FF" stroke-width="2" marker-end="url(#ahb)"/>
+<rect x="489" y="1244" width="393" height="158" rx="14" fill="#0F0F14" stroke="rgba(51,149,255,0.45)" stroke-width="1.2"/>
+<circle cx="515" cy="1270" r="13" fill="#3395FF"/><text x="515" y="1274.5" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="537" y="1275" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="start">Server prices it</text>
+<text x="537" y="1294" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10" font-weight="400" fill="#3395FF" text-anchor="start" letter-spacing="1.2">PAY.JS</text>
+<text x="509" y="1320" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="400" fill="#B4B4BC" text-anchor="start">payable(booking) decides what is due — not the browser</text>
+<text x="509" y="1339" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="400" fill="#B4B4BC" text-anchor="start">Video: amount = videos.price, access re-checked</text>
+<text x="509" y="1358" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="400" fill="#3395FF" text-anchor="start">INSERT payments  status = created</text>
+<path d="M884 1323 H915" fill="none" stroke="#3395FF" stroke-width="2" marker-end="url(#ahb)"/>
+<rect x="918" y="1244" width="393" height="158" rx="14" fill="#0F0F14" stroke="rgba(51,149,255,0.45)" stroke-width="1.2"/>
+<circle cx="944" cy="1270" r="13" fill="#3395FF"/><text x="944" y="1274.5" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="966" y="1275" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="start">Razorpay order created</text>
+<text x="966" y="1294" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10" font-weight="400" fill="#3395FF" text-anchor="start" letter-spacing="1.2">SERVER → RAZORPAY</text>
+<text x="938" y="1320" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="400" fill="#B4B4BC" text-anchor="start">POST /v1/orders  amount × 100 paise · INR</text>
+<text x="938" y="1339" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="400" fill="#B4B4BC" text-anchor="start">receipt = payments.id · notes { ref, purpose }</text>
+<text x="938" y="1358" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="400" fill="#B4B4BC" text-anchor="start">Order id saved: payments.razorpay_order_id</text>
+<path d="M1313 1323 H1344" fill="none" stroke="#3395FF" stroke-width="2" marker-end="url(#ahb)"/>
+<rect x="1347" y="1244" width="393" height="158" rx="14" fill="#0F0F14" stroke="rgba(51,149,255,0.45)" stroke-width="1.2"/>
+<circle cx="1373" cy="1270" r="13" fill="#3395FF"/><text x="1373" y="1274.5" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="1395" y="1275" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="start">Checkout popup</text>
+<text x="1395" y="1294" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10" font-weight="400" fill="#3395FF" text-anchor="start" letter-spacing="1.2">BROWSER ↔ RAZORPAY</text>
+<text x="1367" y="1320" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="400" fill="#B4B4BC" text-anchor="start">checkout.js: UPI · cards · netbanking</text>
+<text x="1367" y="1339" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="400" fill="#B4B4BC" text-anchor="start">Prefilled name / email / phone · red theme</text>
+<text x="1367" y="1358" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="400" fill="#B4B4BC" text-anchor="start">Razorpay captures the money (auto-capture on)</text>
+<rect x="60" y="1440" width="393" height="158" rx="14" fill="#0F0F14" stroke="rgba(51,149,255,0.45)" stroke-width="1.2"/>
+<circle cx="86" cy="1466" r="13" fill="#3395FF"/><text x="86" y="1470.5" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+<text x="108" y="1471" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="start">Browser confirms</text>
+<text x="108" y="1490" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10" font-weight="400" fill="#3395FF" text-anchor="start" letter-spacing="1.2">POST /API/PAY-VERIFY</text>
+<text x="80" y="1516" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="400" fill="#B4B4BC" text-anchor="start">Sends order_id + payment_id + signature</text>
+<text x="80" y="1535" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="400" fill="#B4B4BC" text-anchor="start">HMAC-SHA256(order_id|payment_id, KEY_SECRET)</text>
+<text x="80" y="1554" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="400" fill="#B4B4BC" text-anchor="start">Payment row must belong to this user</text>
+<path d="M455 1519 H486" fill="none" stroke="#3395FF" stroke-width="2" marker-end="url(#ahb)"/>
+<rect x="489" y="1440" width="393" height="158" rx="14" fill="#0F0F14" stroke="rgba(51,149,255,0.45)" stroke-width="1.2"/>
+<circle cx="515" cy="1466" r="13" fill="#3395FF"/><text x="515" y="1470.5" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+<text x="537" y="1471" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="start">markPaid() double-checks</text>
+<text x="537" y="1490" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10" font-weight="400" fill="#3395FF" text-anchor="start" letter-spacing="1.2">CORE.JS</text>
+<text x="509" y="1516" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="400" fill="#B4B4BC" text-anchor="start">GET /v1/payments/{id} straight from Razorpay</text>
+<text x="509" y="1535" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="400" fill="#B4B4BC" text-anchor="start">Must be captured · INR · same order · same amount</text>
+<text x="509" y="1554" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="400" fill="#3395FF" text-anchor="start">UPDATE payments → paid  (only if not paid yet)</text>
+<path d="M884 1519 H915" fill="none" stroke="#3395FF" stroke-width="2" marker-end="url(#ahb)"/>
+<rect x="918" y="1440" width="393" height="158" rx="14" fill="#0F0F14" stroke="rgba(51,149,255,0.45)" stroke-width="1.2"/>
+<circle cx="944" cy="1466" r="13" fill="#3395FF"/><text x="944" y="1470.5" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">7</text>
+<text x="966" y="1471" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="start">Database settles it</text>
+<text x="966" y="1490" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10" font-weight="400" fill="#3395FF" text-anchor="start" letter-spacing="1.2">TRIGGER APPLY_RECEIPT</text>
+<text x="938" y="1516" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="400" fill="#B4B4BC" text-anchor="start">bookings.amount_paid += amount</text>
+<text x="938" y="1535" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="400" fill="#B4B4BC" text-anchor="start">awaiting_advance → booked · awaiting_balance → completed</text>
+<text x="938" y="1554" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="400" fill="#B4B4BC" text-anchor="start">Video → row in video_purchases (unlocked)</text>
+<text x="938" y="1573" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="400" fill="#9A9AA3" text-anchor="start">Overpay / wrong state → refused (reconcile)</text>
+<path d="M1313 1519 H1344" fill="none" stroke="#3395FF" stroke-width="2" marker-end="url(#ahb)"/>
+<rect x="1347" y="1440" width="393" height="158" rx="14" fill="#0F0F14" stroke="rgba(51,149,255,0.45)" stroke-width="1.2"/>
+<circle cx="1373" cy="1466" r="13" fill="#3395FF"/><text x="1373" y="1470.5" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">8</text>
+<text x="1395" y="1471" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="start">Everyone is told</text>
+<text x="1395" y="1490" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10" font-weight="400" fill="#3395FF" text-anchor="start" letter-spacing="1.2">AFTERPAID() → RESEND</text>
+<text x="1367" y="1516" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="400" fill="#B4B4BC" text-anchor="start">Customer: payment receipt email</text>
+<text x="1367" y="1535" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="400" fill="#B4B4BC" text-anchor="start">Admin inbox: payment received email</text>
+<text x="1367" y="1554" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="400" fill="#B4B4BC" text-anchor="start">Fully paid + published videos → “video ready”</text>
+<path d="M1543.5 1402 V1421 H256.5 V1438" fill="none" stroke="#3395FF" stroke-width="2" marker-end="url(#ahb)"/>
+<rect x="60" y="1642" width="1680" height="92" rx="14" fill="#0F0F14" stroke="#3395FF" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="80" y="1670" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="start">Safety net — Razorpay webhook (server to server)</text>
+<text x="1720" y="1670" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#3395FF" text-anchor="end" letter-spacing="1">POST /api/razorpay-webhook</text>
+<text x="80" y="1696" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="400" fill="#B4B4BC" text-anchor="start">Checks HMAC-SHA256(raw body, RAZORPAY_WEBHOOK_SECRET).  order.paid / payment.captured → the same markPaid() (whichever arrives first wins; the second does nothing).  payment.failed → payments.status = failed.</text>
+<text x="80" y="1717" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="400" fill="#9A9AA3" text-anchor="start">Covers a closed tab or lost signal after paying.  Cash / UPI recorded in /admin-v4 inserts a “paid” payment directly and goes through the same apply_receipt trigger + emails (no Razorpay call).</text>
+<path d="M685.5 1640 V1602" fill="none" stroke="#3395FF" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#ahb)"/>
+<text x="695.5" y="1632" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="400" fill="#3395FF" text-anchor="start">same markPaid()</text>
+<text x="40" y="1776" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#6F6F78" text-anchor="start">Sources: vercel.json · api/* · server/v4/* · server/admin/* · supabase/updated_schema.sql · site/account.js</text>
+<text x="1760" y="1776" font-family="'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" font-weight="400" fill="#6F6F78" text-anchor="end">Generated for SportsAlgo handover docs</text>
+</svg>
